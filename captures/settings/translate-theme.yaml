@@ -1,0 +1,54 @@
+# Screens of src/content/docs/settings/translate-theme.md, replayed by "npm run capture".
+# The last shot empties the translation again, so the instance is left as it was found.
+page: settings/translate-theme
+login: admin
+shots:
+  - name: choose-theme
+    url:
+      fr: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=1'
+      en: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=2'
+    waitFor: '[data-testid="framework-translations-table"]'
+    highlight: '#item_name'
+  - name: edit-text
+    url:
+      fr: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=1'
+      en: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=2'
+    waitFor: '[data-testid="framework-translations-table"]'
+    actions:
+      - fill: { selector: '[data-testid="framework-translations-search"]', value: 'Login' }
+      - fill:
+          selector: 'tr[data-id="Login"] [data-testid="framework-translation-input"]'
+          value: { fr: 'Mon compte', en: 'My account' }
+    clip: '[data-testid="framework-translations-table"]'
+    highlight: 'tr[data-id="Login"] [data-testid="framework-translation-input"]'
+  - name: saved
+    url:
+      fr: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=1'
+      en: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=2'
+    waitFor: '[data-testid="framework-translations-table"]'
+    actions:
+      - fill: { selector: '[data-testid="framework-translations-search"]', value: 'Login' }
+      - fill:
+          selector: 'tr[data-id="Login"] [data-testid="framework-translation-input"]'
+          value: { fr: 'Mon compte', en: 'My account' }
+      - click: '[data-testid="framework-translations-save-stay"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+    clip: '[data-testid="bo-flash-success"]'
+  - name: shop
+    url:
+      fr: '/?lang=fr'
+      en: '/?lang=en'
+    waitFor: '.HeaderNav'
+    clip: '.HeaderNav'
+  - name: restored
+    url:
+      fr: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=1'
+      en: '/admin/configuration/translations?item_to_translate=fo&item_name=flexy&edit_language_id=2'
+    waitFor: '[data-testid="framework-translations-table"]'
+    actions:
+      - fill: { selector: '[data-testid="framework-translations-search"]', value: 'Login' }
+      - fill: { selector: 'tr[data-id="Login"] [data-testid="framework-translation-input"]', value: '' }
+      - click: '[data-testid="framework-translations-save-stay"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+      - waitFor: 'tr[data-id="Login"]'
+    clip: 'tr[data-id="Login"]'
