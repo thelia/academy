@@ -1,0 +1,36 @@
+# Screens of src/content/docs/orders/read-search-report.md, replayed by "npm run capture".
+# Needs a log with searches on the capture instance: a few searches run on the storefront
+# (some that find products, some that find nothing). The demonstration data has none.
+page: orders/read-search-report
+login: admin
+shots:
+  - name: dashboard
+    url: /admin
+    waitFor: '[data-testid="dashboard-searches"]'
+    highlight: '[data-testid="dashboard-searches-without-results"]'
+    clip: '[data-testid="dashboard-searches"]'
+  - name: menu
+    url: '/admin/reports/search/terms'
+    waitFor: '[data-testid="report-search"]'
+    highlight: '[data-testid="bo-nav-search-terms"]'
+    clip: '[data-testid="bo-nav-reports"]'
+  - name: terms
+    url: '/admin/reports/search/terms?period=30days'
+    waitFor: '[data-testid="report-search-total"]'
+    highlight: '[data-testid="report-search"] table'
+    clip: '[data-testid="report-search"]'
+  - name: period
+    url: '/admin/reports/search/terms?period=30days'
+    waitFor: '[data-testid="report-search-total"]'
+    highlight: '[data-testid="report-period-options"]'
+    clip: '[data-testid="report-search"]'
+  - name: without-results
+    url: '/admin/reports/search/without-results?period=30days'
+    waitFor: '[data-testid="report-search-total"]'
+    highlight: '[data-testid="report-search"] table'
+    clip: '[data-testid="report-search"]'
+  - name: synonym
+    url: '/admin/configuration/search-synonyms?language_id=2&term=tapis&create=1'
+    waitFor: '#search-synonym-create-modal.show [data-testid="search-synonym-create-form"]'
+    highlight: '[data-testid="search-synonym-create-submit"]'
+    clip: '#search-synonym-create-modal.show .modal-content'
