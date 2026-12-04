@@ -1,0 +1,12 @@
+# French title of the trade terms net-30. The sheet opens in the language the session edits in
+# (English on the capture instance), so the French title is saved by asking for edit_language_id=1.
+done:
+  url: '/admin/configuration/trade-terms/{{net30_terms_id}}?edit_language_id=1'
+  selector: '#trade-terms-title[value="Paiement à 30 jours"]'
+steps:
+  - url: '/admin/configuration/trade-terms/{{net30_terms_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="trade-terms-edit-form"]'
+      - fill: { selector: '#trade-terms-title', value: 'Paiement à 30 jours' }
+      - click: '[data-testid="trade-terms-edit-submit"]'
+      - waitFor: '[data-testid="trade-terms-edit-form"]'

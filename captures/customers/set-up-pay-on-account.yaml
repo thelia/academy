@@ -1,0 +1,68 @@
+# Screens of src/content/docs/customers/set-up-pay-on-account.md, replayed by "npm run capture".
+# Needs the PayOnAccount module installed and active, and two orders paid on account of demo
+# customer 9 (see captures/_prepare/terms-c-settlement.yaml). The states below create the trade terms.
+page: customers/set-up-pay-on-account
+login: admin
+prepare: [terms-a-net30, terms-aa-net30-fr, terms-b-assign-customer, terms-c-settlement]
+shots:
+  - name: terms-list
+    url: '/admin/configuration/trade-terms'
+    waitFor: '[data-testid="trade-terms-total"]'
+    highlight: '[data-testid="trade-terms-create-button"]'
+    clip: '[data-testid="trade-terms-page"]'
+  - name: terms-create
+    url: '/admin/configuration/trade-terms'
+    waitFor: '[data-testid="trade-terms-total"]'
+    actions:
+      - click: '[data-testid="trade-terms-create-button"]'
+      - waitFor: '#trade-terms-create-modal.show [data-testid="trade-terms-create-submit"]'
+    clip: '#trade-terms-create-modal.show .modal-content'
+    highlight: '[data-testid="trade-terms-create-submit"]'
+  - name: terms-settings
+    url:
+      fr: '/admin/configuration/trade-terms/{{net30_terms_id}}?edit_language_id=1'
+      en: '/admin/configuration/trade-terms/{{net30_terms_id}}?edit_language_id=2'
+    waitFor: '[data-testid="trade-terms-edit-form"]'
+    highlight: '#trade-terms-credit'
+    clip: '[data-testid="trade-terms-settings"]'
+  - name: assignments
+    url: '/admin/configuration/trade-terms/{{net30_terms_id}}?tab=assignments'
+    waitFor: '[data-testid="trade-terms-assignments-table"]'
+    highlight: '[data-testid="trade-terms-customer-picker"]'
+    clip: '[data-testid="trade-terms-assignments"]'
+  - name: customer-account-link
+    url: '/admin/customer/update?customer_id=9'
+    waitFor: '[data-testid="customer-account-link"]'
+    highlight: '[data-testid="customer-account-link"]'
+    clip: 'div:has(> [data-testid="customer-account-link"])'
+  - name: account
+    url: '/admin/customer/9/account'
+    waitFor: '[data-testid="account-orders"]'
+    highlight: '[data-testid="account-position"]'
+    clip: '[data-testid="customer-account-page"]'
+  - name: decisions
+    url: '/admin/customer/9/account'
+    waitFor: '[data-testid="account-decisions"]'
+    highlight: '[data-testid="account-decisions"]'
+    clip: '[data-testid="account-decisions"]'
+  - name: settle
+    url: '/admin/order/update/9'
+    waitFor: '[data-testid="order-tab-bill"]'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-settle-open"]'
+      - click: '[data-testid="order-settle-open"]'
+    highlight: '[data-testid="order-settle-open"]'
+    clip: '[data-testid="order-settlements"]'
+  - name: due-payments
+    url: '/admin/credit/due-payments'
+    waitFor: '[data-testid="due-payments-table"]'
+    highlight: '[data-testid="due-payments-table"]'
+    clip: '[data-testid="due-payments-page"]'
+  - name: export
+    url: '/admin/credit/due-payments'
+    waitFor: '[data-testid="export-form"]'
+    actions:
+      - click: '[data-testid="due-payments-export"]'
+    highlight: '[data-testid="export-form"] button[type="submit"]'
+    clip: '[data-testid="export-edit-page"]'

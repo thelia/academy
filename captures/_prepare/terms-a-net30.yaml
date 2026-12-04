@@ -1,0 +1,24 @@
+# Trade terms "net-30" (30 days from the invoice date, credit limit 5000), titled in English (the language the capture session edits in); terms-aa-… adds the French title.
+# Named terms-a-… so it plays before terms-b-…, which reads its id.
+done:
+  url: '/admin/configuration/trade-terms'
+  selector: '[data-trade-terms-label="net-30"]'
+steps:
+  - url: '/admin/configuration/trade-terms'
+    actions:
+      - click: '[data-testid="trade-terms-create-button"]'
+      - waitFor: '#trade-terms-create-modal.show [data-testid="trade-terms-create-submit"]'
+      - fill: { selector: '#trade-terms-create-code', value: 'net-30' }
+      - fill: { selector: '#trade-terms-create-title-input', value: '30 days payment' }
+      - click: '[data-testid="trade-terms-create-submit"]'
+      - waitFor: '[data-testid="trade-terms-edit-form"]'
+      - fill: { selector: '#trade-terms-delay', value: '30' }
+      - select: { selector: '#trade-terms-start', value: 'invoice_date' }
+      - fill: { selector: '#trade-terms-credit', value: '5000' }
+      - click: '[data-testid="trade-terms-edit-submit"]'
+      - waitFor: '[data-testid="trade-terms-edit-form"]'
+vars:
+  net30_terms_id:
+    selector: '[data-trade-terms-label="net-30"]'
+    attribute: data-trade-terms-id
+    pattern: '(\d+)'
