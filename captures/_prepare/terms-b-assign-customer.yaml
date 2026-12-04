@@ -1,0 +1,10 @@
+# The trade terms net-30 assigned to Arjun Sharma (demo customer 9, used by no other manifest).
+done:
+  url: '/admin/configuration/trade-terms/{{net30_terms_id}}?tab=assignments'
+  selector: '[data-testid="trade-terms-assignment-customer-9"]'
+steps:
+  - url: '/admin/configuration/trade-terms/{{net30_terms_id}}?tab=assignments&customer_search=Sharma'
+    actions:
+      - waitFor: '[data-testid="trade-terms-customer-add-9"]'
+      - click: '[data-testid="trade-terms-customer-add-9"]'
+      - waitFor: '[data-testid="trade-terms-assignment-customer-9"]'

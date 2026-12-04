@@ -1,0 +1,15 @@
+# A first settlement of 300 on order 9 (ORD000000000009) of Arjun Sharma, entered from his account.
+# Needs order 9 paid on account: flagged order.outstanding with a due date, which only a checkout
+# with the PayOnAccount module does. On the capture instance it is set directly in the database.
+done:
+  url: '/admin/customer/9/account'
+  selector: '[data-testid="account-settlements"] [data-testid="settlement-amount"]'
+steps:
+  - url: '/admin/customer/9/account'
+    actions:
+      - click: '[data-testid="account-settle-9-open"]'
+      - fill: { selector: '#account-settle-9-amount', value: '300' }
+      - fill: { selector: '#account-settle-9-method', value: 'Virement' }
+      - fill: { selector: '#account-settle-9-reference', value: 'VIR-2026-1204' }
+      - click: '[data-testid="account-settle-9-submit"]'
+      - waitFor: '[data-testid="account-settlements"] [data-testid="settlement-amount"]'
