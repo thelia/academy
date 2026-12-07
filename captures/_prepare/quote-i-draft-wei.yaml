@@ -1,0 +1,23 @@
+# The shop starts a revision of the quote of Wei Chen and prices it, without sending it: the draft is saved with
+# a unit price and a quantity on each line, a postage, a carrier, a validity date and a word for the buyer.
+# Done when the word for the buyer is saved in the draft.
+done:
+  url: '/admin/quotes/{{wei_quote_id}}/edit'
+  waitFor: '[data-testid="quote-page"]'
+  selector: '#quote-merchant-note:has-text("première commande")'
+steps:
+  - url: '/admin/quotes/{{wei_quote_id}}'
+    actions:
+      - click: '[data-testid="quote-negotiate"]'
+      - waitFor: '[data-testid="quote-negotiation-form"]'
+      - fill: { selector: '#quote-line-0-price', value: '90.00' }
+      - fill: { selector: '#quote-line-0-quantity', value: '10' }
+      - fill: { selector: '#quote-line-1-price', value: '140.00' }
+      - fill: { selector: '#quote-line-1-quantity', value: '10' }
+      - fill: { selector: '#quote-discount', value: '100.00' }
+      - fill: { selector: '#quote-postage', value: '40.00' }
+      - select: { selector: '#quote-delivery-module', value: '6' }
+      - fill: { selector: '#quote-valid-until', value: '2027-01-31' }
+      - fill: { selector: '#quote-merchant-note', value: "Tarif valable pour une première commande de dix pièces par modèle. Les commandes suivantes gardent ce prix pendant un an." }
+      - click: '[data-testid="quote-save"]'
+      - waitFor: '[data-testid="quote-negotiation-form"]'

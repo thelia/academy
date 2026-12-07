@@ -1,0 +1,136 @@
+# Screens of src/content/docs/orders/negotiate-quotes.md, replayed by "npm run capture".
+# Needs the quotes of the states below: Mohamed Diallo's quote (countered), Kenji Tanaka's (sent), Wei Chen's (asked for).
+# The storefront shots sign in as the buyer (demo password "thelia"): signing in puts the shop in English, so the
+# address of each page carries its language.
+page: orders/negotiate-quotes
+login: admin
+prepare:
+  - quote-a-mode
+  - quote-b-request-mohamed
+  - quote-c-request-kenji
+  - quote-d-request-wei
+  - quote-e-answer-mohamed
+  - quote-f-answer-kenji
+  - quote-g-counter-mohamed
+  - quote-h-draft-mohamed
+  - quote-i-draft-wei
+shots:
+  - name: settings
+    url: '/admin/configuration/store'
+    waitFor: '[data-testid="config-store-quotes"]'
+    highlight: '[data-testid="config-store-quote-mode"]'
+    clip: '[data-testid="config-store-quotes"]'
+  - name: cart
+    login: none
+    url:
+      fr: '/victoria-1.html'
+      en: '/victoria.html?lang=en_US'
+    actions:
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast-message'
+      - goto: '/checkout/cart'
+      - waitFor: '[data-testid="quote-request-button"]'
+    highlight: '[data-testid="quote-request-button"]'
+    clip: '.bg-lightest:has([data-testid="quote-request-button"])'
+  - name: request-form
+    login: none
+    url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'liam.oconnor@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: { fr: '/victoria-1.html?lang=fr_FR', en: '/victoria.html?lang=en_US' }
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast-message'
+      - goto: { fr: '/account/quote/request?lang=fr_FR', en: '/account/quote/request?lang=en_US' }
+      - fill: { selector: '#quote-needed-by', value: '2027-01-20' }
+      - fill: { selector: '#quote-comment', value: { fr: 'Nous commandons chaque mois : quel tarif pour dix pièces ?', en: 'We order every month: what is your price for ten pieces?' } }
+      - waitFor: '[data-testid="quote-request-submit"]'
+    highlight: '[data-testid="quote-request-submit"]'
+    fullPage: true
+  - name: list
+    url: '/admin/quotes'
+    waitFor: '[data-testid="quotes-page"] table'
+    clip: '[data-testid="quotes-page"]'
+  - name: asked
+    url: '/admin/quotes/{{wei_quote_id}}'
+    waitFor: '[data-testid="quote-page"]'
+    highlight: '[data-testid="quote-negotiate"]'
+    clip: '[data-testid="quote-page"]'
+  - name: pricing
+    url: '/admin/quotes/{{wei_quote_id}}/edit'
+    waitFor: '[data-testid="quote-negotiation-form"]'
+    highlight: '#quote-line-0-price'
+    clip: '[data-testid="quote-lines"]'
+  - name: terms
+    url: '/admin/quotes/{{wei_quote_id}}/edit'
+    waitFor: '[data-testid="quote-negotiation-form"]'
+    highlight: '#quote-valid-until'
+    clip: '[data-testid="quote-foot"]'
+  - name: totals
+    url: '/admin/quotes/{{wei_quote_id}}/edit'
+    waitFor: '[data-testid="quote-negotiation-form"]'
+    highlight: '[data-testid="quote-total-taxed"]'
+    clip: '[data-testid="quote-negotiation"] > form > :nth-last-child(2)'
+  - name: send
+    url: '/admin/quotes/{{wei_quote_id}}/edit'
+    waitFor: '[data-testid="quote-negotiation-form"]'
+    actions:
+      - click: '[data-testid="quote-send-open"]'
+      - waitFor: '#quote-send-modal.show [data-testid="quote-send"]'
+    highlight: '#quote-send-modal.show [data-testid="quote-send"]'
+    clip: '#quote-send-modal.show .modal-content'
+  - name: sent
+    url: '/admin/quotes/{{kenji_quote_id}}'
+    waitFor: '[data-testid="quote-totals"]'
+    highlight: '[data-testid="quote-actions"]'
+    clip: '[data-testid="quote-page"]'
+  - name: buyer-quote
+    login: none
+    url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'kenji.tanaka@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: { fr: '/account/quote/{{kenji_quote_id}}?lang=fr_FR', en: '/account/quote/{{kenji_quote_id}}?lang=en_US' }
+      - waitFor: '[data-testid="quote-actions"]'
+    highlight: '[data-testid="quote-accept"]'
+    fullPage: true
+  - name: buyer-counter
+    login: none
+    url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'kenji.tanaka@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: { fr: '/account/quote/{{kenji_quote_id}}?lang=fr_FR', en: '/account/quote/{{kenji_quote_id}}?lang=en_US' }
+      - click: '[data-testid="quote-counter-offer-zone"] summary'
+      - waitFor: '[data-testid="quote-counter-offer"]'
+    clip: '[data-testid="quote-counter-offer-zone"]'
+  - name: countered
+    url: '/admin/quotes/{{mohamed_quote_id}}/edit'
+    waitFor: '[data-testid="quote-negotiation-form"]'
+    clip: '[data-testid="quote-lines"]'
+  - name: history
+    url: '/admin/quotes/{{mohamed_quote_id}}?tab=history'
+    waitFor: '[data-testid="quote-history"]'
+    clip: '[data-testid="quote-history"]'
+  - name: extend
+    url: '/admin/quotes/{{kenji_quote_id}}'
+    waitFor: '[data-testid="quote-extend-form"]'
+    highlight: '[data-testid="quote-extend"]'
+    clip: '[data-testid="quote-extend-form"]'
+  - name: customer-quote
+    url: '/admin/customer/update?customer_id=8'
+    waitFor: '[data-testid="customer-quote-button"]'
+    highlight: '[data-testid="customer-quote-button"]'
+    clip: 'div:has(> [data-testid="customer-quote-form"])'

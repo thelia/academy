@@ -1,0 +1,11 @@
+# The shop starts a new revision of the quote of Mohamed Diallo: a draft that stays unsent.
+# Done when the sheet of the quote says a revision is being written.
+done:
+  url: '/admin/quotes/{{mohamed_quote_id}}'
+  waitFor: '[data-testid="quote-page"]'
+  selector: '[data-testid="quote-revisions"] .badge'
+steps:
+  - url: '/admin/quotes/{{mohamed_quote_id}}'
+    actions:
+      - click: '[data-testid="quote-negotiate"]'
+      - waitFor: '[data-testid="quote-negotiation-form"]'
