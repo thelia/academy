@@ -1,0 +1,12 @@
+# The shop takes quotes beside the usual checkout (setting "Devis", mode "En plus"), validity left at 30 days.
+# A fresh install has no store postcode and the form refuses to save without one: 63000, as in getting-started/store-info.
+done:
+  url: '/admin/configuration/store'
+  selector: '#thelia_configuration_store_quote_mode option[value="alongside"][selected]'
+steps:
+  - url: '/admin/configuration/store'
+    actions:
+      - fill: { selector: '#thelia_configuration_store_store_zipcode', value: '63000' }
+      - select: { selector: '#thelia_configuration_store_quote_mode', value: 'alongside' }
+      - click: '[data-testid="config-store-save-stay"]'
+      - waitFor: '[data-testid="config-store-form"]'

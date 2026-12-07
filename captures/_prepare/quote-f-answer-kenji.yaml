@@ -1,0 +1,24 @@
+# The shop answers the quote of Kenji Tanaka: prices and quantities line by line, a discount, a postage, the carrier,
+# a validity date and a word, then sends it (revision 2). Done when the quote reads "Devis envoyé" (state quoted).
+done:
+  url: '/admin/quotes/{{kenji_quote_id}}'
+  waitFor: '[data-testid="quote-page"]'
+  selector: '[data-testid="quote-state"][data-state="quoted"], [data-testid="quote-state"][data-state="countered"]'
+steps:
+  - url: '/admin/quotes/{{kenji_quote_id}}'
+    actions:
+      - click: '[data-testid="quote-negotiate"]'
+      - waitFor: '[data-testid="quote-negotiation-form"]'
+      - fill: { selector: '#quote-line-0-price', value: '65.00' }
+      - fill: { selector: '#quote-line-0-quantity', value: '3' }
+      - fill: { selector: '#quote-line-1-price', value: '95.00' }
+      - fill: { selector: '#quote-line-1-quantity', value: '3' }
+      - fill: { selector: '#quote-discount', value: '0.00' }
+      - fill: { selector: '#quote-postage', value: '30.00' }
+      - select: { selector: '#quote-delivery-module', value: '6' }
+      - fill: { selector: '#quote-valid-until', value: '2027-01-15' }
+      - fill: { selector: '#quote-merchant-note', value: "Livraison groupée possible : indiquez-nous le jour souhaité." }
+      - click: '[data-testid="quote-send-open"]'
+      - waitFor: '#quote-send-modal.show [data-testid="quote-send"]'
+      - click: '#quote-send-modal.show [data-testid="quote-send"]'
+      - waitFor: '[data-testid="quote-state"][data-state="quoted"]'

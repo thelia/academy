@@ -1,0 +1,22 @@
+# Mohamed Diallo answers the quote with a counter-proposal: a lower unit price on the first line, a different quantity
+# on the second. Done when the quote reads "Contre-proposition" (state countered) at the back office.
+done:
+  url: '/admin/quotes/{{mohamed_quote_id}}'
+  waitFor: '[data-testid="quote-page"]'
+  selector: '[data-testid="quote-state"][data-state="countered"]'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'mohamed.diallo@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/account/quote/{{mohamed_quote_id}}?lang=fr_FR'
+      - click: '[data-testid="quote-counter-offer-zone"] summary'
+      - waitFor: '[data-testid="quote-counter-offer"]'
+      - fill: { selector: '[data-testid="quote-counter-offer-line"]:nth-child(1) input[name^="counter_price_"]', value: '115' }
+      - fill: { selector: '[data-testid="quote-counter-offer-line"]:nth-child(2) input[name^="counter_quantity_"]', value: '3' }
+      - click: '[data-testid="quote-counter-offer-submit"]'
+      - waitFor: '[data-testid="quote-countered"]'

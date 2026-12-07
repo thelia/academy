@@ -1,0 +1,32 @@
+# Kenji Tanaka asks the shop for a quote from a cart of two armchairs (demo password "thelia").
+# Done when the list of quotes at the back office holds a quote of this customer.
+done:
+  url: '/admin/quotes'
+  waitFor: '[data-testid="quotes-page"]'
+  selector: '[data-testid="quotes-page"] tr:has-text("Tanaka")'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'kenji.tanaka@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/tina-1.html'
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden) a[href*="/checkout/cart"]'
+      - goto: '/sally-1.html'
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden) a[href*="/checkout/cart"]'
+      - goto: '/account/quote/request?lang=fr_FR'
+      - waitFor: '#quote-comment'
+      - fill: { selector: '#quote-comment', value: "Devis pour le salon de notre hôtel, livraison groupée si possible." }
+      - fill: { selector: '#quote-needed-by', value: '2027-02-01' }
+      - click: '[data-testid="quote-request-submit"]'
+      - waitFor: '[data-testid="quote-created"]'
+vars:
+  kenji_quote_id:
+    selector: '[data-testid="quotes-page"] tr:has-text("Tanaka") a[href*="/admin/quotes/"]'
+    attribute: href
+    pattern: '/admin/quotes/(\d+)'

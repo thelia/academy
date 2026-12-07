@@ -1,0 +1,32 @@
+# Mohamed Diallo asks the shop for a quote from a cart of /victoria-1.html and /oliver-1.html (demo password "thelia").
+# Done when the list of quotes at the back office holds a quote of this customer.
+done:
+  url: '/admin/quotes'
+  waitFor: '[data-testid="quotes-page"]'
+  selector: '[data-testid="quotes-page"] tr:has-text("Diallo")'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'mohamed.diallo@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/victoria-1.html'
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden) a[href*="/checkout/cart"]'
+      - goto: '/oliver-1.html'
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden) a[href*="/checkout/cart"]'
+      - goto: '/account/quote/request?lang=fr_FR'
+      - waitFor: '#quote-comment'
+      - fill: { selector: '#quote-comment', value: "Nous équipons une salle d'attente de six places. Pouvez-vous faire un prix sur la quantité ?" }
+      - fill: { selector: '#quote-needed-by', value: '2027-01-15' }
+      - click: '[data-testid="quote-request-submit"]'
+      - waitFor: '[data-testid="quote-created"]'
+vars:
+  mohamed_quote_id:
+    selector: '[data-testid="quotes-page"] tr:has-text("Diallo") a[href*="/admin/quotes/"]'
+    attribute: href
+    pattern: '/admin/quotes/(\d+)'

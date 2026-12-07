@@ -1,0 +1,32 @@
+# Wei Chen asks the shop for a quote from a cart of two armchairs (demo password "thelia").
+# Done when the list of quotes at the back office holds a quote of this customer.
+done:
+  url: '/admin/quotes'
+  waitFor: '[data-testid="quotes-page"]'
+  selector: '[data-testid="quotes-page"] tr:has-text("Chen")'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'wei.chen@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/violet-1.html'
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden) a[href*="/checkout/cart"]'
+      - goto: '/lexie-1.html'
+      - click: 'form[name="thelia_cart_add"] button[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden) a[href*="/checkout/cart"]'
+      - goto: '/account/quote/request?lang=fr_FR'
+      - waitFor: '#quote-comment'
+      - fill: { selector: '#quote-comment', value: "Nous commandons chaque trimestre : un tarif pour une première commande de dix pièces ?" }
+      - fill: { selector: '#quote-needed-by', value: '2027-01-31' }
+      - click: '[data-testid="quote-request-submit"]'
+      - waitFor: '[data-testid="quote-created"]'
+vars:
+  wei_quote_id:
+    selector: '[data-testid="quotes-page"] tr:has-text("Chen") a[href*="/admin/quotes/"]'
+    attribute: href
+    pattern: '/admin/quotes/(\d+)'
