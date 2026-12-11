@@ -1,0 +1,13 @@
+# One exclusion on the demo zone "France": postal codes starting with 20 (Corsica) are refused, for France only.
+done:
+  url: '/admin/configuration/shipping_configuration/update/1'
+  selector: '[data-testid="shipping-configuration-zip-code-rule-list"] code:text-is("20*")'
+steps:
+  - url: '/admin/configuration/shipping_configuration/update/1'
+    actions:
+      - waitFor: '[data-testid="shipping-configuration-zip-code-rule-form"]'
+      - fill: { selector: '#zip-code-rule-pattern', value: '20*' }
+      - select: { selector: '#zip-code-rule-excluded', value: '1' }
+      - select: { selector: '#zip-code-rule-country', value: '64' }
+      - click: '[data-testid="shipping-configuration-zip-code-rule-form"] button[type="submit"]'
+      - waitForUrl: 'shipping_configuration/update/1'

@@ -1,0 +1,18 @@
+# Screens of src/content/docs/payment-delivery/zip-code-rules.md, replayed by "npm run capture".
+page: payment-delivery/zip-code-rules
+login: admin
+prepare: [zip-code-rules-a-france-corse]
+shots:
+  - name: card
+    url: /admin/configuration/shipping_configuration/update/1
+    waitFor: '[data-testid="shipping-configuration-zip-code-rules"]'
+    highlight: '[data-testid="shipping-configuration-zip-code-rules"]'
+    clip: '[data-testid="shipping-configuration-zip-code-rules"]'
+  - name: form-filled
+    url: /admin/configuration/shipping_configuration/update/1
+    waitFor: '[data-testid="shipping-configuration-zip-code-rule-form"]'
+    actions:
+      - fill: { selector: '#zip-code-rule-pattern', value: '75001...75020' }
+      - select: { selector: '#zip-code-rule-excluded', value: '0' }
+    highlight: '[data-testid="shipping-configuration-zip-code-rule-form"]'
+    clip: '[data-testid="shipping-configuration-zip-code-rules"]'
