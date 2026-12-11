@@ -1,0 +1,37 @@
+# Screens of src/content/docs/orders/edit-order-address.md, replayed by "npm run capture".
+page: orders/edit-order-address
+login: admin
+prepare: [edit-order-address-a-delivery]
+shots:
+  - name: cards
+    url: /admin/order/update/8
+    waitFor: '[data-testid="order-tab-bill"]'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-delivery-address-edit"]'
+    clip: '#tab-bill [data-testid="order-delivery-address-card"]'
+    highlight: '[data-testid="order-delivery-address-edit"]'
+  - name: form
+    url: /admin/order/update/8
+    waitFor: '[data-testid="order-tab-bill"]'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-delivery-address-edit"]'
+      - click: '[data-testid="order-delivery-address-edit"]'
+      - waitFor: '#order-address-modal.show [data-testid="order-address-submit"]'
+    clip: '#order-address-modal .modal-body'
+    highlight: '#order-address-address1'
+  - name: confirm
+    url: /admin/order/update/8
+    waitFor: '[data-testid="order-tab-bill"]'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-delivery-address-edit"]'
+      - click: '[data-testid="order-delivery-address-edit"]'
+      - waitFor: '#order-address-modal.show [data-testid="order-address-submit"]'
+    clip: '#order-address-modal .modal-footer'
+    highlight: '[data-testid="order-address-submit"]'
+  - name: history
+    url: /admin/order/update/8
+    waitFor: '[data-testid="order-history-timeline"]'
+    clip: '[data-testid="order-history-timeline"]'
