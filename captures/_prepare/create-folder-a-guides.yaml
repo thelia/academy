@@ -1,0 +1,27 @@
+# A new folder "Guides d'achat" / "Buying guides" at the root of the folders, with a summary in French and in English,
+# left as the draft the back office creates. The shop default language of the capture bac is English, so the
+# creation form stores the title it gets in English; the French title and summary are then written from the sheet.
+done:
+  url: '/admin/folders'
+  selector: '[data-testid="datatable-folders-row"]:has-text("Buying guides")'
+steps:
+  - url: '/admin/folders'
+    actions:
+      - click: '[data-testid="folder-create-button"]'
+      - waitFor: '#folder-create-modal.show [data-testid="folder-create-submit"]'
+      - fill: { selector: '#folder-create-modal input[name$="[title]"]', value: 'Buying guides' }
+      - click: '[data-testid="folder-create-submit"]'
+      - waitFor: '[data-testid="folder-edit-form"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-fr"]'
+      - waitForUrl: 'edit_language_id=1'
+      - waitFor: '[data-testid="folder-edit-form"]'
+      - fill: { selector: '[data-testid="folder-edit-form"] input[name$="[title]"]', value: 'Guides d’achat' }
+      - fill: { selector: '[data-testid="folder-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'Nos conseils pour bien choisir vos meubles.' }
+      - click: '[data-testid="folder-edit-save-stay"]'
+      - waitFor: '[data-testid="folder-edit-form"]'
+vars:
+  guides_folder_id:
+    selector: '[data-testid="datatable-folders-row"]:has-text("Buying guides") a[href*="folder_id="]'
+    attribute: href
+    pattern: 'folder_id=(\d+)'
