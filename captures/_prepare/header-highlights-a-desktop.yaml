@@ -1,0 +1,19 @@
+# Home page banner, desktop tab, block 1 (the tall one): a title, a short text, a button and an image.
+# Created on the shop home page; the mobile tab is left empty and falls back to this one.
+# The page reads the banner in the language of the session, not the edition language it saves in:
+# the French home page is opened first so that both agree.
+done:
+  url: '/?lang=fr'
+  selector: '.Hero-item--lead'
+steps:
+  - url: '/?lang=fr'
+    actions:
+      - goto: '/admin/module/HeaderHighlights?lang=fr&edit_language_id=1'
+      - waitFor: '#desktop.show'
+      - fill: { selector: '#headerhighlights_form_header_highlights_desktop_image_form_title1', value: 'Nouvelle collection' }
+      - fill: { selector: '#headerhighlights_form_header_highlights_desktop_image_form_call_to_action1', value: 'Voir les fauteuils' }
+      - fill: { selector: '#headerhighlights_form_header_highlights_desktop_image_form_url1', value: '/fauteuils.html' }
+      - fill: { selector: '#headerhighlights_form_header_highlights_desktop_image_form_catchphrase1', value: 'Des assises pour le salon et la salle à manger' }
+      - upload: { selector: '#headerhighlights_form_header_highlights_desktop_image_form_image1', file: 'header-highlights-banner.png' }
+      - click: '#desktop button[type="submit"]'
+      - waitFor: '#desktop .header-highlights-image img'

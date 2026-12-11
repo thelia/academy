@@ -1,0 +1,36 @@
+# Screens of src/content/docs/marketing/header-highlights.md, replayed by "npm run capture".
+page: marketing/header-highlights
+login: admin
+prepare: [header-highlights-a-desktop]
+shots:
+  - name: menu
+    url: /admin
+    waitFor: '[data-testid="bo-nav-tools"]'
+    actions:
+      - click: '[data-testid="bo-nav-tools"] a.bo-side-nav__toggle'
+      - waitFor: '#bo-nav-tools-collapse.show'
+    highlight: '#tools_menu_header_highlights'
+    clip: '[data-testid="bo-nav-tools"]'
+  - name: desktop
+    url: { fr: '/?lang=fr', en: '/?lang=en' }
+    actions:
+      - goto: { fr: '/admin/module/HeaderHighlights?lang=fr&edit_language_id=1', en: '/admin/module/HeaderHighlights?lang=en&edit_language_id=2' }
+    waitFor: '#desktop.show'
+    highlight: '#headerHighlightsTabs'
+  - name: save
+    url: { fr: '/?lang=fr', en: '/?lang=en' }
+    actions:
+      - goto: { fr: '/admin/module/HeaderHighlights?lang=fr&edit_language_id=1', en: '/admin/module/HeaderHighlights?lang=en&edit_language_id=2' }
+    waitFor: '#desktop.show'
+    highlight: '#desktop button[type="submit"]'
+    clip: '#desktop > form > div.d-flex'
+  - name: mobile
+    url: { fr: '/?lang=fr', en: '/?lang=en' }
+    actions:
+      - goto: { fr: '/admin/module/HeaderHighlights?tab=mobile&lang=fr&edit_language_id=1', en: '/admin/module/HeaderHighlights?tab=mobile&lang=en&edit_language_id=2' }
+    waitFor: '#mobile.show'
+    highlight: '#mobile-tab'
+  - name: home
+    login: none
+    url: { fr: '/?lang=fr', en: '/?lang=en' }
+    waitFor: '.Hero'
