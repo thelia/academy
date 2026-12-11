@@ -52,19 +52,19 @@ A feature is a piece of information about a product that the customer reads with
 1. In the left menu, click **Configuration**.
 2. In the **Product catalog** block, click the **Product features** card.
 
-![Configuration page, Product features card](../../../assets/captures/en/catalog/create-feature/configuration.png)
+![Configuration page, Product features card](../../../../assets/captures/en/catalog/create-feature/configuration.png)
 
 ## Step 2: create the feature
 
 1. Click **Add a new feature**, at the top right.
 
-![List of features, Add a new feature button](../../../assets/captures/en/catalog/create-feature/list.png)
+![List of features, Add a new feature button](../../../../assets/captures/en/catalog/create-feature/list.png)
 
 2. In the **Create a new feature** window, type the name of the information in **Title**, for example `Material`. This field is required.
 3. The **Add to all product templates** checkbox has no effect for now: checked or not, the new feature is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 6). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
 4. Click **Create**.
 
-![Create a new feature window, title Weight entered](../../../assets/captures/en/catalog/create-feature/modal.png)
+![Create a new feature window, title Weight entered](../../../../assets/captures/en/catalog/create-feature/modal.png)
 
 The feature page opens.
 
@@ -83,12 +83,12 @@ The **Values** block is on the right. The screenshot shows the **Material** feat
 
 1. Click **Add**, in the **Values** block.
 
-![Feature page, Values block and Add button](../../../assets/captures/en/catalog/create-feature/edit.png)
+![Feature page, Values block and Add button](../../../../assets/captures/en/catalog/create-feature/edit.png)
 
 2. In the **Add a feature value** window, type an answer in **Title**, for example `Ceramic`. This field is required.
 3. Click **Add**.
 
-![Add a feature value window](../../../assets/captures/en/catalog/create-feature/value-modal.png)
+![Add a feature value window](../../../../assets/captures/en/catalog/create-feature/value-modal.png)
 
 The page reloads and the value appears in the table. Repeat for each value.
 

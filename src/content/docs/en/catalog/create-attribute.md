@@ -51,7 +51,7 @@ An attribute is a choice the customer makes before buying a product, for example
 1. In the left menu, click **Configuration**.
 2. In the **Product catalog** block, click the **Product attributes** card.
 
-![Configuration page, Product attributes card](../../../assets/captures/en/catalog/create-attribute/configuration.png)
+![Configuration page, Product attributes card](../../../../assets/captures/en/catalog/create-attribute/configuration.png)
 
 The page is titled **Attributes management**. Its breadcrumb, the line of links at the top of the page, calls it **Attributes**: it is the same screen.
 
@@ -59,13 +59,13 @@ The page is titled **Attributes management**. Its breadcrumb, the line of links 
 
 1. Click **Add a new attribute**, at the top right.
 
-![List of attributes, Add a new attribute button](../../../assets/captures/en/catalog/create-attribute/list.png)
+![List of attributes, Add a new attribute button](../../../../assets/captures/en/catalog/create-attribute/list.png)
 
 2. In the **Create a new attribute** window, type the name of the choice in **Title**, for example `Size`. This field is required.
 3. The **Add to all product templates** checkbox has no effect for now: checked or not, the new attribute is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 5). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
 4. Click **Create**.
 
-![Create a new attribute window, title Size entered](../../../assets/captures/en/catalog/create-attribute/modal.png)
+![Create a new attribute window, title Size entered](../../../../assets/captures/en/catalog/create-attribute/modal.png)
 
 The attribute page opens. Its **Values** block is empty: you still have to add its values.
 
@@ -75,12 +75,12 @@ The attribute page is split in two. The **General** block on the left holds its 
 
 1. In the **Values** block, click **Add**.
 
-![Attribute page, Values block and Add button](../../../assets/captures/en/catalog/create-attribute/edit.png)
+![Attribute page, Values block and Add button](../../../../assets/captures/en/catalog/create-attribute/edit.png)
 
 2. In the **Add a attribute value** window, type a choice in **Title**, for example `S`. This field is required.
 3. Click **Add**.
 
-![Add a attribute value window](../../../assets/captures/en/catalog/create-attribute/value-modal.png)
+![Add a attribute value window](../../../../assets/captures/en/catalog/create-attribute/value-modal.png)
 
 The page reloads and the value appears in the table. Repeat for `M`, `L` and the others.
 
