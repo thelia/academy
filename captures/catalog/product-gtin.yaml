@@ -1,0 +1,22 @@
+# Screens of src/content/docs/catalog/product-gtin.md, replayed by "npm run capture".
+page: catalog/product-gtin
+login: admin
+prepare: [product-gtin-a-stool, product-gtin-b-stool-template, product-gtin-c-stool-combinations, product-gtin-d-stool-code]
+shots:
+  - name: field
+    url:
+      fr: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=pse'
+      en: '/admin/products/update?product_id={{stool_id}}&edit_language_id=2&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    highlight: 'input[name^="ean_code["][value="3760123456784"]'
+    clip: '[data-testid="product-combinations-section"]'
+  - name: more
+    url:
+      fr: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=pse'
+      en: '/admin/products/update?product_id={{stool_id}}&edit_language_id=2&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    actions:
+      - click: '[data-testid^="combinations-more-toggle-"]'
+      - waitFor: '[data-testid^="combinations-mpn-"]'
+    highlight: '[data-testid^="combinations-mpn-"]'
+    clip: '[data-testid="product-combinations-section"]'
