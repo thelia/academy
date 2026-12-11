@@ -4,7 +4,7 @@ title: Create customer groups
 description: Gather customers in a group that has its own discount, tax-excluded or tax-included prices, payment methods, categories and registration link.
 sidebar:
   order: 130
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-04
 sources:
   - capture:customers/customer-groups

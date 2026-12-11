@@ -3,7 +3,7 @@ title: Vendre en précommande et suivre son stock
 description: Choisir ce qui se passe quand un produit n'est plus en stock, fixer une date de réassort, réserver le stock des paniers et suivre les précommandes.
 sidebar:
   order: 310
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/sell-on-preorder

@@ -4,7 +4,7 @@ title: Set up AI for your store
 description: Connect an AI provider, choose its models and unblock the AI features of your modules from the Getting started tab.
 sidebar:
   order: 130
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-11-04
 sources:
   - thelia-templates/default-twig:src/Controller/Configuration/Ai/AiSetupController.php:51

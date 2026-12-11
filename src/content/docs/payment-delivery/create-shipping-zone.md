@@ -3,7 +3,7 @@ title: Créer une zone de livraison
 description: Regrouper des pays en une zone, pour dire à quels endroits vos transporteurs livrent.
 sidebar:
   order: 40
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/create-shipping-zone

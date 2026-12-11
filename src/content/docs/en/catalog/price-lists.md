@@ -4,7 +4,7 @@ title: Create price lists and assortments
 description: Give a customer group or a customer their own prices, reserve part of the catalog for them and choose who sees the prices.
 sidebar:
   order: 330
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-13
 sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:318

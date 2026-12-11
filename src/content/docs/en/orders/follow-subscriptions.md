@@ -4,7 +4,7 @@ title: Follow and manage subscriptions
 description: Find the subscriptions of the shop, read their installments and history, then pause, resume, reactivate or cancel them.
 sidebar:
   order: 90
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-16
 sources:
   - capture:orders/follow-subscriptions

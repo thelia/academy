@@ -4,7 +4,7 @@ title: Manage currencies
 description: "Understand the store's currencies, their exchange rate, the default currency and what the customer sees."
 sidebar:
   order: 70
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:settings/currencies

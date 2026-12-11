@@ -4,7 +4,7 @@ title: Sell a product by subscription
 description: Create subscription plans on a product, choose the period, the trial, the commitment and the price of an installment, and know what the customer sees.
 sidebar:
   order: 340
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-16
 sources:
   - capture:catalog/sell-by-subscription

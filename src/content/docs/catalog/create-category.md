@@ -3,7 +3,7 @@ title: Créer une catégorie
 description: Ajouter une catégorie, ou une sous-catégorie, pour ranger vos produits par rayon.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/create-category

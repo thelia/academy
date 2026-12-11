@@ -4,7 +4,7 @@ title: Set the price, VAT and stock of a product
 description: Change a product's price before tax, sale price and stock quantity, and see where VAT is set.
 sidebar:
   order: 30
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/set-price-stock

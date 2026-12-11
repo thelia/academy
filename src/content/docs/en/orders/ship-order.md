@@ -4,7 +4,7 @@ title: Ship an order and enter the tracking number
 description: Record that a parcel has left with its tracking number, and know what the customer receives.
 sidebar:
   order: 40
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:orders/ship-order

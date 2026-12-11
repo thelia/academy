@@ -4,7 +4,7 @@ title: Choose the order and stacking of promotions
 description: Decide which promotion goes first, which ones combine and which ones never apply together, whatever order the buyer enters their codes in.
 sidebar:
   order: 75
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:marketing/promotion-priority

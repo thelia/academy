@@ -4,7 +4,7 @@ title: Check that the store sends emails
 description: Send a test email from the back office to find out whether the store's emails go out.
 sidebar:
   order: 110
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/mailing-test

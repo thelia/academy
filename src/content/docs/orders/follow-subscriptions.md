@@ -3,7 +3,7 @@ title: Suivre et gérer les abonnements
 description: Retrouver les abonnements de la boutique, lire leurs échéances et leur historique, puis les mettre en pause, les reprendre, les réactiver ou les résilier.
 sidebar:
   order: 90
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/follow-subscriptions

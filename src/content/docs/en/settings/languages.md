@@ -4,7 +4,7 @@ title: Add a language to the store
 description: Add a language, choose whether it is offered to visitors and know what to translate next.
 sidebar:
   order: 90
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:settings/languages

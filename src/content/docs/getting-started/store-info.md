@@ -3,7 +3,7 @@ title: Renseigner les informations de sa boutique
 description: Saisir le nom, l'adresse, les e-mails et le logo de la boutique dans le back-office.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:getting-started/store-info

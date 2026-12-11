@@ -4,7 +4,7 @@ title: Enable a delivery method and attach zones to it
 description: Enable a delivery method, then tell it which zones it delivers to, so your customers can choose it.
 sidebar:
   order: 50
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/enable-delivery

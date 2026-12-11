@@ -4,7 +4,7 @@ title: Read your sales by category, product and customer
 description: Open the sales report, choose a period, read the revenue by category, by product and by customer, and export what is shown.
 sidebar:
   order: 100
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/read-sales-reports

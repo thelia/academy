@@ -4,7 +4,7 @@ title: Fill in your store information
 description: Enter the store name, address, e-mail addresses and logo in the back office.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:getting-started/store-info

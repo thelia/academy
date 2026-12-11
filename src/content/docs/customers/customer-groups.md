@@ -3,7 +3,7 @@ title: Créer des groupes de clients
 description: Réunir des clients dans un groupe qui a sa remise, ses prix HT ou TTC, ses moyens de paiement, ses catégories et son lien d'inscription.
 sidebar:
   order: 130
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:customers/customer-groups

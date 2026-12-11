@@ -4,7 +4,7 @@ title: Create a shipping zone
 description: Group countries into a zone, to say where your carriers deliver.
 sidebar:
   order: 40
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/create-shipping-zone

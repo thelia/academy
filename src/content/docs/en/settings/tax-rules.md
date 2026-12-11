@@ -4,7 +4,7 @@ title: Set up VAT (taxes and tax rules)
 description: Understand the difference between a tax and a tax rule, and apply 20% VAT to your products.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/tax-rules

@@ -3,7 +3,7 @@ title: Vider le cache de la boutique
 description: Utiliser les trois boutons de la page Configuration avancée et savoir ce que chacun vide.
 sidebar:
   order: 120
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/clear-cache

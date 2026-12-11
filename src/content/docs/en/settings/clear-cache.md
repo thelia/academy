@@ -4,7 +4,7 @@ title: Clear the store cache
 description: Use the three buttons of the Advanced configuration page and know what each one clears.
 sidebar:
   order: 120
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/clear-cache

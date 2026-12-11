@@ -3,7 +3,7 @@ title: Ajouter un administrateur
 description: Donner à un collaborateur son propre accès au back-office, avec un compte à son nom.
 sidebar:
   order: 100
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/admin-users

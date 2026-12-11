@@ -3,7 +3,7 @@ title: Programmer l'envoi de rapports par e-mail
 description: Faire envoyer un export par e-mail, à jour et à l'heure choisis, choisir ses destinataires et régler la remise du fichier.
 sidebar:
   order: 70
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/schedule-email-reports

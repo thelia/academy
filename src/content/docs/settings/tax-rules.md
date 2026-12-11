@@ -3,7 +3,7 @@ title: Régler la TVA (taxes et règles de taxes)
 description: Comprendre la différence entre une taxe et une règle de taxe, et appliquer 20 % de TVA à vos produits.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/tax-rules

@@ -3,7 +3,7 @@ title: Choisir l'ordre et le cumul des promotions
 description: Décider quelle promotion passe en premier, lesquelles se cumulent et lesquelles ne s'appliquent jamais ensemble, quel que soit l'ordre dans lequel l'acheteur saisit ses codes.
 sidebar:
   order: 75
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:marketing/promotion-priority

@@ -3,7 +3,7 @@ title: Expédier une commande et saisir le suivi du colis
 description: Enregistrer le départ d'un colis avec son numéro de suivi, et savoir ce que le client reçoit.
 sidebar:
   order: 40
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/ship-order

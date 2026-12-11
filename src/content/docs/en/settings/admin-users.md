@@ -4,7 +4,7 @@ title: Add an administrator
 description: Give a colleague their own access to the back office, with an account in their name.
 sidebar:
   order: 100
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:settings/admin-users

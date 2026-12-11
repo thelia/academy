@@ -4,7 +4,7 @@ title: Sell on preorder and follow your stock
 description: Choose what happens when a product runs out of stock, set a restock date, reserve the stock of carts and follow the preorders.
 sidebar:
   order: 310
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-09
 sources:
   - capture:catalog/sell-on-preorder

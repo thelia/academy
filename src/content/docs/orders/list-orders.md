@@ -3,7 +3,7 @@ title: Suivre ses commandes
 description: Retrouver les commandes reçues, repérer celles qui attendent un paiement ou un envoi, et filtrer la liste.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/list-orders

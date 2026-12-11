@@ -3,7 +3,7 @@ title: Ajouter une langue à la boutique
 description: Ajouter une langue, choisir si elle est proposée aux visiteurs et savoir quoi traduire ensuite.
 sidebar:
   order: 90
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/languages

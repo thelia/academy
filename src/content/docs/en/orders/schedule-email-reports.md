@@ -4,7 +4,7 @@ title: Schedule reports by e-mail
 description: Have an export sent by e-mail on the day and at the hour you choose, pick the recipients and set how the file is delivered.
 sidebar:
   order: 70
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/schedule-email-reports

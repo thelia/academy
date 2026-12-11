@@ -4,7 +4,7 @@ title: Track your orders
 description: Find the orders you have received, spot the ones waiting for payment or shipment, and filter the list.
 sidebar:
   order: 10
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:orders/list-orders

@@ -3,7 +3,7 @@ title: Lire ses ventes par catégorie, produit et client
 description: Ouvrir le rapport des ventes, choisir une période, lire le chiffre d'affaires par catégorie, par produit et par client, et exporter ce qui est affiché.
 sidebar:
   order: 100
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/read-sales-reports

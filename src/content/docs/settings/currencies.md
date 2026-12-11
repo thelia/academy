@@ -3,7 +3,7 @@ title: Gérer les devises
 description: Comprendre les devises de la boutique, leur taux de change, la devise par défaut et ce que voit le client.
 sidebar:
   order: 70
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/currencies

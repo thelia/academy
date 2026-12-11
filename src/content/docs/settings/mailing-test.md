@@ -3,7 +3,7 @@ title: Vérifier l'envoi des e-mails de la boutique
 description: Envoyer un e-mail de test depuis le back-office pour savoir si les e-mails de la boutique partent.
 sidebar:
   order: 110
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/mailing-test

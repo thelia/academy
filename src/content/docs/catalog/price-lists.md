@@ -3,7 +3,7 @@ title: Créer des grilles tarifaires et des assortiments
 description: Donner à un groupe de clients ou à un client ses propres prix, lui réserver une partie du catalogue et choisir qui voit les prix.
 sidebar:
   order: 330
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:318

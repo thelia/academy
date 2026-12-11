@@ -3,7 +3,7 @@ title: Fixer le prix, la TVA et le stock d'un produit
 description: Modifier le prix hors taxes, le prix promo et la quantité en stock d'un produit existant, et comprendre où se règle la TVA.
 sidebar:
   order: 30
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/set-price-stock

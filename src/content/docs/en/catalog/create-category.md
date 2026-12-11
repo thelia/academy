@@ -4,7 +4,7 @@ title: Create a category
 description: Add a category, or a subcategory, to organize your products by department.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/create-category
