@@ -72,7 +72,7 @@ Un statut de commande dit où en est une commande : à payer, payée, expédiée
 ## Étape 1 : ouvrir la liste des statuts
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans le bloc **Tunnel de commande**, cliquez sur **Statut des commandes**.
+2. Dans le groupe **Tunnel de commande**, cliquez sur **Statut des commandes**.
 
 ![Liste des statuts de commande](../../../assets/captures/fr/orders/order-statuses/list.png)
 

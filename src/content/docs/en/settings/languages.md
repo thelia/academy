@@ -8,8 +8,7 @@ thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:settings/languages
-  - thelia-templates/default-twig:configuration/index.html.twig:91
-  - thelia-templates/default-twig:configuration/index.html.twig:27
+  - thelia-templates/default-twig:configuration/index.html.twig:28
   - thelia-templates/default-twig:configuration/lang/list.html.twig:23
   - thelia-templates/default-twig:configuration/lang/list.html.twig:39
   - thelia-templates/default-twig:configuration/lang/list.html.twig:58

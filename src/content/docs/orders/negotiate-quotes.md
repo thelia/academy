@@ -69,7 +69,7 @@ Un devis négocié permet à un acheteur de demander un prix sur son panier, et 
 
 ## Étape 1 : activer les devis
 
-1. Dans le menu de gauche, ouvrez **Configuration**, puis cliquez sur **Informations de la boutique**.
+1. Dans le menu de gauche, ouvrez **Configuration**, puis, dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique**.
 2. Dans le bloc **Devis**, ouvrez la liste **Devis** et choisissez le mode.
 3. Saisissez la **Validité d'un devis (jours)**, par exemple 30.
 4. Cliquez sur **Enregistrer**.

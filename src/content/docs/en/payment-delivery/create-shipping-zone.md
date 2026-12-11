@@ -1,5 +1,5 @@
 ---
-translatedFrom: '0a049e24057a'
+translatedFrom: 'd4a646760ff7'
 title: Create a shipping zone
 description: Group countries into a zone, to say where your carriers deliver.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:60
+  - thelia-templates/default-twig:configuration/index.html.twig:61
   - thelia-templates/default-twig:configuration/area/list.html.twig:22
   - thelia-templates/default-twig:configuration/area/list.html.twig:52
   - thelia-templates/default-twig:configuration/area/edit.html.twig:40
@@ -37,7 +37,7 @@ A shipping zone is a group of countries, for example "France" or "Europe". You c
 ## Step 1: open the shipping zones
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** section, click the **Shipping zones** card.
+2. In the **Shipping** group, click the **Shipping zones** card.
 
 ![The Shipping zones management card on the Configuration page](../../../../assets/captures/en/payment-delivery/create-shipping-zone/configuration-hub.png)
 

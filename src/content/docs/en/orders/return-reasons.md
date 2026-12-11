@@ -1,5 +1,5 @@
 ---
-translatedFrom: '06885cb14f48'
+translatedFrom: '91e8332388e5'
 title: Define return reasons
 description: Choose the reasons your customers can give when they ask to send a product back, add new ones, translate them or remove them from the list.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:orders/return-reasons
-  - thelia-templates/default-twig:configuration/index.html.twig:53
+  - thelia-templates/default-twig:configuration/index.html.twig:77
   - thelia-templates/default-twig:configuration/order-return-reason/list.html.twig:21
   - thelia-templates/default-twig:configuration/order-return-reason/list.html.twig:26
   - thelia-templates/default-twig:configuration/order-return-reason/list.html.twig:34
@@ -49,7 +49,7 @@ Five reasons exist after installation: **Product not as described**, **Defective
 ## Step 1: open the list of reasons
 
 1. In the left menu, click **Configuration**.
-2. In the **Order path** section, click the **Return reasons** card.
+2. In the **Checkout** group, click the **Return reasons** card.
 
 ![The Return reasons card in the Configuration page](../../../../assets/captures/en/orders/return-reasons/configuration-card.png)
 

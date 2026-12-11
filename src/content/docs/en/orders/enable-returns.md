@@ -1,5 +1,5 @@
 ---
-translatedFrom: '90baa6f80c8c'
+translatedFrom: 'c977550801c3'
 title: Turn on product returns
 description: Let your customers request a product return from their account, and make the return management screens appear.
 sidebar:
@@ -21,6 +21,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Model/OrderStatus.php:91
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
   - thelia-templates/default-twig:configuration/index.html.twig:77
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia-templates/default-twig:configuration/variable/list.html.twig:38
   - thelia-templates/default-twig:src/Controller/Configuration/ConfigController.php:350
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
@@ -40,7 +41,7 @@ A return is a request from a customer who sends back a product they already boug
 A system variable is a shop setting, kept in a list. Turning on returns is one of them.
 
 1. In the left menu, click **Configuration**.
-2. On the page that opens, in the **Technical** group, click **System variables**.
+2. On the page that opens, in the **Technical** group, click **Configuration parameters**.
 
 The list is long and has no search box. To find the line you need, use your browser's search (`Ctrl` + `F`, or `Cmd` + `F` on a Mac) and type `order_return_enabled`. The **Name** column contains this text.
 

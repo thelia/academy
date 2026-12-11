@@ -15,7 +15,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/Configuration/AdvancedConfigurationController.php:95
   - thelia-templates/default-twig:src/Controller/Configuration/AdvancedConfigurationController.php:139
   - thelia-templates/default-twig:configuration/advanced/index.html.twig
-  - thelia-templates/default-twig:configuration/index.html.twig:123
+  - thelia-templates/default-twig:configuration/index.html.twig:135
   - thelia-templates/default-twig:translations/messages.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Action/Cache.php:136
   - thelia/thelia:core/lib/Thelia/Action/Image.php:133

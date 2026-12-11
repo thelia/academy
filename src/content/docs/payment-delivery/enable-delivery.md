@@ -50,7 +50,7 @@ Un module désactivé n'est jamais proposé au client : la boutique ne cherche l
 ## Étape 2 : ouvrir la configuration du transport
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Livraison**, cliquez sur la carte **Modes de livraison par zone**.
+2. Dans le groupe **Livraison**, cliquez sur la carte **Modes de livraison par zone**.
 
 ![Carte Configuration du transport dans la configuration](../../../assets/captures/fr/payment-delivery/enable-delivery/hub.png)
 

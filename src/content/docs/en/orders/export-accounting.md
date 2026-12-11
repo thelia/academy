@@ -1,5 +1,5 @@
 ---
-translatedFrom: '69641f373f3a'
+translatedFrom: 'c638f456a839'
 title: Export your sales for accounting
 description: Set the chart of accounts, then export the sales journal (FEC or CSV file) and the tax summary of a period.
 sidebar:
@@ -41,7 +41,7 @@ The sales journal gives your accountant the invoices of a period as accounting e
 The chart of accounts says on which accounts each amount is written. You set it once, before the first export. While it is incomplete, the sales journal refuses to run.
 
 1. In the menu, click **Configuration**.
-2. Click **Accounting**.
+2. In the **Taxes and accounting** group, click **Accounting**.
 
 ![The Accounting link on the Configuration page](../../../../assets/captures/en/orders/export-accounting/configuration.png)
 

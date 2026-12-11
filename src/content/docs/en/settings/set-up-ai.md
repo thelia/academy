@@ -14,7 +14,7 @@ sources:
   - thelia-templates/default-twig:src/Service/Configuration/Ai/AiSetupGuide.php:66
   - thelia-templates/default-twig:configuration/ai/setup/index.html.twig
   - thelia-templates/default-twig:configuration/ai/_tabs.html.twig:36
-  - thelia-templates/default-twig:configuration/index.html.twig:29
+  - thelia-templates/default-twig:configuration/index.html.twig:123
   - thelia-templates/default-twig:translations/messages.fr_FR.php
 ---
 

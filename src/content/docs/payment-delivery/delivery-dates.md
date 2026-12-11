@@ -51,7 +51,7 @@ Un créneau est une plage horaire d'une journée, par exemple « Matin, de 8 h �
 ## Étape 1 : ouvrir les dates de livraison
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la section **Livraison**, cliquez sur **Dates de livraison**.
+2. Dans le groupe **Livraison**, cliquez sur **Dates de livraison**.
 
 ![Page Configuration, carte Dates de livraison](../../../assets/captures/fr/payment-delivery/delivery-dates/menu.png)
 

@@ -35,7 +35,7 @@ Un État, une province ou un département est une subdivision d'un pays, par exe
 ## Étape 1 : ouvrir la liste des États
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la partie **Livraison**, cliquez sur **États / Provinces**.
+2. Dans le groupe **Livraison**, cliquez sur **États / Provinces**.
 
 ![Page Configuration, carte États / Provinces](../../../assets/captures/fr/settings/states/menu.png)
 

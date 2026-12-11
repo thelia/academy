@@ -1,5 +1,5 @@
 ---
-translatedFrom: '280be804a89e'
+translatedFrom: 'a524c58da9b0'
 title: Limit a shipping zone by postal code
 description: Refuse or allow only certain postal codes in a shipping zone, for example to avoid delivering to Corsica.
 sidebar:
@@ -9,7 +9,7 @@ verified: 2026-12-11
 sources:
   - capture:payment-delivery/zip-code-rules
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:62
+  - thelia-templates/default-twig:configuration/index.html.twig:61
   - thelia-templates/default-twig:configuration/area/list.html.twig:19
   - thelia-templates/default-twig:configuration/area/edit.html.twig:110
   - thelia-templates/default-twig:configuration/area/edit.html.twig:117

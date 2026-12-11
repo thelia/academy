@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'f5371877e9be'
+translatedFrom: '912c83143f6b'
 title: Enable a delivery method and attach zones to it
 description: Enable a delivery method, then tell it which zones it delivers to, so your customers can choose it.
 sidebar:
@@ -51,7 +51,7 @@ A disabled module is never offered to the customer: the store only looks for del
 ## Step 2: open the shipping configuration
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** block, click the **Delivery modes per zone** card.
+2. In the **Shipping** group, click the **Delivery modes per zone** card.
 
 ![The Shipping configuration card on the Configuration page](../../../../assets/captures/en/payment-delivery/enable-delivery/hub.png)
 

@@ -20,6 +20,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Model/OrderStatus.php:91
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
   - thelia-templates/default-twig:configuration/index.html.twig:77
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia-templates/default-twig:configuration/variable/list.html.twig:38
   - thelia-templates/default-twig:src/Controller/Configuration/ConfigController.php:350
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
@@ -80,7 +81,7 @@ Quelle que soit la configuration, un **Produit virtuel** (sans expédition physi
 ## Ce que vous voyez
 
 - Dans le menu de gauche, sous **Commandes**, une entrée **Retours**, qui liste les demandes reçues.
-- Dans **Configuration**, section **Tunnel de commande**, la carte **Motifs de retour**, où se règlent les raisons proposées aux clients.
+- Dans **Configuration**, groupe **Tunnel de commande**, la carte **Motifs de retour**, où se règlent les raisons proposées aux clients.
 
 ## Le résultat
 

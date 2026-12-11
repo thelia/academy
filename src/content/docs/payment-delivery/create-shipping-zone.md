@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:60
+  - thelia-templates/default-twig:configuration/index.html.twig:61
   - thelia-templates/default-twig:configuration/area/list.html.twig:22
   - thelia-templates/default-twig:configuration/area/list.html.twig:52
   - thelia-templates/default-twig:configuration/area/edit.html.twig:40
@@ -37,7 +37,7 @@ Une zone de livraison est un groupe de pays, par exemple « France » ou « Euro
 ## Étape 1 : ouvrir les zones de livraison
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans la section **Livraison**, cliquez sur la carte **Zones de livraison**.
+2. Dans le groupe **Livraison**, cliquez sur la carte **Zones de livraison**.
 
 ![La carte Zones de livraison dans la page Configuration](../../../assets/captures/fr/payment-delivery/create-shipping-zone/configuration-hub.png)
 

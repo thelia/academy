@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/checkout-consents
-  - thelia-templates/default-twig:configuration/index.html.twig:50
+  - thelia-templates/default-twig:configuration/index.html.twig:75
   - thelia-templates/default-twig:configuration/consent/list.html.twig:35
   - thelia-templates/default-twig:configuration/consent/edit.html.twig:36
   - thelia-templates/default-twig:configuration/consent/edit.html.twig:62
