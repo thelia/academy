@@ -1,0 +1,50 @@
+# Screens of src/content/docs/settings/admin-profiles.md, replayed by "npm run capture".
+page: settings/admin-profiles
+login: admin
+prepare: [admin-profiles-a-order-manager, admin-profiles-aa-order-manager-english, admin-profiles-b-order-manager-rights]
+shots:
+  - name: list
+    url: /admin/configuration/profiles
+    waitFor: '[data-testid="datatable-profiles"]'
+    clip: '[data-testid="profiles-page"]'
+    highlight: '[data-testid="profile-create-button"]'
+  - name: create-form
+    url: /admin/configuration/profiles
+    waitFor: '[data-testid="profile-create-button"]'
+    actions:
+      - click: '[data-testid="profile-create-button"]'
+      - waitFor: '#profile-create-modal.show [name="thelia_profile_create[code]"]'
+      - fill: { selector: '#profile-create-modal [name="thelia_profile_create[code]"]', value: 'gestionnaire-commandes' }
+      - fill: { selector: '#profile-create-modal [name="thelia_profile_create[title]"]', value: 'Gestionnaire de commandes' }
+      - fill: { selector: '#profile-create-modal [name="thelia_profile_create[chapo]"]', value: 'Suit les commandes et les expédie.' }
+    clip: '#profile-create-modal .modal-content'
+  - name: general
+    url:
+      fr: '/admin/configuration/profiles/update/{{admin_profile_id}}?edit_language_id=1'
+      en: '/admin/configuration/profiles/update/{{admin_profile_id}}?edit_language_id=2'
+    waitFor: '[data-testid="profile-update-form"]'
+    clip: '[data-testid="profile-edit-page"]'
+    highlight: '[data-testid="profile-tab-resources"], [data-testid="profile-tab-modules"]'
+  # The table lists every area of the back-office (85 rows). The shot keeps four rows: the "hide"
+  # entry closes its rule early so that the rows are removed (display: none), not only made invisible.
+  - name: resources
+    url:
+      fr: '/admin/configuration/profiles/update/{{admin_profile_id}}?edit_language_id=1'
+      en: '/admin/configuration/profiles/update/{{admin_profile_id}}?edit_language_id=2'
+    actions:
+      - click: '[data-testid="profile-tab-resources"]'
+      - waitFor: '#tab-resources.show [data-testid="profile-resource-access-submit"]'
+    waitFor: '#tab-resources.show [data-testid="profile-resource-access-submit"]'
+    hide:
+      - '#tab-resources tbody tr:not(:has(input[name="resource[admin:customer][]"])):not(:has(input[name="resource[admin:order][]"])):not(:has(input[name="resource[admin:order:edit][]"])):not(:has(input[name="resource[admin:product][]"])) { display: none !important; } .never-matches'
+    clip: '[data-testid="profile-resource-access-form"]'
+    highlight: '[data-testid="profile-resource-access-submit"]'
+  - name: modules
+    url:
+      fr: '/admin/configuration/profiles/update/{{admin_profile_id}}?edit_language_id=1'
+      en: '/admin/configuration/profiles/update/{{admin_profile_id}}?edit_language_id=2'
+    actions:
+      - click: '[data-testid="profile-tab-modules"]'
+      - waitFor: '#tab-modules.show [data-testid="profile-module-access-submit"]'
+    waitFor: '#tab-modules.show [data-testid="profile-module-access-submit"]'
+    clip: '[data-testid="profile-module-access-form"]'
