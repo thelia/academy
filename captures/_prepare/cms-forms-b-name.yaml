@@ -1,0 +1,15 @@
+# A field of the form created by cms-forms-a-create.
+done:
+  url: '/admin/cms/forms/{{callback_form_id}}?edit_language_id=1'
+  waitFor: '[data-testid="cms-form-field-submit"]'
+  selector: '[data-testid^="cms-form-field-"]:has-text("Votre nom")'
+steps:
+  - url: '/admin/cms/forms/{{callback_form_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-form-field-submit"]'
+      - select: { selector: 'select[data-cms-field-type-select]', value: text }
+      - fill: { selector: '.cms-form-side-panel input[name$="[label]"]', value: 'Votre nom' }
+      - fill: { selector: '.cms-form-side-panel input[name$="[name]"]', value: 'nom' }
+      - check: '.cms-form-side-panel input[name$="[required]"]'
+      - click: '[data-testid="cms-form-field-submit"]'
+      - waitFor: '[data-testid^="cms-form-field-"]:has-text("Votre nom")'

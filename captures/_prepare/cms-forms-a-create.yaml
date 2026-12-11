@@ -1,0 +1,24 @@
+# A new form "Demande de rappel" (code rappel), created from the new-form screen: an introduction, a button label,
+# a message after sending and one recipient. The fields come from cms-forms-b, c and d.
+done:
+  url: '/admin/cms/forms?edit_language_id=1'
+  waitFor: main
+  selector: '[data-testid^="cms-form-row-"]:has-text("rappel")'
+steps:
+  - url: '/admin/cms/forms/new?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-form-settings-submit"]'
+      - fill: { selector: 'input[name$="[title]"]', value: 'Demande de rappel' }
+      - fill: { selector: 'input[name$="[code]"]', value: 'rappel' }
+      - fill: { selector: 'textarea[name$="[description]"]', value: 'Laissez vos coordonnées, nous vous rappelons.' }
+      - fill: { selector: 'input[name$="[submitLabel]"]', value: 'Être rappelé' }
+      - fill: { selector: 'textarea[name$="[successMessage]"]', value: 'Merci, votre demande est bien arrivée.' }
+      - fill: { selector: 'input[name$="[recipients]"]', value: 'contact@example.org' }
+      - click: '[data-testid="cms-form-settings-submit"]'
+      - waitForUrl: '/admin/cms/forms/\d+'
+      - waitFor: '[data-testid="cms-form-no-field"]'
+vars:
+  callback_form_id:
+    selector: '[data-testid^="cms-form-row-"]:has-text("rappel")'
+    attribute: data-testid
+    pattern: 'cms-form-row-(\d+)'
