@@ -1,0 +1,24 @@
+# Screens of src/content/docs/catalog/export-products.md, replayed by "npm run capture".
+page: catalog/export-products
+login: admin
+shots:
+  - name: menu
+    url: /admin/export
+    waitFor: '[data-testid="export-page"] table'
+    highlight: '[data-testid="bo-nav-tools"] a[href$="/admin/export"]'
+    clip: '[data-testid="bo-nav-tools"]'
+  - name: list
+    url: /admin/export
+    waitFor: '[data-testid="datatable-exports-2"]'
+    highlight: 'a[href*="/admin/export/3"]'
+    clip: '.col-md-6:has([data-testid="datatable-exports-2"])'
+  - name: form
+    url: /admin/export/3
+    waitFor: '[data-testid="export-form"]'
+    clip: '[data-testid="export-edit-page"]'
+  - name: compress
+    url: /admin/export/3
+    waitFor: '[data-testid="export-form"]'
+    actions:
+      - click: '#bo-export-do-compress'
+    clip: '[data-testid="export-edit-page"]'
