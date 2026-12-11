@@ -1,0 +1,33 @@
+# Screens of src/content/docs/catalog/clone-product.md, replayed by "npm run capture".
+page: catalog/clone-product
+login: admin
+prepare: [clone-product-a-copy]
+shots:
+  - name: button
+    url:
+      fr: '/admin/products/update?product_id=30&edit_language_id=1'
+      en: '/admin/products/update?product_id=30&edit_language_id=2'
+    waitFor: '[data-testid="product-clone-btn"]'
+    highlight: '[data-testid="product-clone-btn"]'
+    clip: '[data-testid="product-edit-page"] > div.d-flex'
+  - name: modal
+    url:
+      fr: '/admin/products/update?product_id=30&edit_language_id=1'
+      en: '/admin/products/update?product_id=30&edit_language_id=2'
+    waitFor: '[data-testid="product-clone-btn"]'
+    actions:
+      - click: '[data-testid="product-clone-btn"]'
+      - waitFor: '#product-clone-modal.show [data-testid="product-clone-submit"]'
+      - fill: { selector: '#product-clone-modal [name="thelia_product_clone[newRef]"]', value: 'PROD030-COPIE' }
+    clip: '#product-clone-modal .modal-content'
+  - name: result
+    url: '/admin/products?q=PROD030'
+    waitFor: '[data-testid="datatable-products-table"]'
+    highlight: '[data-testid="datatable-visible-toggle"]'
+    clip: '[data-testid="datatable-products-table"]'
+  - name: combinations
+    url:
+      fr: '/admin/products/update?product_id={{clone_product_id}}&edit_language_id=1&current_tab=pse'
+      en: '/admin/products/update?product_id={{clone_product_id}}&edit_language_id=2&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    clip: '[data-testid="combinations-table"]'
