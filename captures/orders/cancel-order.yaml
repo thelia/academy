@@ -1,0 +1,23 @@
+# Screens of src/content/docs/orders/cancel-order.md, replayed by "npm run capture".
+# No order of the shared demo is cancelled: the modal is opened and left, the result is shown on an order cancelled in the demo data.
+page: orders/cancel-order
+login: admin
+shots:
+  - name: button
+    url: /admin/order/update/3
+    waitFor: '[data-testid="order-cancel-btn"]'
+    clip: '[data-testid="order-detail-page"] > div:first-child'
+    highlight: '[data-testid="order-cancel-btn"]'
+  - name: modal
+    url: /admin/order/update/3
+    waitFor: '[data-testid="order-cancel-btn"]'
+    actions:
+      - click: '[data-testid="order-cancel-btn"]'
+      - waitFor: '#order-cancel-modal.show [data-testid="order-cancel-submit"]'
+    clip: '#order-cancel-modal .modal-content'
+    highlight: '[data-testid="order-cancel-submit"]'
+  - name: cancelled
+    url: /admin/order/update/31
+    waitFor: '[data-testid="order-status-badge"]'
+    clip: '[data-testid="order-detail-page"] > div:first-child'
+    highlight: '[data-testid="order-status-badge"]'
