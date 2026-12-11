@@ -1,0 +1,31 @@
+# Promo code CHAISES3POUR2 (page buy-x-get-y): 3 "Chaise en hêtre" bought, 1 offered (free, taken among the 3). Code mode, default dates.
+done:
+  url: '/admin/coupon'
+  selector: '[data-coupon-label="CHAISES3POUR2"]'
+steps:
+  - url: '/admin/coupon/create?edit_language_id=1'
+    actions:
+      - select: { selector: '#coupon-type', value: 'thelia.coupon.type.buy_x_get_y' }
+      - waitFor: '[data-testid="coupon-buy-x-get-y"]'
+      - fill: { selector: '#coupon-code', value: 'CHAISES3POUR2' }
+      - fill: { selector: '#coupon-title', value: 'Chaises en hêtre : 3 achetées, 1 offerte' }
+      - click: '[data-testid="coupon-buy-x-get-y-scope-product"]'
+      - select: { selector: '[data-testid="coupon-buy-x-get-y-trigger-product"]', value: '39' }
+      - fill: { selector: '[data-testid="coupon-buy-x-get-y-trigger-quantity"]', value: '3' }
+      - click: '[data-testid="coupon-buy-x-get-y-target-same"]'
+      - fill: { selector: '[data-testid="coupon-buy-x-get-y-offered-quantity"]', value: '1' }
+      - click: '[data-testid="coupon-buy-x-get-y-discount-free"]'
+      - click: '[data-testid="coupon-save-stay"]'
+      - waitFor: '[data-testid="coupon-stacking"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="coupon-stacking"]'
+      - fill: { selector: '#coupon-title', value: 'Beech chairs: buy 3, get 1 free' }
+      - click: '[data-testid="coupon-save-stay"]'
+      - waitFor: '[data-testid="coupon-stacking"]'
+vars:
+  chaises_id:
+    selector: '[data-coupon-label="CHAISES3POUR2"]'
+    attribute: data-coupon-id
+    pattern: '(\d+)'
