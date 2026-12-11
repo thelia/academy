@@ -6,20 +6,37 @@ sidebar:
 thelia: '3.5.0'
 verified: 2026-12-11
 sources:
-  - thelia-templates/default-twig:configuration/index.html.twig:21
-  - thelia-templates/default-twig:configuration/index.html.twig:22
-  - thelia-templates/default-twig:configuration/index.html.twig:23
-  - thelia-templates/default-twig:configuration/index.html.twig:26
-  - thelia-templates/default-twig:configuration/index.html.twig:27
-  - thelia-templates/default-twig:configuration/index.html.twig:38
-  - thelia-templates/default-twig:configuration/index.html.twig:44
-  - thelia-templates/default-twig:configuration/index.html.twig:48
-  - thelia-templates/default-twig:configuration/index.html.twig:51
+  - thelia-templates/default-twig:configuration/index.html.twig:24
+  - thelia-templates/default-twig:configuration/index.html.twig:30
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:39
+  - thelia-templates/default-twig:configuration/index.html.twig:40
+  - thelia-templates/default-twig:configuration/index.html.twig:41
+  - thelia-templates/default-twig:configuration/index.html.twig:47
+  - thelia-templates/default-twig:configuration/index.html.twig:49
   - thelia-templates/default-twig:configuration/index.html.twig:61
+  - thelia-templates/default-twig:configuration/index.html.twig:69
+  - thelia-templates/default-twig:configuration/index.html.twig:73
   - thelia-templates/default-twig:configuration/index.html.twig:75
   - thelia-templates/default-twig:configuration/index.html.twig:82
-  - thelia-templates/default-twig:configuration/index.html.twig:87
-  - thelia-templates/default-twig:configuration/index.html.twig:90
+  - thelia-templates/default-twig:configuration/index.html.twig:89
+  - thelia-templates/default-twig:configuration/index.html.twig:112
+  - thelia-templates/default-twig:configuration/index.html.twig:115
+  - thelia-templates/default-twig:configuration/index.html.twig:121
+  - thelia-templates/default-twig:configuration/index.html.twig:124
+  - thelia-templates/default-twig:configuration/index.html.twig:129
+  - thelia-templates/default-twig:configuration/index.html.twig:137
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:247
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:291
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:296
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:306
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:322
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:343
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:409
   - thelia-templates/default-twig:configuration/advanced/index.html.twig:26
   - thelia-templates/default-twig:configuration/advanced/index.html.twig:31
   - thelia-templates/default-twig:configuration/currency/list.html.twig:55
@@ -27,16 +44,6 @@ sources:
   - thelia-templates/default-twig:configuration/webhook/list.html.twig:27
   - thelia-templates/default-twig:configuration/hook/list.html.twig:27
   - thelia-templates/default-twig:configuration/order-status/_transitions_tab.html.twig:6
-  - thelia-templates/default-twig:_side_nav.html.twig:177
-  - thelia-templates/default-twig:_side_nav.html.twig:183
-  - thelia-templates/default-twig:_side_nav.html.twig:199
-  - thelia-templates/default-twig:_side_nav.html.twig:263
-  - thelia-templates/default-twig:_side_nav.html.twig:267
-  - thelia-templates/default-twig:_side_nav.html.twig:274
-  - thelia-templates/default-twig:_side_nav.html.twig:313
-  - thelia-templates/default-twig:_side_nav.html.twig:317
-  - thelia-templates/default-twig:_side_nav.html.twig:338
-  - thelia-templates/default-twig:_side_nav.html.twig:341
   - thelia-templates/default-twig:_top_nav.html.twig:82
   - thelia-templates/default-twig:catalog/product/edit.html.twig:62
   - thelia-templates/default-twig:catalog/product/edit.html.twig:69
@@ -97,7 +104,6 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3456
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3457
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3458
-  - thelia-templates/default-twig:_side_nav.html.twig:330
   - thelia-templates/default-twig:configuration/store/index.html.twig:149
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:194
   - thelia-templates/default-twig:configuration/consent/list.html.twig:35
@@ -161,7 +167,7 @@ Une caractéristique est une information fixe de la fiche d'un produit, que le c
 
 Exemple : **Matière : hêtre** sur une chaise.
 
-Dans le back-office : **Configuration**, **Caractéristiques produit**, et le bloc **Caractéristiques produit** de l'onglet **Déclinaisons & caractéristiques** d'un produit.
+Dans le back-office : **Configuration**, groupe **Catalogue**, **Caractéristiques produit**, et le bloc **Caractéristiques produit** de l'onglet **Déclinaisons & caractéristiques** d'un produit.
 
 Voir [Créer une caractéristique produit](/catalog/create-feature/).
 
@@ -191,7 +197,7 @@ Un code promo est un mot que le client saisit dans son panier pour obtenir une r
 
 Exemple : `PRINTEMPS15` donne 15 % de remise sur le panier.
 
-Dans le back-office : **Outils**, **Codes promo**.
+Dans le back-office : **Prix et promotions**, **Codes promo**.
 
 Voir [Créer un code promo](/marketing/create-coupon/).
 
@@ -221,7 +227,7 @@ Un consentement est une case que le client coche avant de payer, par exemple pou
 
 Exemple : une case à cocher pour accepter les conditions générales de vente.
 
-Dans le back-office : **Configuration**, **Consentements du tunnel de commande**, et le bloc **Consentements** d'une commande.
+Dans le back-office : **Configuration**, groupe **Tunnel de commande**, **Consentements du tunnel de commande**, et le bloc **Consentements** d'une commande.
 
 Voir [Afficher les conditions générales au paiement](/settings/checkout-consents/).
 
@@ -241,7 +247,7 @@ Une déclinaison est un choix que le client fait avant d'acheter, comme la taill
 
 Exemple : la déclinaison **Taille** a pour valeurs S, M et L.
 
-Dans le back-office : **Configuration**, **Déclinaisons produit**. Le mot « Attributs » apparaît encore dans quelques titres : il désigne la même chose.
+Dans le back-office : **Configuration**, groupe **Catalogue**, **Déclinaisons produit**. Le mot « Attributs » apparaît encore dans quelques titres : il désigne la même chose.
 
 Voir [Créer une déclinaison](/catalog/create-attribute/).
 
@@ -251,7 +257,7 @@ La devise est la monnaie dans laquelle les prix s'affichent. Vous saisissez vos 
 
 Exemple : prix en euros, avec le dollar proposé aux clients étrangers.
 
-Dans le back-office : **Configuration**, **Devises**.
+Dans le back-office : **Configuration**, groupe **Votre boutique**, **Devises**.
 
 Voir [Gérer les devises](/settings/currencies/).
 
@@ -281,7 +287,7 @@ Une étiquette est un mot-repère collé sur la fiche d'un client pour le retrou
 
 Exemple : **VIP** pour vos meilleurs acheteurs.
 
-Dans le back-office : **Configuration**, **Étiquettes clients**.
+Dans le back-office : **Configuration**, groupe **Clients**, **Étiquettes clients**.
 
 Voir [Classer ses clients avec des étiquettes](/customers/tag-customers/).
 
@@ -311,7 +317,7 @@ Un gabarit dit quelles déclinaisons et quelles caractéristiques un type de pro
 
 Exemple : le gabarit **Vêtement** contient la déclinaison **Taille** et la caractéristique **Matière**.
 
-Dans le back-office : **Configuration**, **Gabarits de produit**, et le champ **Gabarit du produit** de la fiche d'un produit.
+Dans le back-office : **Configuration**, groupe **Catalogue**, **Gabarits de produit**, et le champ **Gabarit du produit** de la fiche d'un produit.
 
 Voir [Créer un gabarit de produit](/catalog/product-template/).
 
@@ -331,7 +337,7 @@ Un point d'accroche est un emplacement nommé dans une page, où un module peut 
 
 Exemple : un module ajoute un bloc au-dessus de la liste des produits d'une commande.
 
-Dans le back-office : **Configuration**, **Points d'accroche**.
+Dans le back-office : **Configuration**, groupe **Technique**, **Points d'accroche**.
 
 Voir [Installer, activer ou désactiver un module](/settings/manage-modules/).
 
@@ -351,7 +357,7 @@ Une marque regroupe les produits d'un même fabricant. Sa page présente le fabr
 
 Exemple : **MAGIS** dans une boutique de meubles.
 
-Dans le back-office : **Outils**, **Marques**. La fiche d'un produit propose le champ **Marque / Fournisseur**.
+Dans le back-office : **Catalogue**, **Marques**. La fiche d'un produit propose le champ **Marque / Fournisseur**.
 
 Voir [Créer une marque](/catalog/create-brand/).
 
@@ -441,7 +447,7 @@ Un profil d'administration est un jeu de droits : il dit ce qu'une personne peut
 
 Exemple : le profil « Gestionnaire de commandes » suit les commandes sans toucher au catalogue.
 
-Dans le back-office : **Configuration**, **Profils d'administration**.
+Dans le back-office : **Configuration**, groupe **Équipe et accès**, **Profils d'administration**.
 
 Voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/).
 
@@ -451,7 +457,7 @@ Une promotion baisse le prix d'une sélection de produits pendant une période, 
 
 Exemple : 20 % de moins sur toutes les chaises en janvier.
 
-Dans le back-office : **Outils**, **Promotions**. Une promotion peut afficher un **Compte à rebours** sur la boutique.
+Dans le back-office : **Prix et promotions**, **Promotions**. Une promotion peut afficher un **Compte à rebours** sur la boutique.
 
 Voir [Lancer une promotion sur des produits](/marketing/create-sale/).
 
@@ -477,11 +483,11 @@ Voir [Saisir le code-barres d'une combinaison](/catalog/product-gtin/).
 
 ### Retour
 
-Un retour est la demande d'un client qui renvoie un produit déjà acheté. La fonction est éteinte à l'installation : le menu **Retours** n'apparaît qu'une fois qu'elle est activée.
+Un retour est la demande d'un client qui renvoie un produit déjà acheté. La fonction est éteinte à l'installation : l'entrée **Retours** du menu **Commandes** n'apparaît qu'une fois qu'elle est activée.
 
 Exemple : des chaussures trop petites.
 
-Dans le back-office : le menu **Retours**.
+Dans le back-office : l'entrée **Retours** du menu **Commandes**.
 
 Voir [Activer les retours produits](/orders/enable-returns/).
 
@@ -501,7 +507,7 @@ Le statut d'une commande dit où elle en est : à payer, payée, expédiée. Vou
 
 Exemple : une commande passe de **Payée** à **Envoyée** quand le colis part.
 
-Dans le back-office : la liste **Commandes**, la fiche d'une commande, et **Configuration**, **Statut des commandes** pour personnaliser la liste.
+Dans le back-office : la liste **Commandes**, la fiche d'une commande, et **Configuration**, groupe **Tunnel de commande**, **Statut des commandes** pour personnaliser la liste.
 
 Voir [Faire avancer une commande](/orders/process-order/).
 
@@ -531,7 +537,7 @@ Le taux de conversion divise, sur la période choisie, le nombre de commandes pa
 
 Exemple : 8 commandes payées pour 10 paniers donnent 80 %.
 
-Dans le back-office : **Rapports**, **Conversion**, indicateur **Taux de conversion**.
+Dans le back-office : **Statistiques**, **Conversion**, indicateur **Taux de conversion**.
 
 Voir [Lire le rapport de conversion](/orders/conversion-report/).
 
@@ -551,7 +557,7 @@ Le tunnel de commande est la suite d'écrans que le client parcourt pour acheter
 
 Exemple : panier, adresse, livraison, paiement, confirmation.
 
-Dans le back-office : le bloc **Tunnel de commande** de la page **Configuration**.
+Dans le back-office : le groupe **Tunnel de commande** de la page **Configuration**.
 
 Voir [Régler les étapes du tunnel de commande](/settings/checkout-steps/).
 
@@ -561,7 +567,7 @@ La TVA est la taxe qui s'ajoute au prix HT pour donner le prix TTC. Dans Thelia,
 
 Exemple : dans la démonstration, la règle par défaut applique la TVA à 20 % pour la France.
 
-Dans le back-office : **Configuration**, **Règles de taxes**, et le champ **Règle de taxe** d'un produit.
+Dans le back-office : **Configuration**, groupe **Taxes et comptabilité**, **Règles de taxes**, et le champ **Règle de taxe** d'un produit.
 
 Voir [Régler la TVA](/settings/tax-rules/).
 
@@ -581,7 +587,7 @@ Un webhook est un message que la boutique envoie toute seule à un autre outil q
 
 Exemple : dès qu'une commande est payée, votre logiciel de gestion est prévenu.
 
-Dans le back-office : **Configuration**, **Webhooks**.
+Dans le back-office : **Configuration**, groupe **Services connectés**, **Webhooks**.
 
 Voir [Notifier un autre outil avec un webhook](/settings/webhooks/).
 
@@ -591,6 +597,6 @@ Une zone de livraison est un groupe de pays. Le client ne voit que les modes de 
 
 Exemple : la zone **France** et la zone **Europe**.
 
-Dans le back-office : la carte **Zones de livraison** de **Configuration**. La carte voisine, **Configuration du transport**, ouvre une autre page.
+Dans le back-office : la carte **Zones de livraison** du groupe **Livraison** de **Configuration**. La carte voisine, **Modes de livraison par zone**, ouvre une autre page.
 
 Voir [Créer une zone de livraison](/payment-delivery/create-shipping-zone/).

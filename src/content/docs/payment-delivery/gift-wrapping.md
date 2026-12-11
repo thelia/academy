@@ -39,7 +39,7 @@ Un emballage cadeau est un service que le client ajoute à sa commande pour qu'e
 ## Étape 1 : ouvrir la liste des emballages
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la section **Tunnel de commande**, cliquez sur **Emballages cadeaux**. Le tunnel de commande est le parcours d'achat du client, du panier au paiement.
+2. Dans le groupe **Tunnel de commande**, cliquez sur **Emballages cadeaux**. Le tunnel de commande est le parcours d'achat du client, du panier au paiement.
 
 ![Page Configuration, carte Emballages cadeaux](../../../assets/captures/fr/payment-delivery/gift-wrapping/menu.png)
 

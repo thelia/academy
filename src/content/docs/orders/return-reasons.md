@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:orders/return-reasons
-  - thelia-templates/default-twig:configuration/index.html.twig:53
+  - thelia-templates/default-twig:configuration/index.html.twig:77
   - thelia-templates/default-twig:configuration/order-return-reason/list.html.twig:21
   - thelia-templates/default-twig:configuration/order-return-reason/list.html.twig:26
   - thelia-templates/default-twig:configuration/order-return-reason/list.html.twig:34
@@ -48,7 +48,7 @@ Cinq motifs existent dès l'installation : **Produit non conforme**, **Produit d
 ## Étape 1 : ouvrir la liste des motifs
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans la section **Tunnel de commande**, cliquez sur la carte **Motifs de retour**.
+2. Dans le groupe **Tunnel de commande**, cliquez sur la carte **Motifs de retour**.
 
 ![La carte Motifs de retour dans la page Configuration](../../../assets/captures/fr/orders/return-reasons/configuration-card.png)
 

@@ -8,8 +8,7 @@ thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:settings/admin-users
-  - thelia-templates/default-twig:configuration/index.html.twig:91
-  - thelia-templates/default-twig:configuration/index.html.twig:26
+  - thelia-templates/default-twig:configuration/index.html.twig:114
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:32
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:34
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:47

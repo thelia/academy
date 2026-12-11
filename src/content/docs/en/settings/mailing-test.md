@@ -18,7 +18,7 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-mailing-system-test_controller.js:57
   - thelia-templates/default-twig:configuration/mailing-system/index.html.twig:23
   - thelia-templates/default-twig:translations/messages.fr_FR.php:1716
-  - thelia-templates/default-twig:configuration/index.html.twig:114
+  - thelia-templates/default-twig:configuration/index.html.twig:107
   - thelia-templates/default-twig:translations/messages.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Model/ConfigQuery.php:418
   - thelia/thelia:core/lib/Thelia/Config/Resources/services.php:111

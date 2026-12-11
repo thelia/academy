@@ -1,5 +1,5 @@
 ---
-translatedFrom: a77a06ff25b0
+translatedFrom: '921ea7fd90a4'
 title: Manage the countries you deliver to
 description: Understand the list of countries, what putting a country online changes, the default country and the link with shipping zones.
 sidebar:
@@ -10,6 +10,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:89
   - thelia-modules/VirtualProductDelivery:VirtualProductDelivery.php:43
   - capture:settings/countries
+  - thelia-templates/default-twig:configuration/index.html.twig:59
   - thelia-templates/default-twig:configuration/country/list.html.twig
   - thelia-templates/default-twig:configuration/country/edit.html.twig
   - thelia-templates/default-twig:src/Controller/Configuration/CountryController.php:70
@@ -33,7 +34,7 @@ This page lists the countries the store knows. You decide here which ones are of
 ## Step 1: open the list of countries
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** section, click **Countries**.
+2. In the **Shipping** group, click **Countries**.
 
 ![List of countries](../../../../assets/captures/en/settings/countries/list.png)
 

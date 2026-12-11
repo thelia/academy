@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c00740cab5e0'
+translatedFrom: '79012ae86e5a'
 title: Manage states and provinces
 description: Add, edit, put offline or delete the states, provinces or departments offered to customers in their address.
 sidebar:
@@ -36,7 +36,7 @@ A state, province or department is a subdivision of a country, for example Ontar
 ## Step 1: open the list of states
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** section, click **States / Provinces**.
+2. In the **Shipping** group, click **States / Provinces**.
 
 ![Configuration page, States / Provinces card](../../../../assets/captures/en/settings/states/menu.png)
 

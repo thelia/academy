@@ -7,6 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/tracking-url
+  - thelia-templates/default-twig:configuration/index.html.twig:62
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:54
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:56
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:59
@@ -56,7 +57,7 @@ Trouvez ce modèle sur le site de votre transporteur : ouvrez la page de suivi d
 ## Étape 1 : ouvrir la configuration du transport
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Livraison**, cliquez sur la carte **Modes de livraison par zone** (la carte est montrée dans [Activer un mode de livraison et lui associer des zones](/payment-delivery/enable-delivery/)).
+2. Dans le groupe **Livraison**, cliquez sur la carte **Modes de livraison par zone** (la carte est montrée dans [Activer un mode de livraison et lui associer des zones](/payment-delivery/enable-delivery/)).
 3. Sur la ligne de votre mode de livraison, par exemple **CustomDelivery - Livraison Personnalisée**, cliquez sur l'icône en forme de crayon, colonne **Actions**.
 
 ![Le crayon de la ligne CustomDelivery dans la configuration du transport](../../../assets/captures/fr/payment-delivery/tracking-url/carriers-list.png)

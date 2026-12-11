@@ -1,5 +1,5 @@
 ---
-translatedFrom: '990339d56a9b'
+translatedFrom: '685ae905b24e'
 title: Offer gift wrapping
 description: Create a gift wrapping, set its price and activate it so the customer can add it to their order.
 sidebar:

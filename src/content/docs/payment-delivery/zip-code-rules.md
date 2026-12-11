@@ -8,7 +8,7 @@ verified: 2026-12-11
 sources:
   - capture:payment-delivery/zip-code-rules
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:62
+  - thelia-templates/default-twig:configuration/index.html.twig:61
   - thelia-templates/default-twig:configuration/area/list.html.twig:19
   - thelia-templates/default-twig:configuration/area/edit.html.twig:110
   - thelia-templates/default-twig:configuration/area/edit.html.twig:117
@@ -60,7 +60,7 @@ Il n'existe pas de règle par rayon autour d'une adresse : seuls les codes posta
 ## Étape 1 : ouvrir la zone
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Livraison**, cliquez sur la carte **Zones de livraison**.
+2. Dans le groupe **Livraison**, cliquez sur la carte **Zones de livraison**.
 3. Sur la ligne de la zone, par exemple **France**, cliquez sur le bouton de modification, à droite, dans la colonne **Actions**.
 
 La page de la zone s'ouvre. Descendez jusqu'au bloc **Codes postaux**, sous la liste des pays.

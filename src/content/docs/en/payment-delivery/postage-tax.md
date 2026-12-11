@@ -55,7 +55,7 @@ Each delivery method comes from a delivery module, for example **Custom Delivery
 ## Step 1: choose a rule for the whole store
 
 1. In the left menu, click **Configuration**.
-2. In the **Taxes and accounting** group, click **Tax rules**.
+2. In the **Taxes and accounting** group, click **Taxes and Tax rules**.
 3. Scroll down to the heading **Tax rule for delivery modules**.
 4. In the **Select a tax rule** list, choose a rule, for example **Default Tax Rule**.
 5. Click **Save**.

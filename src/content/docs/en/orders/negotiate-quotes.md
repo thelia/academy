@@ -1,5 +1,5 @@
 ---
-translatedFrom: '9e34b82d5266'
+translatedFrom: '7b8552988986'
 title: Negotiate a quote with a business buyer
 description: Turn quotes on, receive a buyer's request, price the quote line by line, send it, answer a counter-proposal, remind the buyer or extend a quote.
 sidebar:
@@ -70,7 +70,7 @@ A negotiated quote lets a buyer ask for a price on their cart, and lets you answ
 
 ## Step 1: turn quotes on
 
-1. In the left menu, open **Configuration**, then click **Store info**.
+1. In the left menu, open **Configuration**, then, in the **Your store** group, click **Store info**.
 2. In the **Quotes** block, open the **Quotes** list and choose the mode.
 3. Type the **Validity of a quote (days)**, for example 30.
 4. Click **Save**.

@@ -7,6 +7,7 @@ thelia: '3.5'
 verified: 2026-12-04
 sources:
   - capture:orders/read-search-report
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:362
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:363
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
@@ -149,7 +150,7 @@ Vous recevez un fichier CSV de l'onglet affiché, avec les mêmes filtres, sur t
 
 ## Régler le journal
 
-Trois réglages se trouvent dans **Configuration**, **Variables**, sur l'écran **Paramètres de configuration**. Cherchez les noms dans la colonne **Nom**.
+Trois réglages se trouvent dans **Configuration**, groupe **Technique**, sur l'écran **Paramètres de configuration**. Cherchez les noms dans la colonne **Nom**.
 
 | Nom | Ce qu'il règle | Valeur d'origine |
 |-----|----------------|------------------|

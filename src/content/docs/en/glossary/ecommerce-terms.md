@@ -1,5 +1,5 @@
 ---
-translatedFrom: '590aaba9144f'
+translatedFrom: '0a4155c5a3bc'
 title: E-commerce glossary
 description: The meaning of e-commerce and back-office words, with a store example, the screen where you meet them and the tutorial that uses them.
 sidebar:
@@ -7,20 +7,37 @@ sidebar:
 thelia: '3.5.0'
 verified: 2026-12-11
 sources:
-  - thelia-templates/default-twig:configuration/index.html.twig:21
-  - thelia-templates/default-twig:configuration/index.html.twig:22
-  - thelia-templates/default-twig:configuration/index.html.twig:23
-  - thelia-templates/default-twig:configuration/index.html.twig:26
-  - thelia-templates/default-twig:configuration/index.html.twig:27
-  - thelia-templates/default-twig:configuration/index.html.twig:38
-  - thelia-templates/default-twig:configuration/index.html.twig:44
-  - thelia-templates/default-twig:configuration/index.html.twig:48
-  - thelia-templates/default-twig:configuration/index.html.twig:51
+  - thelia-templates/default-twig:configuration/index.html.twig:24
+  - thelia-templates/default-twig:configuration/index.html.twig:30
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:39
+  - thelia-templates/default-twig:configuration/index.html.twig:40
+  - thelia-templates/default-twig:configuration/index.html.twig:41
+  - thelia-templates/default-twig:configuration/index.html.twig:47
+  - thelia-templates/default-twig:configuration/index.html.twig:49
   - thelia-templates/default-twig:configuration/index.html.twig:61
+  - thelia-templates/default-twig:configuration/index.html.twig:69
+  - thelia-templates/default-twig:configuration/index.html.twig:73
   - thelia-templates/default-twig:configuration/index.html.twig:75
   - thelia-templates/default-twig:configuration/index.html.twig:82
-  - thelia-templates/default-twig:configuration/index.html.twig:87
-  - thelia-templates/default-twig:configuration/index.html.twig:90
+  - thelia-templates/default-twig:configuration/index.html.twig:89
+  - thelia-templates/default-twig:configuration/index.html.twig:112
+  - thelia-templates/default-twig:configuration/index.html.twig:115
+  - thelia-templates/default-twig:configuration/index.html.twig:121
+  - thelia-templates/default-twig:configuration/index.html.twig:124
+  - thelia-templates/default-twig:configuration/index.html.twig:129
+  - thelia-templates/default-twig:configuration/index.html.twig:137
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:247
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:291
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:296
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:306
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:322
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:343
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:409
   - thelia-templates/default-twig:configuration/advanced/index.html.twig:26
   - thelia-templates/default-twig:configuration/advanced/index.html.twig:31
   - thelia-templates/default-twig:configuration/currency/list.html.twig:55
@@ -28,16 +45,6 @@ sources:
   - thelia-templates/default-twig:configuration/webhook/list.html.twig:27
   - thelia-templates/default-twig:configuration/hook/list.html.twig:27
   - thelia-templates/default-twig:configuration/order-status/_transitions_tab.html.twig:6
-  - thelia-templates/default-twig:_side_nav.html.twig:177
-  - thelia-templates/default-twig:_side_nav.html.twig:183
-  - thelia-templates/default-twig:_side_nav.html.twig:199
-  - thelia-templates/default-twig:_side_nav.html.twig:263
-  - thelia-templates/default-twig:_side_nav.html.twig:267
-  - thelia-templates/default-twig:_side_nav.html.twig:274
-  - thelia-templates/default-twig:_side_nav.html.twig:313
-  - thelia-templates/default-twig:_side_nav.html.twig:317
-  - thelia-templates/default-twig:_side_nav.html.twig:338
-  - thelia-templates/default-twig:_side_nav.html.twig:341
   - thelia-templates/default-twig:_top_nav.html.twig:82
   - thelia-templates/default-twig:catalog/product/edit.html.twig:62
   - thelia-templates/default-twig:catalog/product/edit.html.twig:69
@@ -98,7 +105,6 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3456
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3457
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3458
-  - thelia-templates/default-twig:_side_nav.html.twig:330
   - thelia-templates/default-twig:configuration/store/index.html.twig:149
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:194
   - thelia-templates/default-twig:configuration/consent/list.html.twig:35
@@ -132,7 +138,7 @@ An administrator profile is a set of rights: it says what a person can see and c
 
 Example: the profile "Order manager" follows orders without touching the catalog.
 
-In the back office: **Configuration**, **Administration profiles**.
+In the back office: **Configuration**, **Team and access** group, **Administration profiles**.
 
 See [Limit access with an administrator profile](/en/settings/admin-profiles/).
 
@@ -152,7 +158,7 @@ An attribute is a choice the customer makes before buying, such as size or color
 
 Example: the **Size** attribute has the values S, M and L.
 
-In the back office: **Configuration**, **Product attributes**.
+In the back office: **Configuration**, **Catalog** group, **Product attributes**.
 
 See [Create an attribute (size, color)](/en/catalog/create-attribute/).
 
@@ -172,7 +178,7 @@ A brand groups the products of a single manufacturer. Its page presents the manu
 
 Example: **MAGIS** in a furniture store.
 
-In the back office: **Tools**, **Brands**. A product page has the field **Brand / Supplier**.
+In the back office: **Catalog**, **Brands**. A product page has the field **Brand / Supplier**.
 
 See [Create a brand](/en/catalog/create-brand/).
 
@@ -202,7 +208,7 @@ The checkout funnel is the series of screens the customer goes through to buy, f
 
 Example: cart, address, delivery, payment, confirmation.
 
-In the back office: the **Order path** block of the **Configuration** page.
+In the back office: the **Checkout** group of the **Configuration** page.
 
 See [Set up the checkout steps](/en/settings/checkout-steps/).
 
@@ -222,7 +228,7 @@ A consent is a box the customer ticks before paying, for example to accept your 
 
 Example: a box to accept the terms and conditions of sale.
 
-In the back office: **Configuration**, **Checkout consents**, and the **Consents** block of an order.
+In the back office: **Configuration**, **Checkout** group, **Checkout consents**, and the **Consents** block of an order.
 
 See [Show the terms and conditions at payment](/en/settings/checkout-consents/).
 
@@ -232,7 +238,7 @@ The conversion rate divides, over the period you choose, the number of paid orde
 
 Example: 8 paid orders for 10 carts give 80%.
 
-In the back office: **Reports**, **Conversion**, **Conversion rate** indicator.
+In the back office: **Statistics**, **Conversion**, **Conversion rate** indicator.
 
 See [Read the conversion report](/en/orders/conversion-report/).
 
@@ -242,7 +248,7 @@ A coupon is a word the customer types in the cart to get a discount. It differs 
 
 Example: `SPRING15` gives 15% off the cart.
 
-In the back office: **Tools**, **Coupons**.
+In the back office: **Prices and promotions**, **Coupons**.
 
 See [Create a coupon](/en/marketing/create-coupon/).
 
@@ -262,7 +268,7 @@ The currency is the money in which prices are displayed. You enter your prices i
 
 Example: prices in euros, with the dollar offered to customers abroad.
 
-In the back office: **Configuration**, **Currencies**.
+In the back office: **Configuration**, **Your store** group, **Currencies**.
 
 See [Manage currencies](/en/settings/currencies/).
 
@@ -272,7 +278,7 @@ A tag is a marker word stuck on a customer page so you can find the customer lat
 
 Example: **VIP** for your best buyers.
 
-In the back office: **Configuration**, **Customer tags**.
+In the back office: **Configuration**, **Customers** group, **Customer tags**.
 
 See [Sort customers with tags](/en/customers/tag-customers/).
 
@@ -312,7 +318,7 @@ A feature is a fixed piece of information on a product page, which the customer 
 
 Example: **Material: beech** on a chair.
 
-In the back office: **Configuration**, **Product features**, and the **Product features** block of the **Attributes & Features** tab of a product.
+In the back office: **Configuration**, **Catalog** group, **Product features**, and the **Product features** block of the **Attributes & Features** tab of a product.
 
 See [Create a product feature (material, weight)](/en/catalog/create-feature/).
 
@@ -342,7 +348,7 @@ A hook is a named spot in a page where a module can add its own content, without
 
 Example: a module adds a block above the product list of an order.
 
-In the back office: **Configuration**, **Hooks**.
+In the back office: **Configuration**, **Technical** group, **Hooks**.
 
 See [Install, enable or disable a module](/en/settings/manage-modules/).
 
@@ -392,7 +398,7 @@ The status of an order says where it stands: to pay, paid, shipped. You change i
 
 Example: an order goes from **Paid** to **Sent** when the parcel leaves.
 
-In the back office: the **Orders** list, the page of an order, and **Configuration**, **Order status** to customize the list.
+In the back office: the **Orders** list, the page of an order, and **Configuration**, **Checkout** group, **Order status** to customize the list.
 
 See [Move an order forward (change its status)](/en/orders/process-order/).
 
@@ -442,7 +448,7 @@ A template says which attributes and which features a type of product can have. 
 
 Example: the template **Clothing** contains the attribute **Size** and the feature **Material**.
 
-In the back office: **Configuration**, **Product templates**, and the **Product template** field of a product page.
+In the back office: **Configuration**, **Catalog** group, **Product templates**, and the **Product template** field of a product page.
 
 See [Create a product template](/en/catalog/product-template/).
 
@@ -458,11 +464,11 @@ See [Choose the order and stacking of promotions](/en/marketing/promotion-priori
 
 ### Return
 
-A return is a request from a customer who sends back a product already bought. The function is off at installation: the **Returns** menu only appears once it is turned on.
+A return is a request from a customer who sends back a product already bought. The function is off at installation: the **Returns** entry of the **Orders** menu only appears once it is turned on.
 
 Example: shoes that are too small.
 
-In the back office: the **Returns** menu.
+In the back office: the **Returns** entry of the **Orders** menu.
 
 See [Turn on product returns](/en/orders/enable-returns/).
 
@@ -482,7 +488,7 @@ A sale lowers the price of a selection of products for a period, with no code to
 
 Example: 20% off all chairs in January.
 
-In the back office: **Tools**, **Sales**. A sale can show a **Countdown** on the store.
+In the back office: **Prices and promotions**, **Sales**. A sale can show a **Countdown** on the store.
 
 See [Run a promotion on products](/en/marketing/create-sale/).
 
@@ -522,7 +528,7 @@ A shipping zone is a group of countries. The customer only sees the delivery met
 
 Example: the zone **France** and the zone **Europe**.
 
-In the back office: the **Shipping zones** card of **Configuration**. The neighboring card, **Shipping configuration**, opens another page.
+In the back office: the **Shipping zones** card of the **Shipping** group of **Configuration**. The neighboring card, **Delivery modes per zone**, opens another page.
 
 See [Create a shipping zone](/en/payment-delivery/create-shipping-zone/).
 
@@ -572,7 +578,7 @@ VAT is the tax added to the price excluding tax to give the price including tax.
 
 Example: in the demo, the default rule applies 20% VAT for France.
 
-In the back office: **Configuration**, **Tax rules**, and the **Tax rule** field of a product.
+In the back office: **Configuration**, **Taxes and accounting** group, **Taxes and Tax rules**, and the **Tax rule** field of a product.
 
 See [Set up VAT (taxes and tax rules)](/en/settings/tax-rules/).
 
@@ -592,6 +598,6 @@ A webhook is a message the store sends by itself to another tool when an event h
 
 Example: as soon as an order is paid, your management software is notified.
 
-In the back office: **Configuration**, **Webhooks**.
+In the back office: **Configuration**, **Connected services** group, **Webhooks**.
 
 See [Notify another tool with a webhook](/en/settings/webhooks/).

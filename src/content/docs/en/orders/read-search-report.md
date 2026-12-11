@@ -1,5 +1,5 @@
 ---
-translatedFrom: '4abc51352b10'
+translatedFrom: '05be63a872cd'
 title: Read the searches made on your shop
 description: See what your visitors type into the shop search, spot the searches that find nothing, create a synonym or a redirection, export the report and adjust the log.
 sidebar:
@@ -8,6 +8,7 @@ thelia: '3.5'
 verified: 2026-12-04
 sources:
   - capture:orders/read-search-report
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:362
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:363
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
@@ -150,7 +151,7 @@ You receive a CSV file of the tab displayed, with the same filters, on all the r
 
 ## Adjust the log
 
-Three settings are in **Configuration**, **Variables**, on the **System variables** screen. Look for the names in the **Name** column.
+Three settings are in **Configuration**, **Technical** group, on the **Configuration parameters** screen. Look for the names in the **Name** column.
 
 | Name | What it sets | Default value |
 |------|--------------|---------------|

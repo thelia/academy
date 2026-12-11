@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'd10c656b1a1b'
+translatedFrom: 'e18ac0bae222'
 title: Handle a customer return
 description: Read a return request, accept or refuse it, note the arrival of the parcel and close the file, or open a return yourself.
 sidebar:
@@ -14,7 +14,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:260
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:307
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
-  - thelia-templates/default-twig:_side_nav.html.twig:178
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
   - thelia-templates/default-twig:order-return/list.html.twig:19
   - thelia-templates/default-twig:order-return/list.html.twig:45
   - thelia-templates/default-twig:order-return/list.html.twig:75
@@ -72,7 +72,7 @@ A return is a request from a customer who is sending back a product they already
 
 ## Step 1: open the list of returns
 
-In the left menu, click **Returns**.
+In the left menu, click **Orders**, then **Returns**.
 
 ![List of returns](../../../../assets/captures/en/orders/handle-return/list.png)
 

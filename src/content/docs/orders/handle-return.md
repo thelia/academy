@@ -13,7 +13,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:260
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:307
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
-  - thelia-templates/default-twig:_side_nav.html.twig:178
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
   - thelia-templates/default-twig:order-return/list.html.twig:19
   - thelia-templates/default-twig:order-return/list.html.twig:45
   - thelia-templates/default-twig:order-return/list.html.twig:75
@@ -71,7 +71,7 @@ Un retour est la demande d'un client qui renvoie un produit déjà reçu. Ce tut
 
 ## Étape 1 : ouvrir la liste des retours
 
-Dans le menu de gauche, cliquez sur **Retours**.
+Dans le menu de gauche, cliquez sur **Commandes**, puis sur **Retours**.
 
 ![Liste des retours](../../../assets/captures/fr/orders/handle-return/list.png)
 

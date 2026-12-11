@@ -9,6 +9,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:89
   - thelia-modules/VirtualProductDelivery:VirtualProductDelivery.php:43
   - capture:settings/countries
+  - thelia-templates/default-twig:configuration/index.html.twig:59
   - thelia-templates/default-twig:configuration/country/list.html.twig
   - thelia-templates/default-twig:configuration/country/edit.html.twig
   - thelia-templates/default-twig:src/Controller/Configuration/CountryController.php:70
@@ -32,7 +33,7 @@ Cette page liste les pays connus de la boutique. Vous y décidez lesquels sont p
 ## Étape 1 : ouvrir la liste des pays
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la partie **Livraison**, cliquez sur **Pays**.
+2. Dans le groupe **Livraison**, cliquez sur **Pays**.
 
 ![Liste des pays](../../../assets/captures/fr/settings/countries/list.png)
 

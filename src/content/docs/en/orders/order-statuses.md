@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fc074a153c4a'
+translatedFrom: 'b74eb6c04122'
 title: Customize order statuses
 description: Add an order status, set its color, choose where an order can move from and to, and attach an automatic action to it.
 sidebar:

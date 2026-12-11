@@ -1,5 +1,5 @@
 ---
-translatedFrom: '53e4fef0a4cc'
+translatedFrom: 'b99b1de1b992'
 title: Set up the parcel tracking link
 description: Enter the address of your carrier's tracking page so your customers can follow their parcel in one click.
 sidebar:
@@ -8,6 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/tracking-url
+  - thelia-templates/default-twig:configuration/index.html.twig:62
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:54
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:56
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:59
@@ -57,7 +58,7 @@ Find this template on your carrier's website: open the tracking page for a parce
 ## Step 1: open the shipping configuration
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** block, click the **Delivery modes per zone** card (the card is shown in [Enable a delivery method and attach zones to it](/en/payment-delivery/enable-delivery/)).
+2. In the **Shipping** group, click the **Delivery modes per zone** card (the card is shown in [Enable a delivery method and attach zones to it](/en/payment-delivery/enable-delivery/)).
 3. On the row of your delivery method, for example **CustomDelivery - Custom Delivery**, click the pencil icon, **Actions** column.
 
 ![The pencil on the CustomDelivery row in the shipping configuration](../../../../assets/captures/en/payment-delivery/tracking-url/carriers-list.png)

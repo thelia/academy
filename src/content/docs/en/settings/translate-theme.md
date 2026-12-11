@@ -9,7 +9,6 @@ verified: 2026-12-03
 sources:
   - capture:settings/translate-theme
   - thelia-templates/default-twig:configuration/index.html.twig:29
-  - thelia-templates/default-twig:configuration/index.html.twig:28
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:33
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:41
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:66

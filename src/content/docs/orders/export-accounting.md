@@ -40,7 +40,7 @@ Le journal des ventes donne à votre comptable les factures d'une période sous 
 Le plan de comptes dit sur quels comptes chaque montant est écrit. Il se renseigne une seule fois, avant le premier export. Tant qu'il est incomplet, le journal des ventes refuse de s'exécuter.
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Cliquez sur **Comptabilité**.
+2. Dans le groupe **Taxes et comptabilité**, cliquez sur **Comptabilité**.
 
 ![Le lien Comptabilité de la page Configuration](../../../assets/captures/fr/orders/export-accounting/configuration.png)
 
