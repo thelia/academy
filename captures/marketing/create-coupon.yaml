@@ -1,0 +1,40 @@
+# Screens of src/content/docs/marketing/create-coupon.md, replayed by "npm run capture".
+page: marketing/create-coupon
+login: admin
+prepare: [create-coupon-a-printemps]
+shots:
+  - name: list
+    url: /admin/coupon
+    waitFor: '[data-testid="coupons-page"]'
+    clip: '[data-testid="coupons-page"]'
+    highlight: '[data-testid="coupon-create-button"]'
+  - name: mode
+    url: /admin/coupon/create?edit_language_id=1
+    waitFor: '[data-testid="coupon-edit-form"]'
+    clip: '[data-testid="coupon-trigger-mode"]'
+    highlight: '[data-testid="coupon-trigger-mode-code"]'
+  - name: type
+    url: /admin/coupon/create?edit_language_id=1
+    waitFor: '[data-testid="coupon-edit-form"]'
+    actions:
+      - select: { selector: '#coupon-type', value: 'thelia.coupon.type.remove_x_percent' }
+      - waitFor: '#coupon-percent'
+      - fill: { selector: '#coupon-code', value: 'PRINTEMPS15' }
+      - fill: { selector: '#coupon-percent', value: '15' }
+      - fill: { selector: '#coupon-title', value: 'Printemps : 15 % sur la commande' }
+    clip: '[data-testid="coupon-edit-form"]'
+    highlight: '#coupon-type'
+  - name: limits
+    url: /admin/coupon/create?edit_language_id=1
+    waitFor: '[data-testid="coupon-edit-form"]'
+    actions:
+      - uncheck: '#is-unlimited'
+      - fill: { selector: '#max-usage', value: '100' }
+      - click: '#perCustomerUsageCount-0'
+      - check: '#is-removing-postage'
+    clip: '.col-md-3:has(#start-date)'
+  - name: result
+    url: /admin/coupon
+    waitFor: '[data-coupon-label="PRINTEMPS15"]'
+    clip: '[data-testid="datatable-coupons"]'
+    highlight: '[data-testid="datatable-coupons-row"]:has([data-coupon-label="PRINTEMPS15"])'
