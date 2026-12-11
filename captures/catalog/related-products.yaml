@@ -1,0 +1,47 @@
+# Screens of src/content/docs/catalog/related-products.md, replayed by "npm run capture".
+page: catalog/related-products
+login: admin
+shots:
+  - name: tab
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=2'
+    waitFor: '[data-testid="product-related-tab"] [data-testid="product-relation-accessory-form"]'
+    highlight: '[data-testid="product-tab-related"]'
+  - name: blocks
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=2'
+    waitFor: '[data-testid="product-related-tab"] [data-testid="product-relation-accessory-form"]'
+    clip: '[data-testid="product-related-tab"] .row.g-3'
+  - name: search
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=2'
+    waitFor: '[data-testid="product-relation-cross-selling-search"]'
+    actions:
+      - fill: { selector: '[data-testid="product-relation-cross-selling-search"]', value: 'PROD00' }
+      - waitFor: '#product-relation-cross-selling-menu li'
+    highlight: '[data-testid="product-relation-cross-selling-search"]'
+    clip: '[data-testid="product-related-tab"]'
+  - name: picked
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=2'
+    waitFor: '[data-testid="product-relation-cross-selling-search"]'
+    actions:
+      - fill: { selector: '[data-testid="product-relation-cross-selling-search"]', value: 'PROD004' }
+      - waitFor: '#product-relation-cross-selling-menu li'
+      - click: '#product-relation-cross-selling-menu li'
+      - waitFor: '[data-testid="product-relation-cross-selling-add"]:not([disabled])'
+    highlight: '[data-testid="product-relation-cross-selling-add"]'
+    clip: '.col-lg-6:has([data-testid="product-relation-cross-selling-form"])'
+  - name: remove
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=2'
+    waitFor: '[data-bs-target="#product-relation-accessory-delete"]'
+    actions:
+      - click: '[data-bs-target="#product-relation-accessory-delete"]'
+      - waitFor: '#product-relation-accessory-delete.show .modal-content'
+    clip: '#product-relation-accessory-delete.show .modal-content'
