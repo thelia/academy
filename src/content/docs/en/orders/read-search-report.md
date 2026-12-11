@@ -1,5 +1,5 @@
 ---
-translatedFrom: '05be63a872cd'
+translatedFrom: '54e4327f9171'
 title: Read the searches made on your shop
 description: See what your visitors type into the shop search, spot the searches that find nothing, create a synonym or a redirection, export the report and adjust the log.
 sidebar:
