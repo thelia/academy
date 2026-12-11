@@ -1,0 +1,12 @@
+# The English title of the reason "damaged_parcel", written from its edit page in English (language 2).
+done:
+  url: '/admin/configuration/order-return-reason/update/{{damaged_parcel_id}}?edit_language_id=2'
+  waitFor: '[data-testid="order-return-reason-edit-form"]'
+  selector: '[data-testid="order-return-reason-edit-form"] input[value="Parcel damaged on arrival"]'
+steps:
+  - url: '/admin/configuration/order-return-reason/update/{{damaged_parcel_id}}?edit_language_id=2'
+    actions:
+      - waitFor: '[data-testid="order-return-reason-edit-form"]'
+      - fill: { selector: '[data-testid="order-return-reason-edit-form"] [name="thelia_order_return_reason_modification[title]"]', value: 'Parcel damaged on arrival' }
+      - click: '[data-testid="order-return-reason-edit-submit"]'
+      - waitFor: '[data-testid="order-return-reason-edit-form"] input[value="Parcel damaged on arrival"]'

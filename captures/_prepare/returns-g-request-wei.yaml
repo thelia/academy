@@ -1,0 +1,24 @@
+# Chen asks for the return of 1 unit of line 38 of order 16 from the shop (account order page, form "Return request").
+# Done when the list of returns at the back office holds a return of this customer.
+done:
+  url: '/admin/returns'
+  waitFor: '[data-testid="order-returns-page"]'
+  selector: '[data-testid="order-returns-page"] tr:has-text("Chen")'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'wei.chen@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/account/order/16/return?lang=fr_FR'
+      - waitFor: '#return-line-38'
+      - click: 'label:has(#return-line-38)'
+      - fill: { selector: '#return-quantity-38', value: '1' }
+      - select: { selector: '#return-reason', value: '2' }
+      - click: 'label:has(#return-resolution-exchange)'
+      - fill: { selector: '#return-comment', value: "La lampe ne s'allume pas." }
+      - click: 'form[action$="/return"] button[type="submit"]'
+      - waitForUrl: '/account/return/'

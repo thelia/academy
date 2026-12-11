@@ -1,0 +1,64 @@
+# Screens of src/content/docs/orders/handle-return.md, replayed by "npm run capture".
+# Returns come from the states returns-f-request-liam (status Demandé) and returns-g-request-wei, accepted by returns-h-accept-wei.
+page: orders/handle-return
+login: admin
+prepare: [returns-a-enable, returns-b-reason, returns-c-reason-english, returns-d-ship-liam, returns-e-ship-wei, returns-f-request-liam, returns-g-request-wei, returns-h-accept-wei]
+shots:
+  - name: list
+    url: /admin/returns
+    waitFor: '[data-testid="datatable-order-returns"] tr:has-text("Liam")'
+    clip: '[data-testid="order-returns-page"]'
+
+  - name: filters
+    url: /admin/returns
+    waitFor: '[data-testid="order-return-advanced-toggle"]'
+    actions:
+      - click: '[data-testid="order-return-advanced-toggle"]'
+      - waitFor: '[data-testid="order-return-advanced-panel"].show'
+    clip: '[data-testid="order-return-search-form"]'
+  - name: detail-requested
+    url: /admin/returns
+    waitFor: '[data-testid="order-return-actions"]'
+    actions:
+      - click: '[data-testid="datatable-order-returns"] tr:has-text("Liam") a[href*="/admin/return/"]'
+      - waitFor: '[data-testid="order-return-actions"]'
+    clip: '[data-testid="order-return-detail-page"]'
+    highlight: '[data-testid="order-return-actions"]'
+  - name: refuse
+    url: /admin/returns
+    waitFor: '#order-return-refuse-modal.show [data-testid="order-return-refusal-input"]'
+    actions:
+      - click: '[data-testid="datatable-order-returns"] tr:has-text("Liam") a[href*="/admin/return/"]'
+      - waitFor: '[data-testid="order-return-action-refused"]'
+      - click: '[data-testid="order-return-action-refused"]'
+      - waitFor: '#order-return-refuse-modal.show [data-testid="order-return-refusal-input"]'
+      - fill: { selector: '[data-testid="order-return-refusal-input"]', value: "Le produit a été utilisé, nous ne pouvons pas le reprendre." }
+    clip: '#order-return-refuse-modal .modal-content'
+  - name: detail-accepted
+    url: /admin/returns
+    waitFor: '[data-testid="order-return-action-received"]'
+    actions:
+      - click: '[data-testid="datatable-order-returns"] tr:has-text("Chen") a[href*="/admin/return/"]'
+      - waitFor: '[data-testid="order-return-action-received"]'
+    clip: '[data-testid="order-return-detail-page"]'
+    highlight: '[data-testid="order-return-action-received"]'
+  - name: reception
+    url: /admin/returns
+    waitFor: '[data-testid="order-return-reception-form"]'
+    actions:
+      - click: '[data-testid="datatable-order-returns"] tr:has-text("Chen") a[href*="/admin/return/"]'
+      - waitFor: '[data-testid="order-return-action-received"]'
+      - click: '[data-testid="order-return-action-received"]'
+      - waitFor: '[data-testid="order-return-reception-form"]'
+    clip: '[data-testid="order-return-reception-page"]'
+  - name: order-card
+    url: /admin/order/update/7
+    waitFor: '[data-testid="order-returns-card"]'
+    clip: '[data-testid="order-returns-card"]'
+  - name: open-return
+    url: /admin/order/update/16
+    waitFor: '[data-testid="order-open-return-button"]'
+    actions:
+      - click: '[data-testid="order-open-return-button"]'
+      - waitFor: '#order-return-open-modal.show [data-testid="order-return-open-form"]'
+    clip: '#order-return-open-modal .modal-content'

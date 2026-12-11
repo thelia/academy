@@ -1,0 +1,20 @@
+# A return reason "Colis abîmé à l'arrivée" (code damaged_parcel), offered to customers, created from the list of reasons.
+done:
+  url: '/admin/configuration/order-return-reason'
+  waitFor: '[data-testid="order-return-reasons-page"]'
+  selector: '[data-testid="order-return-reasons-page"] tr:has-text("damaged_parcel")'
+steps:
+  - url: '/admin/configuration/order-return-reason'
+    actions:
+      - waitFor: '[data-testid="order-return-reason-create-button"]'
+      - click: '[data-testid="order-return-reason-create-button"]'
+      - waitFor: '#order-return-reason-create-modal.show [name="thelia_order_return_reason_creation[title]"]'
+      - fill: { selector: '#order-return-reason-create-modal [name="thelia_order_return_reason_creation[title]"]', value: "Colis abîmé à l'arrivée" }
+      - fill: { selector: '#order-return-reason-create-modal [name="thelia_order_return_reason_creation[code]"]', value: 'damaged_parcel' }
+      - click: '[data-testid="order-return-reason-create-submit"]'
+      - waitFor: '[data-testid="order-return-reasons-page"] tr:has-text("damaged_parcel")'
+vars:
+  damaged_parcel_id:
+    selector: '[data-testid="order-return-reasons-page"] tr:has-text("damaged_parcel") a[href*="/order-return-reason/update/"]'
+    attribute: href
+    pattern: '/order-return-reason/update/(\d+)'

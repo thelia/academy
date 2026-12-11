@@ -1,0 +1,14 @@
+# The return of Wei Chen is accepted by the shop (button "Accepter le retour" of the return page).
+# Done when the return page shows the status "Accepté" (back office list: the row of Chen carries it).
+done:
+  url: '/admin/returns'
+  waitFor: '[data-testid="order-returns-page"]'
+  selector: '[data-testid="order-returns-page"] tr:has-text("Chen"):has-text("Accepté")'
+steps:
+  - url: '/admin/returns'
+    actions:
+      - waitFor: '[data-testid="order-returns-page"]'
+      - click: '[data-testid="order-returns-page"] tr:has-text("Chen") a[href*="/admin/return/"]'
+      - waitFor: '[data-testid="order-return-action-accepted"]'
+      - click: '[data-testid="order-return-action-accepted"]'
+      - waitFor: '[data-testid="order-return-status-badge"]:has-text("Accepté")'

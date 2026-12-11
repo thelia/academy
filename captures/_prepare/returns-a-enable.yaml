@@ -1,0 +1,13 @@
+# Product returns switched on (setting order_return_enabled, id 84, set to 1 in the list of configuration variables).
+# Until then every return screen of the back office and of the shop answers 404.
+done:
+  url: '/admin/configuration/variables'
+  waitFor: '[data-testid="datatable-variables-table"]'
+  selector: '[data-testid="variable-inline-value-84"][value="1"]'
+steps:
+  - url: '/admin/configuration/variables'
+    actions:
+      - waitFor: '[data-testid="variable-inline-value-84"]'
+      - fill: { selector: '[data-testid="variable-inline-value-84"]', value: '1' }
+      - click: '[data-testid="variable-update-values-submit"]'
+      - waitFor: '[data-testid="datatable-variables-table"]'

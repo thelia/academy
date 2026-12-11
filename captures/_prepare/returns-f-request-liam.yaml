@@ -1,0 +1,24 @@
+# O'Connor asks for the return of 1 unit of line 14 of order 7 from the shop (account order page, form "Return request").
+# Done when the list of returns at the back office holds a return of this customer.
+done:
+  url: '/admin/returns'
+  waitFor: '[data-testid="order-returns-page"]'
+  selector: '[data-testid="order-returns-page"] tr:has-text("Liam")'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'liam.oconnor@example.com' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/account/order/7/return?lang=fr_FR'
+      - waitFor: '#return-line-14'
+      - click: 'label:has(#return-line-14)'
+      - fill: { selector: '#return-quantity-14', value: '1' }
+      - select: { selector: '#return-reason', value: '{{damaged_parcel_id}}' }
+      - click: 'label:has(#return-resolution-refund)'
+      - fill: { selector: '#return-comment', value: "Le carton est arrivé écrasé, le produit est cassé." }
+      - click: 'form[action$="/return"] button[type="submit"]'
+      - waitForUrl: '/account/return/'
