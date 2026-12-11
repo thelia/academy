@@ -1,0 +1,45 @@
+# Screens of src/content/docs/catalog/bulk-edit-products.md, replayed by "npm run capture".
+# The category lists of the window follow the edit language of the session: a product sheet opened in the
+# language of the capture first sets it.
+page: catalog/bulk-edit-products
+login: admin
+shots:
+  - name: select
+    url: /admin/products
+    waitFor: '[data-testid="products-page"]'
+    actions:
+      - click: '[data-testid="datatable-select-1"]'
+      - click: '[data-testid="datatable-select-2"]'
+      - waitFor: '[data-testid="product-bulk-toolbar"]:not([hidden])'
+    highlight: '[data-testid="product-bulk-toolbar"]'
+  - name: modal
+    url: /admin/products
+    waitFor: '[data-testid="products-page"]'
+    actions:
+      - goto:
+          fr: '/admin/products/update?product_id=1&edit_language_id=1'
+          en: '/admin/products/update?product_id=1&edit_language_id=2'
+      - waitFor: '[data-testid="product-edit-form"]'
+      - goto: '/admin/products'
+      - waitFor: '[data-testid="products-page"]'
+      - click: '[data-testid="datatable-select-1"]'
+      - click: '[data-testid="datatable-select-2"]'
+      - select: { selector: '[data-testid="product-bulk-action-select"]', value: 'edit' }
+      - waitFor: '#product-bulk-edit-modal.show [data-testid="product-bulk-edit-submit"]'
+    clip: '#product-bulk-edit-modal .modal-content'
+  - name: modal-relations
+    url: /admin/products
+    waitFor: '[data-testid="products-page"]'
+    actions:
+      - goto:
+          fr: '/admin/products/update?product_id=1&edit_language_id=1'
+          en: '/admin/products/update?product_id=1&edit_language_id=2'
+      - waitFor: '[data-testid="product-edit-form"]'
+      - goto: '/admin/products'
+      - waitFor: '[data-testid="products-page"]'
+      - click: '[data-testid="datatable-select-1"]'
+      - click: '[data-testid="datatable-select-2"]'
+      - select: { selector: '[data-testid="product-bulk-action-select"]', value: 'edit' }
+      - waitFor: '#product-bulk-edit-modal.show [data-testid="product-bulk-edit-submit"]'
+      - hover: '[data-testid="product-bulk-association-remove"]'
+    clip: '#product-bulk-edit-modal .modal-content'
