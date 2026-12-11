@@ -1,0 +1,31 @@
+# Screens of src/content/docs/orders/add-order-note.md, replayed by "npm run capture".
+page: orders/add-order-note
+login: admin
+prepare: [add-order-note-a-internal, add-order-note-b-visible]
+shots:
+  - name: form
+    url: /admin/order/update/11
+    waitFor: '[data-testid="order-history-note-form"]'
+    actions:
+      - fill: { selector: '[data-testid="order-history-note-comment"]', value: 'Le client a appelé : il sera absent mardi, livraison à reporter à jeudi.' }
+    clip: '[data-testid="order-history-note-form"]'
+    highlight: '[data-testid="order-history-note-comment"]'
+  - name: visible
+    url: /admin/order/update/11
+    waitFor: '[data-testid="order-history-note-form"]'
+    actions:
+      - fill: { selector: '[data-testid="order-history-note-comment"]', value: 'Votre commande part jeudi matin.' }
+      - check: '[data-testid="order-history-note-visible"]'
+    clip: '[data-testid="order-history-note-form"]'
+    highlight: '[data-testid="order-history-note-visible"]'
+  - name: timeline
+    url: /admin/order/update/11
+    waitFor: '[data-testid="order-history-timeline"]'
+    clip: '[data-testid="order-history-card"]'
+  - name: edit
+    url: /admin/order/update/11
+    waitFor: '[data-testid="order-history-timeline"]'
+    actions:
+      - click: '[data-testid^="order-history-edit-"]'
+      - waitFor: '.modal.show [data-testid^="order-history-note-edit-submit-"]'
+    clip: '.modal.show .modal-content'
