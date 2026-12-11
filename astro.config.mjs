@@ -24,7 +24,6 @@ export default defineConfig({
 			favicon: '/favicon-32x32.png',
 			head: [{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } }],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/thelia/academy' }],
-			editLink: { baseUrl: 'https://github.com/thelia/academy/edit/main/' },
 			lastUpdated: true,
 			customCss: [
 				'@fontsource-variable/bricolage-grotesque',
@@ -34,6 +33,7 @@ export default defineConfig({
 			components: {
 				Footer: './src/components/Footer.astro',
 				Head: './src/components/Head.astro',
+				EditLink: './src/components/EditLink.astro',
 			},
 			sidebar,
 			plugins: [starlightLinksValidator()],
