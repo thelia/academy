@@ -1,5 +1,5 @@
 ---
-translatedFrom: '30a6f5c581c1'
+translatedFrom: '9f452235ea18'
 title: Create your suppliers and link them to your products
 description: Note who you buy from, with contact details, lead time and closures, then record for each combination of a product its reference and purchase price at that supplier.
 sidebar:
@@ -36,11 +36,11 @@ sources:
   - thelia/thelia:core/lib/Thelia/Api/Resource/Supplier.php:46
 ---
 
-A supplier is the company you buy your products from. You note it once, then you say for each combination of a product who it is bought from, at what price and in how many days.
+A supplier is the company you buy your products from. You enter it once. Then, for each combination of a product, you say who it is bought from, at what price and in how many days.
 
-A combination is a variant of the product, for example a colour. On this page, you note Maison Dupont, the workshop that makes the Nigel sofa, and you link the six colours of the sofa to it.
+A combination is a variant of the product, for example a colour. On this page, you create Maison Dupont, the workshop that makes the Nigel sofa, and you link the six colours of the sofa to it.
 
-**Before you start:** the products exist (see [Create a product](/en/catalog/create-product/)). If the **Purchasing** menu is missing, your profile has no right on suppliers: see [Create an administrator profile](/en/settings/admin-profiles/).
+**Before you start:** the products exist (see [Create a product](/en/catalog/create-product/)). If the **Purchasing** menu is missing, your profile does not have permission to manage suppliers: see [Create an administrator profile](/en/settings/admin-profiles/).
 
 ## Step 1: open the list of suppliers
 
@@ -60,7 +60,7 @@ As long as you have no supplier, the **Purchasing** menu only offers **Suppliers
 
 ![Create a new supplier window, with the name filled in](../../../../assets/captures/en/purchasing/create-suppliers/create.png)
 
-The supplier sheet opens. You can stop there: a supplier with only a name is enough to note who you buy from.
+The supplier sheet opens. You can stop there: a name is enough.
 
 ## Step 3: fill in its sheet
 
@@ -74,7 +74,7 @@ The **Contact details** and **Purchasing terms** blocks are folded while they ar
 
 ![Supplier sheet: contact details, purchasing terms and note](../../../../assets/captures/en/purchasing/create-suppliers/details.png)
 
-If you change **Currency of its prices** after typing prices, they stay as they are and are read in the new currency: 100 stays 100, but in the other currency.
+If you change **Currency of its prices** after typing prices, the amounts are not converted: 100 stays 100, but in the other currency.
 
 The **Orders created at a sale** field is used by the "Sell and order from the supplier" option, explained in [Know what to order](/en/purchasing/know-what-to-order/).
 
@@ -106,13 +106,13 @@ The next closure is shown at the top of the sheet and on the screens where you o
 
 The six colours now carry the same line. Correct the ones that differ, then click the save button of the row.
 
-The **Own lead time (days)** of a row wins over the one of the supplier. With neither, the screen shows **Unknown lead time**. Tick **Do not reorder** to stop ordering this combination from this supplier: the shop then offers the next supplier, or none.
+The **Own lead time (days)** of a row overrides the supplier's lead time. With neither, the screen shows **Unknown lead time**. Tick **Do not reorder** to stop ordering this combination from this supplier: the shop then offers the next supplier, or none.
 
 To create a supplier without leaving the product, click **New supplier** at the top of the tab.
 
 ## Several suppliers for a combination
 
-A combination can have several suppliers. The first one linked is the **Main** one: it is the one the shop offers to order from. To change, click **Make main** on the row of another supplier. If you remove the main supplier, the next one becomes main.
+A combination can have several suppliers. The first one linked is the **Main** one: it is the one the shop offers to order from. To change it, click **Make main** on the row of another supplier. If you remove the main supplier, the next one becomes main.
 
 ## Deactivate a supplier
 

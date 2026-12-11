@@ -1,5 +1,5 @@
 ---
-translatedFrom: '75e4dd2b1b8a'
+translatedFrom: '2671848e3287'
 title: Know what to order and in what quantity
 description: Read the To order screen, choose the sales forecast method, create the supplier orders in one go, or order from the supplier at each sale.
 sidebar:
@@ -29,7 +29,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php:33
 ---
 
-The **To order** screen lists what needs restocking, supplier by supplier, with a suggested quantity. You avoid running out of stock without watching every product.
+The **To order** screen lists what needs restocking, supplier by supplier, with a suggested quantity. You avoid stockouts without watching every product.
 
 For example, it tells you to order 12 purple Haley chairs from Atelier Moreau before you run out.
 
@@ -78,7 +78,7 @@ A combination with no active supplier goes in the **Without supplier** group. Cl
 
 The shop creates one supplier order per supplier, as a **Draft**. Nothing is sent: you check each draft, then send it as in [Order from a supplier and receive the goods](/en/purchasing/order-from-supplier/).
 
-As long as the draft is not sent, its quantity does not count as expected: the combination stays in the list, with a tag such as **2 in draft**. So you never order twice without seeing it.
+As long as the draft is not sent, its quantity does not count as expected: the combination stays in the list, with a tag such as **2 in draft**. So you do not order twice without seeing it.
 
 ## Step 4: choose the sales forecast
 
@@ -117,7 +117,7 @@ What becomes of this order is set on the supplier sheet, in **Purchasing terms**
 
 Before turning this option on, link an active supplier to the combination, as in [Create your suppliers and link them to your products](/en/purchasing/create-suppliers/). A combination with no supplier cannot be ordered this way.
 
-If the customer cancels the order or is refunded, the supplier orders still in draft are cancelled. Those already sent carry the **Tell the supplier** tag: it is up to you to write to the supplier.
+If the customer cancels the order or is refunded, the supplier orders still in draft are cancelled. Those already sent carry the **Tell the supplier** tag: you need to write to the supplier yourself.
 
 ## The result
 

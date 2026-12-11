@@ -48,7 +48,7 @@ La page d'accueil de l'administration a aussi un bloc **Achats** : le nombre d'*
 
 Une combinaison apparaît quand l'une de ces deux choses est vraie :
 
-- son stock, plus ce qui est déjà attendu, est au **seuil de stock bas** (la valeur **seuil** sous le stock) ou en dessous ;
+- son stock, plus ce qui est déjà attendu, atteint le **seuil de stock bas** (la valeur **seuil** sous le stock) ou passe en dessous ;
 - son stock ne couvre pas les ventes prévues jusqu'à la livraison d'une commande passée aujourd'hui.
 
 Les colonnes :
@@ -77,7 +77,7 @@ Une combinaison sans fournisseur actif va dans le groupe **Sans fournisseur**. C
 
 La boutique crée une commande fournisseur par fournisseur, en **Brouillon**. Rien n'est envoyé : vous relisez chaque brouillon, puis vous l'envoyez comme dans [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/).
 
-Tant que le brouillon n'est pas envoyé, sa quantité ne compte pas comme attendue : la combinaison reste dans la liste, avec un repère du type **2 en brouillon**. Vous ne commandez donc jamais deux fois sans le voir.
+Tant que le brouillon n'est pas envoyé, sa quantité ne compte pas comme attendue : la combinaison reste dans la liste, avec un repère du type **2 en brouillon**. Vous ne commandez donc pas deux fois sans le voir.
 
 ## Étape 4 : choisir la prévision des ventes
 

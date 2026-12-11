@@ -110,7 +110,7 @@ Le stock des combinaisons augmente de ce que vous avez saisi. Vous pouvez saisir
 
 ![Bloc Réceptions : date, personne, lignes et état](../../../assets/captures/fr/purchasing/order-from-supplier/received.png)
 
-Une erreur de saisie se défait : **Annuler la dernière réception** retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant.
+Pour défaire une erreur de saisie, cliquez sur **Annuler la dernière réception** : elle retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant.
 
 ## Étape 6 : suivre l'état de la commande
 
@@ -131,7 +131,9 @@ Une commande dont la date attendue est dépassée porte le repère **En retard**
 
 ## Dire à vos clients quand le stock revient
 
-Si des clients ont commandé en précommande (voir [Vendre en précommande et suivre son stock](/catalog/sell-on-preorder/)), la date de réassort qu'ils voient peut suivre vos commandes fournisseur. Dans l'en-tête de la commande, la case **Mettre à jour la date de réassort des articles en précommande** est cochée par défaut : la date de réassort des combinaisons de la commande devient la plus proche des dates attendues de vos commandes envoyées.
+Si des clients ont commandé en précommande (voir [Vendre en précommande et suivre son stock](/catalog/sell-on-preorder/)), la date de réassort qu'ils voient peut suivre vos commandes fournisseur. Dans l'en-tête de la commande, la case **Mettre à jour la date de réassort des articles en précommande** est cochée par défaut.
+
+Pour chaque combinaison de la commande, la date de réassort devient alors la date d'arrivée attendue la plus proche parmi vos commandes envoyées.
 
 Sur la fiche d'un produit, l'onglet **Fournisseurs** montre dans **Attendu des commandes fournisseur** ce qui est en route.
 
