@@ -1,0 +1,18 @@
+# A page "Delivery and returns" created with the Pages form (title + code, a content block group is created with it),
+# then given its French title and French address from the SEO tab. The edit form of the General tab is not used:
+# it records an empty tag when the tag field is left empty (see the bug list of the page manage-pages).
+done:
+  url: '/admin/page'
+  selector: '[data-testid="datatable-pages-row"]:has-text("delivery-returns")'
+steps:
+  - url: '/admin/page/new'
+    actions:
+      - fill: { selector: '#page_title', value: 'Delivery and returns' }
+      - fill: { selector: '#page_code', value: 'delivery-returns' }
+      - click: '[data-testid="page-create-submit"]'
+      - waitFor: '[data-testid="pages-list-content"]'
+vars:
+  delivery_page_id:
+    selector: '[data-testid="datatable-pages-row"]:has-text("delivery-returns") a[href*="/admin/page/edit/"]'
+    attribute: href
+    pattern: '/admin/page/edit/(\d+)'

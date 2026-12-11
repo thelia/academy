@@ -1,0 +1,47 @@
+# Screens of src/content/docs/content/content-blocks.md, replayed by "npm run capture".
+# The editor shots add blocks without saving: nothing is written to the shop. The front shot shows the page made
+# by manage-pages (its blocks come from the state manage-pages-c-blocks).
+page: content/content-blocks
+login: admin
+prepare: [manage-pages-a-delivery, manage-pages-b-delivery-french, manage-pages-c-blocks]
+shots:
+  - name: menu
+    url: /admin
+    waitFor: '[data-testid="bo-dashboard"]'
+    highlight: '[data-testid="bo-main-nav"] a[href$="/admin/TheliaBlocks"]'
+  - name: list
+    url: '/admin/TheliaBlocks?blocks_locale=fr_FR'
+    waitFor: '#thelia-blocks-root :text("Livraison et retours")'
+    clip: '#thelia-blocks-root'
+  - name: product-tab
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1&current_tab=theliablocks_item_details'
+      en: '/admin/products/update?product_id=1&edit_language_id=2&current_tab=theliablocks_item_details'
+    waitFor: '#theliablocks_item_details.show .Sidebar__Add'
+    clip: '.bo-tab-bar'
+    highlight: '[data-testid="product-tab-theliablocks_item_details"]'
+  - name: editor
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1&current_tab=theliablocks_item_details'
+      en: '/admin/products/update?product_id=1&edit_language_id=2&current_tab=theliablocks_item_details'
+    waitFor: '#theliablocks_item_details.show .Sidebar__Add'
+    clip: '#theliablocks_item_details'
+    highlight: '#theliablocks_item_details .Sidebar'
+  - name: compose
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1&current_tab=theliablocks_item_details'
+      en: '/admin/products/update?product_id=1&edit_language_id=2&current_tab=theliablocks_item_details'
+    waitFor: '#theliablocks_item_details.show .Sidebar__Add'
+    actions:
+      - click: '#theliablocks_item_details .Sidebar__Content > :nth-child(1)'
+      - select: { selector: '#theliablocks_item_details .BlocksContent select', value: '2' }
+      - fill: { selector: '#theliablocks_item_details .BlocksContent input[placeholder="Votre titre ici"], #theliablocks_item_details .BlocksContent input[placeholder="Your title here"]', value: { fr: 'Entretien du fauteuil', en: 'Chair care' } }
+      - click: '#theliablocks_item_details .Sidebar__Content > :nth-child(2)'
+      - click: '#theliablocks_item_details .Sidebar__Content > :nth-child(5)'
+      - fill: { selector: '#theliablocks_item_details .BlocksContent input[placeholder="Indiquez le texte du bouton"], #theliablocks_item_details .BlocksContent input[placeholder="Enter the text of the button"]', value: { fr: 'Télécharger la notice', en: 'Download the guide' } }
+      - fill: { selector: '#theliablocks_item_details .BlocksContent input[placeholder="Indiquez le lien du bouton"], #theliablocks_item_details .BlocksContent input[placeholder="Enter the URL of the button"]', value: '/notice-horatio.pdf' }
+    clip: '#theliablocks_item_details'
+  - name: front
+    url: /livraison-et-retours.html
+    waitFor: 'article'
+    clip: 'main'
