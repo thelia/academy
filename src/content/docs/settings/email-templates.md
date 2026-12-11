@@ -54,7 +54,7 @@ Chaque e-mail automatique correspond à un message de la liste, par exemple la c
 1. Dans le menu à gauche, cliquez sur **Configuration**.
 2. Dans le groupe **E-mails**, cliquez sur **Modèles d'e-mails**.
 
-![Carte Template e-mail dans la configuration](../../../assets/captures/fr/settings/email-templates/menu.png)
+![Carte Modèles d'e-mails dans la configuration](../../../assets/captures/fr/settings/email-templates/menu.png)
 
 La page **Messages e-mail** liste les messages. La colonne **Objet** dit à quoi sert chacun et à qui il part. La colonne **Nom** donne son code, que la boutique utilise pour le retrouver.
 

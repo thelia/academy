@@ -45,7 +45,7 @@ Le rapport des ventes montre ce que la boutique a vendu sur une période, class�
 1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Ventes**.
 
-![Menu Rapports déplié, entrée Ventes encadrée](../../../assets/captures/fr/orders/read-sales-reports/menu.png)
+![Menu Statistiques déplié, entrée Ventes encadrée](../../../assets/captures/fr/orders/read-sales-reports/menu.png)
 
 Si votre profil a le droit sur les clients mais pas sur les commandes, le menu **Statistiques** ne contient que **Ventes**, et l'écran s'ouvre sur **Par client**.
 

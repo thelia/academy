@@ -76,7 +76,7 @@ La carte liste les cinq termes les plus recherchés sur les sept derniers jours,
 1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Recherches des clients**.
 
-![Menu Rapports déplié, entrée Termes recherchés encadrée](../../../assets/captures/fr/orders/read-search-report/menu.png)
+![Menu Statistiques déplié, entrée Recherches des clients encadrée](../../../assets/captures/fr/orders/read-search-report/menu.png)
 
 L'écran **Rapport de recherche** s'ouvre sur deux onglets : **Termes recherchés** et **Recherches sans résultat**. L'entrée **Recherches sans résultat** du menu ouvre directement le second.
 

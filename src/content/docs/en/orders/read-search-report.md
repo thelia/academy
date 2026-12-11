@@ -77,7 +77,7 @@ The card lists the five most searched terms of the last seven days, with their n
 1. In the left menu, click **Statistics**.
 2. Click **Customer searches**.
 
-![Reports menu open, Searched terms entry outlined](../../../../assets/captures/en/orders/read-search-report/menu.png)
+![Statistics menu open, Customer searches entry outlined](../../../../assets/captures/en/orders/read-search-report/menu.png)
 
 The **Search report** screen opens with two tabs: **Searched terms** and **Searches without results**. The **Searches without results** entry of the menu opens the second one directly.
 

@@ -49,7 +49,7 @@ Cet écran regroupe l'identité de votre boutique : son nom, son adresse, ses ad
 1. Dans le menu de gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique**.
 
-![Page Configuration, bloc Système](../../../assets/captures/fr/getting-started/store-info/menu.png)
+![Page Configuration, carte Informations de la boutique encadrée](../../../assets/captures/fr/getting-started/store-info/menu.png)
 
 L'écran s'appelle **Configuration de la boutique**. Il est découpé en blocs. Les champs suivis d'une étoile sont obligatoires.
 

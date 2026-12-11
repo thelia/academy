@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2db07092b077'
+translatedFrom: 'e4c4077c8669'
 title: Follow background jobs
 description: Read the Background jobs page to know whether an email, an export or an import went out, and retry what failed.
 sidebar:
@@ -56,7 +56,7 @@ Examples of jobs: sending an email to a customer, preparing an export file, impo
 1. In the left menu, click **Configuration**.
 2. In the **Technical** group, click **Background jobs**.
 
-![The System section of the Configuration page, with the Background jobs card outlined](../../../../assets/captures/en/settings/background-jobs/menu.png)
+![The Technical section of the Configuration page, with the Background jobs card outlined](../../../../assets/captures/en/settings/background-jobs/menu.png)
 
 ## Step 2: read the three boxes at the top
 
