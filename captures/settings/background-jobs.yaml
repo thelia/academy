@@ -1,0 +1,20 @@
+# Screens of src/content/docs/settings/background-jobs.md, replayed by "npm run capture".
+# "Imports récents" lists the import jobs the demo shop holds: the table is shown as it is.
+page: settings/background-jobs
+login: admin
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-link-admin.configuration.background-jobs"]'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.configuration.background-jobs"])'
+    highlight: '[data-testid="configuration-link-admin.configuration.background-jobs"]'
+  - name: summary
+    url: /admin/configuration/background-jobs
+    waitFor: '[data-testid="background-jobs-page"]'
+    clip: '[data-testid="background-jobs-page"]:has([data-testid="background-jobs-queue"])'
+    highlight: '[data-testid="background-jobs-queue"], [data-testid="background-jobs-pending"], [data-testid="background-jobs-failed"]'
+  - name: imports
+    url: /admin/configuration/background-jobs
+    waitFor: '[data-testid="background-jobs-imports"]'
+    clip: '[data-testid="background-jobs-imports"]'
+    highlight: '[data-testid^="background-jobs-import-details-"]'
