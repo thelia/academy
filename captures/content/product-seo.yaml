@@ -1,0 +1,34 @@
+# Screens of src/content/docs/content/product-seo.md, replayed by "npm run capture".
+page: content/product-seo
+login: admin
+prepare: [product-shipping-options-a-bench]
+shots:
+  - name: tab
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-tab-seo"]'
+    actions:
+      - click: '[data-testid="product-tab-seo"]'
+      - waitFor: '#tab-seo.show [data-testid="product-seo-form"]'
+    highlight: '[data-testid="product-tab-seo"]'
+  - name: fields
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-tab-seo"]'
+    actions:
+      - click: '[data-testid="product-tab-seo"]'
+      - waitFor: '#tab-seo.show [data-testid="product-seo-form"]'
+      - fill: { selector: '#thelia_product_seo_meta_title', value: { fr: 'Banc en pin massif pour entrée et terrasse | Ma boutique', en: 'Solid pine bench for hallway and terrace | My shop' } }
+      - fill: { selector: '#thelia_product_seo_meta_description', value: { fr: 'Banc en pin massif pour l''entrée, la terrasse ou la cuisine. Consultez les dimensions et les options de livraison.', en: 'Solid pine bench for the hallway, the terrace or the kitchen. See the dimensions and delivery options.' } }
+    clip: '[data-testid="product-seo-form"]'
+  - name: seone
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-tab-seo"]'
+    actions:
+      - click: '[data-testid="product-tab-seo"]'
+      - waitFor: '#tab-seo.show .bo-hook-card'
+    clip: '#tab-seo .bo-hook-card'
