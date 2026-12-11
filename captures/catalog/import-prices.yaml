@@ -1,0 +1,15 @@
+# Screens of src/content/docs/catalog/import-prices.md, replayed by "npm run capture".
+# The state import-prices-a-run sends captures/_prepare/files/prix-mise-a-jour.csv (see the state for what it writes).
+page: catalog/import-prices
+login: admin
+prepare: [import-prices-a-run]
+shots:
+  - name: form
+    url: /admin/import/3
+    waitFor: '[data-testid="import-form"]'
+    clip: '[data-testid="import-edit-page"]'
+    highlight: '#bo-import-file'
+  - name: result
+    url: '/admin/import/job/{{import_prices_job_id}}'
+    waitFor: '[data-testid="import-job-rows"]'
+    clip: '[data-testid="import-job-page"]'
