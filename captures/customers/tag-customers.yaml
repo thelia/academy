@@ -1,0 +1,54 @@
+# Screens of src/content/docs/customers/tag-customers.md, replayed by "npm run capture".
+# The tags "VIP" and "Revendeur" and their holders (Sofia Rossi, Carla García) come from captures/_prepare/tag-customers-*.yaml.
+page: customers/tag-customers
+login: admin
+prepare: [tag-customers-a-tags, tag-customers-b-vip-sofia, tag-customers-c-reseller-carla]
+shots:
+  - name: configuration
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.configuration.tags.default"])'
+    highlight: '[data-testid="configuration-link-admin.configuration.tags.default"]'
+  - name: list
+    url: /admin/configuration/tags
+    waitFor: '[data-testid="datatable-tags-table"]'
+    highlight: '[data-testid="tag-create-button"]'
+  # The window is filled as in the page, never sent.
+  - name: create
+    url: /admin/configuration/tags
+    waitFor: '[data-testid="tag-create-button"]'
+    actions:
+      - click: '[data-testid="tag-create-button"]'
+      - waitFor: '#tag-create-modal.show [data-testid="tag-create-submit"]'
+      - fill: { selector: '#tag-create-modal [name="thelia_tag_create[label]"]', value: { fr: 'Presse', en: 'Press' } }
+      - uncheck: '#tag-create-modal [name="thelia_tag_create[noColor]"]'
+      - fill: { selector: '#tag-create-modal [name="thelia_tag_create[colorCode]"]', value: '#1565c0' }
+    clip: '#tag-create-modal .modal-content'
+  - name: edit
+    url: '/admin/configuration/tags/update?tag_id={{vip_tag_id}}'
+    waitFor: '[data-testid="tag-edit-page"]'
+    clip: '[data-testid="tag-edit-page"]'
+  - name: customer-sheet
+    url: '/admin/customer/update?customer_id=4'
+    waitFor: '[data-testid="customer-tags-picker"]'
+    clip: '.card:has([data-testid="customer-tags-picker"])'
+    highlight: '[data-testid="customer-tags-picker"]'
+  - name: customer-picker
+    url: '/admin/customer/update?customer_id=4'
+    waitFor: '[data-testid="customer-tags-picker"]'
+    actions:
+      - click: '#customer-tags-picker-input'
+      - waitFor: '[data-testid="customer-tags-picker"] .bo-tag-picker__option'
+    clip: '.card:has([data-testid="customer-tags-picker"])'
+  - name: filter
+    url: '/admin/customers?tag_ids%5B%5D={{vip_tag_id}}'
+    waitFor: '[data-testid="customer-active-chips"]'
+    clip: '[data-testid="customers-page"]'
+  # The window is opened, never confirmed.
+  - name: delete
+    url: /admin/configuration/tags
+    waitFor: '[data-testid="datatable-tags-table"]'
+    actions:
+      - click: '[data-testid="datatable-tags-row"]:has-text("Revendeur") [data-testid="datatable-action-delete"]'
+      - waitFor: '#tag-delete-modal.show .modal-content'
+    clip: '#tag-delete-modal .modal-content'

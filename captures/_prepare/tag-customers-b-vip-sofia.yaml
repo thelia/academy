@@ -1,0 +1,14 @@
+# Sofia Rossi (demo customer 4, used by no other manifest) gets the tag "VIP" from her customer sheet.
+done:
+  url: '/admin/customer/update?customer_id=4'
+  waitFor: '[data-testid="customer-edit-form"]'
+  selector: '[data-testid="customer-tags-select"] option[selected][value="VIP"]'
+steps:
+  - url: '/admin/customer/update?customer_id=4'
+    actions:
+      - waitFor: '[data-testid="customer-tags-picker"]'
+      - click: '#customer-tags-picker-input'
+      - click: '[data-testid="customer-tags-picker"] .bo-tag-picker__option:has-text("VIP")'
+      - click: '[data-testid="customer-edit-title"]'
+      - click: '[data-testid="customer-edit-submit"]'
+      - waitFor: '[data-testid="customer-tags-select"] option[selected][value="VIP"]'
