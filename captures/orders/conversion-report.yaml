@@ -1,0 +1,23 @@
+# Screens of src/content/docs/orders/conversion-report.md, replayed by "npm run capture".
+# Reads the carts and the demonstration orders of the capture instance (no preparation needed).
+page: orders/conversion-report
+login: admin
+shots:
+  - name: menu
+    url: '/admin/reports/conversion'
+    waitFor: '[data-testid="report-conversion"]'
+    highlight: 'a[href$="/admin/reports/conversion"]'
+    clip: '[data-testid="bo-nav-reports"]'
+  - name: report
+    url: '/admin/reports/conversion?period=90days'
+    waitFor: '[data-testid="report-funnel-table"]'
+    clip: '[data-testid="report-conversion"]'
+  - name: period
+    url: '/admin/reports/conversion?period=90days'
+    waitFor: '[data-testid="report-funnel-table"]'
+    clip: '[data-testid="report-conversion"] > .d-flex:nth-of-type(2)'
+  - name: funnel
+    url: '/admin/reports/conversion?period=90days'
+    waitFor: '[data-testid="report-funnel-table"]'
+    highlight: '[data-testid="report-funnel-table"]'
+    clip: '[data-testid="report-funnel-table"]'
