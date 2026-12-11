@@ -1,0 +1,47 @@
+# Screens of src/content/docs/catalog/product-videos.md, replayed by "npm run capture".
+page: catalog/product-videos
+login: admin
+prepare: [product-videos-a-product, product-videos-b-video, product-videos-c-titles]
+shots:
+  - name: media-form
+    url:
+      fr: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=1&current_tab=images'
+      en: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=2&current_tab=images'
+    waitFor: '#tab-images.show [data-testid="bo-video-add-form"]'
+    highlight: '[data-testid="bo-video-add-form"]'
+    clip: '#tab-images .card:has([data-testid="bo-video-add-form"])'
+  - name: filled-form
+    url:
+      fr: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=1&current_tab=images'
+      en: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=2&current_tab=images'
+    waitFor: '#tab-images.show [data-testid="bo-video-add-form"]'
+    actions:
+      - fill: { selector: '[data-testid="bo-video-url"]', value: 'https://www.youtube.com/watch?v=Xk3pQ8mWz1A' }
+      - fill: { selector: '[data-testid="bo-video-title"]', value: { fr: 'Plier le vélo Urbain en 2 minutes', en: 'Folding the Urbain bike in 2 minutes' } }
+      - fill: { selector: '[data-testid="bo-video-alt"]', value: { fr: 'Démonstration du pliage du vélo Urbain, étape par étape', en: 'Step-by-step demonstration of folding the Urbain bike' } }
+    highlight: '[data-testid="bo-video-add-submit"]'
+    clip: '#tab-images .card:has([data-testid="bo-video-add-form"])'
+  - name: video-list
+    url:
+      fr: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=1&current_tab=images'
+      en: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=2&current_tab=images'
+    waitFor: '#tab-images.show [data-testid="bo-file-list-grid"]'
+    clip: '#tab-images .card:has([data-testid="bo-file-list-grid"])'
+  - name: video-card
+    url:
+      fr: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=1&current_tab=images'
+      en: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=2&current_tab=images'
+    waitFor: '#tab-images.show [data-testid="bo-file-list-grid"]'
+    highlight: '[data-testid^="bo-video-toggle-"]'
+    clip: '#tab-images [data-media-type="video"]'
+  - name: video-edit
+    url:
+      fr: '/admin/video/product/{{video_product_id}}/{{product_video_id}}/update?edit_language_id=1'
+      en: '/admin/video/product/{{video_product_id}}/{{product_video_id}}/update?edit_language_id=2'
+    waitFor: '[data-testid="bo-video-edit-form"]'
+    clip: '[data-testid="bo-video-edit-form"]'
+  - name: video-platforms
+    url: /admin/configuration/store
+    waitFor: '[data-testid="config-store-form"]'
+    highlight: '[data-testid="config-store-video-providers"]'
+    clip: '.card:has([data-testid="config-store-video-providers"])'
