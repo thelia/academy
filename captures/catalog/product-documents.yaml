@@ -1,0 +1,38 @@
+# Screens of src/content/docs/catalog/product-documents.md, replayed by "npm run capture".
+page: catalog/product-documents
+login: admin
+prepare: [product-documents-a-product, product-documents-b-notice, product-documents-c-titles]
+shots:
+  - name: documents-tab
+    url:
+      fr: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=1&current_tab=documents'
+      en: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=2&current_tab=documents'
+    waitFor: '#tab-documents.show [data-testid="bo-file-upload-form-document"]'
+    highlight: '[data-testid="product-tab-documents"]'
+    clip: '.bo-tab-bar'
+  - name: upload-form
+    url:
+      fr: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=1&current_tab=documents'
+      en: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=2&current_tab=documents'
+    waitFor: '#tab-documents.show [data-testid="bo-file-upload-form-document"]'
+    highlight: '[data-testid="bo-file-upload-form-document"]'
+    clip: '#tab-documents .card:has([data-testid="bo-file-upload-form-document"])'
+  - name: document-list
+    url:
+      fr: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=1&current_tab=documents'
+      en: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=2&current_tab=documents'
+    waitFor: '#tab-documents.show [data-testid="bo-file-list-grid"]'
+    clip: '#tab-documents .card:has([data-testid="bo-file-list-grid"])'
+  - name: document-card
+    url:
+      fr: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=1&current_tab=documents'
+      en: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=2&current_tab=documents'
+    waitFor: '#tab-documents.show [data-testid="bo-file-list-grid"]'
+    highlight: '[data-testid^="bo-file-toggle-"]'
+    clip: '#tab-documents [data-bo-file-list-target="item"]'
+  - name: document-edit
+    url:
+      fr: '/admin/document/type/product/{{product_document_id}}/update?edit_language_id=1'
+      en: '/admin/document/type/product/{{product_document_id}}/update?edit_language_id=2'
+    waitFor: '[data-testid="bo-document-edit-form"]'
+    clip: '[data-testid="bo-document-edit-form"]'
