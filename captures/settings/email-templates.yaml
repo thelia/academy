@@ -1,0 +1,40 @@
+# Screens of src/content/docs/settings/email-templates.md, replayed by "npm run capture".
+page: settings/email-templates
+login: admin
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    clip: '[data-testid="configuration-section"]'
+    highlight: '[data-testid="configuration-link-admin.configuration.messages.default"]'
+  - name: list
+    url: /admin/configuration/messages
+    waitFor: '[data-testid="messages-page"]'
+  - name: edit
+    url:
+      fr: '/admin/configuration/messages/update/27?edit_language_id=1'
+      en: '/admin/configuration/messages/update/27?edit_language_id=2'
+    waitFor: '[data-testid="message-edit-form"]'
+  - name: edit-file
+    url:
+      fr: '/admin/configuration/messages/update/1?edit_language_id=1'
+      en: '/admin/configuration/messages/update/1?edit_language_id=2'
+    waitFor: '[data-testid="message-edit-form"]'
+    highlight: '[data-testid="message-html-template"]'
+  - name: preview-tab
+    url:
+      fr: '/admin/configuration/messages/update/27?edit_language_id=1'
+      en: '/admin/configuration/messages/update/27?edit_language_id=2'
+    waitFor: 'body'
+    actions:
+      - waitFor: '[data-testid="message-edit-form"]'
+      - click: '#tab-preview'
+      - waitFor: '#preview.show'
+      - fill:
+          selector: '[data-bo-message-preview-target="varKey"]'
+          value: 'order_ref'
+      - fill:
+          selector: '[data-bo-message-preview-target="varValue"]'
+          value: 'ORD000000000005'
+    clip: '#preview .card'
+    highlight: '[data-testid="message-preview-html"]'
