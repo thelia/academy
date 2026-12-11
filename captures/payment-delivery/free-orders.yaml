@@ -1,0 +1,12 @@
+# Screens of src/content/docs/payment-delivery/free-orders.md, replayed by "npm run capture".
+page: payment-delivery/free-orders
+login: admin
+shots:
+  - name: free-order-module
+    url: /admin/modules
+    waitFor: '[data-testid="modules-list"]'
+    actions:
+      - click: 'label[for="modules-type-payment"]'
+      - waitFor: '[data-testid="module-row-FreeOrder"]'
+    highlight: '[data-testid="module-row-FreeOrder"] .bo-module-row__main'
+    clip: '[data-testid="modules-list"]'
