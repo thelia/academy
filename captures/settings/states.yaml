@@ -1,0 +1,28 @@
+# Screens of src/content/docs/settings/states.md, replayed by "npm run capture".
+page: settings/states
+login: admin
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    highlight: 'a[href="/admin/configuration/states"]'
+  - name: list
+    url: /admin/configuration/states?country_id=246
+    waitFor: '[data-testid="datatable-states-table"]'
+    highlight: '#state-country-filter'
+  - name: create
+    url: /admin/configuration/states
+    waitFor: '[data-testid="datatable-states-table"]'
+    actions:
+      - click: '[data-testid="state-create-button"]'
+      - waitFor: '#state-create-modal.show input[name$="[title]"]'
+      - fill: { selector: '#state-create-modal input[name$="[title]"]', value: 'Finistère' }
+      - fill: { selector: '#state-create-modal input[name$="[isocode]"]', value: '29' }
+      - select: { selector: '#state-create-modal select[name$="[country]"]', value: '64' }
+    clip: '#state-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/states/update/1?edit_language_id=1'
+      en: '/admin/configuration/states/update/1?edit_language_id=2'
+    waitFor: '[data-testid="state-edit-page"]'
+    clip: '[data-testid="state-edit-page"]'
