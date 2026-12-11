@@ -1,0 +1,44 @@
+# Screens of src/content/docs/customers/read-customer.md, replayed by "npm run capture".
+# Read only: the sheets of the demo customers 3 (Kenji Tanaka, the orders) and 1 (three addresses) are opened, never saved.
+page: customers/read-customer
+login: admin
+shots:
+  - name: open
+    url: /admin/customers
+    waitFor: '[data-testid="datatable-customers-table"]'
+    highlight: '[data-testid="bo-customer-ref-link"][href*="customer_id=3"]'
+  - name: sheet
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-edit-page"]'
+    highlight: '[data-testid="customer-edit-actions"]'
+  - name: overview
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-kpis"]'
+    clip: '[data-testid="customer-section-overview"]'
+  - name: form
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-edit-form"]'
+    clip: '[data-testid="customer-edit-form"]'
+  - name: addresses
+    url: /admin/customer/update?customer_id=1
+    waitFor: '[data-testid="customer-addresses-section"]'
+    clip: '[data-testid="customer-addresses-section"]'
+  - name: orders
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-orders-section"]'
+    clip: '[data-testid="customer-orders-section"]'
+  - name: carts
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-carts-section-toggle"]'
+    actions:
+      - click: '[data-testid="customer-carts-section-toggle"]'
+      - waitFor: '#customer-section-carts-body.show [data-testid="customer-carts-horizon"]'
+    clip: '[data-testid="customer-carts-section"]'
+  - name: payment-methods
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-payment-methods-section"]'
+    clip: '[data-testid="customer-payment-methods-section"]'
+  - name: personal-data
+    url: /admin/customer/update?customer_id=3
+    waitFor: '[data-testid="customer-personal-data-section"]'
+    clip: '[data-testid="customer-personal-data-section"]'
