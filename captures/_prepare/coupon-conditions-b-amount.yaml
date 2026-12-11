@@ -1,0 +1,15 @@
+# Condition "Montant total du panier" Supérieur ou égal à 100 (operator >=; the default operator is "Inférieur à") on PANIER100 (state coupon-conditions-a-coupon, played before).
+done:
+  url: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+  waitFor: '[data-testid="datatable-conditions"]'
+  selector: '[data-testid="datatable-conditions-row"]:has-text("100")'
+steps:
+  - url: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '#category-condition'
+      - select: { selector: '#category-condition', value: 'thelia.condition.match_for_total_amount' }
+      - waitFor: '[data-bo-coupon-form-target="conditionInputs"] input[inputmode="decimal"]'
+      - select: { selector: '[name="price[operator]"]', value: '>=' }
+      - fill: { selector: '[data-bo-coupon-form-target="conditionInputs"] input[inputmode="decimal"]', value: '100' }
+      - click: '[data-bo-coupon-form-target="conditionSaveBtn"]'
+      - waitFor: '[data-testid="datatable-conditions-row"]:has-text("100")'

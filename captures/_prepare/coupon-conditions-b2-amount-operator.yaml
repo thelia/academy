@@ -1,0 +1,14 @@
+# Repairs the amount condition of PANIER100 saved by an earlier version of coupon-conditions-b-amount, which kept the default operator "Inférieur à": edits it to "Supérieur ou égal à". Skipped when the condition is already right.
+done:
+  url: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+  waitFor: '[data-testid="datatable-conditions"]'
+  selector: '[data-testid="datatable-conditions-row"]:has-text("Supérieur ou égal")'
+steps:
+  - url: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="datatable-conditions-row"]:has-text("total du panier")'
+      - click: '[data-testid="datatable-conditions-row"]:has-text("total du panier") .bo-action--edit'
+      - waitFor: '[name="price[operator]"]'
+      - select: { selector: '[name="price[operator]"]', value: '>=' }
+      - click: '[data-bo-coupon-form-target="conditionSaveBtn"]'
+      - waitFor: '[data-testid="datatable-conditions-row"]:has-text("Supérieur ou égal")'

@@ -1,0 +1,40 @@
+# Screens of src/content/docs/marketing/coupon-conditions.md, replayed by "npm run capture".
+page: marketing/coupon-conditions
+login: admin
+prepare: [coupon-conditions-a-coupon, coupon-conditions-b-amount, coupon-conditions-b2-amount-operator, coupon-conditions-c-country]
+shots:
+  - name: empty
+    url:
+      fr: '/admin/coupon/update/2?edit_language_id=1'
+      en: '/admin/coupon/update/2?edit_language_id=2'
+    waitFor: '[data-testid="datatable-conditions"]'
+    clip: '.card:has(#category-condition)'
+    highlight: '[data-testid="datatable-conditions"]'
+  - name: add
+    url:
+      fr: '/admin/coupon/update/2?edit_language_id=1'
+      en: '/admin/coupon/update/2?edit_language_id=2'
+    waitFor: '#category-condition'
+    actions:
+      - select: { selector: '#category-condition', value: 'thelia.condition.match_for_total_amount' }
+      - waitFor: '[data-bo-coupon-form-target="conditionInputs"] input[inputmode="decimal"]'
+      - select: { selector: '[name="price[operator]"]', value: '>=' }
+      - fill: { selector: '[data-bo-coupon-form-target="conditionInputs"] input[inputmode="decimal"]', value: '100' }
+    clip: '.card:has(#category-condition)'
+    highlight: '[data-bo-coupon-form-target="conditionInputs"]'
+  - name: country
+    url:
+      fr: '/admin/coupon/update/2?edit_language_id=1'
+      en: '/admin/coupon/update/2?edit_language_id=2'
+    waitFor: '#category-condition'
+    actions:
+      - select: { selector: '#category-condition', value: 'thelia.condition.match_delivery_countries' }
+      - waitFor: '[data-testid="coupon-countries-select"]'
+    clip: '.col-md-6:has(#category-condition)'
+  - name: result
+    url:
+      fr: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+      en: '/admin/coupon/update/{{panier100_id}}?edit_language_id=2'
+    waitFor: '[data-testid="datatable-conditions-row"]:has-text("100")'
+    clip: '.card:has(#category-condition)'
+    highlight: '[data-testid="datatable-conditions"]'
