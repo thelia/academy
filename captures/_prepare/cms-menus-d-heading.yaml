@@ -1,0 +1,18 @@
+# A second entry with no link, a heading "Informations pratiques". The entry of cms-menus-e-address sits under it.
+done:
+  url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+  waitFor: '[data-testid="cms-menu-locale-status"]'
+  selector: '[data-testid^="cms-menu-entry-"]:has-text("Informations pratiques")'
+steps:
+  - url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-menu-entry-submit"]'
+      - select: { selector: 'select[data-cms-menu-target-select]', value: none }
+      - fill: { selector: 'input[name$="[label]"]', value: 'Informations pratiques' }
+      - click: '[data-testid="cms-menu-entry-submit"]'
+      - waitFor: '[data-testid^="cms-menu-entry-"]:has-text("Informations pratiques")'
+vars:
+  advice_heading_id:
+    selector: '[data-testid^="cms-menu-entry-"]:has-text("Informations pratiques")'
+    attribute: data-testid
+    pattern: 'cms-menu-entry-(\d+)'

@@ -1,0 +1,20 @@
+# A new menu "Menu des conseils" (code conseils), created from the new-menu form with the default settings.
+# Its English name is written by cms-menus-b-english.
+done:
+  url: '/admin/cms/menus?edit_language_id=1'
+  waitFor: main
+  selector: '[data-testid^="cms-menu-row-"]:has-text("conseils")'
+steps:
+  - url: '/admin/cms/menus/new?edit_language_id=1'
+    actions:
+      - waitFor: 'input[name$="[title]"]'
+      - fill: { selector: 'input[name$="[title]"]', value: 'Menu des conseils' }
+      - fill: { selector: 'input[name$="[code]"]', value: 'conseils' }
+      - click: 'form:has(input[name$="[code]"]) button[type="submit"]'
+      - waitForUrl: '/admin/cms/menus/\d+'
+      - waitFor: '[data-testid="cms-menu-locale-status"]'
+vars:
+  advice_menu_id:
+    selector: '[data-testid^="cms-menu-row-"]:has-text("conseils")'
+    attribute: data-testid
+    pattern: 'cms-menu-row-(\d+)'

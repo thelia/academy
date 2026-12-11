@@ -1,0 +1,12 @@
+# The English name of the menu created by cms-menus-a-create.
+done:
+  url: '/admin/cms/menus?edit_language_id=2'
+  waitFor: 'main'
+  selector: '[data-testid^="cms-menu-row-"]:has-text("Advice menu")'
+steps:
+  - url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=2'
+    actions:
+      - waitFor: 'input[name$="[title]"]'
+      - fill: { selector: 'input[name$="[title]"]', value: 'Advice menu' }
+      - click: 'form:has(input[name$="[code]"]) button[type="submit"]'
+      - waitFor: '[data-testid="cms-menu-locale-status"]'

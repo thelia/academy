@@ -1,0 +1,15 @@
+# A third entry, a web address "Nous écrire", nested under the heading of cms-menus-d-heading and opening in a new tab.
+done:
+  url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+  waitFor: '[data-testid="cms-menu-locale-status"]'
+  selector: '[data-testid^="cms-menu-entry-"]:has-text("Nous écrire")'
+steps:
+  - url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-menu-entry-submit"]'
+      - select: { selector: 'select[data-cms-menu-target-select]', value: url }
+      - fill: { selector: 'input[name$="[url]"]', value: 'mailto:contact@example.org' }
+      - fill: { selector: 'input[name$="[label]"]', value: 'Nous écrire' }
+      - select: { selector: 'select[name$="[parent]"]', value: '{{advice_heading_id}}' }
+      - click: '[data-testid="cms-menu-entry-submit"]'
+      - waitFor: '[data-testid^="cms-menu-entry-"]:has-text("Nous écrire")'
