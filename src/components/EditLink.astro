@@ -1,0 +1,47 @@
+---
+// Replaces Starlight's "Edit page" link: readers are store owners, not contributors.
+// They get a pre-filled issue to say what does not match their screen.
+import { Icon } from '@astrojs/starlight/components';
+
+const { entry, locale } = Astro.locals.starlightRoute;
+const version = entry.data.thelia;
+const english = locale === 'en';
+const page = new URL(Astro.url.pathname, Astro.site).href;
+
+const text = english
+	? {
+			link: 'Report an error on this page',
+			title: `Error on "${entry.data.title}"`,
+			body: `Page: ${page}\nThelia version described by the page: ${version}\nYour Thelia version (shown at the top of the back office, if you know it): \n\nWhich step does not match your screen, and what do you see instead?\n`,
+		}
+	: {
+			link: 'Signaler une erreur sur cette page',
+			title: `Erreur sur « ${entry.data.title} »`,
+			body: `Page : ${page}\nVersion de Thelia décrite par la page : ${version}\nVotre version de Thelia (en haut du back-office, si vous la connaissez) : \n\nQuelle étape ne correspond pas à votre écran, et que voyez-vous à la place ?\n`,
+		};
+
+const href = `https://github.com/thelia/academy/issues/new?${new URLSearchParams({ title: text.title, body: text.body })}`;
+---
+
+{
+	version && (
+		<a href={href} class="sl-flex print:hidden" rel="noopener">
+			<Icon name="comment-alt" size="1.2em" />
+			{text.link}
+		</a>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		a {
+			gap: 0.5rem;
+			align-items: center;
+			text-decoration: none;
+			color: var(--sl-color-gray-3);
+		}
+		a:hover {
+			color: var(--sl-color-white);
+		}
+	}
+</style>
