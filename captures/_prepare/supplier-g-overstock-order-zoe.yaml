@@ -1,0 +1,19 @@
+# A purchase order of Maison Dupont, sent, for 30 Zoe Blue: what the Surstock report lists in "Commandes fournisseur en cours".
+done:
+  url: '/admin/reports/overstock?days=500'
+  waitFor: '[data-testid="report-overstock"]'
+  selector: '[data-testid="overstock-orders"] a'
+steps:
+  - url: '/admin/supplier-orders'
+    actions:
+      - waitFor: '[data-testid="supplier-order-create-button"]'
+      - click: '[data-testid="supplier-order-create-button"]'
+      - select: { selector: '[data-testid="supplier-order-create-supplier"]', value: '{{supplierDupontUrl}}' }
+      - click: '[data-testid="supplier-order-create-submit"]'
+      - waitFor: '[data-testid="supplier-order-page"]'
+      - fill: { selector: '[data-testid="supplier-order-add-quantity"]', value: '30' }
+      - fill: { selector: '[data-testid="supplier-order-search"]', value: 'PROD009-0' }
+      - click: '[data-testid="supplier-order-result"]'
+      - waitFor: '[data-testid^="supplier-order-line-"]'
+      - click: '[data-testid="supplier-order-mark-sent"]'
+      - waitFor: '[data-testid="bo-flash-success"]'

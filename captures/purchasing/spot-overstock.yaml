@@ -1,0 +1,22 @@
+# Screens of src/content/docs/purchasing/spot-overstock.md, replayed by "npm run capture".
+page: purchasing/spot-overstock
+login: admin
+prepare: [supplier-a-textile, supplier-f-overstock-zoe, supplier-g-overstock-order-zoe]
+shots:
+  - name: screen
+    url: '/admin/reports/overstock?days=730'
+    waitFor: '[data-testid="overstock-table"]'
+    clip: '[data-testid="report-overstock"]'
+  - name: duration
+    url: '/admin/reports/overstock?days=730'
+    waitFor: '[data-testid="overstock-duration-form"]'
+    highlight: '#overstock-days'
+    clip: '[data-testid="overstock-duration-form"]'
+  - name: schedule
+    url: '/admin/scheduled-reports/new'
+    waitFor: '[data-testid="scheduled-report-form"]'
+    actions:
+      - fill: { selector: '#thelia_scheduled_report_title', value: { fr: 'Surstock du lundi', en: 'Monday overstock' } }
+      - select: { selector: '#thelia_scheduled_report_export_ref', value: 'thelia.export.overstock' }
+      - waitFor: '[data-testid="report-period-note"]:not([hidden])'
+    clip: '[data-testid="report-period-note"]'

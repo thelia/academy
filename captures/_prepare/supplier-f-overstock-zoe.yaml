@@ -1,0 +1,15 @@
+# Maison Dupont linked to the Blue combination of the demo product "Zoe" (PROD009, three colours, 45 in stock, almost never
+# sold): its reference and a purchase price of 12.50 excl. tax. The cost makes the value of its surplus known on the Surstock report.
+done:
+  url: '/admin/products/update?product_id=9&edit_language_id=1&current_tab=suppliers'
+  waitFor: '[data-testid="product-suppliers-table"]'
+  selector: '[data-testid="product-suppliers-combination-38"] [data-testid^="product-supplier-link-"]'
+steps:
+  - url: '/admin/products/update?product_id=9&edit_language_id=1&current_tab=suppliers'
+    actions:
+      - waitFor: '[data-testid="product-supplier-add-38"]'
+      - select: { selector: '[data-testid="product-supplier-add-38"] select[name="supplier_id"]', value: '{{supplierDupontUrl}}' }
+      - fill: { selector: '[data-testid="product-supplier-add-38"] input[name="supplier_ref[new]"]', value: 'DUP-ZOE-01' }
+      - fill: { selector: '[data-testid="product-supplier-add-38"] input[name="price[new]"]', value: '12.5' }
+      - click: '[data-testid="product-supplier-add-38"] [data-testid="product-supplier-add-submit"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
