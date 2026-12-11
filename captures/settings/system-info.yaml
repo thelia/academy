@@ -1,0 +1,22 @@
+# Screens of src/content/docs/settings/system-info.md, replayed by "npm run capture".
+page: settings/system-info
+login: admin
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    fullPage: true
+    highlight: 'a[href="/admin/configuration/system-information"]'
+  - name: page
+    url: /admin/configuration/system-information
+    waitFor: '[data-testid="system-information-page"]'
+    highlight: '[data-testid="system-information-copy"]'
+  - name: database
+    url: /admin/configuration/system-information
+    waitFor: '[data-testid="system-information-page"]'
+    clip: '[data-testid="system-information-section-database"]'
+  - name: cache
+    url: /admin/configuration/system-information
+    waitFor: '[data-testid="system-information-page"]'
+    clip: '[data-testid="system-information-section-cache-logs"]'
+    highlight: '[data-testid="system-information-advanced-link"]'
