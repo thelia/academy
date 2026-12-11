@@ -1,0 +1,21 @@
+# Screens of src/content/docs/payment-delivery/cheque-payment.md, replayed by "npm run capture".
+page: payment-delivery/cheque-payment
+login: admin
+shots:
+  - name: module-gear
+    url: /admin/modules
+    waitFor: '[data-testid="modules-list"]'
+    actions:
+      - click: 'label[for="modules-type-payment"]'
+      - waitFor: '[data-testid="module-row-Cheque"]'
+    highlight: '[data-testid="module-row-Cheque"] .bo-module-row__actions'
+    clip: '[data-testid="modules-list"]'
+  - name: config-filled
+    url: /admin/module/Cheque
+    waitFor: '[data-testid="module-configure-page"] form'
+    actions:
+      - fill:
+          selector: 'input[name*="payable_to"]'
+          value: 'Atelier du Bois'
+    highlight: 'input[name*="payable_to"]'
+    clip: '[data-testid="module-configure-page"]'
