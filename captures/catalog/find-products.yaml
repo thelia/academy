@@ -1,0 +1,24 @@
+# Screens of src/content/docs/catalog/find-products.md, replayed by "npm run capture".
+page: catalog/find-products
+login: admin
+shots:
+  - name: search
+    url: /admin/products
+    waitFor: '[data-testid="product-search-form"]'
+    highlight: '[data-testid="product-search-input"]'
+    clip: '[data-testid="product-search-form"]'
+  - name: advanced
+    url: /admin/products
+    waitFor: '[data-testid="product-search-form"]'
+    actions:
+      - click: '[data-testid="product-advanced-toggle"]'
+      - waitFor: '#bo-product-advanced.show [data-testid="product-filter-brand"]'
+    clip: '[data-testid="product-search-form"]'
+  - name: filtered
+    url: '/admin/products?q=PROD01&brand_id=4&visible=with'
+    waitFor: '[data-testid="product-active-chips"]'
+    highlight: '[data-testid="product-active-chips"]'
+  - name: sort
+    url: '/admin/products?product_order=price&direction=desc'
+    waitFor: '[data-testid="datatable-products-table"]'
+    highlight: '[data-testid="datatable-products-sort-price"]'
