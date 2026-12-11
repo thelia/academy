@@ -1,0 +1,13 @@
+# The section "Formulaire" added by hand to the draft of the page created by cms-forms-e-page.
+done:
+  url: '/admin/cms/pages/{{contact_page_id}}/content?edit_language_id=1'
+  waitFor: '[data-cms-content]'
+  selector: '[data-cms-section-item]'
+steps:
+  - url: '/admin/cms/pages/{{contact_page_id}}/content?edit_language_id=1'
+    actions:
+      - waitFor: '[data-cms-content]'
+      - click: '[data-testid="cms-content-add-open"]'
+      - waitFor: '[data-testid="cms-content-add"][open]'
+      - click: '[data-testid="cms-content-add-Partial:cms-form"]'
+      - waitFor: '[data-cms-section-item]'

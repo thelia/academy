@@ -1,0 +1,18 @@
+# A new page "Contactez-nous" (draft, no content yet) to carry the form of cms-forms-a-create.
+done:
+  url: '/admin/cms/pages?edit_language_id=1'
+  waitFor: '[data-testid="cms-pages-list"]'
+  selector: '[data-testid^="cms-page-row-"]:has-text("Contactez-nous")'
+steps:
+  - url: '/admin/cms/pages/new?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-page-save"]'
+      - fill: { selector: '#cms-page-settings-form input[name$="[title]"]', value: 'Contactez-nous' }
+      - click: '[data-testid="cms-page-save"]'
+      - waitForUrl: '/admin/cms/pages/\d+'
+      - waitFor: '[data-testid="cms-page-back-to-list"]'
+vars:
+  contact_page_id:
+    selector: '[data-testid^="cms-page-row-"]:has-text("Contactez-nous")'
+    attribute: data-row-id
+    pattern: '(\d+)'

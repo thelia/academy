@@ -1,0 +1,43 @@
+# Screens of src/content/docs/content/cms-forms.md, replayed by "npm run capture".
+page: content/cms-forms
+login: admin
+prepare: [cms-forms-a-create, cms-forms-b-name, cms-forms-c-phone, cms-forms-d-message, cms-forms-e-page, cms-forms-f-section, cms-forms-g-choose, cms-pages-d-draft]
+shots:
+  - name: list
+    url: '/admin/cms/forms?edit_language_id=1'
+    waitFor: main
+    highlight: 'a[href*="/admin/cms/forms/new"]'
+  - name: new
+    url: '/admin/cms/forms/new?edit_language_id=1'
+    waitFor: '[data-testid="cms-form-settings-submit"]'
+    actions:
+      - fill: { selector: 'input[name$="[title]"]', value: { fr: 'Demande de rappel', en: 'Callback request' } }
+      - fill: { selector: 'input[name$="[code]"]', value: 'rappel' }
+    highlight: 'input[name$="[code]"]'
+  - name: edit
+    url: '/admin/cms/forms/{{callback_form_id}}?edit_language_id=1'
+    waitFor: '[data-testid="cms-form-field-submit"]'
+    highlight: '.cms-form-side-panel'
+  - name: settings
+    url: '/admin/cms/forms/{{callback_form_id}}?edit_language_id=1'
+    waitFor: '[data-testid="cms-form-settings-submit"]'
+    clip: '.card:has([data-testid="cms-form-settings-submit"])'
+  - name: add
+    url: '/admin/cms/pages/{{draft_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-testid="cms-content-add-open"]'
+    actions:
+      - click: '[data-testid="cms-content-add-open"]'
+      - waitFor: '[data-testid="cms-content-add"][open]'
+      - hover: '[data-testid="cms-content-add-Partial:cms-form"] button'
+    clip: '[data-testid="cms-content-add"][open]'
+    highlight: '[data-testid="cms-content-add-Partial:cms-form"]'
+  - name: section
+    url: '/admin/cms/pages/{{contact_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-cms-section-item]'
+    actions:
+      - click: '[data-cms-edit-open]'
+      - waitFor: 'dialog[data-cms-edit][open]'
+    clip: 'dialog[data-cms-edit][open]'
+  - name: answers
+    url: '/admin/cms/forms/{{callback_form_id}}/submissions?edit_language_id=1'
+    waitFor: main

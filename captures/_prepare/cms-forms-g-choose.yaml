@@ -1,0 +1,15 @@
+# The section "Formulaire" of the page created by cms-forms-e-page shows the form of cms-forms-a-create
+# instead of the first form of the list.
+done:
+  url: '/admin/cms/pages/{{contact_page_id}}/content?edit_language_id=1'
+  waitFor: '[data-cms-section-item]'
+  selector: 'dialog[data-cms-edit] option[value="{{callback_form_id}}"]:checked'
+steps:
+  - url: '/admin/cms/pages/{{contact_page_id}}/content?edit_language_id=1'
+    actions:
+      - waitFor: '[data-cms-section-item]'
+      - click: '[data-cms-edit-open]'
+      - waitFor: 'dialog[data-cms-edit][open]'
+      - select: { selector: 'dialog[data-cms-edit][open] select', value: '{{callback_form_id}}' }
+      - click: 'dialog[data-cms-edit][open] button.btn-primary:has-text("Enregistrer cette section")'
+      - waitFor: '[data-cms-section-item]'
