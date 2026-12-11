@@ -1,0 +1,31 @@
+# A new content "Questions fréquentes" / "Frequently asked questions" in the folder "Information" (id 1), written in
+# both languages and left as the draft the back office creates, so the publication block shows its draft gestures.
+done:
+  url: '/admin/folders?folder_id=1'
+  selector: '[data-testid="datatable-folder-contents-row"]:has-text("Frequently asked questions")'
+steps:
+  - url: '/admin/folders?folder_id=1'
+    actions:
+      - click: '[data-testid="content-create-button"]'
+      - waitFor: '#content-create-modal.show [data-testid="content-create-submit"]'
+      - fill: { selector: '#content-create-modal input[name$="[title]"]', value: 'Frequently asked questions' }
+      - click: '[data-testid="content-create-submit"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'The answers to the questions we are asked most often.' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(3) .ProseMirror', value: 'Delivery takes 3 to 5 working days. You can pay by card or by cheque.' }
+      - click: '[data-testid="content-edit-save-stay"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-fr"]'
+      - waitForUrl: 'edit_language_id=1'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - fill: { selector: '[data-testid="content-edit-form"] input[name$="[title]"]', value: 'Questions fréquentes' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'Les réponses aux questions qu’on nous pose le plus souvent.' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(3) .ProseMirror', value: 'La livraison prend de 3 à 5 jours ouvrés. Vous pouvez payer par carte ou par chèque.' }
+      - click: '[data-testid="content-edit-save-stay"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+vars:
+  faq_content_id:
+    selector: '[data-testid="datatable-folder-contents-row"]:has-text("Frequently asked questions") a[href*="/content/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

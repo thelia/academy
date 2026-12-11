@@ -1,0 +1,49 @@
+# Screens of src/content/docs/content/create-content.md, replayed by "npm run capture".
+page: content/create-content
+login: admin
+prepare: [create-content-a-retours, create-content-b-faq-draft]
+shots:
+  - name: folder
+    url: /admin/folders?folder_id=1
+    waitFor: '[data-testid="folder-contents-section"]'
+    clip: '[data-testid="folder-contents-section"]'
+    highlight: '[data-testid="content-create-button"]'
+  - name: create-modal
+    url: /admin/folders?folder_id=1
+    waitFor: '[data-testid="folder-contents-section"]'
+    actions:
+      - click: '[data-testid="content-create-button"]'
+      - waitFor: '#content-create-modal.show [data-testid="content-create-submit"]'
+      - fill: { selector: '#content-create-modal input[name$="[title]"]', value: { fr: 'Retours et remboursements', en: 'Returns and refunds' } }
+    clip: '#content-create-modal .modal-content'
+    highlight: '#content-create-modal input[name$="[title]"]'
+  - name: text
+    url:
+      fr: '/admin/content/update/{{retours_content_id}}?edit_language_id=1'
+      en: '/admin/content/update/{{retours_content_id}}?edit_language_id=2'
+    waitFor: '[data-testid="content-edit-form"] .ProseMirror'
+    clip: '[data-testid="content-edit-form"] .col-md-8'
+  - name: save
+    url:
+      fr: '/admin/content/update/{{retours_content_id}}?edit_language_id=1'
+      en: '/admin/content/update/{{retours_content_id}}?edit_language_id=2'
+    waitFor: '[data-testid="content-edit-top-save-stay"]'
+    clip: '.bo-save-toolbar--top'
+    highlight: '[data-testid="content-edit-top-save-stay"]'
+  - name: publication
+    url:
+      fr: '/admin/content/update/{{faq_content_id}}?edit_language_id=1'
+      en: '/admin/content/update/{{faq_content_id}}?edit_language_id=2'
+    waitFor: '[data-testid="content-publication"]'
+    actions:
+      - click: '[data-testid="content-publication-action-publish"]'
+    clip: '[data-testid="content-publication"]'
+    highlight: '[data-testid="content-publication-submit"]'
+  - name: result
+    login: none
+    url:
+      fr: '/retours-et-remboursements.html'
+      en: '/returns-and-refunds.html'
+    waitFor: 'main'
+    clip: 'main'
+    hide: ['main article > small']

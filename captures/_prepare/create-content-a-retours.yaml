@@ -1,0 +1,35 @@
+# A new content "Retours et remboursements" / "Returns and refunds" in the folder "Information" (id 1), written in both
+# languages (the guard refuses to publish a content with no body in the shop default language, English on the capture
+# bac), then published now.
+done:
+  url: '/admin/folders?folder_id=1'
+  selector: '[data-testid="datatable-folder-contents-row"]:has-text("Returns and refunds")'
+steps:
+  - url: '/admin/folders?folder_id=1'
+    actions:
+      - click: '[data-testid="content-create-button"]'
+      - waitFor: '#content-create-modal.show [data-testid="content-create-submit"]'
+      - fill: { selector: '#content-create-modal input[name$="[title]"]', value: 'Returns and refunds' }
+      - click: '[data-testid="content-create-submit"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'How to send an item back and get your money back.' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(3) .ProseMirror', value: 'An item can be returned within 14 days of delivery. The refund goes back to the payment method used for the order.' }
+      - click: '[data-testid="content-edit-save-stay"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-fr"]'
+      - waitForUrl: 'edit_language_id=1'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - fill: { selector: '[data-testid="content-edit-form"] input[name$="[title]"]', value: 'Retours et remboursements' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'Comment renvoyer un article et être remboursé.' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(3) .ProseMirror', value: 'Un article peut être retourné dans les 14 jours suivant sa livraison. Le remboursement se fait sur le moyen de paiement utilisé pour la commande.' }
+      - click: '[data-testid="content-edit-save-stay"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - click: '[data-testid="content-publication-action-publish"]'
+      - click: '[data-testid="content-publication-submit"]'
+      - waitFor: '[data-testid="content-publication"][data-publication-state="published"]'
+vars:
+  retours_content_id:
+    selector: '[data-testid="datatable-folder-contents-row"]:has-text("Returns and refunds") a[href*="/content/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'
