@@ -1,0 +1,17 @@
+# A free gift wrapping "Emballage simple" (code simple, price 0), played after gift-wrapping-a-kraft.
+done:
+  url: '/admin/configuration/gift-wrapping'
+  waitFor: '[data-testid="gift-wrappings-page"]'
+  selector: '[data-testid="gift-wrappings-page"] tr:has-text("simple")'
+steps:
+  - url: '/admin/configuration/gift-wrapping'
+    actions:
+      - waitFor: '[data-testid="gift-wrapping-create-button"]'
+      - click: '[data-testid="gift-wrapping-create-button"]'
+      - waitFor: '#gift-wrapping-create-modal.show [name="thelia_gift_wrapping_creation[code]"]'
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[code]"]', value: 'simple' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[title]"]', value: 'Emballage simple' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[price]"]', value: '0' }
+      - select: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[tax_rule_id]"]', value: '1' }
+      - click: '[data-testid="gift-wrapping-create-submit"]'
+      - waitFor: '[data-testid="gift-wrappings-page"] tr:has-text("simple")'
