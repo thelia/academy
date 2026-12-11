@@ -4,12 +4,12 @@ login: admin
 shots:
   - name: menu
     url: /admin
-    waitFor: '[data-testid="bo-nav-tools"]'
+    waitFor: '[data-testid="bo-nav-customer"]'
     actions:
-      - click: '[data-testid="bo-nav-tools"] a.bo-side-nav__toggle'
-      - waitFor: '#bo-nav-tools-collapse.show'
-    highlight: '[data-testid="bo-nav-tools"] a[href$="/admin/newsletter"]'
-    clip: '[data-testid="bo-nav-tools"]'
+      - click: '[data-testid="bo-nav-customer"] button.bo-side-nav__toggle'
+      - waitFor: '#bo-nav-customer-collapse.show'
+    highlight: '[data-testid="bo-nav-customer"] a[href$="/admin/newsletter"]'
+    clip: '[data-testid="bo-nav-customer"]'
   - name: list
     url: /admin/newsletter
     waitFor: '[data-testid="datatable-newsletter-row"]'

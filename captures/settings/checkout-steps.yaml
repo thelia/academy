@@ -5,7 +5,7 @@ shots:
   - name: menu
     url: /admin/configuration
     waitFor: '[data-testid="configuration-page"]'
-    clip: '[data-testid="configuration-section"]:nth-of-type(3)'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.checkout-step.list"])'
     highlight: '[data-testid="configuration-link-admin.checkout-step.list"]'
   - name: page
     url: /admin/configuration/checkout-step
