@@ -1,0 +1,17 @@
+# Delivery dates of CustomDelivery (module 6): a choice of "A slot of a day", first day 1, last day 21,
+# its own closed day (Sunday). Slots and a closure follow in delivery-dates-b-slots and -c-closure.
+done:
+  url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+  waitFor: '[data-testid="delivery-date-carrier-page"]'
+  selector: '#delivery-date-carrier-weekdays-7:checked'
+steps:
+  - url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="delivery-date-rule-form"]'
+      - select: { selector: '#bo-delivery-date-choice-mode', value: 'slot' }
+      - fill: { selector: '#bo-delivery-date-delay', value: '1' }
+      - fill: { selector: '#bo-delivery-date-horizon', value: '21' }
+      - uncheck: '#bo-delivery-date-follows-shop'
+      - check: '#delivery-date-carrier-weekdays-7'
+      - click: '[data-testid="delivery-date-rule-form"] button[type="submit"]'
+      - waitFor: '#delivery-date-carrier-weekdays-7:checked'
