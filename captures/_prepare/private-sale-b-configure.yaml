@@ -1,0 +1,35 @@
+# Step 2 of 2: reserved for one named customer (demo customer 4, Sofia Rossi), 15 % off, countdown 48 hours
+# before the end, dates in February 2027, then the English title and label. The last gesture is the English save.
+done:
+  url: '/admin/sales?lang=en_US'
+  selector: '[data-testid="datatable-sales-row"]:has-text("February private sale")'
+steps:
+  - url: '/admin/sales'
+    actions:
+      - click: '[data-testid="datatable-sales-row"]:has-text("Vente privée de février") a[href*="/sale/update/"]'
+      - waitFor: '[data-testid="sale-edit-form"]'
+      - select: { selector: 'select[name$="[price_offset_type]"]', value: '10' }
+      - fill: { selector: '[data-testid="sale-offset-1"]', value: '15' }
+      - fill: { selector: '[data-testid="sale-offset-2"]', value: '15' }
+      - fill: { selector: '[data-testid="sale-offset-3"]', value: '15' }
+      - fill: { selector: '[data-testid="sale-start-date"]', value: '2027-02-08 00:00:00' }
+      - fill: { selector: '[data-testid="sale-end-date"]', value: '2027-02-15 23:59:59' }
+      - check: '[data-testid="sale-audience-1"]'
+      - select: { selector: '[data-testid="sale-customers-select"]', value: '4' }
+      - select: { selector: '[data-testid="sale-countdown-mode"]', value: '1' }
+      - fill: { selector: '[data-testid="sale-countdown-lead-hours"]', value: '48' }
+      - click: '[data-testid="sale-edit-submit"]'
+      - waitFor: '[data-testid="sale-offset-1"][value="15"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="sale-edit-form"]'
+      - fill: { selector: 'input[name$="[title]"]', value: 'February private sale' }
+      - fill: { selector: 'input[name$="[label]"]', value: 'Private -15%' }
+      - click: '[data-testid="sale-edit-submit"]'
+      - waitFor: 'input[name$="[title]"][value="February private sale"]'
+vars:
+  private_sale_id:
+    selector: '[data-testid="datatable-sales-row"]:has-text("February private sale") a[href*="/sale/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

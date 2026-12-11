@@ -1,0 +1,38 @@
+# A second promotion, "Vente privée professionnels", reserved for the customer group "Professionnels"
+# (state group-a-pro, played before: file name order): 15 % off, dates in February 2027, never active and
+# without products. Title and label saved in French, then in English (last gesture = English save).
+done:
+  url: '/admin/sales?lang=en_US'
+  selector: '[data-testid="datatable-sales-row"]:has-text("Private sale for professionals")'
+steps:
+  - url: '/admin/sales'
+    actions:
+      - click: '[data-testid="sale-create-btn"]'
+      - waitFor: '#sale-create-modal.show [data-testid="sale-create-submit"]'
+      - fill: { selector: '#sale-create-modal input[name$="[title]"]', value: 'Vente privée professionnels' }
+      - fill: { selector: '#sale-create-modal input[name$="[label]"]', value: 'Pros -15 %' }
+      - click: '[data-testid="sale-create-submit"]'
+      - waitFor: '[data-testid="sale-edit-form"]'
+      - select: { selector: 'select[name$="[price_offset_type]"]', value: '10' }
+      - fill: { selector: '[data-testid="sale-offset-1"]', value: '15' }
+      - fill: { selector: '[data-testid="sale-offset-2"]', value: '15' }
+      - fill: { selector: '[data-testid="sale-offset-3"]', value: '15' }
+      - fill: { selector: '[data-testid="sale-start-date"]', value: '2027-02-08 00:00:00' }
+      - fill: { selector: '[data-testid="sale-end-date"]', value: '2027-02-15 23:59:59' }
+      - check: '[data-testid="sale-audience-2"]'
+      - select: { selector: '[data-testid="sale-customer-groups-select"]', value: '{{pro_group_id}}' }
+      - click: '[data-testid="sale-edit-submit"]'
+      - waitFor: '[data-testid="sale-offset-1"][value="15"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="sale-edit-form"]'
+      - fill: { selector: 'input[name$="[title]"]', value: 'Private sale for professionals' }
+      - fill: { selector: 'input[name$="[label]"]', value: 'Pros -15%' }
+      - click: '[data-testid="sale-edit-submit"]'
+      - waitFor: 'input[name$="[title]"][value="Private sale for professionals"]'
+vars:
+  pro_sale_id:
+    selector: '[data-testid="datatable-sales-row"]:has-text("Private sale for professionals") a[href*="/sale/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

@@ -1,0 +1,14 @@
+# Step 1 of 2 for the page marketing/private-sale: a new promotion "Vente privée de février".
+# Configured by private-sale-b-configure. Never active and without products.
+done:
+  url: '/admin/sales'
+  selector: '[data-testid="datatable-sales-row"]:has-text("Vente privée de février")'
+steps:
+  - url: '/admin/sales'
+    actions:
+      - click: '[data-testid="sale-create-btn"]'
+      - waitFor: '#sale-create-modal.show [data-testid="sale-create-submit"]'
+      - fill: { selector: '#sale-create-modal input[name$="[title]"]', value: 'Vente privée de février' }
+      - fill: { selector: '#sale-create-modal input[name$="[label]"]', value: 'Privée -15 %' }
+      - click: '[data-testid="sale-create-submit"]'
+      - waitFor: '[data-testid="sale-edit-form"]'
