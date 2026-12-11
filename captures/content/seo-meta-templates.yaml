@@ -1,0 +1,40 @@
+# Screens of src/content/docs/content/seo-meta-templates.md, replayed by "npm run capture".
+page: content/seo-meta-templates
+login: admin
+prepare: [product-shipping-options-a-bench]
+shots:
+  - name: modules
+    url: /admin/modules
+    waitFor: '[data-testid="module-row-SEOne"]'
+    actions:
+      - fill: { selector: '[data-testid="modules-search"]', value: 'SEOne' }
+    highlight: '[data-testid="module-row-SEOne"] .bo-module-row__name'
+  - name: card
+    url: /admin/module/SEOne
+    waitFor: '#seone-meta-templates'
+    clip: '#seone-meta-templates'
+  - name: product
+    url: /admin/module/SEOne
+    waitFor: '#seone-meta-templates'
+    actions:
+      - click: '[data-bs-target="#seone-meta-collapse-product"]'
+      - waitFor: '#seone-meta-collapse-product.show [data-seone-examples="product"]'
+      - fill: { selector: '#seone_meta_template_form_product_title', value: { fr: '%title% | %category_title% | %store_name%', en: '%title% | %category_title% | %store_name%' } }
+      - fill: { selector: '#seone_meta_template_form_product_description', value: { fr: '%title% (réf. %ref%) à %taxed_price%. %chapo%', en: '%title% (ref. %ref%) at %taxed_price%. %chapo%' } }
+    clip: '#seone-meta-collapse-product .accordion-body'
+  - name: preview
+    url: /admin/module/SEOne
+    waitFor: '#seone-meta-templates'
+    actions:
+      - click: '[data-bs-target="#seone-meta-collapse-product"]'
+      - waitFor: '#seone-meta-collapse-product.show [data-seone-examples="product"]'
+      - fill: { selector: '#seone_meta_template_form_product_title', value: { fr: '%title% | %category_title% | %store_name%', en: '%title% | %category_title% | %store_name%' } }
+      - fill: { selector: '#seone_meta_template_form_product_description', value: { fr: '%title% (réf. %ref%) à %taxed_price%. %chapo%', en: '%title% (ref. %ref%) at %taxed_price%. %chapo%' } }
+      - fill: { selector: '#seone-preview-record-product', value: '{{shipping_product_id}}' }
+      - click: '[data-seone-preview="product"] [data-seone-preview-run]'
+      - waitFor: '[data-seone-preview="product"] [data-seone-preview-result]:not([hidden])'
+    clip: '[data-seone-preview="product"]'
+  - name: store
+    url: /admin/module/SEOne
+    waitFor: '#seone-store'
+    clip: '#seone-store'
