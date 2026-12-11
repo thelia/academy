@@ -1,0 +1,25 @@
+# Screens of src/content/docs/settings/system-variables.md, replayed by "npm run capture".
+page: settings/system-variables
+login: admin
+shots:
+  - name: list
+    url: /admin/configuration/variables
+    waitFor: '[data-testid="datatable-variables-table"]'
+  - name: inline
+    url: /admin/configuration/variables
+    waitFor: '[data-testid="datatable-variables-table"]'
+    actions:
+      - fill: { selector: '[data-testid="variable-inline-value-120"]', value: '10' }
+    clip: 'tr:has([data-testid="variable-inline-value-120"])'
+    highlight: '[data-testid="variable-inline-value-120"]'
+  - name: env
+    url: /admin/configuration/variables
+    waitFor: '[data-testid="datatable-variables-table"]'
+    clip: 'tr:has(.badge.bg-secondary)'
+  - name: edit
+    url: /admin/configuration/variables
+    waitFor: '[data-testid="datatable-variables-table"]'
+    actions:
+      - click: '[data-bs-target="#variable-edit-modal-120"]'
+      - waitFor: '#variable-edit-modal-120.show [data-testid="variable-edit-form-120"]'
+    clip: '#variable-edit-modal-120 .modal-content'
