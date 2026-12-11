@@ -1,0 +1,44 @@
+# Screens of src/content/docs/catalog/edit-product.md, replayed by "npm run capture".
+page: catalog/edit-product
+login: admin
+shots:
+  - name: list
+    url: '/admin/products?q=PROD002'
+    waitFor: '[data-testid="datatable-products-table"]'
+    highlight: '[data-testid="bo-product-title-link"]'
+    clip: '[data-testid="datatable-products-table"]'
+  - name: card
+    url:
+      fr: '/admin/products/update?product_id=2&edit_language_id=1'
+      en: '/admin/products/update?product_id=2&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-form"]'
+  - name: tabs
+    url:
+      fr: '/admin/products/update?product_id=2&edit_language_id=1'
+      en: '/admin/products/update?product_id=2&edit_language_id=2'
+    waitFor: '[data-testid="product-tab-general"]'
+    clip: '.bo-tab-bar'
+  - name: save
+    url:
+      fr: '/admin/products/update?product_id=2&edit_language_id=1'
+      en: '/admin/products/update?product_id=2&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-form"]'
+    highlight: '[data-testid="product-edit-save-stay"]'
+    clip: '[data-testid="product-edit-form"] .bo-save-toolbar:not(.bo-save-toolbar--top)'
+  - name: unsaved
+    url:
+      fr: '/admin/products/update?product_id=2&edit_language_id=1'
+      en: '/admin/products/update?product_id=2&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-form"]'
+    actions:
+      - fill: { selector: '[name="thelia_product_modification[title]"]', value: 'Travis modifié' }
+      - click: '[data-testid="product-edit-top-cancel"]'
+      - waitFor: '#product-unsaved-changes-modal.show [data-testid="product-unsaved-leave"]'
+    clip: '#product-unsaved-changes-modal .modal-content'
+  - name: delete
+    url: '/admin/products?q=PROD002'
+    waitFor: '[data-testid="datatable-products-table"]'
+    actions:
+      - click: '[data-bs-target="#product-delete-modal"]'
+      - waitFor: '#product-delete-modal.show [data-testid="product-delete-submit"]'
+    clip: '#product-delete-modal .modal-content'
