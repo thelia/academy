@@ -1,0 +1,27 @@
+# Screens of src/content/docs/payment-delivery/tracking-url.md, replayed by "npm run capture".
+page: payment-delivery/tracking-url
+login: admin
+shots:
+  - name: carriers-list
+    url: /admin/configuration/shipping_zones
+    waitFor: '[data-testid="shipping-zones-page"]'
+    clip: '[data-testid="shipping-zones-page"]'
+    highlight: 'a[href$="/admin/configuration/shipping_zones/update/6"]'
+  - name: tracking-card
+    url: /admin/configuration/shipping_zones/update/6
+    waitFor: '[data-testid="shipping-zones-tracking-url-form"]'
+    actions:
+      - fill:
+          selector: '[data-testid="shipping-zones-tracking-url-input"]'
+          value: 'https://suivi.exemple.fr/?n=%ID%'
+    clip: '[data-testid="shipping-zones-edit-page"]'
+    highlight: '[data-testid="shipping-zones-tracking-url"]'
+  - name: module-page
+    url: /admin/module/CustomDelivery
+    waitFor: '[data-testid="module-configure-page"] #customdelivery-form'
+    actions:
+      - fill:
+          selector: '#customdelivery-form input[name*="url"]'
+          value: 'https://suivi.exemple.fr/?n=%ID%'
+    clip: '.card:has(#customdelivery-form)'
+    highlight: '#customdelivery-form input[name*="url"]'
