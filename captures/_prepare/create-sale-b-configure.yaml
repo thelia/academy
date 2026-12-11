@@ -1,0 +1,33 @@
+# Step 2 of 2: 20 % off in each currency, dates in January 2027, summary text, then the English title and label.
+# The last gesture is the English save, so "done" looks for the English title in the English list.
+done:
+  url: '/admin/sales?lang=en_US'
+  selector: '[data-testid="datatable-sales-row"]:has-text("January sale")'
+steps:
+  - url: '/admin/sales'
+    actions:
+      - click: '[data-testid="datatable-sales-row"]:has-text("Soldes de janvier") a[href*="/sale/update/"]'
+      - waitFor: '[data-testid="sale-edit-form"]'
+      - select: { selector: 'select[name$="[price_offset_type]"]', value: '10' }
+      - fill: { selector: '[data-testid="sale-offset-1"]', value: '20' }
+      - fill: { selector: '[data-testid="sale-offset-2"]', value: '20' }
+      - fill: { selector: '[data-testid="sale-offset-3"]', value: '20' }
+      - fill: { selector: '[data-testid="sale-start-date"]', value: '2027-01-06 00:00:00' }
+      - fill: { selector: '[data-testid="sale-end-date"]', value: '2027-02-02 23:59:59' }
+      - fill: { selector: 'textarea[name$="[chapo]"]', value: 'Jusqu’à 20 % de remise sur une sélection de produits, du 6 janvier au 2 février.' }
+      - click: '[data-testid="sale-edit-submit"]'
+      - waitFor: '[data-testid="sale-offset-1"][value="20"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="sale-edit-form"]'
+      - fill: { selector: 'input[name$="[title]"]', value: 'January sale' }
+      - fill: { selector: 'input[name$="[label]"]', value: '-20%' }
+      - fill: { selector: 'textarea[name$="[chapo]"]', value: 'Up to 20% off a selection of products, from January 6 to February 2.' }
+      - click: '[data-testid="sale-edit-submit"]'
+      - waitFor: 'input[name$="[title]"][value="January sale"]'
+vars:
+  january_sale_id:
+    selector: '[data-testid="datatable-sales-row"]:has-text("January sale") a[href*="/sale/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

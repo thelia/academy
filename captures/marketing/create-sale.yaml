@@ -1,0 +1,65 @@
+# Screens of src/content/docs/marketing/create-sale.md, replayed by "npm run capture".
+page: marketing/create-sale
+login: admin
+prepare: [create-sale-a-create, create-sale-b-configure]
+shots:
+  - name: list
+    url: /admin/sales
+    waitFor: '[data-testid="sales-page"]'
+    clip: '[data-testid="sales-page"]'
+    highlight: '[data-testid="sale-create-btn"]'
+  - name: create-modal
+    url: /admin/sales
+    waitFor: '[data-testid="sales-page"]'
+    actions:
+      - click: '[data-testid="sale-create-btn"]'
+      - waitFor: '#sale-create-modal.show [data-testid="sale-create-submit"]'
+      - fill: { selector: '#sale-create-modal input[name$="[title]"]', value: 'Soldes de janvier' }
+      - fill: { selector: '#sale-create-modal input[name$="[label]"]', value: '-20 %' }
+    clip: '#sale-create-modal .modal-content'
+  - name: general
+    url:
+      fr: '/admin/sale/update/{{january_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{january_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    clip: '.card:has([name$="[title]"])'
+  - name: products
+    url:
+      fr: '/admin/sale/update/{{january_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{january_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    actions:
+      - select: { selector: '#sale-categories', value: '3' }
+      - click: '[data-testid="sale-load-products"]'
+      - waitFor: '[data-sale-product-row]'
+    clip: '.card:has(#sale-categories)'
+    highlight: '[data-testid="sale-load-products"]'
+  - name: attributes
+    url:
+      fr: '/admin/sale/update/{{january_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{january_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    actions:
+      - select: { selector: '#sale-categories', value: '3' }
+      - click: '[data-testid="sale-load-products"]'
+      - waitFor: '[data-sale-product-row][data-product-id="1"]'
+      - click: '[data-sale-product-row][data-product-id="1"] button[data-bs-target="#sale-product-attributes-modal"]'
+      - waitFor: '#sale-product-attributes-modal.show [data-bo-sale-product-attributes-target="form"]'
+    clip: '#sale-product-attributes-modal .modal-content'
+  - name: discount
+    url:
+      fr: '/admin/sale/update/{{january_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{january_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    clip: '.card:has([data-testid="sale-offset-1"])'
+  - name: settings
+    url:
+      fr: '/admin/sale/update/{{january_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{january_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    clip: '.card:has([name$="[active]"])'
+  - name: result
+    url: /admin/sales
+    waitFor: '[data-testid="sales-page"]'
+    clip: '[data-testid="datatable-sales"]'
+    highlight: '[data-testid="datatable-sales-row"][data-row-id="{{january_sale_id}}"]'

@@ -1,0 +1,15 @@
+# Step 1 of 2 for the page marketing/create-sale: a new promotion "Soldes de janvier" with its label.
+# Configured by create-sale-b-configure (played right after: file name order). Never active and without
+# products: an active sale would write promo prices on the shared demo catalog.
+done:
+  url: '/admin/sales'
+  selector: '[data-testid="datatable-sales-row"]:has-text("Soldes de janvier")'
+steps:
+  - url: '/admin/sales'
+    actions:
+      - click: '[data-testid="sale-create-btn"]'
+      - waitFor: '#sale-create-modal.show [data-testid="sale-create-submit"]'
+      - fill: { selector: '#sale-create-modal input[name$="[title]"]', value: 'Soldes de janvier' }
+      - fill: { selector: '#sale-create-modal input[name$="[label]"]', value: '-20 %' }
+      - click: '[data-testid="sale-create-submit"]'
+      - waitFor: '[data-testid="sale-edit-form"]'
