@@ -1,0 +1,30 @@
+# Screens of src/content/docs/orders/return-reasons.md, replayed by "npm run capture".
+# The reason "damaged_parcel" comes from the state returns-b-reason; returns must be switched on (returns-a-enable).
+page: orders/return-reasons
+login: admin
+prepare: [returns-a-enable, returns-b-reason, returns-c-reason-english]
+shots:
+  - name: configuration-card
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-link-admin.order-return-reason.default"]'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.order-return-reason.default"])'
+    highlight: '[data-testid="configuration-link-admin.order-return-reason.default"]'
+  - name: list
+    url: /admin/configuration/order-return-reason
+    waitFor: '[data-testid="datatable-order-return-reasons"] tr:has-text("damaged_parcel")'
+    clip: '[data-testid="order-return-reasons-page"]'
+  - name: create
+    url: /admin/configuration/order-return-reason
+    waitFor: '[data-testid="order-return-reason-create-button"]'
+    actions:
+      - click: '[data-testid="order-return-reason-create-button"]'
+      - waitFor: '#order-return-reason-create-modal.show [name="thelia_order_return_reason_creation[title]"]'
+      - fill: { selector: '#order-return-reason-create-modal [name="thelia_order_return_reason_creation[title]"]', value: 'Taille inadaptée' }
+      - fill: { selector: '#order-return-reason-create-modal [name="thelia_order_return_reason_creation[code]"]', value: 'wrong_size' }
+    clip: '#order-return-reason-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/order-return-reason/update/{{damaged_parcel_id}}?edit_language_id=1'
+      en: '/admin/configuration/order-return-reason/update/{{damaged_parcel_id}}?edit_language_id=2'
+    waitFor: '[data-testid="order-return-reason-edit-form"]'
+    clip: '[data-testid="order-return-reason-edit-page"]'
