@@ -1,0 +1,28 @@
+# Screens of src/content/docs/content/cms-menus.md, replayed by "npm run capture".
+page: content/cms-menus
+login: admin
+prepare: [cms-menus-a-create, cms-menus-b-english, cms-menus-c-category, cms-menus-d-heading, cms-menus-e-address]
+shots:
+  - name: list
+    url: '/admin/cms/menus?edit_language_id=1'
+    waitFor: main
+    highlight: 'a[href*="/admin/cms/menus/new"]'
+  - name: new
+    url: '/admin/cms/menus/new?edit_language_id=1'
+    waitFor: 'input[name$="[title]"]'
+    actions:
+      - fill: { selector: 'input[name$="[title]"]', value: { fr: 'Menu des conseils', en: 'Advice menu' } }
+      - fill: { selector: 'input[name$="[code]"]', value: 'conseils' }
+    highlight: 'input[name$="[code]"]'
+  - name: edit
+    url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+    waitFor: '[data-cms-menu-tree]'
+  - name: entry
+    url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+    waitFor: '[data-testid="cms-menu-entry-submit"]'
+    actions:
+      - select: { selector: 'select[data-cms-menu-target-select]', value: url }
+      - fill: { selector: 'input[name$="[url]"]', value: '/contact' }
+      - fill: { selector: 'input[name$="[label]"]', value: 'Contact' }
+    clip: '[data-cms-menu-form]'
+    highlight: 'select[data-cms-menu-target-select]'

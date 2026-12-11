@@ -1,0 +1,16 @@
+# A first entry in the menu created by cms-menus-a-create: it points at the category "Salon".
+done:
+  url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+  waitFor: '[data-testid="cms-menu-locale-status"]'
+  selector: '[data-testid^="cms-menu-entry-"]:has-text("Salon")'
+steps:
+  - url: '/admin/cms/menus/{{advice_menu_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-menu-entry-submit"]'
+      - select: { selector: 'select[data-cms-menu-target-select]', value: category }
+      - click: '[data-cms-menu-target-field="category"] .cms-combobox__field'
+      - fill: { selector: '[data-cms-menu-target-field="category"] .cms-combobox__field', value: 'Salon' }
+      - waitFor: '.cms-combobox__option'
+      - click: '.cms-combobox__option'
+      - click: '[data-testid="cms-menu-entry-submit"]'
+      - waitFor: '[data-testid^="cms-menu-entry-"]:has-text("Salon")'
