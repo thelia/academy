@@ -1,0 +1,29 @@
+# Promo code PRINTEMPS15 (page create-coupon): 15 % off, 100 uses overall, default dates (today, +2 months).
+done:
+  url: '/admin/coupon'
+  selector: '[data-coupon-label="PRINTEMPS15"]'
+steps:
+  - url: '/admin/coupon/create?edit_language_id=1'
+    actions:
+      - select: { selector: '#coupon-type', value: 'thelia.coupon.type.remove_x_percent' }
+      - waitFor: '#coupon-percent'
+      - fill: { selector: '#coupon-percent', value: '15' }
+      - fill: { selector: '#coupon-code', value: 'PRINTEMPS15' }
+      - fill: { selector: '#coupon-title', value: 'Printemps : 15 % sur la commande' }
+      - uncheck: '#is-unlimited'
+      - fill: { selector: '#max-usage', value: '100' }
+      - check: '#perCustomerUsageCount-0'
+      - click: '[data-testid="coupon-save-stay"]'
+      - waitFor: '[data-testid="coupon-stacking"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="coupon-stacking"]'
+      - fill: { selector: '#coupon-title', value: 'Spring: 15% off the order' }
+      - click: '[data-testid="coupon-save-stay"]'
+      - waitFor: '[data-testid="coupon-stacking"]'
+vars:
+  printemps_id:
+    selector: '[data-coupon-label="PRINTEMPS15"]'
+    attribute: data-coupon-id
+    pattern: '(\d+)'
