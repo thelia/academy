@@ -1,0 +1,28 @@
+# Screens of src/content/docs/orders/export-orders.md, replayed by "npm run capture".
+# Reads the demonstration orders of the capture instance. The export form is filled, never submitted.
+page: orders/export-orders
+login: admin
+shots:
+  - name: menu
+    url: '/admin/export'
+    waitFor: '[data-testid="export-page"] table'
+    highlight: 'a[href$="/admin/export"]'
+    clip: '[data-testid="bo-nav-tools"]'
+  # The orders exports are numbers 7, 8 and 9 of a fresh install: the number depends on the install.
+  - name: list
+    url: '/admin/export'
+    waitFor: '[data-testid="export-page"] table'
+    highlight: 'tr:has(a[href$="/admin/export/7"]), tr:has(a[href$="/admin/export/8"]), tr:has(a[href$="/admin/export/9"])'
+    clip: '[data-testid="export-page"] .col-md-6:has(a[href$="/admin/export/7"])'
+  - name: form
+    url: '/admin/export/7'
+    waitFor: '[data-testid="export-form"]'
+    actions:
+      - select: { selector: 'select[name="range_date_start[year]"]', value: '2026' }
+      - select: { selector: 'select[name="range_date_start[month]"]', value: '1' }
+      - select: { selector: 'select[name="range_date_end[year]"]', value: '2026' }
+      - select: { selector: 'select[name="range_date_end[month]"]', value: '12' }
+      - select: { selector: '#bo-export-serializer', value: 'thelia.csv' }
+    # The description above the form follows the default language of the shop, not the language of the screen.
+    hide: ['[data-testid="export-form"] .alert-info']
+    clip: '[data-testid="export-form"]'
