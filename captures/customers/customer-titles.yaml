@@ -1,0 +1,36 @@
+# Screens of src/content/docs/customers/customer-titles.md, replayed by "npm run capture".
+# The create window is filled, never sent. The edit page shows the demo title 2 (Madame).
+page: customers/customer-titles
+login: admin
+shots:
+  - name: list
+    url: /admin/configuration/customer-titles
+    waitFor: '[data-testid="customer-titles-page"]'
+    highlight: '[data-testid="customer-title-create-button"]'
+  - name: create
+    url: /admin/configuration/customer-titles
+    waitFor: '[data-testid="customer-title-create-button"]'
+    actions:
+      - click: '[data-testid="customer-title-create-button"]'
+      - waitFor: '#customer-title-create-modal.show [data-testid="customer-title-create-submit"]'
+      - fill: { selector: '#customer-title-create-modal [name="thelia_customer_title_create[short]"]', value: 'Dr' }
+      - fill: { selector: '#customer-title-create-modal [name="thelia_customer_title_create[long]"]', value: 'Docteur' }
+    clip: '#customer-title-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/customer-titles/update/2?edit_language_id=1'
+      en: '/admin/configuration/customer-titles/update/2?edit_language_id=2'
+    waitFor: '[data-testid="customer-title-edit-page"]'
+  - name: translations
+    url:
+      fr: '/admin/configuration/translations-customers-title?edit_language_id=1'
+      en: '/admin/configuration/translations-customers-title?edit_language_id=2'
+    waitFor: '[data-testid="translations-customer-title-form"]'
+  # The confirmation window is opened, never confirmed.
+  - name: delete
+    url: /admin/configuration/customer-titles
+    waitFor: '[data-testid="customer-titles-page"]'
+    actions:
+      - click: '[data-bs-target="#customer-title-delete-modal"][data-customer-title-id="3"]'
+      - waitFor: '#customer-title-delete-modal.show [data-testid="customer-title-delete-submit"]'
+    clip: '#customer-title-delete-modal .modal-content'
