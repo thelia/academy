@@ -1,0 +1,43 @@
+# Screens of src/content/docs/catalog/product-features.md, replayed by "npm run capture".
+page: catalog/product-features
+login: admin
+shots:
+  - name: tab
+    url:
+      fr: '/admin/products/update?product_id=6&edit_language_id=1'
+      en: '/admin/products/update?product_id=6&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-page"]'
+    highlight: '[data-testid="product-tab-attributes"]'
+    clip: '.bo-tab-bar'
+  - name: template
+    url:
+      fr: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=attributes'
+      en: '/admin/products/update?product_id=6&edit_language_id=2&current_tab=attributes'
+    waitFor: '#tab-attributes.show [data-testid="product-template-form"]'
+    highlight: '#product_template_id'
+    clip: '[data-testid="product-template-form"]'
+  - name: features
+    url:
+      fr: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=attributes'
+      en: '/admin/products/update?product_id=6&edit_language_id=2&current_tab=attributes'
+    waitFor: '#tab-attributes.show [data-testid="product-features-section"]'
+    highlight: '#feature_value_1'
+    clip: '[data-testid="product-features-section"]'
+  - name: save
+    url:
+      fr: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=attributes'
+      en: '/admin/products/update?product_id=6&edit_language_id=2&current_tab=attributes'
+    waitFor: '#tab-attributes.show [data-testid="product-feature-batch-save"]'
+    highlight: '[data-testid="product-feature-batch-save"]'
+    clip: '[data-testid="product-feature-batch-form"] > .d-flex.justify-content-end'
+  - name: shop
+    login: none
+    url:
+      fr: '/nigel-1.html'
+      en: '/nigel.html?lang=en_US'
+    waitFor: '#product-details-features-trigger'
+    actions:
+      - click: '#product-details-features-trigger'
+      - waitFor: '#product-details-features-content[aria-hidden="false"]'
+    highlight: '.ProductPage-features'
+    clip: '#product-details'
