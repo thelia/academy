@@ -1,0 +1,44 @@
+# Screens of src/content/docs/catalog/sell-virtual-product.md, replayed by "npm run capture".
+page: catalog/sell-virtual-product
+login: admin
+prepare: [sell-virtual-product-a-guide, sell-virtual-product-b-english, sell-virtual-product-c-document, sell-virtual-product-d-link]
+shots:
+  - name: virtual-box
+    url:
+      fr: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-virtual-document"]'
+    highlight: '#thelia_product_modification_virtual'
+    clip: '[data-controller="bo-virtual-toggle"]'
+  - name: documents-tab
+    url:
+      fr: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1&current_tab=documents'
+      en: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=2&current_tab=documents'
+    waitFor: '#tab-documents.show [data-testid^="bo-file-toggle-"]'
+    highlight: '#tab-documents [data-testid^="bo-file-toggle-"]'
+    clip: '#tab-documents'
+  - name: virtual-document
+    url:
+      fr: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-virtual-document"]'
+    highlight: '[data-testid="product-edit-virtual-document"]'
+    clip: '[data-bo-virtual-toggle-target="field"]'
+  - name: per-combination-note
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-virtual-document-per-combination"]'
+    actions:
+      - check: '#thelia_product_modification_virtual'
+    highlight: '[data-testid="product-edit-virtual-document-per-combination"]'
+    clip: '[data-bo-virtual-toggle-target="field"]'
+  - name: associate-document
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1&current_tab=pse'
+      en: '/admin/products/update?product_id=1&edit_language_id=2&current_tab=pse'
+    waitFor: '[data-testid="combinations-actions-1"]'
+    actions:
+      - click: '[data-testid="combinations-actions-1"]'
+      - waitFor: '[data-testid="combinations-assoc-virtual-1"]'
+    highlight: '[data-testid="combinations-assoc-virtual-1"]'
