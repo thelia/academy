@@ -1,0 +1,20 @@
+# The content blocks of the page made by manage-pages-a-delivery, in French: a level 2 title then a button, saved from
+# the Bloc tab. The group is renamed in French at the same time (the first state created it under its English title).
+# No text block: the text editor of the blocks does not take what a script types.
+done:
+  url: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=block&blocks_locale=fr_FR'
+  selector: '#tab-block .Block__Header'
+  waitFor: '#tab-block .Sidebar__Add'
+steps:
+  - url: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=block&blocks_locale=fr_FR'
+    actions:
+      - waitFor: '#tab-block .Sidebar__Add'
+      - fill: { selector: '#tab-block .GroupTitle__Wrapper input', value: 'Livraison et retours' }
+      - click: '#tab-block .Sidebar__Add:has-text("Titre")'
+      - select: { selector: '#tab-block .BlocksContent select', value: '2' }
+      - fill: { selector: '#tab-block .BlocksContent input[placeholder="Votre titre ici"]', value: 'Délais de livraison' }
+      - click: '#tab-block .Sidebar__Add:has-text("Bouton")'
+      - fill: { selector: '#tab-block .BlocksContent input[placeholder="Indiquez le texte du bouton"]', value: 'Nous contacter' }
+      - fill: { selector: '#tab-block .BlocksContent input[placeholder="Indiquez le lien du bouton"]', value: '/contact' }
+      - click: '#tab-block .Toolbar__Save'
+      - waitFor: 'text=Votre Thelia Blocks a été enregistré avec succès'

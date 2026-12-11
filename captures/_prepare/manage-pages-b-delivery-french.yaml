@@ -1,0 +1,12 @@
+# The French title and the French address of the page made by manage-pages-a-delivery, written from its SEO tab.
+done:
+  url: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=seo'
+  selector: '#seo_url[value="livraison-et-retours.html"]'
+steps:
+  - url: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=seo'
+    actions:
+      - waitFor: '[data-testid="page-seo-form"]'
+      - fill: { selector: '#seo_url', value: 'livraison-et-retours.html' }
+      - fill: { selector: '#seo_title', value: 'Livraison et retours' }
+      - click: '[data-testid="page-seo-submit"]'
+      - waitFor: '[data-testid="page-seo-form"]'
