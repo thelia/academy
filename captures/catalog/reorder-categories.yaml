@@ -1,0 +1,19 @@
+# Screens of src/content/docs/catalog/reorder-categories.md, replayed by "npm run capture".
+page: catalog/reorder-categories
+login: admin
+shots:
+  - name: list
+    url: /admin/categories
+    waitFor: '[data-testid="categories-page"]'
+    highlight: 'tbody tr:first-child .bo-position'
+  - name: tree
+    url: /admin/categories/tree
+    waitFor: '[data-testid="category-tree-page"]'
+    highlight: '[data-testid="category-tree-root"]'
+  - name: parent
+    url:
+      fr: '/admin/categories/update?category_id=5&edit_language_id=1'
+      en: '/admin/categories/update?category_id=5&edit_language_id=2'
+    waitFor: '[data-testid="category-edit-form"]'
+    highlight: '[data-testid="category-edit-parent"]'
+    clip: 'div.mb-3:has([data-testid="category-edit-parent"])'
