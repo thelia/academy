@@ -1,0 +1,39 @@
+# A first supplier, "Maison Dupont": order e-mail, 10 days lead time, minimum order, payment terms, one contact and
+# a summer closure. Created from the suppliers list the way a merchant does, one form at a time.
+done:
+  url: '/admin/suppliers'
+  waitFor: '[data-testid="suppliers-page"]'
+  selector: '[data-testid="suppliers-page"] tr:has-text("Maison Dupont") a[href*="/admin/suppliers/"]'
+vars:
+  supplierDupontUrl:
+    selector: '[data-testid="suppliers-page"] tr:has-text("Maison Dupont") a[href*="/admin/suppliers/"]'
+    attribute: href
+    pattern: '/admin/suppliers/(\d+)'
+steps:
+  - url: '/admin/suppliers'
+    actions:
+      - waitFor: '[data-testid="supplier-create-button"]'
+      - click: '[data-testid="supplier-create-button"]'
+      - fill: { selector: '[data-testid="supplier-create-name"]', value: 'Maison Dupont' }
+      - click: '[data-testid="supplier-create-submit"]'
+      - waitFor: '[data-testid="supplier-page"]'
+      - click: '[data-bs-target="#supplier-address"]'
+      - fill: { selector: '#supplier-order-email', value: 'commandes@maison-dupont.example' }
+      - fill: { selector: '#supplier-phone', value: '0472000000' }
+      - fill: { selector: '#supplier-city', value: 'Lyon' }
+      - click: '[data-bs-target="#supplier-terms"]'
+      - fill: { selector: '[data-testid="supplier-lead-time"]', value: '10' }
+      - fill: { selector: '#supplier-minimum', value: '300' }
+      - fill: { selector: '#supplier-payment-terms', value: '30 jours fin de mois' }
+      - click: '[data-testid="supplier-save"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+      - fill: { selector: '[data-testid="supplier-contact-form"] input[name="contact_name"]', value: 'Claire Dupont' }
+      - fill: { selector: '[data-testid="supplier-contact-form"] input[name="contact_role"]', value: 'Service commandes' }
+      - fill: { selector: '[data-testid="supplier-contact-form"] input[name="contact_email"]', value: 'claire@maison-dupont.example' }
+      - click: '[data-testid="supplier-contact-form"] button[type="submit"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+      - fill: { selector: '#supplier-closure-start', value: '2027-08-01' }
+      - fill: { selector: '#supplier-closure-end', value: '2027-08-21' }
+      - fill: { selector: '#supplier-closure-label', value: "Congés d'été" }
+      - click: '[data-testid="supplier-closure-submit"]'
+      - waitFor: '[data-testid="bo-flash-success"]'

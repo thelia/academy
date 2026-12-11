@@ -1,0 +1,22 @@
+# A second purchase order of Maison Dupont, left as a draft with one line (6 Nigel Violet).
+done:
+  url: '/admin/supplier-orders'
+  waitFor: '[data-testid="supplier-orders-page"]'
+  selector: '[data-testid="supplier-orders-page"] tr:has-text("Brouillon")'
+vars:
+  orderDraftId:
+    selector: '[data-testid="supplier-orders-page"] tr:has-text("Brouillon") a[href*="/admin/supplier-orders/"]'
+    attribute: href
+    pattern: '/admin/supplier-orders/(\d+)'
+steps:
+  - url: '/admin/supplier-orders'
+    actions:
+      - waitFor: '[data-testid="supplier-order-create-button"]'
+      - click: '[data-testid="supplier-order-create-button"]'
+      - select: { selector: '[data-testid="supplier-order-create-supplier"]', value: '{{supplierDupontUrl}}' }
+      - click: '[data-testid="supplier-order-create-submit"]'
+      - waitFor: '[data-testid="supplier-order-page"]'
+      - fill: { selector: '[data-testid="supplier-order-add-quantity"]', value: '6' }
+      - fill: { selector: '[data-testid="supplier-order-search"]', value: 'PROD006-2' }
+      - click: '[data-testid="supplier-order-result"]'
+      - waitFor: '[data-testid^="supplier-order-line-"]'

@@ -1,0 +1,47 @@
+# Screens of src/content/docs/purchasing/order-from-supplier.md, replayed by "npm run capture".
+page: purchasing/order-from-supplier
+login: admin
+prepare: [supplier-a-textile, supplier-b-links-nigel, supplier-d-order-received, supplier-e-order-draft]
+shots:
+  - name: list
+    url: '/admin/supplier-orders'
+    waitFor: '[data-testid="supplier-orders-page"] table'
+    clip: '[data-testid="supplier-orders-page"]'
+  - name: create
+    url: '/admin/supplier-orders'
+    waitFor: '[data-testid="supplier-order-create-button"]'
+    actions:
+      - click: '[data-testid="supplier-order-create-button"]'
+      - select: { selector: '[data-testid="supplier-order-create-supplier"]', value: '{{supplierDupontUrl}}' }
+      - waitFor: '[data-testid="supplier-order-create-submit"]'
+    highlight: '[data-testid="supplier-order-create-supplier"]'
+    clip: '[data-testid="supplier-order-create-form"]'
+  - name: draft
+    url: '/admin/supplier-orders/{{orderDraftId}}'
+    waitFor: '[data-testid^="supplier-order-line-"]'
+    highlight: '[data-testid="supplier-order-search"]'
+    clip: '[data-testid="supplier-order-page"]'
+  - name: send
+    url: '/admin/supplier-orders/{{orderDraftId}}'
+    waitFor: '[data-testid="supplier-order-send-button"]'
+    actions:
+      - click: '[data-testid="supplier-order-send-button"]'
+      - waitFor: '[data-testid="supplier-order-send-submit"]'
+    clip: '[data-testid="supplier-order-send-modal"] .modal-content'
+  - name: confirmation
+    url: '/admin/supplier-orders/{{orderReceivedId}}'
+    waitFor: '[data-testid="supplier-order-confirmation-toggle"]'
+    actions:
+      - click: '[data-testid="supplier-order-confirmation-toggle"]'
+      - waitFor: '[data-testid="supplier-order-confirm-submit"]'
+    highlight: '[data-testid="confirm-date"]'
+    clip: '[data-testid="supplier-order-confirmation-card"]'
+  - name: reception
+    url: '/admin/supplier-orders/{{orderReceivedId}}'
+    waitFor: '[data-testid="supplier-order-receive"]'
+    highlight: '[data-testid="receive-all"]'
+    clip: '[data-testid="supplier-order-receive"]'
+  - name: received
+    url: '/admin/supplier-orders/{{orderReceivedId}}'
+    waitFor: '[data-testid="supplier-order-receptions"]'
+    clip: '[data-testid="supplier-order-receptions"]'

@@ -1,0 +1,34 @@
+# Screens of src/content/docs/purchasing/create-suppliers.md, replayed by "npm run capture".
+page: purchasing/create-suppliers
+login: admin
+prepare: [supplier-a-textile, supplier-b-links-nigel]
+shots:
+  - name: menu
+    url: '/admin/suppliers'
+    waitFor: '[data-testid="bo-nav-purchasing"]'
+    highlight: '[data-testid="bo-nav-purchasing"]'
+    clip: '[data-testid="bo-nav-purchasing"]'
+  - name: create
+    url: '/admin/suppliers'
+    waitFor: '[data-testid="supplier-create-button"]'
+    actions:
+      - click: '[data-testid="supplier-create-button"]'
+      - fill: { selector: '[data-testid="supplier-create-name"]', value: 'Maison Dupont' }
+      - waitFor: '[data-testid="supplier-create-submit"]'
+    highlight: '[data-testid="supplier-create-name"]'
+    clip: '[data-testid="supplier-create-form"]'
+  - name: details
+    url: '/admin/suppliers/{{supplierDupontUrl}}'
+    waitFor: '[data-testid="supplier-form"]'
+    highlight: '[data-testid="supplier-lead-time"]'
+    clip: '[data-testid="supplier-form"]'
+  - name: closures
+    url: '/admin/suppliers/{{supplierDupontUrl}}'
+    waitFor: '[data-testid="supplier-closures"]'
+    highlight: '[data-testid="supplier-closure-submit"]'
+    clip: '[data-testid="supplier-closures"]'
+  - name: product-tab
+    url: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=suppliers'
+    waitFor: '[data-testid="product-suppliers-table"]'
+    highlight: '[data-testid="product-suppliers-combination-23"] [data-testid="product-supplier-copy"]'
+    clip: '[data-testid="product-suppliers"]'

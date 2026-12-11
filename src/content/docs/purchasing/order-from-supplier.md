@@ -1,0 +1,140 @@
+---
+title: Commander à un fournisseur et réceptionner la marchandise
+description: Préparer un bon de commande, l'envoyer au fournisseur par e-mail, noter sa confirmation, puis réceptionner la marchandise pour remettre le stock à jour.
+sidebar:
+  order: 200
+thelia: '3.5.0'
+verified: 2026-12-11
+sources:
+  - capture:purchasing/order-from-supplier
+  - thelia-templates/default-twig:purchasing/supplier-order/list.html.twig:50
+  - thelia-templates/default-twig:purchasing/supplier-order/list.html.twig:101
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:53
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:58
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:64
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:70
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:98
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:104
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:122
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:188
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:216
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:220
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:236
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:244
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:267
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:284
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:319
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:336
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:347
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:385
+  - thelia-templates/default-twig:catalog/product/_suppliers_tab.html.twig:140
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Enum/SupplierOrderState.php:23
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderService.php:79
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderService.php:343
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderSender.php:29
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderSender.php:67
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:42
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:68
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:144
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/ExpectedQuantityReader.php:26
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/RestockDateUpdater.php:20
+---
+
+Une commande fournisseur est le bon de commande que vous envoyez à un fournisseur pour réapprovisionner votre stock. La boutique le prépare, l'envoie par e-mail, puis remet votre stock à jour quand la marchandise arrive.
+
+Par exemple, vous commandez 4 canapés Nigel bleus à Maison Dupont, et ils arrivent en deux fois.
+
+**Avant de commencer :** le fournisseur existe, avec son e-mail de commande, et il est rattaché aux combinaisons à commander. Voir [Créer ses fournisseurs et les rattacher à ses produits](/purchasing/create-suppliers/).
+
+## Étape 1 : créer la commande
+
+1. Dans le menu de gauche, cliquez sur **Achats**, puis sur **Commandes fournisseur**.
+2. Cliquez sur **Nouvelle commande**.
+3. Dans **Fournisseur**, choisissez le fournisseur.
+4. Cliquez sur **Créer**.
+
+![Fenêtre Nouvelle commande fournisseur, avec le fournisseur choisi](../../../assets/captures/fr/purchasing/order-from-supplier/create.png)
+
+La commande est rédigée dans la devise du fournisseur. Elle porte une référence et l'état **Brouillon** : rien n'est encore envoyé. L'écran **À commander** crée aussi ces brouillons pour vous (voir [Savoir quoi commander](/purchasing/know-what-to-order/)).
+
+## Étape 2 : ajouter les articles
+
+1. Dans **Ajouter un article**, saisissez une référence, un nom ou un code EAN (le code-barres du produit). Choisissez la combinaison dans la liste qui s'ouvre.
+2. Saisissez au besoin la **Quantité (facultatif)** avant de choisir l'article.
+3. Pour changer une quantité ensuite, modifiez-la sur la ligne.
+
+![Commande en brouillon, avec le champ d'ajout d'article encadré](../../../assets/captures/fr/purchasing/order-from-supplier/draft.png)
+
+La référence fournisseur et le prix viennent du rattachement de la combinaison. La quantité est portée au minimum du fournisseur, puis arrondie à son conditionnement : si vous demandez 3 pièces à un fournisseur qui vend par 2, la ligne porte 4.
+
+Sous les lignes, le total hors taxes se met à jour. Quand le fournisseur a un minimum de commande, un message vous prévient que vous êtes dessous : la commande peut tout de même partir. Avec un franco, l'écran indique ce qu'il reste pour l'atteindre.
+
+## Étape 3 : envoyer le bon de commande
+
+1. En haut de la commande, cliquez sur **Bon de commande (PDF)** pour vérifier le document.
+2. Cliquez sur **Envoyer**.
+3. Dans la fenêtre, écrivez au besoin un **Message** pour le fournisseur.
+4. Laissez cochée **Envoyer une copie à la boutique** si vous voulez recevoir le même e-mail.
+5. Cliquez sur **Envoyer**.
+
+![Fenêtre Envoyer le bon de commande](../../../assets/captures/fr/purchasing/order-from-supplier/send.png)
+
+Le bon de commande part en PDF à l'adresse **E-mail de commande** du fournisseur. La commande passe à **Envoyée**, avec sa date d'envoi, et la date d'arrivée attendue se calcule : le délai du fournisseur, sans compter ses fermetures.
+
+Sans e-mail de commande, l'envoi est refusé : ajoutez-le sur la fiche du fournisseur. Si vous avez passé la commande autrement (téléphone, portail du fournisseur), cliquez sur **Marquer comme envoyée** : la commande change d'état sans envoyer d'e-mail.
+
+## Étape 4 : noter la confirmation du fournisseur
+
+Quand le fournisseur confirme, notez ses quantités et ses dates : la boutique s'en sert pour savoir ce qui arrive et quand.
+
+1. Dans le bloc **Confirmation du fournisseur**, cliquez sur **Afficher**.
+2. Saisissez la **Date de l'accusé** et la **Référence de l'accusé**.
+3. Sur chaque ligne, saisissez la **Quantité confirmée** et la **Date confirmée**.
+4. Cliquez sur **Enregistrer la confirmation**.
+
+![Bloc Confirmation du fournisseur déplié, avec la date confirmée d'une ligne](../../../assets/captures/fr/purchasing/order-from-supplier/confirmation.png)
+
+Une ligne attend la quantité confirmée, ou commandée quand rien n'est confirmé, moins ce qui est déjà reçu. Sa date d'arrivée est la date confirmée, et la ligne porte le repère **Confirmé**.
+
+## Étape 5 : réceptionner la marchandise
+
+1. Ouvrez la commande dans **Commandes fournisseur**.
+2. Dans le bloc **Réception**, saisissez sur chaque ligne ce qui est arrivé dans **Reçu maintenant**. Vous pouvez aussi scanner un code EAN : chaque scan ajoute une pièce à la ligne.
+3. Cliquez sur **Réceptionner**.
+
+Si tout est arrivé, cliquez sur **Tout reçu**.
+
+![Bloc Réception : commandé, déjà reçu, reste attendu et reçu maintenant](../../../assets/captures/fr/purchasing/order-from-supplier/reception.png)
+
+Le stock des combinaisons augmente de ce que vous avez saisi. Vous pouvez saisir plus que prévu : le surplus est accepté. Chaque réception est datée et signée dans le bloc **Réceptions**.
+
+![Bloc Réceptions : date, personne, lignes et état](../../../assets/captures/fr/purchasing/order-from-supplier/received.png)
+
+Une erreur de saisie se défait : **Annuler la dernière réception** retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant.
+
+## Étape 6 : suivre l'état de la commande
+
+La commande suit ces états, que la liste des commandes permet de filtrer :
+
+- **Brouillon** : en préparation, rien n'est envoyé.
+- **Envoyée** : envoyée au fournisseur, rien n'est reçu.
+- **Partiellement reçue** : une partie est arrivée, le reste est attendu.
+- **Reçu** : tout ce qui était commandé, ou confirmé, est arrivé.
+- **Soldée** : une commande partiellement reçue dont vous avez abandonné le reste.
+- **Annulée** : abandonnée avant toute réception.
+
+![Liste des commandes fournisseur, avec leur état, leur total et leur date attendue](../../../assets/captures/fr/purchasing/order-from-supplier/list.png)
+
+Pour abandonner ce qui n'arrivera pas, cliquez sur **Solder la commande** sur une commande partiellement reçue. Pour abandonner une commande où rien n'est arrivé, cliquez sur **Annuler la commande**.
+
+Une commande dont la date attendue est dépassée porte le repère **En retard**. La case **En retard seulement** de la liste ne montre que celles-là.
+
+## Dire à vos clients quand le stock revient
+
+Si des clients ont commandé en précommande (voir [Vendre en précommande et suivre son stock](/catalog/sell-on-preorder/)), la date de réassort qu'ils voient peut suivre vos commandes fournisseur. Dans l'en-tête de la commande, la case **Mettre à jour la date de réassort des articles en précommande** est cochée par défaut : la date de réassort des combinaisons de la commande devient la plus proche des dates attendues de vos commandes envoyées.
+
+Sur la fiche d'un produit, l'onglet **Fournisseurs** montre dans **Attendu des commandes fournisseur** ce qui est en route.
+
+## Le résultat
+
+Votre commande est dans **Commandes fournisseur** avec son état, et le stock de vos produits reflète ce que vous avez réceptionné.

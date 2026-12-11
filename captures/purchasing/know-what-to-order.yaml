@@ -1,0 +1,31 @@
+# Screens of src/content/docs/purchasing/know-what-to-order.md, replayed by "npm run capture".
+page: purchasing/know-what-to-order
+login: admin
+prepare: [supplier-a-textile, supplier-b-links-nigel, supplier-c-low-stock-haley, supplier-d-order-received]
+shots:
+  - name: screen
+    url: '/admin/replenishment'
+    waitFor: '[data-testid="replenishment-group"]'
+    clip: '[data-testid="replenishment-page"]'
+  - name: dashboard
+    url: '/admin/home'
+    waitFor: '[data-testid="dashboard-purchasing"]'
+    clip: '[data-testid="dashboard-purchasing"]'
+  - name: create-orders
+    url: '/admin/replenishment'
+    waitFor: '[data-testid="replenishment-create-orders"]'
+    highlight: '[data-testid="replenishment-create-orders"]'
+    clip: '[data-testid="replenishment-form"]'
+  - name: settings
+    url: '/admin/replenishment'
+    waitFor: '[data-testid="replenishment-settings"]'
+    highlight: '[data-testid="replenishment-forecast-mode"]'
+    clip: '[data-testid="replenishment-settings"]'
+  - name: policy
+    url: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    actions:
+      - click: '[data-testid="combinations-more-toggle-24"]'
+      - waitFor: '[data-testid="combinations-policy-24"]'
+    highlight: '[data-testid="combinations-policy-24"]'
+    clip: '[data-testid="combinations-stock-fields-24"]'
