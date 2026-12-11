@@ -1,0 +1,31 @@
+# Step 2 of 2: scope = category Chaises (id 3), 15 % off, priority 10, dates in January 2027, still turned off;
+# then the English title. The last gesture is the English save.
+done:
+  url: '/admin/catalog-price-rule?lang=en_US'
+  selector: '[data-testid="datatable-catalog-price-rules-row"]:has-text("Chairs: 15% off this winter")'
+steps:
+  - url: '/admin/catalog-price-rule'
+    actions:
+      - click: '[data-testid="datatable-catalog-price-rules-row"]:has-text("Chaises : 15 % cet hiver") a[href*="/catalog-price-rule/update/"]'
+      - waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+      - fill: { selector: 'textarea[name$="[description]"]', value: 'Toutes les chaises, 15 % de moins pendant les soldes.' }
+      - select: { selector: '[data-testid="catalog-price-rule-criteria-category"]', value: '3' }
+      - select: { selector: '[data-testid="catalog-price-rule-effect-type"]', value: '1' }
+      - fill: { selector: '[data-testid="catalog-price-rule-percentage"]', value: '15' }
+      - fill: { selector: '[data-testid="catalog-price-rule-priority"]', value: '10' }
+      - fill: { selector: '[data-testid="catalog-price-rule-start-date"]', value: '2027-01-06 00:00:00' }
+      - fill: { selector: '[data-testid="catalog-price-rule-end-date"]', value: '2027-02-02 23:59:59' }
+      - click: '[data-testid="catalog-price-rule-edit-submit"]'
+      - waitFor: '[data-testid="catalog-price-rule-priority"][value="10"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+      - fill: { selector: '[data-testid="catalog-price-rule-title"]', value: 'Chairs: 15% off this winter' }
+      - click: '[data-testid="catalog-price-rule-edit-submit"]'
+      - waitFor: '[data-testid="catalog-price-rule-title"][value="Chairs: 15% off this winter"]'
+vars:
+  chairs_rule_id:
+    selector: '[data-testid="datatable-catalog-price-rules-row"]:has-text("Chairs: 15% off this winter") a[href*="/catalog-price-rule/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'
