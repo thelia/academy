@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ffc42826d522'
+translatedFrom: '8577b616d301'
 title: Read your sales by category, product and customer
 description: Open the sales report, choose a period, read the revenue by category, by product and by customer, and export what is shown.
 sidebar:
@@ -46,7 +46,7 @@ The sales report shows what the shop sold over a period, ranked by category, by 
 1. In the left menu, click **Statistics**.
 2. Click **Sales report**.
 
-![Reports menu open, Sales report entry framed](../../../../assets/captures/en/orders/read-sales-reports/menu.png)
+![Statistics menu open, Sales report entry framed](../../../../assets/captures/en/orders/read-sales-reports/menu.png)
 
 If your profile has the right on customers but not on orders, the **Statistics** menu holds **Sales report** only, and the screen opens on **By customer**.
 

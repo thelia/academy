@@ -74,7 +74,7 @@ Le **taux de conversion** est ce pourcentage. Si 8 paniers sur 10 deviennent des
 1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Conversion**.
 
-![Menu Rapports déplié, entrée Conversion encadrée](../../../assets/captures/fr/orders/conversion-report/menu.png)
+![Menu Statistiques déplié, entrée Conversion encadrée](../../../assets/captures/fr/orders/conversion-report/menu.png)
 
 Le rapport s'ouvre sur les 30 derniers jours.
 

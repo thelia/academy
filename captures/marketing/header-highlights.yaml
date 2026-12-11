@@ -7,7 +7,7 @@ shots:
     url: /admin
     waitFor: '[data-testid="bo-nav-tools"]'
     actions:
-      - click: '[data-testid="bo-nav-tools"] a.bo-side-nav__toggle'
+      - click: '[data-testid="bo-nav-tools"] button.bo-side-nav__toggle'
       - waitFor: '#bo-nav-tools-collapse.show'
     highlight: '#tools_menu_header_highlights'
     clip: '[data-testid="bo-nav-tools"]'

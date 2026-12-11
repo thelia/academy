@@ -55,7 +55,7 @@ Exemples de tâches : l'envoi d'un e-mail à un client, la préparation d'un fic
 1. Dans le menu à gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Technique**, cliquez sur **Tâches en arrière-plan**.
 
-![Le groupe Système de la page Configuration, avec la carte Tâches en arrière-plan encadrée](../../../assets/captures/fr/settings/background-jobs/menu.png)
+![Le groupe Technique de la page Configuration, avec la carte Tâches en arrière-plan encadrée](../../../assets/captures/fr/settings/background-jobs/menu.png)
 
 ## Étape 2 : lire les trois cases du haut
 

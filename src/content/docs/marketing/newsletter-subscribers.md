@@ -39,7 +39,7 @@ Une newsletter est un e-mail d'information que vous envoyez à des clients qui o
 1. Dans le menu à gauche, cliquez sur **Clients**.
 2. Cliquez sur **Inscrits à la newsletter**.
 
-![Le menu Outils avec l'entrée Newsletter](../../../assets/captures/fr/marketing/newsletter-subscribers/menu.png)
+![Le menu Clients avec l'entrée Inscrits à la newsletter encadrée](../../../assets/captures/fr/marketing/newsletter-subscribers/menu.png)
 
 ## Étape 2 : lire la liste
 

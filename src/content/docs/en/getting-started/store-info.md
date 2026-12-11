@@ -1,5 +1,5 @@
 ---
-translatedFrom: '3629031d1f54'
+translatedFrom: '459a5c795fa4'
 title: Fill in your store information
 description: Enter the store name, address, e-mail addresses and logo in the back office.
 sidebar:
@@ -47,7 +47,7 @@ This screen holds your store's identity: its name, address, e-mail addresses and
 1. In the left menu, click **Configuration**.
 2. In the **Your store** group, click **Store info**.
 
-![Configuration page, System block](../../../../assets/captures/en/getting-started/store-info/menu.png)
+![Configuration page, Store info card outlined](../../../../assets/captures/en/getting-started/store-info/menu.png)
 
 The screen is called **Store configuration**. It is split into blocks. Fields followed by an asterisk are required.
 

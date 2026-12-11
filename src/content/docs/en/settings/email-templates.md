@@ -1,5 +1,5 @@
 ---
-translatedFrom: '4557deada5a3'
+translatedFrom: '17ab3a85951a'
 title: Change the text of the e-mails sent to customers
 description: Change the subject and text of the store's automatic e-mails, preview them, then send yourself a test.
 sidebar:
@@ -55,7 +55,7 @@ Each automatic e-mail matches one message in the list, for example the order con
 1. In the left menu, click **Configuration**.
 2. In the **E-mails** group, click **Email templates**.
 
-![Mailing templates card in the configuration](../../../../assets/captures/en/settings/email-templates/menu.png)
+![Email templates card in the configuration](../../../../assets/captures/en/settings/email-templates/menu.png)
 
 The **Mail messages** page lists the messages. The **Purpose** column says what each one is for and who receives it. The **Name** column gives its code, which the store uses to find it.
 

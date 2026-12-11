@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c83e9a2f9400'
+translatedFrom: 'a91b07d84f08'
 title: View and export newsletter subscribers
 description: See the list of people signed up to your newsletter, download it as a file and stop new sign-ups.
 sidebar:
@@ -40,7 +40,7 @@ A newsletter is an information e-mail you send to customers who asked to receive
 1. In the left menu, click **Customers**.
 2. Click **Newsletter sign-ups**.
 
-![The Tools menu with the Newsletter entry](../../../../assets/captures/en/marketing/newsletter-subscribers/menu.png)
+![The Customers menu with the Newsletter sign-ups entry outlined](../../../../assets/captures/en/marketing/newsletter-subscribers/menu.png)
 
 ## Step 2: read the list
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '54cb13be0de1'
+translatedFrom: 'ebbd70d7c08c'
 title: Read the conversion report
 description: Open the conversion report, choose a period, read the rate and the checkout funnel, and export the daily detail.
 sidebar:
@@ -75,7 +75,7 @@ The **conversion rate** is that percentage. If 8 carts out of 10 become paid ord
 1. In the left menu, click **Statistics**.
 2. Click **Conversion**.
 
-![Reports menu expanded, Conversion entry highlighted](../../../../assets/captures/en/orders/conversion-report/menu.png)
+![Statistics menu expanded, Conversion entry highlighted](../../../../assets/captures/en/orders/conversion-report/menu.png)
 
 The report opens on the last 30 days.
 

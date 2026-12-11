@@ -1,5 +1,5 @@
 ---
-translatedFrom: '05be63a872cd'
+translatedFrom: '54e4327f9171'
 title: Read the searches made on your shop
 description: See what your visitors type into the shop search, spot the searches that find nothing, create a synonym or a redirection, export the report and adjust the log.
 sidebar:
@@ -77,7 +77,7 @@ The card lists the five most searched terms of the last seven days, with their n
 1. In the left menu, click **Statistics**.
 2. Click **Customer searches**.
 
-![Reports menu open, Searched terms entry outlined](../../../../assets/captures/en/orders/read-search-report/menu.png)
+![Statistics menu open, Customer searches entry outlined](../../../../assets/captures/en/orders/read-search-report/menu.png)
 
 The **Search report** screen opens with two tabs: **Searched terms** and **Searches without results**. The **Searches without results** entry of the menu opens the second one directly.
 
