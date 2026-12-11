@@ -1,0 +1,59 @@
+# Screens of src/content/docs/catalog/product-destination-restrictions.md, replayed by "npm run capture".
+page: catalog/product-destination-restrictions
+login: admin
+prepare: [product-destination-restrictions-a-group, product-destination-restrictions-b-country, product-destination-restrictions-c-english, product-destination-restrictions-d-console, product-destination-restrictions-e-console-english, product-destination-restrictions-f-attach]
+shots:
+  - name: configuration-menu
+    url: '/admin/configuration'
+    waitFor: '[data-testid="configuration-link-admin.destination-restriction.default"]'
+    highlight: '[data-testid="configuration-link-admin.destination-restriction.default"]'
+  - name: list
+    url: '/admin/configuration/destination-restrictions'
+    waitFor: '[data-testid="datatable-destination-restrictions-table"] tbody tr:has-text("France")'
+    highlight: '[data-testid="destination-restriction-create-button"]'
+  - name: create-form
+    url: '/admin/configuration/destination-restrictions'
+    waitFor: '[data-testid="destination-restriction-create-button"]'
+    actions:
+      - click: '[data-testid="destination-restriction-create-button"]'
+      - waitFor: '#destination-restriction-create-modal.show [data-testid="destination-restriction-create-submit"]'
+      - fill: { selector: '#destination-restriction-create-code', value: { fr: 'sans-allemagne', en: 'no-germany' } }
+      - fill: { selector: '#destination-restriction-create-title', value: { fr: 'Livraison hors Allemagne', en: 'Delivery outside Germany' } }
+      - fill: { selector: '#destination-restriction-create-reason', value: { fr: 'Produit non livrable en Allemagne.', en: 'This product is not delivered to Germany.' } }
+    highlight: '#destination-restriction-create-mode'
+    clip: '#destination-restriction-create-modal .modal-content'
+  - name: group-edit
+    url:
+      fr: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=1'
+      en: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=2'
+    waitFor: '[data-testid="destination-restriction-destinations"]'
+    highlight: '[data-testid="destination-restriction-mode"]'
+    clip: '[data-testid="destination-restriction-edit-form"]'
+  - name: group-destinations
+    url:
+      fr: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=1'
+      en: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=2'
+    waitFor: '[data-testid="destination-restriction-destinations"]'
+    highlight: '[data-testid="destination-restriction-country-form"]'
+    clip: '[data-testid="destination-restriction-destinations"]'
+  - name: product-card
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&edit_language_id=2'
+    waitFor: '[data-testid="product-destination-restriction-attach-form"]'
+    highlight: '[data-testid="product-destination-restriction-attach-form"]'
+    clip: '[data-testid="product-destination-restrictions"]'
+  - name: product-attached
+    url:
+      fr: '/admin/products/update?product_id={{console_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{console_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-destination-restriction-list"]'
+    highlight: '[data-testid="product-destination-restriction-list"]'
+    clip: '[data-testid="product-destination-restrictions"]'
+  - name: shop-product
+    login: none
+    url:
+      fr: '/console-en-noyer.html?lang=fr_FR'
+      en: '/walnut-console-table.html?lang=en_US'
+    waitFor: '[data-testid="destination-restrictions"]'
+    highlight: '[data-testid="destination-restrictions"]'
