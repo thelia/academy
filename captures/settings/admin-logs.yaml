@@ -1,0 +1,18 @@
+# Screens of src/content/docs/settings/admin-logs.md, replayed by "npm run capture".
+# "Voir les logs" only reads: it filters the journal and saves nothing.
+page: settings/admin-logs
+login: admin
+prepare: [admin-profiles-a-order-manager, admin-profiles-aa-order-manager-english, admin-profiles-b-order-manager-rights]
+shots:
+  - name: filters
+    url: /admin/configuration/adminLogs
+    waitFor: '[data-testid="admin-logs-filter-form"]'
+    clip: '[data-testid="admin-logs-filter-form"] .card'
+    highlight: '[data-testid="admin-logs-show-button"]'
+  - name: results
+    url: /admin/configuration/adminLogs
+    actions:
+      - click: '[data-testid="admin-logs-show-button"]'
+      - waitFor: '[data-testid="admin-logs-results"]'
+    waitFor: '[data-testid="admin-logs-results"]'
+    clip: '[data-testid="admin-logs-results"]'
