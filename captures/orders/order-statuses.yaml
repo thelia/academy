@@ -1,0 +1,54 @@
+# Screens of src/content/docs/orders/order-statuses.md, replayed by "npm run capture".
+page: orders/order-statuses
+login: admin
+prepare: [order-statuses-a-status, order-statuses-b-transitions]
+shots:
+  - name: list
+    url: /admin/configuration/order-status
+    waitFor: '[data-testid="order-statuses-page"] table'
+    clip: '[data-testid="order-statuses-page"]'
+  - name: create
+    url: /admin/configuration/order-status
+    waitFor: '[data-testid="order-status-create-button"]'
+    actions:
+      - click: '[data-testid="order-status-create-button"]'
+      - waitFor: '#order-status-create-modal.show [name="thelia_order_status_creation[title]"]'
+      - fill: { selector: '#order-status-create-modal [name="thelia_order_status_creation[title]"]', value: 'Prêt pour le retrait' }
+      - fill: { selector: '#order-status-create-modal [name="thelia_order_status_creation[code]"]', value: 'ready_for_pickup' }
+      - select: { selector: '#order-status-create-modal [name="thelia_order_status_creation[equivalent_code]"]', value: 'processing' }
+      - fill: { selector: '#order-status-create-modal [name="thelia_order_status_creation[color]"]', value: '#2e86de' }
+    clip: '#order-status-create-modal .modal-content'
+  - name: edit-general
+    url:
+      fr: '/admin/configuration/order-status/update/7?edit_language_id=1'
+      en: '/admin/configuration/order-status/update/7?edit_language_id=2'
+    waitFor: '#tab-general.show [data-testid="order-status-edit-form"]'
+    clip: '[data-testid="order-status-edit-page"]'
+  - name: edit-protected
+    url:
+      fr: '/admin/configuration/order-status/update/2?edit_language_id=1'
+      en: '/admin/configuration/order-status/update/2?edit_language_id=2'
+    waitFor: '#tab-general.show [data-testid="order-status-edit-form"]'
+    clip: '[data-testid="order-status-edit-page"]'
+  - name: transitions-free
+    url: '/admin/configuration/order-status/update/2?tab=transitions'
+    waitFor: '#tab-transitions.show [data-testid="order-status-transitions-free"]'
+    clip: '[data-testid="order-status-edit-page"]'
+  - name: transitions-restricted
+    url: '/admin/configuration/order-status/update/{{fraud_check_id}}?tab=transitions'
+    waitFor: '#tab-transitions.show [data-testid="order-status-transitions-restricted"]'
+    clip: '[data-testid="order-status-edit-page"]'
+  - name: actions
+    url: '/admin/configuration/order-status/update/2?tab=actions'
+    waitFor: '#tab-actions.show [data-testid="order-status-action-create-button"]'
+    clip: '[data-testid="order-status-edit-page"]'
+  - name: add-action
+    url: '/admin/configuration/order-status/update/{{fraud_check_id}}?tab=actions'
+    waitFor: '[data-testid="order-status-action-create-button"]'
+    actions:
+      - click: '[data-testid="order-status-action-create-button"]'
+      - waitFor: '#order-status-action-create-modal.show [data-testid="order-status-action-type"]'
+      - select: { selector: '[data-testid="order-status-action-type"]', value: 'send_shop_managers_email' }
+      - waitFor: '#order-status-action-create-modal [data-testid="order-status-action-field-send_shop_managers_email-message_code"]'
+      - select: { selector: '[data-testid="order-status-action-field-send_shop_managers_email-message_code"]', value: 'order_notification' }
+    clip: '#order-status-action-create-modal .modal-content'
