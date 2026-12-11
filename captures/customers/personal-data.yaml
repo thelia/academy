@@ -1,0 +1,21 @@
+# Screens of src/content/docs/customers/personal-data.md, replayed by "npm run capture".
+# Customer 4 (Sofia Rossi) of the demo data. The anonymization window is opened, never confirmed.
+page: customers/personal-data
+login: admin
+prepare: [personal-data-a-anonymized-customer]
+shots:
+  - name: section
+    url: '/admin/customer/update?customer_id=4'
+    waitFor: '[data-testid="customer-personal-data-section"] [data-testid="customer-personal-data-export"]'
+    highlight: '[data-testid="customer-personal-data-export"], [data-testid="customer-anonymize-button"]'
+    clip: '[data-testid="customer-personal-data-section"]'
+  - name: anonymize
+    url: '/admin/customer/update?customer_id=4'
+    waitFor: '[data-testid="customer-anonymize-button"]'
+    actions:
+      - click: '[data-testid="customer-anonymize-button"]'
+      - waitFor: '#customer-anonymize-modal.show .modal-content'
+    clip: '#customer-anonymize-modal .modal-content'
+  - name: result
+    url: '/admin/customer/update?customer_id={{anonymized_customer_id}}'
+    waitFor: '[data-testid="customer-edit-form"]'

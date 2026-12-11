@@ -1,0 +1,35 @@
+# A new customer, Hélène Marchand, created from Clients then anonymized from her sheet (Données personnelles).
+# Nothing of the demo data is touched. The state exists once an anonymized account is in the customer list:
+# the email of such an account always ends with anonymous.invalid.
+done:
+  url: '/admin/customers?q=anonymous.invalid'
+  waitFor: '[data-testid="customers-page"]'
+  selector: '[data-testid="datatable-customers-row"]'
+steps:
+  - url: '/admin/customers'
+    actions:
+      - click: '[data-testid="customer-create-button"]'
+      - waitFor: '#customer-create-modal.show [data-testid="customer-create-submit"]'
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[firstname]"]', value: 'Hélène' }
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[lastname]"]', value: 'Marchand' }
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[email]"]', value: 'helene.marchand@example.com' }
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[email_confirm]"]', value: 'helene.marchand@example.com' }
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[address1]"]', value: '8 rue des Tanneurs' }
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[zipcode]"]', value: '69002' }
+      - fill: { selector: '#customer-create-modal [name="thelia_customer_create[city]"]', value: 'Lyon' }
+      - click: '#customer-create-modal [data-testid="customer-create-submit"]'
+      - waitFor: '[data-testid="customer-edit-form"]'
+  - url: '/admin/customers?q=helene.marchand%40example.com'
+    actions:
+      - waitFor: '[data-testid="datatable-customers-row"]'
+      - click: '[data-testid="datatable-customers-row"] a[href*="/admin/customer/update"]'
+      - waitFor: '[data-testid="customer-anonymize-button"]'
+      - click: '[data-testid="customer-anonymize-button"]'
+      - waitFor: '#customer-anonymize-modal.show [data-testid="customer-anonymize-submit"]'
+      - click: '#customer-anonymize-modal [data-testid="customer-anonymize-submit"]'
+      - waitFor: '[name="thelia_customer_update[email]"][value*="anonymous.invalid"]'
+vars:
+  anonymized_customer_id:
+    selector: '[data-testid="datatable-customers-row"]'
+    attribute: data-row-id
+    pattern: '(\d+)'
