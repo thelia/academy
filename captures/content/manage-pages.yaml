@@ -1,0 +1,48 @@
+# Screens of src/content/docs/content/manage-pages.md, replayed by "npm run capture".
+page: content/manage-pages
+login: admin
+prepare: [manage-pages-a-delivery, manage-pages-b-delivery-french, manage-pages-c-blocks]
+shots:
+  - name: menu
+    url: /admin
+    waitFor: '[data-testid="bo-dashboard"]'
+    highlight: '[data-testid="bo-main-nav"] a[href$="/admin/page"]'
+  - name: list
+    url: /admin/page
+    waitFor: '[data-testid="pages-list-content"]'
+    clip: '[data-testid="pages-list-content"]'
+    highlight: '[data-testid="page-add-btn"]'
+  - name: list-right
+    url: /admin/page
+    waitFor: '[data-testid="pages-list-content"]'
+    actions:
+      - hover: '[data-testid="page-home-2"]'
+    clip: '[data-testid="pages-list-content"]'
+    highlight: '[data-testid="page-home-2"]'
+  - name: new-form
+    url: /admin/page/new
+    waitFor: '[data-testid="page-create-form"]'
+    actions:
+      - fill: { selector: '#page_title', value: { fr: 'Livraison et retours', en: 'Delivery and returns' } }
+      - fill: { selector: '#page_code', value: 'delivery-returns' }
+    clip: '[data-testid="page-new-content"]'
+    highlight: '#page_title'
+  - name: tab-block
+    url:
+      fr: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=block&blocks_locale=fr_FR'
+      en: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=2&current_tab=block&blocks_locale=fr_FR'
+    waitFor: '#tab-block .Block__Header'
+  - name: tab-general
+    url:
+      fr: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=general'
+      en: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=2&current_tab=general'
+    waitFor: '[data-testid="page-edit-form"]'
+  - name: tab-seo
+    url:
+      fr: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=1&current_tab=seo'
+      en: '/admin/page/edit/{{delivery_page_id}}?edit_language_id=2&current_tab=seo'
+    waitFor: '[data-testid="page-seo-form"]'
+  - name: front
+    url: /livraison-et-retours.html
+    waitFor: 'article'
+    clip: 'main'
