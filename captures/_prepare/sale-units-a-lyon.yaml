@@ -1,0 +1,34 @@
+# An inactive sale unit "Boutique de Lyon" (code boutique-lyon), with its English title.
+# Inactive on purpose: the shop keeps selling as a single shop (one active sale unit would change the whole storefront).
+done:
+  url: '/admin/configuration/sale-units?lang=en_US'
+  selector: '[data-testid="datatable-sale-units-row"]:has-text("Lyon store") [data-state="off"]'
+steps:
+  - url: '/admin/configuration/sale-units'
+    actions:
+      - click: '[data-testid="sale-unit-create-button"]'
+      - waitFor: '#sale-unit-create-modal.show input[name$="[code]"]'
+      - uncheck: '#sale-unit-create-modal input[name$="[active]"]'
+      - fill: { selector: '#sale-unit-create-modal input[name$="[code]"]', value: 'boutique-lyon' }
+      - fill: { selector: '#sale-unit-create-modal input[name$="[title]"]', value: 'Boutique de Lyon' }
+      - fill: { selector: '#sale-unit-create-modal input[name$="[url]"]', value: 'lyon.ma-boutique.fr' }
+      - fill: { selector: '#sale-unit-create-modal textarea[name$="[description]"]', value: 'Magasin de la rue de la République, avec ses prix et son stock.' }
+      - click: '#sale-unit-create-modal button[type="submit"]'
+      - waitForUrl: 'sale-units/update/'
+      - waitFor: '[data-testid="sale-unit-edit-form"]'
+  - url: '/admin/configuration/sale-units'
+    actions:
+      - click: '[data-testid="datatable-sale-units-row"]:has-text("Boutique de Lyon") a[href*="sale-units/update"]'
+      - waitFor: '[data-testid="sale-unit-edit-form"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="sale-unit-edit-form"]'
+      - fill: { selector: '[data-testid="sale-unit-edit-form"] input[name$="[title]"]', value: 'Lyon store' }
+      - click: '[data-testid="sale-unit-edit-submit"]'
+      - waitFor: '[data-testid="sale-unit-edit-form"]'
+vars:
+  sale_units_lyon_id:
+    selector: '[data-testid="datatable-sale-units-row"]:has-text("Lyon store")'
+    attribute: data-row-id
+    pattern: '(\d+)'

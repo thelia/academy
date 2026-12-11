@@ -1,0 +1,22 @@
+# A webhook subscription "Synchronisation ERP" on the events customer.created and order.paid, sent to an address that never answers
+# (the .invalid domain does not exist: no request ever reaches a real server). Created through the form of Configuration > Webhooks.
+done:
+  url: '/admin/configuration/webhooks'
+  waitFor: '[data-testid="webhooks-page"]'
+  selector: '[data-testid="datatable-webhooks-row"]:has-text("Synchronisation ERP")'
+steps:
+  - url: '/admin/configuration/webhooks'
+    actions:
+      - waitFor: '[data-testid="webhook-create-button"]'
+      - click: '[data-testid="webhook-create-button"]'
+      - fill: { selector: '#webhook-create-modal input[name="thelia_webhook_create[title]"]', value: 'Synchronisation ERP' }
+      - fill: { selector: '#webhook-create-modal input[name="thelia_webhook_create[url]"]', value: 'https://erp.exemple-boutique.invalid/thelia/webhooks' }
+      - check: '#webhook-create-modal input[name="thelia_webhook_create[events][]"][value="customer.created"]'
+      - check: '#webhook-create-modal input[name="thelia_webhook_create[events][]"][value="order.paid"]'
+      - click: '[data-testid="webhook-create-submit"]'
+      - waitForUrl: 'webhooks/update/'
+vars:
+  webhook_subscription_id:
+    selector: '[data-testid="datatable-webhooks-row"]:has-text("Synchronisation ERP") a[href*="/webhooks/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

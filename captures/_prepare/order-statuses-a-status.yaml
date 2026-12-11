@@ -1,0 +1,22 @@
+# A custom order status "Vérification antifraude" (code fraud_check), counted as not paid.
+done:
+  url: '/admin/configuration/order-status'
+  waitFor: '[data-testid="order-statuses-page"]'
+  selector: '[data-testid="order-statuses-page"] tr:has-text("fraud_check")'
+steps:
+  - url: '/admin/configuration/order-status'
+    actions:
+      - waitFor: '[data-testid="order-status-create-button"]'
+      - click: '[data-testid="order-status-create-button"]'
+      - waitFor: '#order-status-create-modal.show [name="thelia_order_status_creation[title]"]'
+      - fill: { selector: '#order-status-create-modal [name="thelia_order_status_creation[title]"]', value: 'Vérification antifraude' }
+      - fill: { selector: '#order-status-create-modal [name="thelia_order_status_creation[code]"]', value: 'fraud_check' }
+      - select: { selector: '#order-status-create-modal [name="thelia_order_status_creation[equivalent_code]"]', value: 'not_paid' }
+      - fill: { selector: '#order-status-create-modal [name="thelia_order_status_creation[color]"]', value: '#e67e22' }
+      - click: '[data-testid="order-status-create-submit"]'
+      - waitFor: '[data-testid="order-statuses-page"] tr:has-text("fraud_check")'
+vars:
+  fraud_check_id:
+    selector: '[data-testid="order-statuses-page"] tr:has-text("fraud_check") a[href*="/order-status/update/"]'
+    attribute: href
+    pattern: '/order-status/update/(\d+)'

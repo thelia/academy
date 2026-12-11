@@ -1,0 +1,18 @@
+# The PDF captures/_prepare/files/notice-bouilloire-aroma.pdf attached to the product of product-documents-a-product.
+# Its titles are set by product-documents-c-titles.
+done:
+  # The list of the documents tab is loaded after the page: the fragment it loads is read directly.
+  url: '/admin/document/type/product/{{doc_product_id}}/list-ajax?edit_language_id=1'
+  selector: '[data-testid="bo-file-thumb"]'
+steps:
+  - url: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=1&current_tab=documents'
+    actions:
+      - waitFor: '#tab-documents.show [data-testid="bo-file-upload-form-document"]'
+      - upload: { selector: '[data-testid="bo-file-upload-form-document"] input[type="file"]', file: 'notice-bouilloire-aroma.pdf' }
+      - click: '[data-testid="bo-file-upload-submit-document"]'
+      - waitFor: '#tab-documents.show [data-testid="bo-file-list-grid"]'
+vars:
+  product_document_id:
+    selector: '[data-testid="bo-file-thumb"]'
+    attribute: href
+    pattern: 'document/type/product/(\d+)/update'

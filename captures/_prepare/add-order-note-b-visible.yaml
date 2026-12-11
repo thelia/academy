@@ -1,0 +1,12 @@
+# Order 11 (ORD000000000011): a second note, ticked "visible to the customer".
+done:
+  url: '/admin/order/update/11'
+  waitFor: '[data-testid="order-history-card"]'
+  selector: '[data-testid^="order-history-comment-"]:has-text("part demain matin")'
+steps:
+  - url: '/admin/order/update/11'
+    actions:
+      - fill: { selector: '[data-testid="order-history-note-comment"]', value: 'Votre colis part demain matin. Vous recevrez un e-mail avec le numéro de suivi.' }
+      - check: '[data-testid="order-history-note-visible"]'
+      - click: '[data-testid="order-history-note-submit"]'
+      - waitFor: '[data-testid="order-history-timeline"]'

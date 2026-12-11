@@ -1,0 +1,11 @@
+# The English title of "Console en noyer".
+done:
+  url: '/admin/products/update?product_id={{console_product_id}}&edit_language_id=2'
+  selector: '[name="thelia_product_modification[title]"][value="Walnut console table"]'
+steps:
+  - url: '/admin/products/update?product_id={{console_product_id}}&edit_language_id=2'
+    actions:
+      - waitFor: '[name="thelia_product_modification[title]"]'
+      - fill: { selector: '[name="thelia_product_modification[title]"]', value: 'Walnut console table' }
+      - click: '[data-testid="product-edit-save-stay"]'
+      - waitFor: '[data-testid="product-edit-form"]'

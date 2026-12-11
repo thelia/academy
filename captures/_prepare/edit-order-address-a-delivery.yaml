@@ -1,0 +1,16 @@
+# Order 8 (ORD000000000008, reserved for orders/edit-order-address): the delivery number "9 place Kléber" corrected to "19 place Kléber".
+# The delivery address of the order gets one "Delivery address updated" line in its history.
+done:
+  url: '/admin/order/update/8'
+  waitFor: '[data-testid="order-status-form"]'
+  selector: '[data-testid="order-delivery-address"]:has-text("19 place Kléber")'
+steps:
+  - url: '/admin/order/update/8'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-delivery-address-edit"]'
+      - click: '[data-testid="order-delivery-address-edit"]'
+      - waitFor: '#order-address-modal.show [data-testid="order-address-submit"]'
+      - fill: { selector: '#order-address-address1', value: '19 place Kléber' }
+      - click: '[data-testid="order-address-submit"]'
+      - waitFor: '[data-testid="order-status-form"]'

@@ -1,0 +1,12 @@
+# A shipping surcharge of 12 per unit on "Banc en pin massif" (state product-shipping-options-a-bench).
+done:
+  url: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+  selector: '[data-testid="product-edit-shipping-surcharge"][value="12.00"]'
+steps:
+  - url: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="product-edit-shipping-surcharge"]'
+      - fill: { selector: '[data-testid="product-edit-shipping-surcharge"]', value: '12' }
+      - select: { selector: '[data-testid="product-edit-shipping-surcharge-mode"]', value: '1' }
+      - click: '[data-testid="product-edit-save-stay"]'
+      - waitFor: '[data-testid="product-edit-form"]'

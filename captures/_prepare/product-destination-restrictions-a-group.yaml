@@ -1,0 +1,21 @@
+# A destination restriction "Livraison en France uniquement" (code france-uniquement), mode "only listed destinations
+# are served". Its country, English wording and product are the states b to f.
+done:
+  url: '/admin/configuration/destination-restrictions'
+  selector: '[data-testid="datatable-destination-restrictions-table"] tbody tr:has-text("Livraison en France uniquement")'
+steps:
+  - url: '/admin/configuration/destination-restrictions'
+    actions:
+      - click: '[data-testid="destination-restriction-create-button"]'
+      - waitFor: '#destination-restriction-create-modal.show [data-testid="destination-restriction-create-submit"]'
+      - fill: { selector: '#destination-restriction-create-code', value: 'france-uniquement' }
+      - fill: { selector: '#destination-restriction-create-title', value: 'Livraison en France uniquement' }
+      - fill: { selector: '#destination-restriction-create-reason', value: 'Vente réservée à la France métropolitaine.' }
+      - select: { selector: '#destination-restriction-create-mode', value: '1' }
+      - click: '[data-testid="destination-restriction-create-submit"]'
+      - waitFor: '[data-testid="destination-restriction-edit-page"]'
+vars:
+  restriction_id:
+    selector: '[data-testid="datatable-destination-restrictions-table"] tbody tr:has-text("Livraison en France uniquement") a[href*="/destination-restrictions/"]'
+    attribute: href
+    pattern: 'destination-restrictions/(\d+)'

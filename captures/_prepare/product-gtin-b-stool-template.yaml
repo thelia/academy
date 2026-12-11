@@ -1,0 +1,12 @@
+# Template of the demo applied to the stool of product-gtin-a-stool.
+done:
+  url: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=attributes'
+  waitFor: '[data-testid="product-attributes-tab"]'
+  selector: '#product_template_id option[value="1"][selected]'
+steps:
+  - url: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=attributes'
+    actions:
+      - waitFor: '[data-testid="product-template-form"]'
+      - select: { selector: '#product_template_id', value: '1' }
+      - click: '[data-testid="product-template-apply"]'
+      - waitFor: '[data-testid="product-edit-form"]'

@@ -1,0 +1,12 @@
+# The English wording of the group "Livraison en France uniquement".
+done:
+  url: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=2'
+  selector: '[data-testid="destination-restriction-title"][value="France-only delivery"]'
+steps:
+  - url: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=2'
+    actions:
+      - waitFor: '[data-testid="destination-restriction-edit-form"]'
+      - fill: { selector: '[data-testid="destination-restriction-title"]', value: 'France-only delivery' }
+      - fill: { selector: '[data-testid="destination-restriction-reason"]', value: 'Sold in mainland France only.' }
+      - click: '[data-testid="destination-restriction-edit-submit"]'
+      - waitFor: '[data-testid="destination-restriction-edit-form"]'

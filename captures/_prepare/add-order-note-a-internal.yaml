@@ -1,0 +1,11 @@
+# Order 11 (ORD000000000011, reserved for orders/add-order-note): one internal note, not visible to the customer.
+done:
+  url: '/admin/order/update/11'
+  waitFor: '[data-testid="order-history-card"]'
+  selector: '[data-testid^="order-history-comment-"]:has-text("rappelé avant d")'
+steps:
+  - url: '/admin/order/update/11'
+    actions:
+      - fill: { selector: '[data-testid="order-history-note-comment"]', value: "Le client demande à être rappelé avant d'expédier : il doit confirmer l'adresse de livraison." }
+      - click: '[data-testid="order-history-note-submit"]'
+      - waitFor: '[data-testid="order-history-timeline"]'

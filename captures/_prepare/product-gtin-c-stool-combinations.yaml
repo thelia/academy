@@ -1,0 +1,19 @@
+# Three colour combinations (blue, red, green) of the stool of product-gtin-a-stool, made with the combination builder.
+done:
+  url: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=pse'
+  waitFor: '#tab-pse.show [data-testid="combinations-form"]'
+  selector: '[data-testid="combinations-folds-toggle"]'
+steps:
+  - url: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=pse'
+    actions:
+      - waitFor: '#tab-pse.show [data-testid="combination-builder-btn"]'
+      - click: '[data-testid="combination-builder-btn"]'
+      - waitFor: '#combination-builder-modal.show [data-testid="combination-builder-submit"]'
+      - check: '#combination-builder-1-1'
+      - check: '#combination-builder-1-7'
+      - check: '#combination-builder-1-5'
+      - fill: { selector: '#combination-builder-reference', value: 'TABOURET-HETRE' }
+      - fill: { selector: '#combination-builder-price', value: '45' }
+      - fill: { selector: '#combination-builder-quantity', value: '10' }
+      - click: '[data-testid="combination-builder-submit"]'
+      - waitFor: '#tab-pse.show [data-testid="combinations-folds-toggle"]'

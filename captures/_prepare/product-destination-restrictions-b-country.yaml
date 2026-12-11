@@ -1,0 +1,11 @@
+# The country France métropolitaine listed in the group "Livraison en France uniquement".
+done:
+  url: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=1'
+  selector: '[data-testid="destination-restriction-destinations"] tbody tr:has-text("France métropolitaine")'
+steps:
+  - url: '/admin/configuration/destination-restrictions/{{restriction_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="destination-restriction-country-select"]'
+      - select: { selector: '[data-testid="destination-restriction-country-select"]', value: '64' }
+      - click: '[data-testid="destination-restriction-country-add"]'
+      - waitFor: '[data-testid="destination-restriction-destinations"] tbody tr:has-text("France métropolitaine")'

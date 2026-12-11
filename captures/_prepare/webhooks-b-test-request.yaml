@@ -1,0 +1,17 @@
+# A test request sent from the page of the subscription "Synchronisation ERP": the address never answers, so the delivery log holds one failed delivery.
+# Needs webhooks-a-subscription (alphabetical order).
+done:
+  url: '/admin/configuration/webhooks/deliveries'
+  waitFor: '[data-testid="webhook-deliveries-page"]'
+  selector: '[data-testid="datatable-webhook-deliveries-row"]:has-text("webhook.test")'
+steps:
+  - url: '/admin/configuration/webhooks/update/{{webhook_subscription_id}}'
+    actions:
+      - waitFor: '[data-testid="webhook-test-button"]'
+      - click: '[data-testid="webhook-test-button"]'
+      - waitFor: '[data-testid^="bo-flash-"]'
+vars:
+  webhook_delivery_id:
+    selector: '[data-testid="datatable-webhook-deliveries-row"]:has-text("webhook.test") a[href*="/webhooks/deliveries/"]'
+    attribute: href
+    pattern: 'deliveries/(\d+)'

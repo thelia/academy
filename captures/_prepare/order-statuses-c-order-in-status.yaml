@@ -1,0 +1,12 @@
+# Order 6 (ORD000000000006, "Non payée" in the demo data, reserved for orders/force-status) moved into "Vérification antifraude".
+done:
+  url: '/admin/order/update/6'
+  waitFor: '[data-testid="order-status-select"]'
+  selector: '[data-testid="order-status-select"] option[selected]:has-text("Vérification antifraude")'
+steps:
+  - url: '/admin/order/update/6'
+    actions:
+      - waitFor: '[data-testid="order-status-select"]'
+      - select: { selector: '[data-testid="order-status-select"]', value: '{{fraud_check_id}}' }
+      - click: '[data-testid="order-status-submit"]'
+      - waitFor: '[data-testid="order-status-restricted-hint"]'

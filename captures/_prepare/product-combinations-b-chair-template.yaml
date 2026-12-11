@@ -1,0 +1,12 @@
+# Template of the demo (colour attribute, material feature) applied to the chair of product-combinations-a-chair.
+done:
+  url: '/admin/products/update?product_id={{chair_id}}&edit_language_id=1&current_tab=attributes'
+  waitFor: '[data-testid="product-attributes-tab"]'
+  selector: '#product_template_id option[value="1"][selected]'
+steps:
+  - url: '/admin/products/update?product_id={{chair_id}}&edit_language_id=1&current_tab=attributes'
+    actions:
+      - waitFor: '[data-testid="product-template-form"]'
+      - select: { selector: '#product_template_id', value: '1' }
+      - click: '[data-testid="product-template-apply"]'
+      - waitFor: '[data-testid="product-edit-form"]'

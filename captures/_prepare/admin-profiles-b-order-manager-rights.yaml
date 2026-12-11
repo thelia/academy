@@ -1,0 +1,15 @@
+# Rights of the profile "Gestionnaire de commandes": view and update orders, view customers.
+# Reads admin_profile_id saved by admin-profiles-a-order-manager.
+done:
+  url: '/admin/configuration/profiles/update/{{admin_profile_id}}'
+  selector: '[name="resource[admin:order][]"][value="UPDATE"][checked]'
+steps:
+  - url: '/admin/configuration/profiles/update/{{admin_profile_id}}'
+    actions:
+      - click: '[data-testid="profile-tab-resources"]'
+      - waitFor: '#tab-resources.show [data-testid="profile-resource-access-submit"]'
+      - check: '#tab-resources [name="resource[admin:order][]"][value="VIEW"]'
+      - check: '#tab-resources [name="resource[admin:order][]"][value="UPDATE"]'
+      - check: '#tab-resources [name="resource[admin:customer][]"][value="VIEW"]'
+      - click: '[data-testid="profile-resource-access-submit"]'
+      - waitFor: '[data-testid="profile-update-form"]'
