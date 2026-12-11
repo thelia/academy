@@ -1,5 +1,5 @@
 ---
-translatedFrom: 8b3e2ead31fe
+translatedFrom: '75fb9c991ce4'
 title: Set up AI for your store
 description: Connect an AI provider, choose its models and unblock the AI features of your modules from the Getting started tab.
 sidebar:
@@ -14,7 +14,7 @@ sources:
   - thelia-templates/default-twig:src/Service/Configuration/Ai/AiSetupGuide.php:66
   - thelia-templates/default-twig:configuration/ai/setup/index.html.twig
   - thelia-templates/default-twig:configuration/ai/_tabs.html.twig:36
-  - thelia-templates/default-twig:configuration/index.html.twig:78
+  - thelia-templates/default-twig:configuration/index.html.twig:29
   - thelia-templates/default-twig:translations/messages.fr_FR.php
 ---
 
@@ -25,7 +25,7 @@ An AI feature of a module, for example an assistant that answers your visitors, 
 ## Step 1: connect a provider
 
 1. In the left menu, click **Configuration**.
-2. In the **System** group, click **Artificial intelligence**.
+2. In the **Connected services** group, click **Artificial intelligence**.
 3. Click the **Getting started** tab.
 4. In **Connect an AI provider**, pick the provider in the **Provider** list. The list offers Mistral AI, Anthropic and OpenAI, with where each one hosts your data.
 5. Paste the key in **API key**.

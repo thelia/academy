@@ -1,5 +1,5 @@
 ---
-translatedFrom: '90b2ad70cba4'
+translatedFrom: 'ed54620985ac'
 title: Clear the store cache
 description: Use the three buttons of the Advanced configuration page and know what each one clears.
 sidebar:
@@ -15,7 +15,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/Configuration/AdvancedConfigurationController.php:95
   - thelia-templates/default-twig:src/Controller/Configuration/AdvancedConfigurationController.php:139
   - thelia-templates/default-twig:configuration/advanced/index.html.twig
-  - thelia-templates/default-twig:configuration/index.html.twig:81
+  - thelia-templates/default-twig:configuration/index.html.twig:123
   - thelia-templates/default-twig:translations/messages.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Action/Cache.php:136
   - thelia/thelia:core/lib/Thelia/Action/Image.php:133
@@ -34,7 +34,7 @@ The cache is a copy of pages and files that the store keeps aside to display fas
 ## Step 1: open the page
 
 1. In the left menu, click **Configuration**.
-2. In the **System** group, click **Advanced configuration**.
+2. In the **Technical** group, click **Advanced configuration**.
 
 ![The three flush buttons of Advanced configuration](../../../../assets/captures/en/settings/clear-cache/buttons.png)
 

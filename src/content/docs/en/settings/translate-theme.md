@@ -1,5 +1,5 @@
 ---
-translatedFrom: '23f2cc74ff2a'
+translatedFrom: '9e32d8e953d9'
 title: Translate the texts of your theme
 description: Change a label of your store, such as Login in the header, from the back office without touching the theme.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-03
 sources:
   - capture:settings/translate-theme
-  - thelia-templates/default-twig:configuration/index.html.twig:67
-  - thelia-templates/default-twig:configuration/index.html.twig:77
+  - thelia-templates/default-twig:configuration/index.html.twig:29
+  - thelia-templates/default-twig:configuration/index.html.twig:28
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:33
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:41
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:66
@@ -42,7 +42,7 @@ Every button and sentence of your store comes from the theme, for example **Logi
 ## Step 1: open the theme editor
 
 1. In the menu, click **Configuration**.
-2. In the **System** section, click **Translation**.
+2. In the **Your store** group, click **Translations**.
 3. In **Edit language**, choose the language to change, for example **English**.
 4. In **Items to translate**, choose **Front-office templates**.
 5. In **Front-office template you want to translate**, choose **flexy**.

@@ -24,7 +24,7 @@ sources:
   - thelia-modules/Referral:templates/backOffice/default-twig/Referral/referrals.html.twig:91
   - thelia-modules/Referral:templates/frontOffice/default/referral-account.html.twig:21
   - thelia-modules/Referral:templates/theme_hook/welcome-banner.html.twig:7
-  - thelia-templates/default-twig:_side_nav.html.twig:270
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:387
 ---
 
 Le parrainage récompense un client (le parrain) qui amène un ami (le filleul). Le parrain partage un code personnel ; son ami s'inscrit avec, puis passe une première commande ; vous leur offrez chacun un bon de réduction. Par exemple, 10 € de réduction pour chacun.

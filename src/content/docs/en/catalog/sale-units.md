@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'b2b9e232522f'
+translatedFrom: 'dbea7815d0aa'
 title: Manage several sale units
 description: Declare a sale unit (a site on its own domain, a shop) and give it its own prices and stock.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/sale-units
-  - thelia-templates/default-twig:configuration/index.html.twig:73
+  - thelia-templates/default-twig:configuration/index.html.twig:27
   - thelia-templates/default-twig:configuration/sale-unit/list.html.twig:28
   - thelia-templates/default-twig:configuration/sale-unit/list.html.twig:45
   - thelia-templates/default-twig:configuration/sale-unit/list.html.twig:86
@@ -47,7 +47,7 @@ A sale unit is an online store or a physical shop that sells the same product ca
 ## Step 1: open the list of sale units
 
 1. In the left menu, click **Configuration**.
-2. In the **System** section, click **Sale units**.
+2. In the **Your store** group, click **Sale units**.
 
 ![Configuration page, System section](../../../../assets/captures/en/catalog/sale-units/menu.png)
 

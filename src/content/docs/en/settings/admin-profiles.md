@@ -1,5 +1,5 @@
 ---
-translatedFrom: '7ff0045565ab'
+translatedFrom: '743cc5eab372'
 title: Limit access with an administrator profile
 description: Create a profile that opens only some parts of the back office, then assign it to a colleague.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/admin-profiles
-  - thelia-templates/default-twig:configuration/index.html.twig:75
-  - thelia-templates/default-twig:configuration/index.html.twig:103
+  - thelia-templates/default-twig:configuration/index.html.twig:115
+  - thelia-templates/default-twig:configuration/index.html.twig:165
   - thelia-templates/default-twig:configuration/profile/list.html.twig:21
   - thelia-templates/default-twig:configuration/profile/list.html.twig:33
   - thelia-templates/default-twig:configuration/profile/list.html.twig:39
@@ -27,9 +27,9 @@ sources:
   - thelia-templates/default-twig:src/Form/Profile/ProfileType.php:40
   - thelia-templates/default-twig:src/Form/Profile/ProfileType.php:42
   - thelia-templates/default-twig:src/Service/Admin/AdminAccessChecker.php:62
-  - thelia-templates/default-twig:_side_nav.html.twig:47
-  - thelia-templates/default-twig:_side_nav.html.twig:85
-  - thelia-templates/default-twig:_side_nav.html.twig:188
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:256
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:184
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1978
   - thelia/thelia:core/lib/Thelia/Core/Security/User/UserPermissionsTrait.php:31
   - thelia/thelia:core/lib/Thelia/Core/Security/AccessManager.php:23
@@ -48,7 +48,7 @@ An administrator with no profile has every right (a super administrator). Once a
 ## Step 1: open the list of profiles
 
 1. In the menu, click **Configuration**.
-2. In the **System** section, click **Administration profiles**.
+2. In the **Team and access** group, click **Administration profiles**.
 
 ![List of profiles](../../../../assets/captures/en/settings/admin-profiles/list.png)
 
@@ -127,7 +127,7 @@ These rights serve to open and to save a module's settings page. To display the 
 
 A profile has no effect until an account uses it.
 
-1. In **Configuration**, **System** section, click **Administrators**.
+1. In **Configuration**, **Team and access** group, click **Administrators**.
 2. Create the account or edit it, then choose your profile in the **Profile** field.
 
 The full procedure is in [Add an administrator](/en/settings/admin-users/).

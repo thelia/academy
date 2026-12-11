@@ -7,8 +7,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/create-feature
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:23
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:41
   - thelia-templates/default-twig:configuration/feature/list.html.twig:21
   - thelia-templates/default-twig:configuration/feature/list.html.twig:23
   - thelia-templates/default-twig:configuration/feature/list.html.twig:65
@@ -49,7 +49,7 @@ Une caractéristique est une information sur un produit que le client lit, sans 
 ## Étape 1 : ouvrir la liste des caractéristiques
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Catalogue produits**, cliquez sur la carte **Caractéristiques produit**.
+2. Dans le groupe **Catalogue**, cliquez sur la carte **Caractéristiques produit**.
 
 ![Page Configuration, carte Caractéristiques produit](../../../assets/captures/fr/catalog/create-feature/configuration.png)
 

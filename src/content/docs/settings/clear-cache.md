@@ -18,7 +18,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3879
   - thelia-templates/default-twig:src/Controller/Configuration/AdvancedConfigurationController.php:139
   - thelia-templates/default-twig:configuration/advanced/index.html.twig
-  - thelia-templates/default-twig:configuration/index.html.twig:81
+  - thelia-templates/default-twig:configuration/index.html.twig:123
   - thelia-templates/default-twig:translations/messages.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Action/Cache.php:136
   - thelia/thelia:core/lib/Thelia/Action/Image.php:133
@@ -37,7 +37,7 @@ Le cache est une copie de pages et de fichiers que la boutique garde de côté p
 ## Étape 1 : ouvrir la page
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le groupe **Système**, cliquez sur **Configuration avancée**.
+2. Dans le groupe **Technique**, cliquez sur **Configuration avancée**.
 
 ![Les trois boutons de vidage de la Configuration avancée](../../../assets/captures/fr/settings/clear-cache/buttons.png)
 

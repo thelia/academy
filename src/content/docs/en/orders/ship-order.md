@@ -1,5 +1,5 @@
 ---
-translatedFrom: 9050991bbdef
+translatedFrom: '2a103c98daa0'
 title: Ship an order and enter the tracking number
 description: Record that a parcel has left with its tracking number, and know what the customer receives.
 sidebar:
@@ -99,7 +99,7 @@ When the order enters the **Sent** status, the customer receives a shipping e-ma
 - the tracking number of the first parcel, if one was entered;
 - a tracking link, if there is a number and the carrier provides one.
 
-The tracking link needs a number and a tracking address. The delivery module builds the address itself or, otherwise, you enter it for that delivery method in **Shipping configuration**, in the **Tracking address** field, with `%ID%` in place of the number. Without an address, the customer receives the number without a link.
+The tracking link needs a number and a tracking address. The delivery module builds the address itself or, otherwise, you enter it for that delivery method in **Delivery modes per zone**, in the **Tracking address** field, with `%ID%` in place of the number. Without an address, the customer receives the number without a link.
 
 This e-mail goes out when the order moves to **Sent**. It is not sent again if you correct the tracking number afterwards. To not send it, untick **Send the customer an email when their order is shipped** in [Store information](/en/getting-started/store-info/). This turns off Thelia's e-mail, not the one a delivery module might send on its own.
 

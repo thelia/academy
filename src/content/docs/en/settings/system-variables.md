@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c67a1d5662dc'
+translatedFrom: 'c8b7e9483106'
 title: Edit a configuration parameter
 description: Change the value of a technical setting of the store, understand locked rows and know when to leave it alone.
 sidebar:
@@ -21,7 +21,7 @@ sources:
   - thelia-templates/default-twig:src/Form/Config/ConfigType.php:36
   - thelia-templates/default-twig:configuration/variable/list.html.twig:43
   - thelia-templates/default-twig:configuration/variable/list.html.twig:57
-  - thelia-templates/default-twig:configuration/index.html.twig:74
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia/thelia:core/lib/Thelia/Model/Config.php:22
   - thelia/thelia:core/lib/Thelia/Model/ConfigQuery.php:174
   - thelia/thelia:core/lib/Thelia/Action/Config.php:84
@@ -43,7 +43,7 @@ This page shows where to read these settings and how to change one.
 ## Step 1: open the list of parameters
 
 1. In the left menu, click **Configuration**.
-2. In the **System** section, click **System variables**.
+2. In the **Technical** group, click **System variables**.
 
 ![List of configuration parameters](../../../../assets/captures/en/settings/system-variables/list.png)
 

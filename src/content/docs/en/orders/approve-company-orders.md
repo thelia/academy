@@ -1,5 +1,5 @@
 ---
-translatedFrom: '5bcff4dca026'
+translatedFrom: '547e744818d2'
 title: Have an order approved before payment
 description: Understand when the order of a business buyer waits for approval, follow it in the back office, accept or reject it, extend or close a request, and see what the buyer and the approver find in their account.
 sidebar:
@@ -28,7 +28,7 @@ sources:
   - thelia-templates/default-twig:order-approval/view.html.twig:203
   - thelia-templates/default-twig:order-approval/view.html.twig:214
   - thelia-templates/default-twig:order-approval/view.html.twig:226
-  - thelia-templates/default-twig:_side_nav.html.twig:113
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:221
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4592
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4621
   - thelia-templates/flexy:src/Controller/OrderApprovalController.php:89
@@ -78,7 +78,7 @@ The approvers receive an e-mail with the details and a link to the request in th
 
 ## Step 4: follow and decide in the back office
 
-1. In the **Orders** menu, open **Order approvals**. The number of pending requests is shown next to it.
+1. In the **Orders** menu, open **Orders to approve**. The number of pending requests is shown next to it.
 2. Filter by **Status**, **Company** or **Buyer**, then click **Filter**. **Reset** clears the filters.
 3. Open a request.
 

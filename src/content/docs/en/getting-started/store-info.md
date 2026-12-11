@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'e3ec8c08f708'
+translatedFrom: '3629031d1f54'
 title: Fill in your store information
 description: Enter the store name, address, e-mail addresses and logo in the back office.
 sidebar:
@@ -9,7 +9,7 @@ verified: 2026-11-19
 sources:
   - capture:getting-started/store-info
   - thelia-templates/default-twig:configuration/store/index.html.twig:25
-  - thelia-templates/default-twig:configuration/index.html.twig:68
+  - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:88
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:61
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:130
@@ -45,7 +45,7 @@ This screen holds your store's identity: its name, address, e-mail addresses and
 ## Step 1: open the screen
 
 1. In the left menu, click **Configuration**.
-2. In the **System** block, click **Store info**.
+2. In the **Your store** group, click **Store info**.
 
 ![Configuration page, System block](../../../../assets/captures/en/getting-started/store-info/menu.png)
 

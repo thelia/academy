@@ -7,8 +7,9 @@ thelia: '3.5'
 verified: 2026-12-04
 sources:
   - capture:orders/read-search-report
-  - thelia-templates/default-twig:_side_nav.html.twig:119
-  - thelia-templates/default-twig:_side_nav.html.twig:138
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:362
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:363
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:src/Controller/Reporting/SearchLogController.php:40
   - thelia-templates/default-twig:src/Controller/Reporting/SearchLogController.php:57
   - thelia-templates/default-twig:src/Controller/Reporting/SearchLogController.php:74
@@ -35,7 +36,6 @@ sources:
   - thelia-templates/default-twig:reports/search/without_results.html.twig:19
   - thelia-templates/default-twig:src/Controller/Configuration/SearchSynonymController.php:262
   - thelia-templates/default-twig:configuration/variable/list.html.twig:29
-  - thelia-templates/default-twig:_side_nav.html.twig:332
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4438
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4443
   - thelia/thelia:core/lib/Thelia/Domain/Search/Log/SearchLogListener.php:75
@@ -72,8 +72,8 @@ La carte liste les cinq termes les plus recherchés sur les sept derniers jours,
 
 ## Étape 2 : ouvrir le rapport
 
-1. Dans le menu de gauche, cliquez sur **Rapports**.
-2. Cliquez sur **Termes recherchés**.
+1. Dans le menu de gauche, cliquez sur **Statistiques**.
+2. Cliquez sur **Recherches des clients**.
 
 ![Menu Rapports déplié, entrée Termes recherchés encadrée](../../../assets/captures/fr/orders/read-search-report/menu.png)
 
@@ -171,4 +171,4 @@ Le journal ne retient pas plus de 30 recherches par minute pour une même adress
 
 ## Le résultat
 
-La carte du tableau de bord et les deux onglets de **Rapports** montrent les termes que vos visiteurs recherchent, ceux qui ne trouvent rien et leur évolution. Chaque terme sans résultat peut recevoir un synonyme ou une redirection depuis sa ligne, et le rapport s'exporte en CSV.
+La carte du tableau de bord et les deux onglets de **Statistiques** montrent les termes que vos visiteurs recherchent, ceux qui ne trouvent rien et leur évolution. Chaque terme sans résultat peut recevoir un synonyme ou une redirection depuis sa ligne, et le rapport s'exporte en CSV.

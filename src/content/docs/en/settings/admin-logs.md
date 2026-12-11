@@ -1,5 +1,5 @@
 ---
-translatedFrom: '0c8f74e3a826'
+translatedFrom: 'dd8aa63b7759'
 title: View the administration log
 description: Find out who created or changed what in the back office, and when.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/admin-logs
-  - thelia-templates/default-twig:configuration/index.html.twig:85
+  - thelia-templates/default-twig:configuration/index.html.twig:116
   - thelia-templates/default-twig:configuration/admin-logs/list.html.twig:22
   - thelia-templates/default-twig:configuration/admin-logs/list.html.twig:38
   - thelia-templates/default-twig:configuration/admin-logs/list.html.twig:55
@@ -34,7 +34,7 @@ The administration log keeps a record of the actions taken in the back office, t
 ## Step 1: open the log
 
 1. In the menu, click **Configuration**.
-2. In the **System** section, click **Administration logs**. A log is one line of the journal.
+2. In the **Team and access** group, click **Administration logs**. A log is one line of the journal.
 
 The page opens on a filter form. No line is shown until you click **Show logs**.
 

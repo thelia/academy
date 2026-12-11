@@ -10,7 +10,7 @@ sources:
   - thelia-templates/default-twig:module/list.html.twig:110
   - thelia-templates/default-twig:module/list.html.twig:191
   - thelia-templates/default-twig:src/Service/Module/ModuleListPresenter.php:94
-  - thelia-templates/default-twig:configuration/index.html.twig:37
+  - thelia-templates/default-twig:configuration/index.html.twig:62
   - thelia-templates/default-twig:configuration/shipping-zone/list.html.twig:22
   - thelia-templates/default-twig:configuration/shipping-zone/list.html.twig:35
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:32
@@ -50,13 +50,13 @@ Un module désactivé n'est jamais proposé au client : la boutique ne cherche l
 ## Étape 2 : ouvrir la configuration du transport
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Livraison**, cliquez sur la carte **Configuration du transport**.
+2. Dans le bloc **Livraison**, cliquez sur la carte **Modes de livraison par zone**.
 
 ![Carte Configuration du transport dans la configuration](../../../assets/captures/fr/payment-delivery/enable-delivery/hub.png)
 
 Ne la confondez pas avec la carte voisine **Zones de livraison** : celle-ci sert à créer les zones et à choisir leurs pays.
 
-L'écran **Configuration du transport** liste chaque mode de livraison et, en face, les zones où il livre.
+L'écran **Modes de livraison par zone** liste chaque mode de livraison et, en face, les zones où il livre.
 
 ![Liste des modes de livraison et de leurs zones](../../../assets/captures/fr/payment-delivery/enable-delivery/zones-list.png)
 
@@ -92,4 +92,4 @@ Le module **VirtualProductDelivery** n'a pas besoin de zone : pour un panier qui
 
 ## Le résultat
 
-Le mode de livraison est activé et chaque zone où vous livrez lui est rattachée : le tableau de **Configuration du transport** montre ses zones et le bandeau **Attention** ne cite plus ces zones. Vos clients des pays concernés peuvent alors le choisir à la commande.
+Le mode de livraison est activé et chaque zone où vous livrez lui est rattachée : le tableau de **Modes de livraison par zone** montre ses zones et le bandeau **Attention** ne cite plus ces zones. Vos clients des pays concernés peuvent alors le choisir à la commande.

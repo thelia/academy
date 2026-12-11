@@ -1,5 +1,5 @@
 ---
-translatedFrom: '0b1c63e62659'
+translatedFrom: '54cb13be0de1'
 title: Read the conversion report
 description: Open the conversion report, choose a period, read the rate and the checkout funnel, and export the daily detail.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:orders/conversion-report
-  - thelia-templates/default-twig:_side_nav.html.twig:131
-  - thelia-templates/default-twig:_side_nav.html.twig:145
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:343
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:reports/conversion.html.twig:30
   - thelia-templates/default-twig:reports/conversion.html.twig:38
   - thelia-templates/default-twig:reports/conversion.html.twig:44
@@ -68,11 +68,11 @@ The conversion report counts how many carts end in a paid order. It shows the st
 
 The **conversion rate** is that percentage. If 8 carts out of 10 become paid orders, it is 80%.
 
-**Before you start:** your profile must have the permission to view orders, otherwise the **Reports** menu does not show **Conversion**. The export button also needs the export permission.
+**Before you start:** your profile must have the permission to view orders, otherwise the **Statistics** menu does not show **Conversion**. The export button also needs the export permission.
 
 ## Step 1: open the report
 
-1. In the left menu, click **Reports**.
+1. In the left menu, click **Statistics**.
 2. Click **Conversion**.
 
 ![Reports menu expanded, Conversion entry highlighted](../../../../assets/captures/en/orders/conversion-report/menu.png)

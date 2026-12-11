@@ -1,5 +1,5 @@
 ---
-translatedFrom: '26b6feda1e5b'
+translatedFrom: '8901ef99f59c'
 title: Choose the VAT applied to postage
 description: Tell the store which tax rule applies to the delivery price, for the whole store or module by module.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/postage-tax
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:27
+  - thelia-templates/default-twig:configuration/index.html.twig:47
+  - thelia-templates/default-twig:configuration/index.html.twig:49
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:89
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:94
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:113
@@ -55,7 +55,7 @@ Each delivery method comes from a delivery module, for example **Custom Delivery
 ## Step 1: choose a rule for the whole store
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** block, click **Tax rules**.
+2. In the **Taxes and accounting** group, click **Tax rules**.
 3. Scroll down to the heading **Tax rule for delivery modules**.
 4. In the **Select a tax rule** list, choose a rule, for example **Default Tax Rule**.
 5. Click **Save**.

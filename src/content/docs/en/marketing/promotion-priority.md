@@ -1,5 +1,5 @@
 ---
-translatedFrom: '437fc489e5b3'
+translatedFrom: 'b3429cb31290'
 title: Choose the order and stacking of promotions
 description: Decide which promotion goes first, which ones combine and which ones never apply together, whatever order the buyer enters their codes in.
 sidebar:
@@ -15,7 +15,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/CouponController.php:563
   - thelia-templates/default-twig:src/Controller/CouponController.php:586
   - thelia-templates/default-twig:src/Service/Coupon/CouponStackingInput.php:54
-  - thelia-templates/default-twig:_side_nav.html.twig:191
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3333
   - thelia/thelia:core/lib/Thelia/Domain/Promotion/Coupon/Service/PromotionSelector.php:57
   - thelia/thelia:core/lib/Thelia/Domain/Promotion/Coupon/Service/PromotionSelector.php:74
@@ -53,7 +53,7 @@ A promotion set aside does not use up one of its uses: if the code is limited to
 
 ## Step 1: see the order of promotions
 
-1. In the left menu, click **Tools**.
+1. In the left menu, click **Prices and promotions**.
 2. Click **Coupons**.
 3. Click the header of the **Priority** column to sort the list in the order the store examines promotions.
 

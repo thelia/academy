@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:orders/order-statuses
-  - thelia-templates/default-twig:configuration/index.html.twig:44
-  - thelia-templates/default-twig:configuration/index.html.twig:48
+  - thelia-templates/default-twig:configuration/index.html.twig:69
+  - thelia-templates/default-twig:configuration/index.html.twig:73
   - thelia-templates/default-twig:configuration/order-status/list.html.twig:23
   - thelia-templates/default-twig:configuration/order-status/list.html.twig:29
   - thelia-templates/default-twig:configuration/order-status/list.html.twig:42
@@ -59,7 +59,7 @@ sources:
   - thelia-templates/default-twig:order/detail.html.twig:28
   - thelia-templates/default-twig:order/list.html.twig:78
   - thelia-templates/default-twig:order/list.html.twig:425
-  - thelia-templates/default-twig:_side_nav.html.twig:108
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:194
   - thelia-templates/default-twig:components/Dashboard/Dashboard.html.twig:91
   - thelia-templates/default-twig:customer/edit.html.twig:452
   - thelia/thelia:core/lib/Thelia/Domain/Order/Service/OrderStatusCatalog.php:64
@@ -73,7 +73,7 @@ An order status tells you where an order stands: not paid, paid, sent. Thelia sh
 ## Step 1: open the list of statuses
 
 1. In the menu, click **Configuration**.
-2. In the **Order path** block, click **Order status**.
+2. In the **Checkout** group, click **Order status**.
 
 ![List of order statuses](../../../../assets/captures/en/orders/order-statuses/list.png)
 

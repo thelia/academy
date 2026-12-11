@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ed0389305cca'
+translatedFrom: '960d2c7a790f'
 title: Set up VAT (taxes and tax rules)
 description: Understand the difference between a tax and a tax rule, and apply 20% VAT to your products.
 sidebar:
@@ -50,7 +50,7 @@ To change the VAT on your products, you therefore switch to another rule, or cha
 ## Step 1: open the tax rules
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** block, click **Taxes and Tax rules**.
+2. In the **Taxes and accounting** group, click **Tax rules**.
 
 The screen shows two help sentences, then two lists.
 

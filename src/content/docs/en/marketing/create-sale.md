@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2350d34fa244'
+translatedFrom: '7f16150b35b3'
 title: Run a promotion on products
 description: Lower the price of a selection of products by a percentage or an amount, for a given period, without touching the product pages.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:marketing/create-sale
-  - thelia-templates/default-twig:_side_nav.html.twig:269
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:306
   - thelia-templates/default-twig:sale/list.html.twig:22
   - thelia-templates/default-twig:sale/list.html.twig:65
   - thelia-templates/default-twig:sale/list.html.twig:77
@@ -41,7 +41,7 @@ A promotion lowers the price of a selection of products for a period, for exampl
 
 ## Step 1: open the list of promotions
 
-1. In the left menu, click **Tools**.
+1. In the left menu, click **Prices and promotions**.
 2. Click **Sales**.
 
 The list shows the promotions already created: their **Title**, their **Label**, the dates, the **Discount type**, the number of **Products** concerned and their **Status**. On a narrow screen, the **Label**, date, **Discount type** and **Products** columns are folded away. Click the button at the start of a row to show them. The **Status** column is always visible.

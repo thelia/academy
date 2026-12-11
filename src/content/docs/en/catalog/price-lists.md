@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2ebe8fa86cae'
+translatedFrom: 'd9203610f562'
 title: Create price lists and assortments
 description: Give a customer group or a customer their own prices, reserve part of the catalog for them and choose who sees the prices.
 sidebar:
@@ -7,7 +7,8 @@ sidebar:
 thelia: '3.4'
 verified: 2026-11-13
 sources:
-  - thelia-templates/default-twig:_side_nav.html.twig:156
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:318
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:319
   - thelia-templates/default-twig:pricing/price-list/list.html.twig
   - thelia-templates/default-twig:pricing/price-list/view.html.twig
   - thelia-templates/default-twig:pricing/price-list/_lines.html.twig
@@ -48,7 +49,7 @@ Example: a group list (priority 30) gives 50 for A and 60 for B. A customer list
 
 ## Step 1: create the list
 
-1. In the left menu, click **Prices and assortments**, then **Price lists**.
+1. In the left menu, click **Prices and promotions**, then **Price lists**.
 2. Click **Add a price list**.
 3. In **Code**, enter a name without spaces, for example `resellers`. Letters, digits, dots, dashes and underscores are accepted.
 4. In **Title**, enter a readable name, for example `Resellers`.
@@ -103,7 +104,7 @@ To remove an assignment, click **Remove** next to the customer, or deselect the 
 
 An assortment rule opens or closes a category, a brand or a product for a group or a customer.
 
-1. In the left menu, click **Prices and assortments**, then **Assortments**.
+1. In the left menu, click **Prices and promotions**, then **Assortments**.
 2. Click **Add a rule**.
 3. In **Who the rule applies to**, choose **Customer groups** (one rule is created per group) or **A customer**.
 4. In **What the rule is about**, choose **A category and its sub-categories**, **A brand** or **A product**, then the target.
@@ -126,7 +127,7 @@ To see how many products a group or a customer is left with, use the **Products 
 The price display is set for the whole shop, then overridden product by product.
 
 1. In the left menu, click **Configuration**.
-2. In the **System** block, click **Store info**.
+2. In the **Your store** group, click **Store info**.
 3. In the **Prices** card, choose **Display of the prices**:
    - **Visible**: every visitor sees the prices and may buy.
    - **Identified customers only**: a visitor sees no price and is asked to sign in.

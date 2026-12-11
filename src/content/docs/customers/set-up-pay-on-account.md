@@ -28,7 +28,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Credit/EventListener/CountOnAccountOrderInOutstandingListener.php:37
   - thelia/thelia:core/lib/Thelia/Domain/Credit/EventListener/SetDueDateOnInvoicingListener.php:42
   - thelia/thelia:core/lib/Thelia/Domain/Credit/DTO/AgeingBracket.php:21
-  - thelia-templates/default-twig:configuration/index.html.twig:64
+  - thelia-templates/default-twig:configuration/index.html.twig:91
   - thelia-templates/default-twig:credit/trade-terms/list.html.twig:20
   - thelia-templates/default-twig:credit/trade-terms/list.html.twig:98
   - thelia-templates/default-twig:credit/trade-terms/_settings.html.twig:26
@@ -51,7 +51,7 @@ sources:
   - thelia-templates/default-twig:credit/due-payments/list.html.twig:20
   - thelia-templates/default-twig:src/Service/Credit/DuePaymentsContext.php:79
   - thelia-templates/default-twig:export/edit.html.twig:36
-  - thelia-templates/default-twig:_side_nav.html.twig:72
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:264
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:754
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1984
   - thelia-templates/flexy:src/Service/OnAccountOffer.php:43
@@ -181,7 +181,7 @@ Le même formulaire existe sur chaque ligne de **Commandes composant l'encours**
 
 ## Étape 8 : lister les échéances
 
-1. Dans le menu de gauche, ouvrez **Clients**, puis **Échéancier**.
+1. Dans le menu de gauche, ouvrez **Clients**, puis **Échéances de paiement**.
 2. Pour ne voir que les retards d'une tranche, choisissez-la dans **Retard**, puis cliquez sur **Filtrer**.
 3. Pour un seul client ou une seule société, cherchez-le dans **Trouver un client** ou **Trouver une société**.
 

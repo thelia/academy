@@ -82,4 +82,4 @@ Sur la fiche du produit, les plans s'affichent à côté de **Achat unique**, av
 
 ## Le résultat
 
-Le produit propose ses plans en ligne. Chaque abonnement pris apparaît ensuite dans le menu **Abonnements** (voir [Suivre les abonnements](/orders/follow-subscriptions/)).
+Le produit propose ses plans en ligne. Chaque abonnement pris apparaît ensuite dans le menu **Commandes**, entrée **Abonnements** (voir [Suivre les abonnements](/orders/follow-subscriptions/)).

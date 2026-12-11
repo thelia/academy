@@ -7,7 +7,7 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:36
+  - thelia-templates/default-twig:configuration/index.html.twig:60
   - thelia-templates/default-twig:configuration/area/list.html.twig:22
   - thelia-templates/default-twig:configuration/area/list.html.twig:52
   - thelia-templates/default-twig:configuration/area/edit.html.twig:40
@@ -41,7 +41,7 @@ Une zone de livraison est un groupe de pays, par exemple « France » ou « Euro
 
 ![La carte Zones de livraison dans la page Configuration](../../../assets/captures/fr/payment-delivery/create-shipping-zone/configuration-hub.png)
 
-Ne la confondez pas avec la carte **Configuration du transport**, juste à côté : celle-ci sert à rattacher les zones aux modes de livraison (voir [Activer un mode de livraison](/payment-delivery/enable-delivery/)).
+Ne la confondez pas avec la carte **Modes de livraison par zone**, juste à côté : celle-ci sert à rattacher les zones aux modes de livraison (voir [Activer un mode de livraison](/payment-delivery/enable-delivery/)).
 
 La page **Zones de livraison** liste les zones existantes, avec leurs pays et les modules de livraison qui y sont associés.
 
@@ -87,4 +87,4 @@ Pour renommer la zone :
 
 ## Le résultat
 
-Les pays de la zone apparaissent dans la colonne de droite de la page de la zone, et dans la colonne **Pays inclus** de la liste. Il reste à rattacher la zone à un mode de livraison : une zone sans mode de livraison est signalée par un avertissement dans **Configuration du transport**.
+Les pays de la zone apparaissent dans la colonne de droite de la page de la zone, et dans la colonne **Pays inclus** de la liste. Il reste à rattacher la zone à un mode de livraison : une zone sans mode de livraison est signalée par un avertissement dans **Modes de livraison par zone**.

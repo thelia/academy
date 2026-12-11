@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:content/create-folder
-  - thelia-templates/default-twig:_side_nav.html.twig:227
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:330
   - thelia-modules/TheliaCMS:templates/backOffice/default-twig/side-nav.html.twig:32
   - thelia-templates/default-twig:folder/list.html.twig:34
   - thelia-templates/default-twig:folder/list.html.twig:66
@@ -46,7 +46,7 @@ Un dossier range des pages de texte de votre boutique, appelées contenus : par 
 
 ![Menu de gauche avec l’entrée Dossiers sous CMS](../../../assets/captures/fr/content/create-folder/menu.png)
 
-Sans le module CMS, **Dossiers** est une entrée du menu de gauche à part entière.
+Sans le module CMS, l'entrée **Dossiers et contenus** se trouve dans la section **Contenus et référencement** du menu de gauche.
 
 La page **Dossiers** liste les dossiers de premier niveau :
 

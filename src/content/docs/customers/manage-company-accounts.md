@@ -9,8 +9,8 @@ sources:
   - thelia/thelia:CHANGELOG.md
   - thelia/thelia:CHANGELOG.md:50
   - thelia/thelia:setup/update/sql/3.5.0.sql:268
-  - thelia-templates/default-twig:_side_nav.html.twig:48
-  - thelia-templates/default-twig:_side_nav.html.twig:69
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:260
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:273
   - thelia-templates/default-twig:company/list.html.twig:22
   - thelia-templates/default-twig:company/list.html.twig:101
   - thelia-templates/default-twig:company/view.html.twig:43
@@ -21,7 +21,7 @@ sources:
   - thelia-templates/default-twig:company/_buyer_fields.html.twig:3
   - thelia-templates/default-twig:company/_addresses.html.twig
   - thelia-templates/default-twig:company/_orders.html.twig:9
-  - thelia-templates/default-twig:configuration/index.html.twig:63
+  - thelia-templates/default-twig:configuration/index.html.twig:90
   - thelia-templates/default-twig:configuration/company-role/list.html.twig
   - thelia-templates/default-twig:company/_role_form.html.twig:25
   - thelia-templates/default-twig:customer/edit.html.twig:314

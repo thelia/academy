@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'f5e47e8e1846'
+translatedFrom: '9c970168d482'
 title: View the system information
 description: Read the version of Thelia, PHP and the database, spot a server problem and copy the summary to give to support.
 sidebar:
@@ -24,7 +24,7 @@ sources:
   - thelia-templates/default-twig:configuration/system-information/index.html.twig:27
   - thelia-templates/default-twig:configuration/system-information/index.html.twig:45
   - thelia-templates/default-twig:configuration/system-information/index.html.twig:73
-  - thelia-templates/default-twig:configuration/index.html.twig:88
+  - thelia-templates/default-twig:configuration/index.html.twig:139
   - thelia-templates/default-twig:assets/controllers/bo-copy-to-clipboard_controller.js
 ---
 
@@ -35,7 +35,7 @@ The **System information** page summarizes the environment your store runs in: T
 ## Step 1: open the page
 
 1. In the left menu, click **Configuration**.
-2. In the **System** section, click **System information**.
+2. In the **Technical** group, click **System information**.
 
 ![Configuration page, System information card](../../../../assets/captures/en/settings/system-info/menu.png)
 

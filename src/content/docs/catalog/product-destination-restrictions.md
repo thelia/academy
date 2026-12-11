@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/product-destination-restrictions
-  - thelia-templates/default-twig:configuration/index.html.twig:40
+  - thelia-templates/default-twig:configuration/index.html.twig:64
   - thelia-templates/default-twig:configuration/destination-restriction/list.html.twig:28
   - thelia-templates/default-twig:configuration/destination-restriction/list.html.twig:73
   - thelia-templates/default-twig:configuration/destination-restriction/edit.html.twig:45

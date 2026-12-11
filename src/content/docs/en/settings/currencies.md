@@ -1,5 +1,5 @@
 ---
-translatedFrom: '52156bd3f346'
+translatedFrom: 'fb2f0236e292'
 title: Manage currencies
 description: "Understand the store's currencies, their exchange rate, the default currency and what the customer sees."
 sidebar:
@@ -33,7 +33,7 @@ A currency is the money your prices are shown in, for example the euro or the US
 ## Step 1: open the list of currencies
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** section, click **Currencies**.
+2. In the **Your store** group, click **Currencies**.
 
 ![List of currencies](../../../../assets/captures/en/settings/currencies/list.png)
 

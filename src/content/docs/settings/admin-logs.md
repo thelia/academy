@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/admin-logs
-  - thelia-templates/default-twig:configuration/index.html.twig:85
+  - thelia-templates/default-twig:configuration/index.html.twig:116
   - thelia-templates/default-twig:configuration/admin-logs/list.html.twig:22
   - thelia-templates/default-twig:configuration/admin-logs/list.html.twig:38
   - thelia-templates/default-twig:configuration/admin-logs/list.html.twig:55
@@ -33,7 +33,7 @@ Le journal d'administration garde la trace des actions faites dans le back-offic
 ## Étape 1 : ouvrir le journal
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans la section **Système**, cliquez sur **Gestion des logs**. Un log est une ligne du journal.
+2. Dans le groupe **Équipe et accès**, cliquez sur **Gestion des logs**. Un log est une ligne du journal.
 
 La page s'ouvre sur un formulaire de filtres. Aucune ligne n'est affichée tant que vous n'avez pas cliqué sur **Voir les logs**.
 

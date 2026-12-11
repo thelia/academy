@@ -23,7 +23,7 @@ sources:
   - thelia-templates/default-twig:configuration/system-information/index.html.twig:27
   - thelia-templates/default-twig:configuration/system-information/index.html.twig:45
   - thelia-templates/default-twig:configuration/system-information/index.html.twig:73
-  - thelia-templates/default-twig:configuration/index.html.twig:88
+  - thelia-templates/default-twig:configuration/index.html.twig:139
   - thelia-templates/default-twig:assets/controllers/bo-copy-to-clipboard_controller.js
 ---
 
@@ -34,7 +34,7 @@ La page **Informations système** résume dans quel environnement tourne votre b
 ## Étape 1 : ouvrir la page
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la partie **Système**, cliquez sur **Informations système**.
+2. Dans le groupe **Technique**, cliquez sur **Informations système**.
 
 ![Page Configuration, carte Informations système](../../../assets/captures/fr/settings/system-info/menu.png)
 

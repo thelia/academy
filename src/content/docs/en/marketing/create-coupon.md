@@ -1,5 +1,5 @@
 ---
-translatedFrom: '303c41fd1327'
+translatedFrom: '4cec52e008c0'
 title: Create a coupon
 description: Create a code that customers type in their cart to get a discount, with its validity period and number of uses.
 sidebar:
@@ -12,7 +12,7 @@ sources:
   - thelia-templates/default-twig:coupon/list.html.twig:25
   - thelia-templates/default-twig:coupon/type-fragments/remove-x-percent.html.twig:2
   - thelia-templates/default-twig:coupon/type-fragments/remove-x-amount.html.twig:2
-  - thelia-templates/default-twig:_side_nav.html.twig:265
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
   - thelia-templates/default-twig:src/Controller/CouponController.php:411
   - thelia-templates/default-twig:src/Controller/CouponController.php:483
   - thelia-templates/default-twig:src/Controller/CouponController.php:694
@@ -40,7 +40,7 @@ A coupon is a word, for example `PRINTEMPS15`, that your customer types in their
 
 ## Step 1: open the list of coupons
 
-1. In the menu on the left, click **Tools**.
+1. In the menu on the left, click **Prices and promotions**.
 2. Click **Coupons**.
 
 The list shows the coupons already created, with their type and priority. The table is wider than the page: scroll it to the right to see the last columns (status, dates, days left, uses left).

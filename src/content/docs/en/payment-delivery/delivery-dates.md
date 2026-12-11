@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/delivery-dates
-  - thelia-templates/default-twig:configuration/index.html.twig:39
+  - thelia-templates/default-twig:configuration/index.html.twig:63
   - thelia-templates/default-twig:configuration/delivery-date/list.html.twig
   - thelia-templates/default-twig:configuration/delivery-date/carrier.html.twig:82
   - thelia-templates/default-twig:configuration/delivery-date/carrier.html.twig:114

@@ -7,7 +7,7 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:catalog/create-category
-  - thelia-templates/default-twig:_side_nav.html.twig:142
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
   - thelia-templates/default-twig:catalog/category/list.html.twig:37
   - thelia-templates/default-twig:catalog/category/list.html.twig:149
   - thelia-templates/default-twig:catalog/category/list.html.twig:163

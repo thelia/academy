@@ -24,7 +24,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3477
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3482
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3485
-  - thelia-templates/default-twig:configuration/index.html.twig:69
+  - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:configuration/store/index.html.twig:154
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:241
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:246
@@ -33,7 +33,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3488
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3490
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3493
-  - thelia-templates/default-twig:_side_nav.html.twig:147
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:238
   - thelia-templates/default-twig:catalog/preorders.html.twig:63
   - thelia-templates/default-twig:catalog/preorders.html.twig:69
   - thelia-templates/default-twig:src/Controller/Catalog/PreorderTrackingController.php:42
@@ -110,7 +110,7 @@ Sous le champ **Stock** (ou **Quantité en stock** pour un produit sans combinai
 Quand un client met le dernier article dans son panier, un autre client peut le lui prendre avant qu'il ait payé. La réservation retient les articles pour le client qui commande, pendant quelques minutes. Pendant ce temps, personne d'autre ne peut les acheter.
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Système**, cliquez sur **Informations de la boutique**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique**.
 3. Descendez jusqu'au bloc **Stock**.
 
 ![Bloc Stock de la configuration de la boutique](../../../assets/captures/fr/catalog/sell-on-preorder/store-settings.png)
@@ -137,8 +137,8 @@ Il est envoyé aux adresses du champ **Adresses e-mail des destinataires de noti
 
 Quand des clients ont commandé sous le stock zéro, vous devez savoir combien commander à votre fournisseur.
 
-1. Dans le menu de gauche, cliquez sur **Catalogue**.
-2. Cliquez sur **Suivi des précommandes**.
+1. Dans le menu de gauche, cliquez sur **Commandes**.
+2. Cliquez sur **Précommandes**.
 
 ![Menu Catalogue, avec Suivi des précommandes](../../../assets/captures/fr/catalog/sell-on-preorder/menu.png)
 

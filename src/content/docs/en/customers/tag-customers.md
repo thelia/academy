@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:customers/tag-customers
-  - thelia-templates/default-twig:configuration/index.html.twig:61
+  - thelia-templates/default-twig:configuration/index.html.twig:89
   - thelia-templates/default-twig:configuration/tag/list.html.twig:27
   - thelia-templates/default-twig:configuration/tag/list.html.twig:31
   - thelia-templates/default-twig:configuration/tag/edit.html.twig:19

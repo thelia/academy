@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/background-jobs
-  - thelia-templates/default-twig:configuration/index.html.twig:89
+  - thelia-templates/default-twig:configuration/index.html.twig:136
   - thelia-templates/default-twig:configuration/background-jobs/index.html.twig:26
   - thelia-templates/default-twig:configuration/background-jobs/index.html.twig:51
   - thelia-templates/default-twig:configuration/background-jobs/index.html.twig:57
@@ -53,7 +53,7 @@ Exemples de tâches : l'envoi d'un e-mail à un client, la préparation d'un fic
 ## Étape 1 : ouvrir la page
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le groupe **Système**, cliquez sur **Tâches en arrière-plan**.
+2. Dans le groupe **Technique**, cliquez sur **Tâches en arrière-plan**.
 
 ![Le groupe Système de la page Configuration, avec la carte Tâches en arrière-plan encadrée](../../../assets/captures/fr/settings/background-jobs/menu.png)
 

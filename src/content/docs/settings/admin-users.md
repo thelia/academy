@@ -7,8 +7,8 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:settings/admin-users
-  - thelia-templates/default-twig:configuration/index.html.twig:64
-  - thelia-templates/default-twig:configuration/index.html.twig:72
+  - thelia-templates/default-twig:configuration/index.html.twig:91
+  - thelia-templates/default-twig:configuration/index.html.twig:26
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:32
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:34
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:47
@@ -37,7 +37,7 @@ Chaque personne qui travaille dans la boutique doit avoir son propre compte admi
 ## Étape 1 : ouvrir la liste des administrateurs
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans la section **Système**, cliquez sur **Administrateurs**.
+2. Dans le groupe **Équipe et accès**, cliquez sur **Administrateurs**.
 
 ![Liste des administrateurs](../../../assets/captures/fr/settings/admin-users/list.png)
 

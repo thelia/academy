@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:orders/export-orders
-  - thelia-templates/default-twig:_side_nav.html.twig:283
-  - thelia-templates/default-twig:_side_nav.html.twig:284
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:384
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:389
   - thelia-templates/default-twig:export/list.html.twig:19
   - thelia-templates/default-twig:export/list.html.twig:36
   - thelia-templates/default-twig:export/list.html.twig:45

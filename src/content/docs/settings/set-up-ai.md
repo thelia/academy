@@ -13,7 +13,7 @@ sources:
   - thelia-templates/default-twig:src/Service/Configuration/Ai/AiSetupGuide.php:66
   - thelia-templates/default-twig:configuration/ai/setup/index.html.twig
   - thelia-templates/default-twig:configuration/ai/_tabs.html.twig:36
-  - thelia-templates/default-twig:configuration/index.html.twig:78
+  - thelia-templates/default-twig:configuration/index.html.twig:29
   - thelia-templates/default-twig:translations/messages.fr_FR.php
 ---
 
@@ -24,7 +24,7 @@ Une fonction IA d'un module, par exemple un assistant qui répond à vos visiteu
 ## Étape 1 : connecter un fournisseur
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le groupe **Système**, cliquez sur **Intelligence artificielle**.
+2. Dans le groupe **Services connectés**, cliquez sur **Intelligence artificielle**.
 3. Cliquez sur l'onglet **Mise en route**.
 4. Dans **Connecter un fournisseur d'IA**, choisissez le fournisseur dans la liste **Fournisseur**. La liste propose Mistral AI, Anthropic et OpenAI, avec l'indication de leur lieu d'hébergement.
 5. Collez la clé dans **Clé d'API**.

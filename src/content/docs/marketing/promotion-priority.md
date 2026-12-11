@@ -14,7 +14,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/CouponController.php:563
   - thelia-templates/default-twig:src/Controller/CouponController.php:586
   - thelia-templates/default-twig:src/Service/Coupon/CouponStackingInput.php:54
-  - thelia-templates/default-twig:_side_nav.html.twig:232
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3434
   - thelia/thelia:core/lib/Thelia/Domain/Promotion/Coupon/Service/PromotionSelector.php:57
   - thelia/thelia:core/lib/Thelia/Domain/Promotion/Coupon/Service/PromotionSelector.php:74
@@ -52,7 +52,7 @@ Une promotion mise de côté ne consomme pas son utilisation : si le code est li
 
 ## Étape 1 : voir l'ordre des promotions
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**.
 2. Cliquez sur **Codes promo**.
 3. Cliquez sur l'en-tête de la colonne **Priorité** pour trier la liste dans l'ordre où la boutique examine les promotions.
 

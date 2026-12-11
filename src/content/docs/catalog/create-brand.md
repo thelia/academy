@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/create-brand
-  - thelia-templates/default-twig:_side_nav.html.twig:263
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:291
   - thelia-templates/default-twig:catalog/brand/list.html.twig:23
   - thelia-templates/default-twig:catalog/brand/list.html.twig:34
   - thelia-templates/default-twig:catalog/brand/_create_modal.html.twig:13
@@ -41,7 +41,7 @@ Une marque regroupe les produits d'un même fabricant, par exemple **MILAN** ou 
 
 ## Étape 1 : ouvrir la liste des marques
 
-1. Dans le menu de gauche, cliquez sur **Outils**.
+1. Dans le menu de gauche, cliquez sur **Catalogue**.
 2. Cliquez sur **Marques**.
 
 La page **Gestion des marques** liste les marques existantes avec leur logo, leur état (**En ligne**) et leur **Position**.
@@ -113,4 +113,4 @@ Pour rattacher la marque à beaucoup de produits d'un coup, voir [Modifier plusi
 
 La page de la marque affiche son nom, son résumé, le nombre de produits en ligne rattachés et leur liste, avec des filtres, puis sa description. En haut, elle montre les images en ligne de l'onglet **Images** de la marque, et non seulement l'image choisie comme logo : gardez une seule image en ligne, celle du logo.
 
-La fiche de chaque produit rattaché affiche le nom de la marque avec un lien vers cette page, quand la marque est en ligne. Vous retrouvez la marque dans **Outils**, **Marques**.
+La fiche de chaque produit rattaché affiche le nom de la marque avec un lien vers cette page, quand la marque est en ligne. Vous retrouvez la marque dans **Catalogue**, **Marques**.

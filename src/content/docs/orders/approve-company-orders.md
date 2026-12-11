@@ -27,7 +27,7 @@ sources:
   - thelia-templates/default-twig:order-approval/view.html.twig:203
   - thelia-templates/default-twig:order-approval/view.html.twig:214
   - thelia-templates/default-twig:order-approval/view.html.twig:226
-  - thelia-templates/default-twig:_side_nav.html.twig:113
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:221
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4592
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4621
   - thelia-templates/flexy:src/Controller/OrderApprovalController.php:89
@@ -77,7 +77,7 @@ Les valideurs reçoivent un e-mail avec le détail et un lien vers la demande da
 
 ## Étape 4 : suivre et décider dans le back-office
 
-1. Dans le menu **Commandes**, ouvrez **Validations de commande**. Le nombre de demandes en attente s'affiche à côté.
+1. Dans le menu **Commandes**, ouvrez **Commandes à valider**. Le nombre de demandes en attente s'affiche à côté.
 2. Filtrez par **État**, **Société** ou **Acheteur**, puis cliquez sur **Filtrer**. **Remise à zéro** efface les filtres.
 3. Ouvrez une demande.
 

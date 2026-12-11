@@ -9,7 +9,7 @@ verified: 2026-12-11
 sources:
   - capture:payment-delivery/zip-code-rules
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:37
+  - thelia-templates/default-twig:configuration/index.html.twig:62
   - thelia-templates/default-twig:configuration/area/list.html.twig:19
   - thelia-templates/default-twig:configuration/area/edit.html.twig:110
   - thelia-templates/default-twig:configuration/area/edit.html.twig:117
@@ -61,7 +61,7 @@ There is no rule by distance around an address: only postal codes are compared.
 ## Step 1: open the zone
 
 1. In the left menu, click **Configuration**.
-2. In the **Delivery** block, click the **Shipping zones** card.
+2. In the **Shipping** group, click the **Shipping zones** card.
 3. On the zone's row, for example **France**, click the edit button on the right, in the **Actions** column.
 
 The zone page opens. Scroll down to the **Postal codes** block, under the list of countries.

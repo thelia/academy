@@ -1,5 +1,5 @@
 ---
-translatedFrom: '27033ac20f56'
+translatedFrom: '82be43e0c000'
 title: Create a product template
 description: Group the attributes and features of a type of product, then apply the template to a product.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/product-template
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:21
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:39
   - thelia-templates/default-twig:configuration/template/list.html.twig:21
   - thelia-templates/default-twig:configuration/template/list.html.twig:25
   - thelia-templates/default-twig:configuration/template/list.html.twig:46
@@ -59,7 +59,7 @@ A product template says which attributes (size, color) and which features (mater
 ## Step 1: open the list of templates
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** block, click the **Product templates** card.
+2. In the **Catalog** group, click the **Product templates** card.
 
 ![Configuration page, Product templates card](../../../../assets/captures/en/catalog/product-template/configuration.png)
 

@@ -24,8 +24,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Quote/Exception/CounterOfferRefusedException.php:41
   - thelia/thelia:setup/update/sql/3.5.0.sql:269
   - thelia/thelia:setup/update/sql/3.5.0.sql:273
-  - thelia-templates/default-twig:_side_nav.html.twig:113
-  - thelia-templates/default-twig:configuration/index.html.twig:72
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:215
+  - thelia-templates/default-twig:configuration/index.html.twig:26
   - thelia-templates/default-twig:configuration/store/index.html.twig:154
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:227
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:238

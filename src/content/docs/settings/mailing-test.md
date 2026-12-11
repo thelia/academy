@@ -17,7 +17,7 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-mailing-system-test_controller.js:57
   - thelia-templates/default-twig:configuration/mailing-system/index.html.twig:23
   - thelia-templates/default-twig:translations/messages.fr_FR.php:1716
-  - thelia-templates/default-twig:configuration/index.html.twig:76
+  - thelia-templates/default-twig:configuration/index.html.twig:114
   - thelia-templates/default-twig:translations/messages.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Model/ConfigQuery.php:418
   - thelia/thelia:core/lib/Thelia/Config/Resources/services.php:111
@@ -34,7 +34,7 @@ Votre boutique envoie des e-mails à vos clients, par exemple pour confirmer une
 ## Étape 1 : ouvrir la page
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le groupe **Système**, cliquez sur **Envoi des e-mails**.
+2. Dans le groupe **E-mails**, cliquez sur **Envoi des e-mails**.
 
 ![Page Configuration des envois de mails](../../../assets/captures/fr/settings/mailing-test/page.png)
 

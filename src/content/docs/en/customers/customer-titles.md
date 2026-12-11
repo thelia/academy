@@ -1,5 +1,5 @@
 ---
-translatedFrom: '460323e1d20f'
+translatedFrom: '64d1f8d91b1c'
 title: Manage customer titles
 description: Add, edit, translate or delete the titles offered for your customers, such as Mr., Mrs or Doctor.
 sidebar:
@@ -16,9 +16,8 @@ sources:
   - thelia-templates/default-twig:configuration/customer-title/list.html.twig:21
   - thelia-templates/default-twig:configuration/customer-title/edit.html.twig:21
   - thelia-templates/default-twig:configuration/customer-title/_delete_modal.html.twig:5
-  - thelia-templates/default-twig:_side_nav.html.twig:329
-  - thelia-templates/default-twig:_side_nav.html.twig:341
-  - thelia-templates/default-twig:configuration/index.html.twig:79
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:421
+  - thelia-templates/default-twig:configuration/index.html.twig:87
   - thelia-templates/default-twig:src/Controller/Configuration/TranslationsCustomerTitleController.php:39
   - thelia-templates/default-twig:src/Controller/Configuration/TranslationsCustomerTitleController.php:51
   - thelia-templates/default-twig:src/Controller/Configuration/TranslationsCustomerTitleController.php:95
@@ -55,12 +54,8 @@ A customer title is the form of address for a customer: "Mr.", "Mrs", "Doctor". 
 
 ## Step 1: open the list of customer titles
 
-The **Configuration** menu does not always lead to this list. On a basic installation, it opens a page of cards, and none of them is for customer titles.
-
-1. In the address bar of your browser, type the address of your store followed by `/admin/configuration/customer-titles`, for example `https://www.my-store.com/admin/configuration/customer-titles`.
-2. Press the Enter key.
-
-If the **Configuration** menu opens a submenu (a module can add one), you can also click **Customer titles** in that submenu.
+1. In the left menu, click **Configuration**.
+2. In the **Customers** group, click the **Customer titles** card.
 
 ![List of customer titles](../../../../assets/captures/en/customers/customer-titles/list.png)
 
@@ -102,7 +97,7 @@ The page stays open after you save. Click **Cancel** to go back to the list.
 
 ### Translate all titles into one language at once
 
-To fill in one language for all the titles, use the **Translations of customers titles** page. In **Configuration**, section **System**, click the **Customer title translations** card.
+To fill in one language for all the titles, use the **Translations of customers titles** page. In **Configuration**, **Customers** group, click the **Customer title translations** card.
 
 1. Choose the language with the selector at the top right.
 2. Fill in the **Short** and **Long** columns of each row. No row can stay empty.

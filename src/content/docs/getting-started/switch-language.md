@@ -10,7 +10,7 @@ sources:
   - thelia-templates/default-twig:_top_nav.html.twig:58
   - thelia-templates/default-twig:_top_nav.html.twig:64
   - thelia-templates/default-twig:src/Twig/BackOfficeUrlExtension.php:50
-  - thelia-templates/default-twig:configuration/index.html.twig:77
+  - thelia-templates/default-twig:configuration/index.html.twig:28
   - thelia-templates/default-twig:configuration/lang/list.html.twig:38
   - thelia-templates/default-twig:src/Service/I18n/EditLocaleResolver.php:76
   - thelia-templates/default-twig:components/LanguageSwitcher/LanguageSwitcher.html.twig:26
@@ -63,7 +63,7 @@ Avant de modifier un texte, regardez le code de langue du sélecteur de la fiche
 
 ## Si la langue voulue n'apparaît pas
 
-La liste ne montre que les langues marquées **Actif** dans **Configuration**, section **Système**, **Langues et URLs**. Pour en ajouter ou en activer une, suivez [Ajouter une langue à la boutique](/settings/languages/).
+La liste ne montre que les langues marquées **Actif** dans **Configuration**, groupe **Votre boutique**, **Langues et URLs**. Pour en ajouter ou en activer une, suivez [Ajouter une langue à la boutique](/settings/languages/).
 
 Une langue activée n'est pas forcément traduite en entier. L'espagnol et l'italien le sont moins que le français : les textes sans traduction s'affichent en anglais.
 

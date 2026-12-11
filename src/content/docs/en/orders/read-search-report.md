@@ -1,5 +1,5 @@
 ---
-translatedFrom: '642f293add5d'
+translatedFrom: '4abc51352b10'
 title: Read the searches made on your shop
 description: See what your visitors type into the shop search, spot the searches that find nothing, create a synonym or a redirection, export the report and adjust the log.
 sidebar:
@@ -8,8 +8,9 @@ thelia: '3.5'
 verified: 2026-12-04
 sources:
   - capture:orders/read-search-report
-  - thelia-templates/default-twig:_side_nav.html.twig:119
-  - thelia-templates/default-twig:_side_nav.html.twig:138
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:362
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:363
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:src/Controller/Reporting/SearchLogController.php:40
   - thelia-templates/default-twig:src/Controller/Reporting/SearchLogController.php:57
   - thelia-templates/default-twig:src/Controller/Reporting/SearchLogController.php:74
@@ -36,7 +37,6 @@ sources:
   - thelia-templates/default-twig:reports/search/without_results.html.twig:19
   - thelia-templates/default-twig:src/Controller/Configuration/SearchSynonymController.php:262
   - thelia-templates/default-twig:configuration/variable/list.html.twig:29
-  - thelia-templates/default-twig:_side_nav.html.twig:332
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4438
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4443
   - thelia/thelia:core/lib/Thelia/Domain/Search/Log/SearchLogListener.php:75
@@ -73,8 +73,8 @@ The card lists the five most searched terms of the last seven days, with their n
 
 ## Step 2: open the report
 
-1. In the left menu, click **Reports**.
-2. Click **Searched terms**.
+1. In the left menu, click **Statistics**.
+2. Click **Customer searches**.
 
 ![Reports menu open, Searched terms entry outlined](../../../../assets/captures/en/orders/read-search-report/menu.png)
 
@@ -172,4 +172,4 @@ The log keeps no more than 30 searches per minute for the same visitor address: 
 
 ## The result
 
-The dashboard card and the two tabs of **Reports** show the terms your visitors search for, those that find nothing, and how they change. Each term without results can get a synonym or a redirection from its row, and the report can be exported as CSV.
+The dashboard card and the two tabs of **Statistics** show the terms your visitors search for, those that find nothing, and how they change. Each term without results can get a synonym or a redirection from its row, and the report can be exported as CSV.

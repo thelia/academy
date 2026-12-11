@@ -8,7 +8,7 @@ verified: 2026-11-19
 sources:
   - capture:getting-started/store-info
   - thelia-templates/default-twig:configuration/store/index.html.twig:25
-  - thelia-templates/default-twig:configuration/index.html.twig:68
+  - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:88
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:61
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:130
@@ -47,7 +47,7 @@ Cet écran regroupe l'identité de votre boutique : son nom, son adresse, ses ad
 ## Étape 1 : ouvrir l'écran
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Système**, cliquez sur **Informations de la boutique**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique**.
 
 ![Page Configuration, bloc Système](../../../assets/captures/fr/getting-started/store-info/menu.png)
 

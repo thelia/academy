@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'df5119faf6dc'
+translatedFrom: 'e91743e78c6e'
 title: Read your customer loyalty
 description: Open the Customer loyalty report, read the cohorts, the lifetime value and the customer segments, set the dormancy threshold and export what is shown.
 sidebar:
@@ -7,8 +7,8 @@ sidebar:
 thelia: '3.5.0'
 verified: 2026-11-23
 sources:
-  - thelia-templates/default-twig:_side_nav.html.twig:107
-  - thelia-templates/default-twig:_side_nav.html.twig:123
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:358
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:reports/customers.html.twig:43
   - thelia-templates/default-twig:reports/customers.html.twig:65
   - thelia-templates/default-twig:reports/customers.html.twig:71
@@ -47,8 +47,8 @@ The Customer loyalty report shows whether your customers come back: how many ord
 
 ## Step 1: open the report
 
-1. In the left menu, click **Reports**.
-2. Click **Customer loyalty**.
+1. In the left menu, click **Statistics**.
+2. Click **Loyalty**.
 
 The screen opens on the **Cohorts** tab. The **Lifetime value** and **Segments** tabs sit next to it, then **Top customers**, which leads to the sales report.
 

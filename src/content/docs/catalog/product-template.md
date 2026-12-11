@@ -7,8 +7,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/product-template
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:21
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:39
   - thelia-templates/default-twig:configuration/template/list.html.twig:21
   - thelia-templates/default-twig:configuration/template/list.html.twig:25
   - thelia-templates/default-twig:configuration/template/list.html.twig:46
@@ -58,7 +58,7 @@ Un gabarit de produit dit quelles déclinaisons (taille, couleur) et quelles car
 ## Étape 1 : ouvrir la liste des gabarits
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Catalogue produits**, cliquez sur la carte **Gabarits de produit**.
+2. Dans le groupe **Catalogue**, cliquez sur la carte **Gabarits de produit**.
 
 ![Page Configuration, carte Gabarits de produit](../../../assets/captures/fr/catalog/product-template/configuration.png)
 

@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/checkout-steps
-  - thelia-templates/default-twig:configuration/index.html.twig:49
+  - thelia-templates/default-twig:configuration/index.html.twig:74
   - thelia-templates/default-twig:configuration/checkout-step/list.html.twig:23
   - thelia-templates/default-twig:configuration/checkout-step/list.html.twig:49
   - thelia-templates/default-twig:configuration/checkout-step/list.html.twig:59
@@ -45,7 +45,7 @@ The checkout is the series of screens your customers go through to buy, from the
 ## Step 1: open the page
 
 1. In the left menu, click **Configuration**.
-2. In the **Order path** group, click **Checkout steps**.
+2. In the **Checkout** group, click **Checkout steps**.
 
 ![Checkout steps card in the configuration](../../../../assets/captures/en/settings/checkout-steps/menu.png)
 

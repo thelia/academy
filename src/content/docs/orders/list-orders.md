@@ -14,7 +14,7 @@ sources:
   - thelia-templates/default-twig:order/list.html.twig:73
   - thelia-templates/default-twig:order/list.html.twig:349
   - thelia-templates/default-twig:order/list.html.twig:379
-  - thelia-templates/default-twig:_side_nav.html.twig:72
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:184
   - thelia-templates/default-twig:src/Twig/SidebarCountersExtension.php:27
   - thelia-templates/default-twig:src/Repository/OrderRepository.php:193
   - thelia-templates/default-twig:src/Repository/OrderRepository.php:470

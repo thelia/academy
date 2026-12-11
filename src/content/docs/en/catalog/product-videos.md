@@ -1,5 +1,5 @@
 ---
-translatedFrom: '6e3e24043638'
+translatedFrom: '7c20ff2fa0f1'
 title: Add a video to a product
 description: Add a YouTube, Vimeo or Dailymotion video, or a video file, to a product page, order it with the photos and choose the accepted platforms.
 sidebar:
@@ -43,7 +43,7 @@ sources:
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:278
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:284
   - thelia-templates/default-twig:configuration/store/index.html.twig:205
-  - thelia-templates/default-twig:configuration/index.html.twig:72
+  - thelia-templates/default-twig:configuration/index.html.twig:26
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:216
   - thelia-templates/default-twig:file/_video_card.html.twig:7
   - thelia-templates/default-twig:form/bo_form_theme.html.twig:58
@@ -142,7 +142,7 @@ To change more than the title, click the image or the icon at the top of the car
 By default, your store accepts YouTube, Vimeo and Dailymotion. To remove one:
 
 1. In the left menu, click **Configuration**.
-2. In the **System** block, click **Store info** (see [Fill in your store information](/en/getting-started/store-info/)).
+2. In the **Your store** group, click **Store info** (see [Fill in your store information](/en/getting-started/store-info/)).
 3. In the **Product videos** block, untick the platform you no longer want.
 4. Click **Save**.
 

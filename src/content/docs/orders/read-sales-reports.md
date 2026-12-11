@@ -7,8 +7,8 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:orders/read-sales-reports
-  - thelia-templates/default-twig:_side_nav.html.twig:105
-  - thelia-templates/default-twig:_side_nav.html.twig:119
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:350
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:reports/sales.html.twig:38
   - thelia-templates/default-twig:reports/sales.html.twig:62
   - thelia-templates/default-twig:reports/sales.html.twig:82
@@ -42,12 +42,12 @@ Le rapport des ventes montre ce que la boutique a vendu sur une période, class�
 
 ## Étape 1 : ouvrir le rapport
 
-1. Dans le menu de gauche, cliquez sur **Rapports**.
+1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Ventes**.
 
 ![Menu Rapports déplié, entrée Ventes encadrée](../../../assets/captures/fr/orders/read-sales-reports/menu.png)
 
-Si votre profil a le droit sur les clients mais pas sur les commandes, le menu **Rapports** ne contient que **Ventes**, et l'écran s'ouvre sur **Par client**.
+Si votre profil a le droit sur les clients mais pas sur les commandes, le menu **Statistiques** ne contient que **Ventes**, et l'écran s'ouvre sur **Par client**.
 
 ## Étape 2 : choisir la période
 

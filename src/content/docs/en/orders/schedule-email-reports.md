@@ -1,5 +1,5 @@
 ---
-translatedFrom: '489789d6cea7'
+translatedFrom: '720ea498d8cc'
 title: Schedule reports by e-mail
 description: Have an export sent by e-mail on the day and at the hour you choose, pick the recipients and set how the file is delivered.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:orders/schedule-email-reports
-  - thelia-templates/default-twig:_side_nav.html.twig:215
-  - thelia-templates/default-twig:_side_nav.html.twig:217
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:367
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3384
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3450
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3402
@@ -73,7 +73,7 @@ An export is a file of data from your store, such as the list of orders. The rep
 
 ## Step 1: open the screen
 
-1. In the left menu, click **Tools**.
+1. In the left menu, click **Statistics**.
 2. Click **Scheduled reports**.
 
 ![Tools menu, with Scheduled reports under Export](../../../../assets/captures/en/orders/schedule-email-reports/menu.png)

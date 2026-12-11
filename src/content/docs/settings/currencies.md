@@ -34,7 +34,7 @@ Une devise est la monnaie dans laquelle vos prix s'affichent, par exemple l'euro
 ## Étape 1 : ouvrir la liste des devises
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la partie **Catalogue produits**, cliquez sur **Devises**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Devises**.
 
 ![Liste des devises](../../../assets/captures/fr/settings/currencies/list.png)
 

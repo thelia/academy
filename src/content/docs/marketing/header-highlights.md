@@ -38,8 +38,8 @@ La bannière d'accueil est la zone d'images en haut de votre boutique, juste sou
 
 ## Étape 1 : ouvrir l'écran des encarts
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
-2. Cliquez sur **Modifier vos encarts d'accueil**.
+1. Dans le menu à gauche, cliquez sur **Contenus et référencement**.
+2. Cliquez sur **Bandeau d'en-tête**.
 
 ![Le menu Outils avec l'entrée Modifier vos encarts d'accueil](../../../assets/captures/fr/marketing/header-highlights/menu.png)
 

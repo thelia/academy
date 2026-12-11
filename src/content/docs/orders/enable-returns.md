@@ -18,8 +18,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/ReturnEligibilityChecker.php:207
   - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/ReturnEligibilityChecker.php:291
   - thelia/thelia:core/lib/Thelia/Model/OrderStatus.php:91
-  - thelia-templates/default-twig:_side_nav.html.twig:178
-  - thelia-templates/default-twig:configuration/index.html.twig:53
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
+  - thelia-templates/default-twig:configuration/index.html.twig:77
   - thelia-templates/default-twig:configuration/variable/list.html.twig:38
   - thelia-templates/default-twig:src/Controller/Configuration/ConfigController.php:350
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
@@ -39,7 +39,7 @@ Un retour est la demande d'un client qui renvoie un produit déjà acheté, par 
 Un paramètre de configuration est un réglage de la boutique, rangé dans une liste. L'activation des retours en est un.
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans la page qui s'affiche, section **Système**, cliquez sur **Paramètres de configuration**.
+2. Dans la page qui s'affiche, groupe **Technique**, cliquez sur **Paramètres de configuration**.
 
 La liste est longue et n'a pas de zone de recherche. Pour trouver la ligne voulue, utilisez la recherche de votre navigateur (touches `Ctrl` + `F`, ou `Cmd` + `F` sur Mac) et tapez `order_return_enabled`. La colonne **Nom** contient ce texte.
 
@@ -79,7 +79,7 @@ Quelle que soit la configuration, un **Produit virtuel** (sans expédition physi
 
 ## Ce que vous voyez
 
-- Dans le menu de gauche, une entrée **Retours**, qui liste les demandes reçues.
+- Dans le menu de gauche, sous **Commandes**, une entrée **Retours**, qui liste les demandes reçues.
 - Dans **Configuration**, section **Tunnel de commande**, la carte **Motifs de retour**, où se règlent les raisons proposées aux clients.
 
 ## Le résultat

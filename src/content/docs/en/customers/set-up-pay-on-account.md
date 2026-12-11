@@ -1,5 +1,5 @@
 ---
-translatedFrom: '31e7b88993ed'
+translatedFrom: '19d0fd3dfa37'
 title: Set up pay on account
 description: Let business customers order now and pay later within a credit limit, then follow what they owe, enter their settlements and list the due payments.
 sidebar:
@@ -29,7 +29,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Credit/EventListener/CountOnAccountOrderInOutstandingListener.php:37
   - thelia/thelia:core/lib/Thelia/Domain/Credit/EventListener/SetDueDateOnInvoicingListener.php:42
   - thelia/thelia:core/lib/Thelia/Domain/Credit/DTO/AgeingBracket.php:21
-  - thelia-templates/default-twig:configuration/index.html.twig:64
+  - thelia-templates/default-twig:configuration/index.html.twig:91
   - thelia-templates/default-twig:credit/trade-terms/list.html.twig:20
   - thelia-templates/default-twig:credit/trade-terms/list.html.twig:98
   - thelia-templates/default-twig:credit/trade-terms/_settings.html.twig:26
@@ -52,7 +52,7 @@ sources:
   - thelia-templates/default-twig:credit/due-payments/list.html.twig:20
   - thelia-templates/default-twig:src/Service/Credit/DuePaymentsContext.php:79
   - thelia-templates/default-twig:export/edit.html.twig:36
-  - thelia-templates/default-twig:_side_nav.html.twig:72
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:264
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:754
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1984
   - thelia-templates/flexy:src/Service/OnAccountOffer.php:43
@@ -182,7 +182,7 @@ The same form exists on each line of **Orders making up the outstanding** on the
 
 ## Step 8: list the due payments
 
-1. In the left menu, open **Customers**, then **Due payments**.
+1. In the left menu, open **Customers**, then **Payment due dates**.
 2. To see only the late payments of one bracket, choose it in **Lateness**, then click **Filter**.
 3. For a single customer or company, look it up in **Find a customer** or **Find a company**.
 

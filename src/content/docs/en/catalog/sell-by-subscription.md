@@ -1,5 +1,5 @@
 ---
-translatedFrom: '605aa601fa19'
+translatedFrom: '9400b3aa625f'
 title: Sell a product by subscription
 description: Create subscription plans on a product, choose the period, the trial, the commitment and the price of an installment, and know what the customer sees.
 sidebar:
@@ -83,4 +83,4 @@ On the product page, the plans are shown next to **One-time purchase**, with the
 
 ## The result
 
-The product offers its plans online. Each subscription taken then appears in the **Subscriptions** menu (see [Follow and manage subscriptions](/en/orders/follow-subscriptions/)).
+The product offers its plans online. Each subscription taken then appears in the **Orders** menu, **Subscriptions** entry (see [Follow and manage subscriptions](/en/orders/follow-subscriptions/)).

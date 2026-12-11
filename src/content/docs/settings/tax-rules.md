@@ -49,7 +49,7 @@ Pour changer la TVA de vos produits, vous changez donc de règle, ou vous modifi
 ## Étape 1 : ouvrir les règles de taxes
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Catalogue produits**, cliquez sur **Règles de taxes**.
+2. Dans le groupe **Taxes et comptabilité**, cliquez sur **Règles de taxes**.
 
 L'écran affiche deux phrases d'aide, puis deux listes.
 

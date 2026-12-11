@@ -1,5 +1,5 @@
 ---
-translatedFrom: '04ac4e7f82d0'
+translatedFrom: '5d6670c63304'
 title: Add a language to the store
 description: Add a language, choose whether it is offered to visitors and know what to translate next.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.3'
 verified: 2026-10-30
 sources:
   - capture:settings/languages
-  - thelia-templates/default-twig:configuration/index.html.twig:64
-  - thelia-templates/default-twig:configuration/index.html.twig:73
+  - thelia-templates/default-twig:configuration/index.html.twig:91
+  - thelia-templates/default-twig:configuration/index.html.twig:27
   - thelia-templates/default-twig:configuration/lang/list.html.twig:23
   - thelia-templates/default-twig:configuration/lang/list.html.twig:39
   - thelia-templates/default-twig:configuration/lang/list.html.twig:58
@@ -53,7 +53,7 @@ Selling in several languages, for example French and English, lets you welcome c
 ## Step 1: open the list of languages
 
 1. In the menu, click **Configuration**.
-2. In the **System** section, click **Languages and URLs**.
+2. In the **Your store** group, click **Languages and URLs**.
 
 ![List of the store's languages](../../../../assets/captures/en/settings/languages/list.png)
 

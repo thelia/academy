@@ -7,8 +7,8 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:orders/schedule-email-reports
-  - thelia-templates/default-twig:_side_nav.html.twig:215
-  - thelia-templates/default-twig:_side_nav.html.twig:217
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:367
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3384
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3450
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3402
@@ -72,7 +72,7 @@ Un export est un fichier de données de votre boutique, comme la liste des comma
 
 ## Étape 1 : ouvrir l'écran
 
-1. Dans le menu de gauche, cliquez sur **Outils**.
+1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Rapports programmés**.
 
 ![Menu Outils, avec Rapports programmés sous Exporter](../../../assets/captures/fr/orders/schedule-email-reports/menu.png)

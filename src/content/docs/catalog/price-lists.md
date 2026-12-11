@@ -6,7 +6,8 @@ sidebar:
 thelia: '3.4'
 verified: 2026-11-19
 sources:
-  - thelia-templates/default-twig:_side_nav.html.twig:156
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:318
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:319
   - thelia-templates/default-twig:pricing/price-list/list.html.twig
   - thelia-templates/default-twig:pricing/price-list/view.html.twig
   - thelia-templates/default-twig:pricing/price-list/_lines.html.twig
@@ -47,7 +48,7 @@ Exemple : une grille de groupe (priorité 30) donne 50 pour A et 60 pour B. Une 
 
 ## Étape 1 : créer la grille
 
-1. Dans le menu de gauche, cliquez sur **Prix et assortiments**, puis sur **Grilles tarifaires**.
+1. Dans le menu de gauche, cliquez sur **Prix et promotions**, puis sur **Grilles tarifaires**.
 2. Cliquez sur **Ajouter une grille tarifaire**.
 3. Dans **Code**, saisissez un nom sans espace, par exemple `revendeurs`. Lettres, chiffres, points, tirets et tirets bas sont acceptés.
 4. Dans **Titre**, saisissez un nom lisible, par exemple `Revendeurs`.
@@ -102,7 +103,7 @@ Pour retirer une affectation, cliquez sur **Retirer** en face du client, ou dés
 
 Une règle d'assortiment ouvre ou ferme une catégorie, une marque ou un produit pour un groupe ou un client.
 
-1. Dans le menu de gauche, cliquez sur **Prix et assortiments**, puis sur **Assortiments**.
+1. Dans le menu de gauche, cliquez sur **Prix et promotions**, puis sur **Assortiments**.
 2. Cliquez sur **Ajouter une règle**.
 3. Dans **À qui s'applique la règle**, choisissez **Groupes de clients** (une règle est créée par groupe) ou **Un client**.
 4. Dans **Ce que vise la règle**, choisissez **Une catégorie et ses sous-catégories**, **Une marque** ou **Un produit**, puis la cible.
@@ -125,7 +126,7 @@ Pour savoir combien de produits il reste à un groupe ou à un client, utilisez 
 L'affichage des prix se règle pour toute la boutique, puis se remplace produit par produit.
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Système**, cliquez sur **Informations de la boutique**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique**.
 3. Dans la carte **Prix**, choisissez **Affichage des prix** :
    - **Visible** : tout visiteur voit les prix et peut acheter.
    - **Clients identifiés seulement** : un visiteur ne voit aucun prix et est invité à se connecter.

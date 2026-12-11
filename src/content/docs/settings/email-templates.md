@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/email-templates
-  - thelia-templates/default-twig:configuration/index.html.twig:25
+  - thelia-templates/default-twig:configuration/index.html.twig:106
   - thelia-templates/default-twig:configuration/message/list.html.twig:21
   - thelia-templates/default-twig:configuration/message/list.html.twig:33
   - thelia-templates/default-twig:configuration/message/edit.html.twig:42
@@ -52,7 +52,7 @@ Votre boutique envoie des e-mails automatiques : confirmation de commande, avis 
 Chaque e-mail automatique correspond à un message de la liste, par exemple la confirmation de commande envoyée au client.
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le groupe **Catalogue produits**, cliquez sur **Template e-mail**.
+2. Dans le groupe **E-mails**, cliquez sur **Modèles d'e-mails**.
 
 ![Carte Template e-mail dans la configuration](../../../assets/captures/fr/settings/email-templates/menu.png)
 

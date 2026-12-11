@@ -7,7 +7,7 @@ thelia: '3.4'
 verified: 2026-11-19
 sources:
   - capture:orders/follow-subscriptions
-  - thelia-templates/default-twig:_side_nav.html.twig:120
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:234
   - thelia-templates/default-twig:subscription/list.html.twig:20
   - thelia-templates/default-twig:subscription/list.html.twig:33
   - thelia-templates/default-twig:subscription/detail.html.twig:18
@@ -36,7 +36,7 @@ Si un prélèvement est refusé, la boutique réessaie au bout de 2 jours, jusqu
 
 ## Étape 1 : ouvrir la liste
 
-1. Dans le menu de gauche, cliquez sur **Abonnements**.
+1. Dans le menu de gauche, cliquez sur **Commandes**, puis sur **Abonnements**.
 
 ![Menu de gauche, entrée Abonnements encadrée](../../../assets/captures/fr/orders/follow-subscriptions/menu.png)
 

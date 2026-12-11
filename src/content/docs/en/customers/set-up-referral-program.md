@@ -25,7 +25,7 @@ sources:
   - thelia-modules/Referral:templates/backOffice/default-twig/Referral/referrals.html.twig:91
   - thelia-modules/Referral:templates/frontOffice/default/referral-account.html.twig:21
   - thelia-modules/Referral:templates/theme_hook/welcome-banner.html.twig:7
-  - thelia-templates/default-twig:_side_nav.html.twig:270
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:387
 ---
 
 A referral program rewards a customer (the sponsor) who brings a friend. The sponsor shares a personal code; the friend signs up with it, then places a first order; you give each of them a discount coupon. For example, 10 off for each.

@@ -31,7 +31,7 @@ Ce type de code promo offre des articles quand le client en met un certain nombr
 
 ## Étape 1 : choisir le type « X achetés, Y offerts »
 
-1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Codes promo**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**, puis sur **Codes promo**.
 2. Cliquez sur **Créer un nouveau code promo**.
 3. Dans **Type de code promo**, choisissez **X achetés, Y offerts**.
 
