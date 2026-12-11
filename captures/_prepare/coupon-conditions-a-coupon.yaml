@@ -1,0 +1,26 @@
+# Promo code PANIER100 (page coupon-conditions): 10 % off, created without condition (it then applies to every cart).
+done:
+  url: '/admin/coupon'
+  selector: '[data-coupon-label="PANIER100"]'
+steps:
+  - url: '/admin/coupon/create?edit_language_id=1'
+    actions:
+      - select: { selector: '#coupon-type', value: 'thelia.coupon.type.remove_x_percent' }
+      - waitFor: '#coupon-percent'
+      - fill: { selector: '#coupon-percent', value: '10' }
+      - fill: { selector: '#coupon-code', value: 'PANIER100' }
+      - fill: { selector: '#coupon-title', value: '10 % dès 100 € d''achats' }
+      - click: '[data-testid="coupon-save-stay"]'
+      - waitFor: '[data-testid="coupon-stacking"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="coupon-stacking"]'
+      - fill: { selector: '#coupon-title', value: '10% off from €100' }
+      - click: '[data-testid="coupon-save-stay"]'
+      - waitFor: '[data-testid="coupon-stacking"]'
+vars:
+  panier100_id:
+    selector: '[data-coupon-label="PANIER100"]'
+    attribute: data-coupon-id
+    pattern: '(\d+)'

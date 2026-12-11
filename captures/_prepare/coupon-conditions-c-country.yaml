@@ -1,0 +1,14 @@
+# Condition "Pays de livraison" = France métropolitaine (id 64) on PANIER100, after the amount condition.
+done:
+  url: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+  waitFor: '[data-testid="datatable-conditions"]'
+  selector: '[data-testid="datatable-conditions-row"]:has-text("France")'
+steps:
+  - url: '/admin/coupon/update/{{panier100_id}}?edit_language_id=1'
+    actions:
+      - waitFor: '#category-condition'
+      - select: { selector: '#category-condition', value: 'thelia.condition.match_delivery_countries' }
+      - waitFor: '[data-testid="coupon-countries-select"]'
+      - select: { selector: '[data-testid="coupon-countries-select"]', value: '64' }
+      - click: '[data-bo-coupon-form-target="conditionSaveBtn"]'
+      - waitFor: '[data-testid="datatable-conditions-row"]:has-text("France")'
