@@ -1,0 +1,11 @@
+# The carrier "Livraison Personnalisée" (module CustomDelivery) excluded for "Banc en pin massif".
+done:
+  url: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+  selector: '[data-testid="product-excluded-carriers"] table tbody tr:has-text("Livraison Personnalisée")'
+steps:
+  - url: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="product-carrier-exclude-form"]'
+      - select: { selector: '[data-testid="product-carrier-select"]', value: '6' }
+      - click: '[data-testid="product-carrier-exclude-add"]'
+      - waitFor: '[data-testid="product-excluded-carriers"] table tbody tr:has-text("Livraison Personnalisée")'

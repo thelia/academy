@@ -1,0 +1,11 @@
+# The group "Livraison en France uniquement" attached to "Console en noyer" (product sheet, General tab).
+done:
+  url: '/admin/products/update?product_id={{console_product_id}}&edit_language_id=1'
+  selector: '[data-testid="product-destination-restriction-list"] li:has-text("Livraison en France uniquement")'
+steps:
+  - url: '/admin/products/update?product_id={{console_product_id}}&edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="product-destination-restriction-select"]'
+      - select: { selector: '[data-testid="product-destination-restriction-select"]', value: '{{restriction_id}}' }
+      - click: '[data-testid="product-destination-restriction-attach"]'
+      - waitFor: '[data-testid="product-destination-restriction-list"]'

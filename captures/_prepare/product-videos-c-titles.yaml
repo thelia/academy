@@ -1,0 +1,25 @@
+# Title and text alternative of the video of product-videos-b-video, set on its own edit page ("Enregistrer et fermer"), in French then in English.
+# Last gesture (tested by `done`): the English title.
+done:
+  # The list of the images tab is loaded after the page: the fragment it loads is read directly.
+  url: '/admin/video/product/{{video_product_id}}/list-ajax?edit_language_id=2'
+  selector: '[data-testid^="bo-video-title-input-"][value="Folding the Urbain bike in 2 minutes"]'
+steps:
+  - url: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=1&current_tab=images'
+    actions:
+      - waitFor: '#tab-images.show [data-testid^="bo-video-thumb-"]'
+      - click: '[data-testid^="bo-video-thumb-"]'
+      - waitFor: '[data-testid="bo-video-edit-form"]'
+      - fill: { selector: '[data-testid="bo-video-edit-title"]', value: 'Plier le vélo Urbain en 2 minutes' }
+      - fill: { selector: '[data-testid="bo-video-edit-alt"]', value: 'Démonstration du pliage du vélo Urbain, étape par étape' }
+      - click: '[data-testid="bo-video-edit-save-close"]'
+      - waitForUrl: 'products/update'
+  - url: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=2&current_tab=images'
+    actions:
+      - waitFor: '#tab-images.show [data-testid^="bo-video-thumb-"]'
+      - click: '[data-testid^="bo-video-thumb-"]'
+      - waitFor: '[data-testid="bo-video-edit-form"]'
+      - fill: { selector: '[data-testid="bo-video-edit-title"]', value: 'Folding the Urbain bike in 2 minutes' }
+      - fill: { selector: '[data-testid="bo-video-edit-alt"]', value: 'Step-by-step demonstration of folding the Urbain bike' }
+      - click: '[data-testid="bo-video-edit-save-close"]'
+      - waitForUrl: 'products/update'

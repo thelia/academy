@@ -1,0 +1,18 @@
+# The file captures/_prepare/files/stock-mise-a-jour.csv sent to Outils > Import > "Importer votre stock".
+# Row 1 writes the stock the combination 24 (PROD006-1) already has, so nothing changes in the demo;
+# row 2 (unknown id) and row 3 (stock that is not a number) are refused and write nothing.
+# The page of the finished job lists the two refused rows.
+done:
+  url: '/admin/configuration/background-jobs'
+  selector: '[data-testid^="background-jobs-import-"]:has-text("stock-mise-a-jour.csv"):has-text("Terminé")'
+steps:
+  - url: '/admin/import/1'
+    actions:
+      - upload: { selector: '#bo-import-file', file: 'stock-mise-a-jour.csv' }
+      - click: '[data-testid="import-form"] button[type="submit"]'
+      - waitFor: '[data-testid="import-page"], [data-testid="import-edit-page"]'
+vars:
+  import_stock_job_id:
+    selector: '[data-testid^="background-jobs-import-"]:has-text("stock-mise-a-jour.csv") a'
+    attribute: href
+    pattern: 'job/(\d+)'

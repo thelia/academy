@@ -1,0 +1,13 @@
+# The status "Vérification antifraude" restricted: an order in it may only go to Payée or Annulée.
+done:
+  url: '/admin/configuration/order-status/update/{{fraud_check_id}}?tab=transitions'
+  waitFor: '[data-testid="order-status-transitions-pane"]'
+  selector: '[data-testid="order-status-transitions-restricted"]'
+steps:
+  - url: '/admin/configuration/order-status/update/{{fraud_check_id}}?tab=transitions'
+    actions:
+      - waitFor: '#tab-transitions.show [data-testid="order-status-transitions-form"]'
+      - check: '[data-testid="order-status-transition-paid"]'
+      - check: '[data-testid="order-status-transition-canceled"]'
+      - click: '[data-testid="order-status-transitions-submit"]'
+      - waitFor: '#tab-transitions.show [data-testid="order-status-transitions-restricted"]'

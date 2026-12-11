@@ -1,0 +1,12 @@
+# The first combination of the stool of product-gtin-a-stool gets a valid EAN-13.
+done:
+  url: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=pse'
+  waitFor: '#tab-pse.show [data-testid="combinations-form"]'
+  selector: 'input[name^="ean_code["][value="3760123456784"]'
+steps:
+  - url: '/admin/products/update?product_id={{stool_id}}&edit_language_id=1&current_tab=pse'
+    actions:
+      - waitFor: '#tab-pse.show [data-testid="combinations-form"]'
+      - fill: { selector: 'input[name^="ean_code["]', value: '3760123456784' }
+      - click: '[data-testid="combinations-submit"]'
+      - waitFor: 'input[name^="ean_code["][value="3760123456784"]'

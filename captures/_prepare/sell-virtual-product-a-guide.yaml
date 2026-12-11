@@ -1,0 +1,26 @@
+# A new virtual product "Guide d'entretien du mobilier en bois" (ref GUIDE-MOBILIER-PDF): the box "Produit virtuel" ticked at creation.
+# Its English title, PDF and download file are the states b, c and d.
+done:
+  url: '/admin/products?q=GUIDE-MOBILIER-PDF'
+  selector: '[data-testid="bo-product-ref-link"]'
+steps:
+  # Opening any product sheet in French makes French the edit language of the session.
+  - url: '/admin/products/update?product_id=1&edit_language_id=1'
+  - url: '/admin/products'
+    actions:
+      - click: '[data-testid="product-create-button"]'
+      - waitFor: '#product-create-modal.show [data-testid="product-create-submit"]'
+      - fill: { selector: '#product-create-modal [name="thelia_product_creation[ref]"]', value: 'GUIDE-MOBILIER-PDF' }
+      - fill: { selector: '#product-create-modal [name="thelia_product_creation[title]"]', value: "Guide d'entretien du mobilier en bois" }
+      - select: { selector: '#product-create-modal [name="thelia_product_creation[default_category]"]', value: '1' }
+      - check: '#product-create-modal [name="thelia_product_creation[visible]"]'
+      - check: '#product-create-modal [name="thelia_product_creation[virtual]"]'
+      - fill: { selector: '#product-create-modal [name="thelia_product_creation[price]"]', value: '9.9' }
+      - fill: { selector: '#product-create-modal [name="thelia_product_creation[quantity]"]', value: '999' }
+      - click: '[data-testid="product-create-submit"]'
+      - waitFor: '[data-testid="product-edit-form"]'
+vars:
+  guide_product_id:
+    selector: '[data-testid="bo-product-ref-link"]'
+    attribute: href
+    pattern: 'product_id=(\d+)'

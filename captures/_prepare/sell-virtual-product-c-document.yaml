@@ -1,0 +1,21 @@
+# The PDF of "Guide d'entretien du mobilier en bois", sent in the Documents tab and hidden from the shop: only a hidden
+# document is listed in "Document virtuel" on the General tab, which is what the done check reads (the Documents tab
+# fills its list after the page is shown, so it cannot be read right away).
+done:
+  url: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1'
+  waitFor: '[data-testid="product-edit-virtual-document"]'
+  selector: '[data-testid="product-edit-virtual-document"] option:not([value="0"])'
+steps:
+  - url: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1&current_tab=documents'
+    actions:
+      - waitFor: '#tab-documents.show [data-testid="bo-file-upload-form-document"]'
+      - upload: { selector: '#tab-documents [data-testid="bo-file-upload-form-document"] input[type="file"]', file: 'guide-entretien-bois.pdf' }
+      - click: '[data-testid="bo-file-upload-submit-document"]'
+      - waitFor: '#tab-documents [data-testid^="bo-file-toggle-"]'
+      - click: '#tab-documents [data-testid^="bo-file-toggle-"]'
+      - waitFor: '#tab-documents [data-testid^="bo-file-toggle-"] .bi-eye-slash'
+vars:
+  guide_document_id:
+    selector: '[data-testid="product-edit-virtual-document"] option:not([value="0"])'
+    attribute: value
+    pattern: '(\d+)'

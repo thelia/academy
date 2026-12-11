@@ -1,0 +1,18 @@
+# A YouTube video added to the product of product-videos-a-product. Its titles are set by product-videos-c-titles.
+# The address is only parsed (platform and identifier): the shop never contacts the platform.
+done:
+  # The list of the images tab is loaded after the page: the fragment it loads is read directly.
+  url: '/admin/video/product/{{video_product_id}}/list-ajax?edit_language_id=1'
+  selector: '[data-testid^="bo-video-thumb-"]'
+steps:
+  - url: '/admin/products/update?product_id={{video_product_id}}&edit_language_id=1&current_tab=images'
+    actions:
+      - waitFor: '#tab-images.show [data-testid="bo-video-add-form"]'
+      - fill: { selector: '[data-testid="bo-video-url"]', value: 'https://www.youtube.com/watch?v=Xk3pQ8mWz1A' }
+      - click: '[data-testid="bo-video-add-submit"]'
+      - waitFor: '[data-testid^="bo-video-thumb-"]'
+vars:
+  product_video_id:
+    selector: '[data-testid^="bo-video-thumb-"]'
+    attribute: href
+    pattern: 'video/product/\d+/(\d+)/update'

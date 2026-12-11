@@ -1,0 +1,19 @@
+# The copy of the demo product "Ron" (PROD030, 4 combinations, 4 images), made with the "Cloner le produit" window.
+# It stays offline: that is what the clone-product tutorial shows.
+done:
+  url: '/admin/products?q=PROD030-COPIE'
+  selector: '[data-testid="bo-product-ref-link"]'
+steps:
+  - url: '/admin/products/update?product_id=30&edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="product-clone-btn"]'
+      - click: '[data-testid="product-clone-btn"]'
+      - waitFor: '#product-clone-modal.show [data-testid="product-clone-submit"]'
+      - fill: { selector: '#product-clone-modal [name="thelia_product_clone[newRef]"]', value: 'PROD030-COPIE' }
+      - click: '[data-testid="product-clone-submit"]'
+      - waitFor: '[data-testid="products-page"]'
+vars:
+  clone_product_id:
+    selector: '[data-testid="bo-product-ref-link"]'
+    attribute: href
+    pattern: 'product_id=(\d+)'

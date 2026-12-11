@@ -1,0 +1,18 @@
+# English title of the profile created by admin-profiles-a-order-manager, identical to the French one.
+# The list shows the title in the shop default language (English): without an English title the row
+# would show the code, and a different English title would appear on the French capture.
+done:
+  url: '/admin/configuration/profiles'
+  selector: '[data-testid="datatable-profiles-row"]:has-text("Gestionnaire de commandes")'
+steps:
+  - url: '/admin/configuration/profiles'
+    actions:
+      - click: '[data-testid="datatable-profiles-row"]:has-text("gestionnaire-commandes") [data-testid="datatable-action-edit"]'
+      - waitFor: '[data-testid="profile-update-form"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-en"]'
+      - waitForUrl: 'edit_language_id=2'
+      - waitFor: '[data-testid="profile-update-form"]'
+      - fill: { selector: '[name="thelia_profile_update[title]"]', value: 'Gestionnaire de commandes' }
+      - click: '[data-testid="profile-update-submit"]'
+      - waitFor: '[data-testid="profile-update-form"]'

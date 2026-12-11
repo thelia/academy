@@ -1,0 +1,24 @@
+# Titles of the document of product-documents-b-notice, set on its own edit page ("Enregistrer et fermer"), in French then in English.
+# (The title field of the card writes in the default language of the shop, not in the language being edited: default-twig FileController.php:708.)
+# Last gesture (tested by `done`): the English title.
+done:
+  # The list of the documents tab is loaded after the page: the fragment it loads is read directly.
+  url: '/admin/document/type/product/{{doc_product_id}}/list-ajax?edit_language_id=2'
+  selector: '[data-testid^="bo-file-title-input-"][value="Aroma kettle user manual"]'
+steps:
+  - url: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=1&current_tab=documents'
+    actions:
+      - waitFor: '#tab-documents.show [data-testid="bo-file-thumb"]'
+      - click: '[data-testid="bo-file-thumb"]'
+      - waitFor: '[data-testid="bo-document-edit-form"]'
+      - fill: { selector: '[data-testid="bo-document-edit-form"] input[name$="[title]"]', value: 'Notice de la bouilloire Aroma' }
+      - click: '[data-testid="bo-document-edit-save-close"]'
+      - waitForUrl: 'products/update'
+  - url: '/admin/products/update?product_id={{doc_product_id}}&edit_language_id=2&current_tab=documents'
+    actions:
+      - waitFor: '#tab-documents.show [data-testid="bo-file-thumb"]'
+      - click: '[data-testid="bo-file-thumb"]'
+      - waitFor: '[data-testid="bo-document-edit-form"]'
+      - fill: { selector: '[data-testid="bo-document-edit-form"] input[name$="[title]"]', value: 'Aroma kettle user manual' }
+      - click: '[data-testid="bo-document-edit-save-close"]'
+      - waitForUrl: 'products/update'

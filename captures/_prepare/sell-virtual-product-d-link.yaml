@@ -1,0 +1,11 @@
+# The hidden PDF chosen as "Document virtuel" of "Guide d'entretien du mobilier en bois".
+done:
+  url: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1'
+  selector: '[data-testid="product-edit-virtual-document"] option:checked:not([value="0"])'
+steps:
+  - url: '/admin/products/update?product_id={{guide_product_id}}&edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="product-edit-virtual-document"]'
+      - select: { selector: '[data-testid="product-edit-virtual-document"]', value: '{{guide_document_id}}' }
+      - click: '[data-testid="product-edit-save-stay"]'
+      - waitFor: '[data-testid="product-edit-form"]'

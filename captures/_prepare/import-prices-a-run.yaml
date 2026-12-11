@@ -1,0 +1,18 @@
+# The file captures/_prepare/files/prix-mise-a-jour.csv sent to Outils > Import > "Importer vos prix Hors-Taxes".
+# Row 1 writes the price the combination 23 (PROD006-0) already has, so nothing changes in the demo;
+# row 2 (unknown id) and row 3 (price that is not a number) are refused and write nothing.
+# The page of the finished job lists the two refused rows.
+done:
+  url: '/admin/configuration/background-jobs'
+  selector: '[data-testid^="background-jobs-import-"]:has-text("prix-mise-a-jour.csv"):has-text("Terminé")'
+steps:
+  - url: '/admin/import/3'
+    actions:
+      - upload: { selector: '#bo-import-file', file: 'prix-mise-a-jour.csv' }
+      - click: '[data-testid="import-form"] button[type="submit"]'
+      - waitFor: '[data-testid="import-page"], [data-testid="import-edit-page"]'
+vars:
+  import_prices_job_id:
+    selector: '[data-testid^="background-jobs-import-"]:has-text("prix-mise-a-jour.csv") a'
+    attribute: href
+    pattern: 'job/(\d+)'

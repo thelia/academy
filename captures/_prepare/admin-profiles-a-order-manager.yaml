@@ -1,0 +1,22 @@
+# A new administration profile "Gestionnaire de commandes" (code gestionnaire-commandes), title saved in French.
+# The list shows the title in the shop default language: until the English title exists (state
+# admin-profiles-aa-order-manager-english), the row is found by its code.
+# Named admin-profiles-a-… so it plays first: the later states read its id.
+done:
+  url: '/admin/configuration/profiles'
+  selector: '[data-testid="datatable-profiles-row"]:has-text("gestionnaire-commandes")'
+steps:
+  - url: '/admin/configuration/profiles'
+    actions:
+      - click: '[data-testid="profile-create-button"]'
+      - waitFor: '#profile-create-modal.show [data-testid="profile-create-submit"]'
+      - fill: { selector: '#profile-create-modal [name="thelia_profile_create[code]"]', value: 'gestionnaire-commandes' }
+      - fill: { selector: '#profile-create-modal [name="thelia_profile_create[title]"]', value: 'Gestionnaire de commandes' }
+      - fill: { selector: '#profile-create-modal [name="thelia_profile_create[chapo]"]', value: 'Suit les commandes et les expédie.' }
+      - click: '[data-testid="profile-create-submit"]'
+      - waitFor: '[data-testid="datatable-profiles-row"]:has-text("gestionnaire-commandes")'
+vars:
+  admin_profile_id:
+    selector: '[data-testid="datatable-profiles-row"]:has-text("gestionnaire-commandes")'
+    attribute: data-row-id
+    pattern: '(\d+)'
