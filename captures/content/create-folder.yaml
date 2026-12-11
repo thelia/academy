@@ -1,0 +1,58 @@
+# Screens of src/content/docs/content/create-folder.md, replayed by "npm run capture".
+page: content/create-folder
+login: admin
+prepare: [create-folder-a-guides]
+shots:
+  - name: menu
+    url: /admin/folders
+    waitFor: '[data-testid="folders-page"]'
+    clip: '[data-testid="bo-main-nav"]'
+    highlight: '[data-testid="bo-nav-cms-folders"]'
+  - name: list
+    url: /admin/folders
+    waitFor: '[data-testid="folders-page"]'
+    clip: '[data-testid="folders-page"]'
+    highlight: '[data-testid="folder-create-button"]'
+    hide: ['[data-testid="datatable-folders-row"]:nth-child(n+4)']
+  - name: create-modal
+    url: /admin/folders
+    waitFor: '[data-testid="folders-page"]'
+    actions:
+      - click: '[data-testid="folder-create-button"]'
+      - waitFor: '#folder-create-modal.show [data-testid="folder-create-submit"]'
+      - fill: { selector: '#folder-create-modal input[name$="[title]"]', value: { fr: 'Guides d’achat', en: 'Buying guides' } }
+    clip: '#folder-create-modal .modal-content'
+    highlight: '#folder-create-modal input[name$="[title]"]'
+  - name: sheet
+    url:
+      fr: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=1'
+      en: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=2'
+    waitFor: '[data-testid="folder-edit-form"]'
+    clip: '[data-testid="folder-edit-page"] .row:has([data-testid="folder-publication"])'
+  - name: tabs
+    url:
+      fr: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=1'
+      en: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=2'
+    waitFor: '[data-testid="folder-edit-form"]'
+    clip: '[data-testid="folder-edit-page"] .bo-tab-bar'
+  - name: save
+    url:
+      fr: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=1'
+      en: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=2'
+    waitFor: '[data-testid="folder-edit-top-save-stay"]'
+    clip: '.bo-save-toolbar--top'
+    highlight: '[data-testid="folder-edit-top-save-stay"]'
+  - name: publication
+    url:
+      fr: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=1'
+      en: '/admin/folders/update/{{guides_folder_id}}?edit_language_id=2'
+    waitFor: '[data-testid="folder-publication"]'
+    actions:
+      - click: '[data-testid="folder-publication-action-publish"]'
+    clip: '[data-testid="folder-publication"]'
+    highlight: '[data-testid="folder-publication-submit"]'
+  - name: result
+    url: /admin/folders
+    waitFor: '[data-testid="folders-page"]'
+    clip: '[data-testid="folders-page"]'
+    highlight: '[data-testid="datatable-folders-row"] a[href$="folder_id={{guides_folder_id}}"]'
