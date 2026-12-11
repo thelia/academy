@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c01b0ed37b19'
+translatedFrom: '3804e26bc645'
 title: Order from a supplier and receive the goods
 description: Prepare a purchase order, send it to the supplier by e-mail, note its confirmation, then receive the goods to bring your stock up to date.
 sidebar:
@@ -111,7 +111,7 @@ The stock of the combinations goes up by what you typed. You can type more than 
 
 ![Receptions block: date, person, rows and state](../../../../assets/captures/en/purchasing/order-from-supplier/received.png)
 
-A typing mistake can be undone: **Cancel the last reception** takes the added stock back out, even if it has been sold since, and puts the order back in the state it was in.
+To undo a typing mistake, click **Cancel the last reception**: it takes the added stock back out, even if it has been sold since, and puts the order back in the state it was in.
 
 ## Step 6: follow the state of the order
 
@@ -132,7 +132,7 @@ An order whose expected date has passed carries the **Late** tag. The **Late onl
 
 ## Tell your customers when the stock is back
 
-If customers ordered on preorder (see [Sell on preorder and follow your stock](/en/catalog/sell-on-preorder/)), the restock date they see can follow your supplier orders. In the header of the order, the **Update the restock date of the preorder articles** box is ticked by default: the restock date of the combinations of the order becomes the nearest of the dates expected by your sent orders.
+If customers ordered on preorder (see [Sell on preorder and follow your stock](/en/catalog/sell-on-preorder/)), the restock date they see can follow your supplier orders. In the header of the order, the **Update the restock date of the preorder articles** box is ticked by default: the restock date of the combinations of the order becomes the nearest expected arrival date among your sent orders.
 
 On a product sheet, the **Suppliers** tab shows what is on its way in **Expected from the supplier orders**.
 

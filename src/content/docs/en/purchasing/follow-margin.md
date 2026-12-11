@@ -1,5 +1,5 @@
 ---
-translatedFrom: '6ab3351d0efd'
+translatedFrom: '6aa349cf1578'
 title: Follow your margin and set your selling prices
 description: Read the margin of a combination, of an order and of a period, then set a selling price from its cost, for one combination or for several products at once.
 sidebar:
@@ -60,13 +60,13 @@ Under the price, the selector and the **From the cost** field compute the price 
 
 1. In the selector, choose **Coefficient** or **Markup rate (%)**.
 2. Type the value in the field, for example 40 for a markup rate of 40 %.
-3. The price excluding taxes fills in. Check it, then click **Save changes**: nothing is saved before.
+3. The price excluding taxes fills in. Check it, then click **Save changes**. Nothing is saved before.
 
 ![From the cost field: a markup rate of 40 % typed, the price is recomputed](../../../../assets/captures/en/purchasing/follow-margin/price-from-cost.png)
 
 With a cost of 380 € and a markup rate of 40 %, the price is 633.33 €: the cost divided by 0.6. With a coefficient of 1.8, it would be 684 €: the cost multiplied by 1.8. The price is rounded to the cent.
 
-If the price typed is under the cost, the screen shows **Price under the cost. Selling at a loss is regulated by law in France.** The price is saved all the same: the screen warns you, it does not block you.
+If the price typed is under the cost, the screen shows **Price under the cost. Selling at a loss is regulated by law in France.** The price is saved all the same: the screen warns you but does not block you.
 
 ## Step 3: set the prices of several products at once
 

@@ -35,9 +35,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Api/Resource/Supplier.php:46
 ---
 
-Un fournisseur est l'entreprise chez qui vous achetez vos produits. Vous le notez une fois, puis vous dites pour chaque combinaison d'un produit chez qui elle s'achète, à quel prix et en combien de jours.
+Un fournisseur est l'entreprise chez qui vous achetez vos produits. Vous le notez une fois. Ensuite, pour chaque combinaison d'un produit, vous dites chez qui elle s'achète, à quel prix et en combien de jours.
 
-Une combinaison est une variante du produit, par exemple une couleur. Dans cette page, vous notez Maison Dupont, l'atelier qui fabrique le canapé Nigel, et vous lui rattachez les six couleurs du canapé.
+Une combinaison est une variante du produit, par exemple une couleur. Dans cette page, vous créez Maison Dupont, l'atelier qui fabrique le canapé Nigel, et vous lui rattachez les six couleurs du canapé.
 
 **Avant de commencer :** les produits existent (voir [Créer un produit](/catalog/create-product/)). Si le menu **Achats** manque, votre profil n'a pas le droit sur les fournisseurs : voir [Créer un profil d'administration](/settings/admin-profiles/).
 
@@ -59,7 +59,7 @@ Tant que vous n'avez aucun fournisseur, le menu **Achats** ne propose que **Four
 
 ![Fenêtre Créer un fournisseur, avec le nom saisi](../../../assets/captures/fr/purchasing/create-suppliers/create.png)
 
-La fiche du fournisseur s'ouvre. Vous pouvez vous arrêter là : un fournisseur qui n'a que son nom suffit pour noter chez qui vous achetez.
+La fiche du fournisseur s'ouvre. Vous pouvez vous arrêter là : le nom suffit.
 
 ## Étape 3 : remplir sa fiche
 
@@ -73,7 +73,7 @@ Les blocs **Coordonnées** et **Conditions d'achat** sont repliés tant qu'ils s
 
 ![Fiche du fournisseur : coordonnées, conditions d'achat et note](../../../assets/captures/fr/purchasing/create-suppliers/details.png)
 
-Si vous changez **Devise de ses prix** après avoir saisi des prix, ils restent tels quels et se lisent dans la nouvelle devise : 100 reste 100, mais dans l'autre devise.
+Si vous changez **Devise de ses prix** après avoir saisi des prix, les montants ne sont pas convertis : 100 reste 100, mais dans l'autre devise.
 
 Le champ **Commandes créées à la vente** sert à l'option « Vendre et commander au fournisseur », expliquée dans [Savoir quoi commander](/purchasing/know-what-to-order/).
 

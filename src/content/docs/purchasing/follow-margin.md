@@ -59,13 +59,13 @@ Sous le prix, le sélecteur et le champ **Depuis le coût** calculent le prix à
 
 1. Dans le sélecteur, choisissez **Coefficient** ou **Taux de marque (%)**.
 2. Saisissez la valeur dans le champ, par exemple 40 pour un taux de marque de 40 %.
-3. Le prix hors taxes se remplit. Vérifiez-le, puis cliquez sur **Enregistrer les modifications** : rien n'est enregistré avant.
+3. Le prix hors taxes se remplit. Vérifiez-le, puis cliquez sur **Enregistrer les modifications**. Rien n'est enregistré avant.
 
 ![Champ Depuis le coût : taux de marque de 40 % saisi, le prix se recalcule](../../../assets/captures/fr/purchasing/follow-margin/price-from-cost.png)
 
 Avec un coût de 380 € et un taux de marque de 40 %, le prix est de 633,33 € : le coût divisé par 0,6. Avec un coefficient de 1,8, il serait de 684 € : le coût multiplié par 1,8. Le prix est arrondi au centime.
 
-Si le prix saisi est sous le coût, l'écran affiche **Prix sous le coût. La revente à perte est encadrée par la loi en France.** Le prix s'enregistre quand même : l'écran vous avertit, il ne vous bloque pas.
+Si le prix saisi est sous le coût, l'écran affiche **Prix sous le coût. La revente à perte est encadrée par la loi en France.** Le prix s'enregistre quand même : l'écran avertit, sans bloquer.
 
 ## Étape 3 : fixer les prix de plusieurs produits d'un coup
 
