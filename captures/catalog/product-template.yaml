@@ -1,0 +1,37 @@
+# Screens of src/content/docs/catalog/product-template.md, replayed by "npm run capture".
+page: catalog/product-template
+login: admin
+shots:
+  - name: configuration
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    highlight: '[data-testid="configuration-link-admin.configuration.templates.default"]'
+  - name: list
+    url: /admin/configuration/templates
+    waitFor: '[data-testid="templates-page"]'
+    highlight: '[data-testid="template-create-button"]'
+  - name: modal
+    url: /admin/configuration/templates
+    waitFor: '[data-testid="templates-page"]'
+    actions:
+      - click: '[data-testid="template-create-button"]'
+      - waitFor: '#template-create-modal.show [data-testid="template-create-submit"]'
+      - fill:
+          selector: '#template-create-modal input[type="text"]'
+          value: { fr: 'Vêtement', en: 'Clothing' }
+    clip: '#template-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/templates/update?template_id=1&edit_language_id=1'
+      en: '/admin/configuration/templates/update?template_id=1&edit_language_id=2'
+    waitFor: '[data-testid="template-edit-page"]'
+  - name: product-tab
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-page"]'
+    actions:
+      - click: '[data-testid="product-tab-attributes"]'
+      - waitFor: '#tab-attributes.show [data-testid="product-template-form"]'
+    highlight: '[data-testid="product-template-form"]'
+    clip: '#tab-attributes'
