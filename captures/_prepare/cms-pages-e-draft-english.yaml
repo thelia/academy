@@ -1,0 +1,13 @@
+# The English title of the page created by cms-pages-d-draft.
+done:
+  url: '/admin/cms/pages?edit_language_id=2'
+  waitFor: '[data-testid="cms-pages-list"]'
+  selector: '[data-testid^="cms-page-row-"]:has-text("Our commitments")'
+steps:
+  - url: '/admin/cms/pages/{{draft_page_id}}?edit_language_id=2'
+    actions:
+      - waitFor: '[data-testid="cms-page-save"]'
+      - fill: { selector: '#cms-page-settings-form input[name$="[title]"]', value: 'Our commitments' }
+      - click: '[data-testid="cms-page-save"]'
+      - waitForUrl: '/admin/cms/pages/\d+'
+      - waitFor: '[data-testid="cms-page-back-to-list"]'

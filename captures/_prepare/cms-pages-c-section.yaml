@@ -1,0 +1,14 @@
+# A first section "Texte libre" added by hand to the content of the page created by cms-pages-a-create,
+# in French, with the example text the screen puts in it.
+done:
+  url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+  waitFor: '[data-cms-content]'
+  selector: '[data-cms-section-item]'
+steps:
+  - url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+    actions:
+      - waitFor: '[data-cms-content]'
+      - click: '[data-testid="cms-content-add-open"]'
+      - waitFor: '[data-testid="cms-content-add"][open]'
+      - click: '[data-testid="cms-content-add-cms:richtext"]'
+      - waitFor: '[data-cms-section-item]'

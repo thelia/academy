@@ -1,0 +1,13 @@
+# The English title and address of the page created by cms-pages-a-create.
+done:
+  url: '/admin/cms/pages?edit_language_id=2'
+  waitFor: '[data-testid="cms-pages-list"]'
+  selector: '[data-testid^="cms-page-row-"]:has-text("Our story")'
+steps:
+  - url: '/admin/cms/pages/{{story_page_id}}?edit_language_id=2'
+    actions:
+      - waitFor: '[data-testid="cms-page-save"]'
+      - fill: { selector: '#cms-page-settings-form input[name$="[title]"]', value: 'Our story' }
+      - click: '[data-testid="cms-page-save"]'
+      - waitForUrl: '/admin/cms/pages/\d+'
+      - waitFor: '[data-testid="cms-page-back-to-list"]'
