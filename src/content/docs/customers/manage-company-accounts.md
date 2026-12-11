@@ -7,6 +7,7 @@ thelia: '3.5.0'
 verified: 2026-11-26
 sources:
   - thelia/thelia:CHANGELOG.md
+  - thelia/thelia:CHANGELOG.md:50
   - thelia/thelia:setup/update/sql/3.5.0.sql:268
   - thelia-templates/default-twig:_side_nav.html.twig:48
   - thelia-templates/default-twig:_side_nav.html.twig:69
@@ -71,9 +72,9 @@ Le rôle dit ce qu'un acheteur peut faire. Trois rôles sont fournis et ne se mo
 |------|-----------------|
 | **Administrateur de la société** | passer des commandes, voir ses commandes et celles de la société, gérer les adresses partagées, les acheteurs et la fiche de la société |
 | **Acheteur** | passer des commandes et voir ses propres commandes |
-| **Valideur** | voir ses commandes et celles de la société, sans en passer |
+| **Valideur** | voir ses commandes et celles de la société, et valider celles qui attendent un accord, sans en passer |
 
-La permission **Valider des commandes** existe, mais cette version ne propose aucun écran de validation : le rôle **Valideur** sert pour l'instant à consulter. Une société garde toujours au moins un administrateur.
+La permission **Valider des commandes** donne accès aux demandes de validation de la société, voir [Faire valider une commande par un valideur avant le paiement](/orders/approve-company-orders/). Une société garde toujours au moins un administrateur.
 
 ## Étape 4 : régler les plafonds de dépense
 
@@ -87,7 +88,7 @@ Sur l'onglet **Acheteurs**, chaque ligne a deux plafonds :
 
 Les montants sont TTC, livraison comprise, dans la devise par défaut. Laissez un champ vide pour ne pas plafonner. La période est le mois, la semaine ou l'année du calendrier, et les commandes annulées ou remboursées ne comptent pas.
 
-Avec ces plafonds et 1800 déjà commandés ce mois-ci, une commande de 600 est refusée (plafond par commande), une de 300 aussi (plafond du mois), une de 150 passe. L'acheteur voit le refus au moment de commander. Deux commandes passées au même instant ne peuvent pas dépasser le plafond ensemble.
+Avec ces plafonds et 1800 déjà commandés ce mois-ci, une commande de 600 attend une validation (plafond par commande), une de 300 aussi (plafond du mois), une de 150 passe. L'acheteur voit la demande de validation au moment de payer. Deux commandes passées au même instant ne peuvent pas dépasser le plafond ensemble.
 
 ## Étape 5 : composer ses propres rôles
 

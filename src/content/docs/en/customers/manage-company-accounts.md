@@ -1,5 +1,5 @@
 ---
-translatedFrom: '6701baf56c13'
+translatedFrom: 'b53580397147'
 title: Manage the company accounts of your business customers
 description: Create a company, attach or invite buyers, set their roles and spending limits, share addresses, and see what the buyer finds in their account.
 sidebar:
@@ -8,6 +8,7 @@ thelia: '3.5.0'
 verified: 2026-11-26
 sources:
   - thelia/thelia:CHANGELOG.md
+  - thelia/thelia:CHANGELOG.md:50
   - thelia/thelia:setup/update/sql/3.5.0.sql:268
   - thelia-templates/default-twig:_side_nav.html.twig:48
   - thelia-templates/default-twig:_side_nav.html.twig:69
@@ -72,9 +73,9 @@ The role says what a buyer may do. Three roles are provided and cannot be edited
 |------|----------------|
 | **Company administrator** | place orders, see their own orders and those of the company, manage the shared addresses, the buyers and the company sheet |
 | **Buyer** | place orders and see their own orders |
-| **Approver** | see their own orders and those of the company, without placing any |
+| **Approver** | see their own orders and those of the company, and approve those waiting for approval, without placing any |
 
-The **Approve orders** permission exists, but this version has no approval screen: for now, the **Approver** role is for reading. A company always keeps at least one administrator.
+The **Approve orders** permission gives access to the approval requests of the company, see [Have an order approved before payment](/en/orders/approve-company-orders/). A company always keeps at least one administrator.
 
 ## Step 4: set the spending limits
 
@@ -88,7 +89,7 @@ On the **Buyers** tab, each row has two limits:
 
 Amounts include taxes and delivery, in the default currency. Leave a field empty for no limit. The period is the calendar week, month or year, and cancelled or refunded orders do not count.
 
-With these limits and 1800 already ordered this month, an order of 600 is refused (order limit), so is one of 300 (monthly limit), and one of 150 goes through. The buyer sees the refusal when ordering. Two orders placed at the same moment cannot exceed the limit together.
+With these limits and 1800 already ordered this month, an order of 600 waits for approval (order limit), so does one of 300 (monthly limit), and one of 150 goes through. The buyer sees the approval request when paying. Two orders placed at the same moment cannot exceed the limit together.
 
 ## Step 5: build your own roles
 
