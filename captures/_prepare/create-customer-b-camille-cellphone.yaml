@@ -1,0 +1,12 @@
+# Camille Fontaine (state create-customer-a-camille) gets a cellphone number from her customer sheet.
+done:
+  url: '/admin/customer/update?customer_id={{camille_id}}'
+  waitFor: '[data-testid="customer-edit-form"]'
+  selector: '[data-testid="customer-edit-form"] input[name$="[cellphone]"][value="0612345678"]'
+steps:
+  - url: '/admin/customer/update?customer_id={{camille_id}}'
+    actions:
+      - waitFor: '[data-testid="customer-edit-form"]'
+      - fill: { selector: '[data-testid="customer-edit-form"] input[name$="[cellphone]"]', value: '0612345678' }
+      - click: '[data-testid="customer-edit-submit"]'
+      - waitFor: '[data-testid="customer-edit-form"] input[name$="[cellphone]"][value="0612345678"]'
