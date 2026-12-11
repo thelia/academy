@@ -1,0 +1,14 @@
+# Carla García (demo customer 10, used by no other manifest) gets the tag "Revendeur" from her customer sheet.
+done:
+  url: '/admin/customer/update?customer_id=10'
+  waitFor: '[data-testid="customer-edit-form"]'
+  selector: '[data-testid="customer-tags-select"] option[selected][value="Revendeur"]'
+steps:
+  - url: '/admin/customer/update?customer_id=10'
+    actions:
+      - waitFor: '[data-testid="customer-tags-picker"]'
+      - click: '#customer-tags-picker-input'
+      - click: '[data-testid="customer-tags-picker"] .bo-tag-picker__option:has-text("Revendeur")'
+      - click: '[data-testid="customer-edit-title"]'
+      - click: '[data-testid="customer-edit-submit"]'
+      - waitFor: '[data-testid="customer-tags-select"] option[selected][value="Revendeur"]'

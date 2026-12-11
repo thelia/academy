@@ -1,0 +1,28 @@
+# Two new customer tags: "VIP" (green) and "Revendeur" (no colour), created from Configuration > Étiquettes clients.
+# Named tag-customers-a-… so it plays before the states that put them on customers.
+done:
+  url: '/admin/configuration/tags'
+  waitFor: '[data-testid="tags-page"]'
+  selector: '[data-testid="datatable-tags-row"]:has-text("Revendeur")'
+steps:
+  - url: '/admin/configuration/tags'
+    actions:
+      - click: '[data-testid="tag-create-button"]'
+      - waitFor: '#tag-create-modal.show [data-testid="tag-create-submit"]'
+      - fill: { selector: '#tag-create-modal [name="thelia_tag_create[label]"]', value: 'VIP' }
+      - uncheck: '#tag-create-modal [name="thelia_tag_create[noColor]"]'
+      - fill: { selector: '#tag-create-modal [name="thelia_tag_create[colorCode]"]', value: '#2e7d32' }
+      - click: '#tag-create-modal [data-testid="tag-create-submit"]'
+      - waitFor: '[data-testid="datatable-tags-row"]:has-text("VIP")'
+  - url: '/admin/configuration/tags'
+    actions:
+      - click: '[data-testid="tag-create-button"]'
+      - waitFor: '#tag-create-modal.show [data-testid="tag-create-submit"]'
+      - fill: { selector: '#tag-create-modal [name="thelia_tag_create[label]"]', value: 'Revendeur' }
+      - click: '#tag-create-modal [data-testid="tag-create-submit"]'
+      - waitFor: '[data-testid="datatable-tags-row"]:has-text("Revendeur")'
+vars:
+  vip_tag_id:
+    selector: '[data-testid="datatable-tags-row"]:has-text("VIP")'
+    attribute: data-row-id
+    pattern: '(\d+)'
