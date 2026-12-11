@@ -1,0 +1,27 @@
+# A new customer "Camille Fontaine" (camille.fontaine@example.com, Lyon), created from the "Add a customer" window of the customer list.
+done:
+  url: '/admin/customers?q=fontaine'
+  waitFor: '[data-testid="datatable-customers-table"]'
+  selector: '[data-testid="bo-customer-ref-link"]'
+steps:
+  - url: '/admin/customers'
+    actions:
+      - click: '[data-testid="customer-create-button"]'
+      - waitFor: '#customer-create-modal.show [data-testid="customer-create-submit"]'
+      - select: { selector: '#customer-create-modal select[name$="[title]"]', value: '2' }
+      - fill: { selector: '#customer-create-modal input[name$="[firstname]"]', value: 'Camille' }
+      - fill: { selector: '#customer-create-modal input[name$="[lastname]"]', value: 'Fontaine' }
+      - fill: { selector: '#customer-create-modal input[name$="[email]"]', value: 'camille.fontaine@example.com' }
+      - fill: { selector: '#customer-create-modal input[name$="[email_confirm]"]', value: 'camille.fontaine@example.com' }
+      - fill: { selector: '#customer-create-modal input[name$="[address1]"]', value: '12 rue de la République' }
+      - fill: { selector: '#customer-create-modal input[name$="[zipcode]"]', value: '69002' }
+      - fill: { selector: '#customer-create-modal input[name$="[city]"]', value: 'Lyon' }
+      - select: { selector: '#customer-create-modal select[name$="[country]"]', value: '64' }
+      - fill: { selector: '#customer-create-modal input[name$="[phone]"]', value: '0478112299' }
+      - click: '[data-testid="customer-create-submit"]'
+      - waitFor: '[data-testid="customer-edit-form"]'
+vars:
+  camille_id:
+    selector: '[data-testid="bo-customer-ref-link"]'
+    attribute: href
+    pattern: 'customer_id=(\d+)'

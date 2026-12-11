@@ -1,0 +1,59 @@
+# Screens of src/content/docs/customers/create-customer.md, replayed by "npm run capture".
+# The creation window is filled but never sent here; the new customer of the result screens comes from the states
+# create-customer-a-camille (creation) and create-customer-b-camille-cellphone (modification).
+page: customers/create-customer
+login: admin
+prepare: [create-customer-a-camille, create-customer-b-camille-cellphone]
+shots:
+  - name: button
+    url: /admin/customers
+    waitFor: '[data-testid="customer-create-button"]'
+    highlight: '[data-testid="customer-create-button"]'
+  - name: window-top
+    url: /admin/customers
+    waitFor: '[data-testid="customer-create-button"]'
+    actions:
+      - click: '[data-testid="customer-create-button"]'
+      - waitFor: '#customer-create-modal.show [data-testid="customer-create-submit"]'
+      - select: { selector: '#customer-create-modal select[name$="[title]"]', value: '2' }
+      - fill: { selector: '#customer-create-modal input[name$="[firstname]"]', value: 'Camille' }
+      - fill: { selector: '#customer-create-modal input[name$="[lastname]"]', value: 'Fontaine' }
+      - fill: { selector: '#customer-create-modal input[name$="[email]"]', value: 'camille.fontaine@example.com' }
+      - fill: { selector: '#customer-create-modal input[name$="[email_confirm]"]', value: 'camille.fontaine@example.com' }
+    clip: '#customer-create-modal .modal-content'
+  - name: window
+    url: /admin/customers
+    waitFor: '[data-testid="customer-create-button"]'
+    actions:
+      - click: '[data-testid="customer-create-button"]'
+      - waitFor: '#customer-create-modal.show [data-testid="customer-create-submit"]'
+      - select: { selector: '#customer-create-modal select[name$="[title]"]', value: '2' }
+      - fill: { selector: '#customer-create-modal input[name$="[firstname]"]', value: 'Camille' }
+      - fill: { selector: '#customer-create-modal input[name$="[lastname]"]', value: 'Fontaine' }
+      - fill: { selector: '#customer-create-modal input[name$="[email]"]', value: 'camille.fontaine@example.com' }
+      - fill: { selector: '#customer-create-modal input[name$="[email_confirm]"]', value: 'camille.fontaine@example.com' }
+      - fill: { selector: '#customer-create-modal input[name$="[address1]"]', value: '12 rue de la République' }
+      - fill: { selector: '#customer-create-modal input[name$="[zipcode]"]', value: '69002' }
+      - fill: { selector: '#customer-create-modal input[name$="[city]"]', value: 'Lyon' }
+      - select: { selector: '#customer-create-modal select[name$="[country]"]', value: '64' }
+      - fill: { selector: '#customer-create-modal input[name$="[phone]"]', value: '0478112299' }
+    clip: '#customer-create-modal .modal-content'
+    highlight: '[data-testid="customer-create-submit"]'
+  - name: window-bottom
+    url: /admin/customers
+    waitFor: '[data-testid="customer-create-button"]'
+    actions:
+      - click: '[data-testid="customer-create-button"]'
+      - waitFor: '#customer-create-modal.show [data-testid="customer-create-submit"]'
+      - fill: { selector: '#customer-create-modal input[name$="[cellphone]"]', value: '0612345678' }
+      - hover: '#customer-create-modal select[name$="[customer_group_id]"]'
+    clip: '#customer-create-modal .modal-content'
+  - name: created
+    url: /admin/customer/update?customer_id={{camille_id}}
+    waitFor: '[data-testid="customer-edit-form"]'
+    highlight: '[data-testid="customer-edit-title"]'
+  - name: edit
+    url: /admin/customer/update?customer_id={{camille_id}}
+    waitFor: '[data-testid="customer-edit-form"]'
+    clip: '[data-testid="customer-edit-form"]'
+    highlight: '[data-testid="customer-edit-submit"]'
