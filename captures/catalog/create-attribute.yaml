@@ -1,0 +1,40 @@
+# Screens of src/content/docs/catalog/create-attribute.md, replayed by "npm run capture".
+page: catalog/create-attribute
+login: admin
+shots:
+  - name: configuration
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    highlight: '[data-testid="configuration-link-admin.configuration.attributes.default"]'
+  - name: list
+    url: /admin/configuration/attributes
+    waitFor: '[data-testid="attributes-page"]'
+    highlight: '[data-testid="attribute-create-button"]'
+  - name: modal
+    url: /admin/configuration/attributes
+    waitFor: '[data-testid="attributes-page"]'
+    actions:
+      - click: '[data-testid="attribute-create-button"]'
+      - waitFor: '#attribute-create-modal.show [data-testid="attribute-create-submit"]'
+      - fill:
+          selector: '#attribute-create-modal input[type="text"]'
+          value: { fr: 'Taille', en: 'Size' }
+    clip: '#attribute-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/attributes/update?attribute_id=1&edit_language_id=1'
+      en: '/admin/configuration/attributes/update?attribute_id=1&edit_language_id=2'
+    waitFor: '[data-testid="attributeav-table"]'
+    highlight: '[data-testid="attributeav-create-button"]'
+  - name: value-modal
+    url:
+      fr: '/admin/configuration/attributes/update?attribute_id=1&edit_language_id=1'
+      en: '/admin/configuration/attributes/update?attribute_id=1&edit_language_id=2'
+    waitFor: '[data-testid="attributeav-table"]'
+    actions:
+      - click: '[data-testid="attributeav-create-button"]'
+      - waitFor: '#attribute-av-create-modal.show [data-testid="attributeav-create-submit"]'
+      - fill:
+          selector: '#attribute-av-create-modal input[type="text"]'
+          value: { fr: 'Bleu ciel', en: 'Sky blue' }
+    clip: '#attribute-av-create-modal .modal-content'
