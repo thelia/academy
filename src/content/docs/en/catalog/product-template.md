@@ -61,18 +61,18 @@ A product template says which attributes (size, color) and which features (mater
 1. In the left menu, click **Configuration**.
 2. In the **Product catalog** block, click the **Product templates** card.
 
-![Configuration page, Product templates card](../../../assets/captures/en/catalog/product-template/configuration.png)
+![Configuration page, Product templates card](../../../../assets/captures/en/catalog/product-template/configuration.png)
 
 ## Step 2: create the template
 
 1. Click **Add a new template**, at the top right.
 
-![List of templates, Add a new template button](../../../assets/captures/en/catalog/product-template/list.png)
+![List of templates, Add a new template button](../../../../assets/captures/en/catalog/product-template/list.png)
 
 2. In the **Create a new template** window, type the name of the type of product in **Template name**, for example `Clothing`. This field is required.
 3. Click **Create**.
 
-![Create a new template window, name Clothing entered](../../../assets/captures/en/catalog/product-template/modal.png)
+![Create a new template window, name Clothing entered](../../../../assets/captures/en/catalog/product-template/modal.png)
 
 The template page opens.
 
@@ -80,7 +80,7 @@ The template page opens.
 
 The template page shows the **General** block on the left and two blocks on the right. The screenshot shows the template of the demo shop.
 
-![Template page, Features and Attributes blocks](../../../assets/captures/en/catalog/product-template/edit.png)
+![Template page, Features and Attributes blocks](../../../../assets/captures/en/catalog/product-template/edit.png)
 
 - The **Features** block lists the features of the template.
 - The **Attributes** block lists its attributes.
@@ -108,7 +108,7 @@ A product created with the **Create a new product** window has no template until
 4. In **Current product template**, choose the template, for example `Clothing`.
 5. Click **Apply**.
 
-![Attributes & Features tab of a product, template choice](../../../assets/captures/en/catalog/product-template/product-tab.png)
+![Attributes & Features tab of a product, template choice](../../../../assets/captures/en/catalog/product-template/product-tab.png)
 
 Under the template choice, the **Product attributes** and **Product features** blocks list what the template provides. This tab shows names in the default language of the shop: on the demo shop, it is English, hence **demo template**, **Colors** and **Material** on the screenshot.
 
