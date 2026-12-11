@@ -1,0 +1,57 @@
+# Screens of src/content/docs/marketing/catalog-price-rules.md, replayed by "npm run capture".
+page: marketing/catalog-price-rules
+login: admin
+prepare: [catalog-price-rules-a-create, catalog-price-rules-b-configure]
+shots:
+  - name: list
+    url: /admin/catalog-price-rule
+    waitFor: '[data-testid="catalog-price-rules-page"]'
+    clip: '[data-testid="catalog-price-rules-page"]'
+    highlight: '[data-testid="catalog-price-rule-create-btn"]'
+  - name: create-modal
+    url: /admin/catalog-price-rule
+    waitFor: '[data-testid="catalog-price-rules-page"]'
+    actions:
+      - click: '[data-testid="catalog-price-rule-create-btn"]'
+      - waitFor: '#catalog-price-rule-create-modal.show [data-testid="catalog-price-rule-create-submit"]'
+      - fill: { selector: '[data-testid="catalog-price-rule-create-title"]', value: 'Chaises : 15 % cet hiver' }
+    clip: '#catalog-price-rule-create-modal .modal-content'
+  - name: scope
+    url:
+      fr: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=1'
+      en: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=2'
+    waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+    clip: '[data-testid="catalog-price-rule-scope-card"]'
+  - name: effect
+    url:
+      fr: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=1'
+      en: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=2'
+    waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+    clip: '[data-testid="catalog-price-rule-effect-card"]'
+  - name: settings
+    url:
+      fr: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=1'
+      en: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=2'
+    waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+    clip: '.card:has([data-testid="catalog-price-rule-priority"])'
+  - name: audience
+    url:
+      fr: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=1'
+      en: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=2'
+    waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+    clip: '[data-testid="catalog-price-rule-audience-card"]'
+  - name: preview
+    url:
+      fr: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=1'
+      en: '/admin/catalog-price-rule/update/{{chairs_rule_id}}?edit_language_id=2'
+    waitFor: '[data-testid="catalog-price-rule-edit-form"]'
+    actions:
+      - click: '[data-testid="catalog-price-rule-preview-btn-card"]'
+      - waitFor: '[data-testid="catalog-price-rule-preview"]'
+    clip: '[data-testid="catalog-price-rule-preview-card"]'
+    highlight: '[data-testid="catalog-price-rule-preview-btn-card"]'
+  - name: result
+    url: /admin/catalog-price-rule
+    waitFor: '[data-testid="catalog-price-rules-page"]'
+    clip: '[data-testid="datatable-catalog-price-rules"]'
+    highlight: '[data-testid="datatable-catalog-price-rules-row"][data-row-id="{{chairs_rule_id}}"]'

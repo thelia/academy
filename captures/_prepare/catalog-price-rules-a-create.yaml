@@ -1,0 +1,13 @@
+# Step 1 of 2 for the page marketing/catalog-price-rules: a new rule "Chaises : 15 % cet hiver", created turned off.
+# Configured by catalog-price-rules-b-configure. It stays turned off so that no price of the shared demo catalog changes.
+done:
+  url: '/admin/catalog-price-rule'
+  selector: '[data-testid="datatable-catalog-price-rules-row"]:has-text("Chaises : 15 % cet hiver")'
+steps:
+  - url: '/admin/catalog-price-rule'
+    actions:
+      - click: '[data-testid="catalog-price-rule-create-btn"]'
+      - waitFor: '#catalog-price-rule-create-modal.show [data-testid="catalog-price-rule-create-submit"]'
+      - fill: { selector: '[data-testid="catalog-price-rule-create-title"]', value: 'Chaises : 15 % cet hiver' }
+      - click: '[data-testid="catalog-price-rule-create-submit"]'
+      - waitFor: '[data-testid="catalog-price-rule-edit-form"]'
