@@ -1,0 +1,35 @@
+# Screens of src/content/docs/marketing/private-sale.md, replayed by "npm run capture".
+page: marketing/private-sale
+login: admin
+prepare: [group-a-pro, group-b-pro-member, private-sale-a-create, private-sale-b-configure, private-sale-c-pros]
+shots:
+  - name: audience
+    url:
+      fr: '/admin/sale/update/{{private_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{private_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    clip: '[data-testid="sale-targeting-card"]'
+    highlight: '[data-testid="sale-audience-1"]'
+  - name: groups
+    url:
+      fr: '/admin/sale/update/{{pro_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{pro_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    clip: '[data-testid="sale-targeting-card"]'
+    highlight: '[data-testid="sale-audience-2"]'
+  - name: countdown
+    url:
+      fr: '/admin/sale/update/{{private_sale_id}}?edit_language_id=1'
+      en: '/admin/sale/update/{{private_sale_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-edit-form"]'
+    clip: '[data-testid="sale-countdown-card"]'
+  - name: result
+    url: /admin/sales
+    waitFor: '[data-testid="sales-page"]'
+    clip: '[data-testid="datatable-sales"]'
+    highlight: '[data-testid="datatable-sales-row"][data-row-id="{{private_sale_id}}"]'
+  - name: result-groups
+    url: /admin/sales
+    waitFor: '[data-testid="sales-page"]'
+    clip: '[data-testid="datatable-sales"]'
+    highlight: '[data-testid="datatable-sales-row"][data-row-id="{{pro_sale_id}}"]'
