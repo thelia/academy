@@ -1,0 +1,46 @@
+# Screens of src/content/docs/content/link-content-to-category.md, replayed by "npm run capture".
+page: content/link-content-to-category
+login: admin
+prepare: [link-content-to-category-a-bois]
+shots:
+  - name: tabs
+    url:
+      fr: '/admin/categories/update?category_id=2&edit_language_id=1'
+      en: '/admin/categories/update?category_id=2&edit_language_id=2'
+    waitFor: '[data-testid="category-tab-associations"]'
+    clip: '.bo-tab-bar'
+    highlight: '[data-testid="category-tab-associations"]'
+  - name: tab
+    url:
+      fr: '/admin/categories/update?category_id=2&edit_language_id=1&current_tab=associations'
+      en: '/admin/categories/update?category_id=2&edit_language_id=2&current_tab=associations'
+    waitFor: '[data-testid="category-associations-tab"].show [data-testid="category-related-content-search"]'
+    clip: '[data-testid="category-associations-tab"] .card'
+    highlight: '[data-testid="category-related-content-search"]'
+  - name: search
+    url:
+      fr: '/admin/categories/update?category_id=2&edit_language_id=1&current_tab=associations'
+      en: '/admin/categories/update?category_id=2&edit_language_id=2&current_tab=associations'
+    waitFor: '[data-testid="category-associations-tab"].show [data-testid="category-related-content-search"]'
+    actions:
+      - fill: { selector: '[data-testid="category-related-content-search"]', value: { fr: 'entretien', en: 'maintenance' } }
+      - waitFor: '#category-related-content-menu li[data-selectable]'
+    clip: '[data-testid="category-associations-tab"] .card'
+    highlight: '#category-related-content-menu'
+  - name: picked
+    url:
+      fr: '/admin/categories/update?category_id=2&edit_language_id=1&current_tab=associations'
+      en: '/admin/categories/update?category_id=2&edit_language_id=2&current_tab=associations'
+    waitFor: '[data-testid="category-associations-tab"].show [data-testid="category-related-content-search"]'
+    actions:
+      - fill: { selector: '[data-testid="category-related-content-search"]', value: { fr: 'entretien', en: 'maintenance' } }
+      - waitFor: '#category-related-content-menu li[data-selectable]'
+      - click: '#category-related-content-menu li[data-selectable]'
+    clip: '[data-testid="category-associations-tab"] .card'
+    highlight: '[data-testid="category-related-content-add"]'
+  - name: result
+    url:
+      fr: '/admin/categories/update?category_id=2&edit_language_id=1&current_tab=associations'
+      en: '/admin/categories/update?category_id=2&edit_language_id=2&current_tab=associations'
+    waitFor: '[data-testid="category-associations-tab"].show [data-testid="datatable-related-content-row"]'
+    clip: '[data-testid="category-associations-tab"] .card'
