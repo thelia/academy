@@ -1,0 +1,20 @@
+# Screens of src/content/docs/orders/force-status.md, replayed by "npm run capture".
+page: orders/force-status
+login: admin
+prepare: [order-statuses-a-status, order-statuses-b-transitions, order-statuses-c-order-in-status]
+shots:
+  - name: header
+    url: /admin/order/update/6
+    waitFor: '[data-testid="order-status-form"]'
+    clip: '[data-testid="order-detail-page"] > div:first-child'
+    highlight: '[data-testid="order-status-form"]'
+  - name: force-block
+    url: /admin/order/update/6
+    waitFor: '[data-testid="order-tab-bill"]'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-status-force"]'
+      - click: '[data-testid="order-status-force"] summary'
+      - waitFor: '[data-testid="order-status-force"][open] [data-testid="order-status-force-select"]'
+    clip: '#tab-bill .card:has([data-testid="order-status-force"])'
+    highlight: '[data-testid="order-status-force"]'
