@@ -1,0 +1,33 @@
+# A purchase order of Maison Dupont, sent, confirmed by the supplier and partly received: 3 of the 4 Nigel Bleu arrived.
+done:
+  url: '/admin/supplier-orders'
+  waitFor: '[data-testid="supplier-orders-page"]'
+  selector: '[data-testid="supplier-orders-page"] tr:has-text("Partiellement reçue")'
+vars:
+  orderReceivedId:
+    selector: '[data-testid="supplier-orders-page"] tr:has-text("Partiellement reçue") a[href*="/admin/supplier-orders/"]'
+    attribute: href
+    pattern: '/admin/supplier-orders/(\d+)'
+steps:
+  - url: '/admin/supplier-orders'
+    actions:
+      - waitFor: '[data-testid="supplier-order-create-button"]'
+      - click: '[data-testid="supplier-order-create-button"]'
+      - select: { selector: '[data-testid="supplier-order-create-supplier"]', value: '{{supplierDupontUrl}}' }
+      - click: '[data-testid="supplier-order-create-submit"]'
+      - waitFor: '[data-testid="supplier-order-page"]'
+      - fill: { selector: '[data-testid="supplier-order-add-quantity"]', value: '4' }
+      - fill: { selector: '[data-testid="supplier-order-search"]', value: 'PROD006-0' }
+      - click: '[data-testid="supplier-order-result"]'
+      - waitFor: '[data-testid^="supplier-order-line-"]'
+      - click: '[data-testid="supplier-order-mark-sent"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+      - click: '[data-testid="supplier-order-confirmation-toggle"]'
+      - fill: { selector: '[data-testid="ack-ref"]', value: 'AR-2027-118' }
+      - fill: { selector: '[data-testid="ack-date"]', value: '2026-12-14' }
+      - fill: { selector: '[data-testid="confirm-date"]', value: '2027-01-12' }
+      - click: '[data-testid="supplier-order-confirm-submit"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+      - fill: { selector: '[data-testid="supplier-order-receive-lines"] input[name^="received["]', value: '3' }
+      - click: '[data-testid="receive-submit"]'
+      - waitFor: '[data-testid="bo-flash-success"]'

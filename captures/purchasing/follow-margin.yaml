@@ -1,0 +1,52 @@
+# Screens of src/content/docs/purchasing/follow-margin.md, replayed by "npm run capture".
+# The demo orders carry no cost (the cost is kept on an order line when the order is placed, and these were placed before any
+# supplier existed). The capture instance gets one by SQL, which a back-office user cannot do:
+#   UPDATE order_product SET unit_cost = ROUND(price * (0.45 + (CRC32(product_ref) % 30) / 100), 2);
+#   UPDATE order_product SET unit_cost = 380 WHERE product_ref LIKE 'PROD006%';
+#   UPDATE order_product SET unit_cost = NULL WHERE product_ref LIKE 'PROD02%';
+page: purchasing/follow-margin
+login: admin
+prepare: [supplier-a-textile, supplier-b-links-nigel]
+shots:
+  - name: product-margin
+    url: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    highlight: '[data-testid="combinations-margin-price-23"]'
+    clip: '[data-testid="combinations-row-23"]'
+  - name: order-margin
+    url: '/admin/order/update/65'
+    waitFor: '[data-testid="order-margin-card"]'
+    clip: '[data-testid="order-margin-card"]'
+  - name: report
+    url: '/admin/reports/margin?period=year'
+    waitFor: '[data-testid="report-margin-table"]'
+    clip: '[data-testid="report-margin"]'
+  - name: price-from-cost
+    url: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    actions:
+      - select: { selector: '[data-testid="combinations-from-cost-23"] select', value: 'markup_rate' }
+      - fill: { selector: '[data-testid="combinations-from-cost-value-23"]', value: '40' }
+    highlight: '[data-testid="combinations-from-cost-23"]'
+    clip: '[data-testid="combinations-row-23"]'
+  - name: bulk
+    url: '/admin/products'
+    waitFor: '[data-testid="product-bulk-action-select"]'
+    actions:
+      - check: 'input[data-bo-bulk-select-target="row"][value="6"]'
+      - select: { selector: '[data-testid="product-bulk-action-select"]', value: 'price-from-cost' }
+      - waitFor: '[data-testid="product-bulk-price-value"]'
+      - fill: { selector: '[data-testid="product-bulk-price-value"]', value: '1.8' }
+    clip: '[data-testid="product-bulk-price-from-cost-form"]'
+  - name: preview
+    url: '/admin/products'
+    actions:
+      - waitFor: 'input[data-bo-bulk-select-target="row"][value="6"]'
+      - check: 'input[data-bo-bulk-select-target="row"][value="6"]'
+      - select: { selector: '[data-testid="product-bulk-action-select"]', value: 'price-from-cost' }
+      - waitFor: '[data-testid="product-bulk-price-value"]'
+      - fill: { selector: '[data-testid="product-bulk-price-value"]', value: '1.8' }
+      - click: '[data-testid="product-bulk-price-from-cost-submit"]'
+      - waitForUrl: 'price-from-cost/preview'
+      - waitFor: '[data-testid="price-from-cost-preview"]'
+    clip: '[data-testid="price-from-cost-preview"]'

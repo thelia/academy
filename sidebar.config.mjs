@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 export const sections = [
 	{ directory: 'getting-started', label: 'Bien démarrer', en: 'Getting started' },
 	{ directory: 'catalog', label: 'Catalogue', en: 'Catalog' },
+	{ directory: 'purchasing', label: 'Achats', en: 'Purchasing' },
 	{ directory: 'orders', label: 'Commandes', en: 'Orders' },
 	{ directory: 'customers', label: 'Clients', en: 'Customers' },
 	{ directory: 'marketing', label: 'Promotions et marketing', en: 'Promotions and marketing' },

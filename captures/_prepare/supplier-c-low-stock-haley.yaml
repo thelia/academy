@@ -1,0 +1,29 @@
+# The demo product "Haley" (PROD023, six colours): its Violet combination is down to 4 units (the low stock threshold of the
+# shop is 5) and bought from a second supplier, "Atelier Moreau", created from the product sheet. It then appears on the
+# "À commander" screen with a supplier of its own.
+done:
+  url: '/admin/products/update?product_id=23&edit_language_id=1&current_tab=suppliers'
+  waitFor: '[data-testid="product-suppliers-table"]'
+  selector: '[data-testid="product-suppliers-combination-78"] [data-testid^="product-supplier-link-"]'
+steps:
+  - url: '/admin/products/update?product_id=23&edit_language_id=1&current_tab=pse'
+    actions:
+      - waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+      - fill: { selector: '#combination-78-quantity', value: '4' }
+      - click: '[data-testid="combinations-submit"]'
+      - waitFor: '#combination-78-quantity[value="4"]'
+  - url: '/admin/products/update?product_id=23&edit_language_id=1&current_tab=suppliers'
+    actions:
+      - waitFor: '[data-testid="product-supplier-quick-create-button"]'
+      - click: '[data-testid="product-supplier-quick-create-button"]'
+      - fill: { selector: '#product-supplier-quick-create-name', value: 'Atelier Moreau' }
+      - select: { selector: '#product-supplier-quick-create-combination', value: '78' }
+      - click: '[data-testid="product-supplier-quick-create-submit"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
+      - fill: { selector: '[data-testid="product-suppliers-combination-78"] input[name^="supplier_ref["]', value: 'MOR-HAL-01' }
+      - fill: { selector: '[data-testid="product-suppliers-combination-78"] input[name^="price["]', value: '41.5' }
+      - fill: { selector: '[data-testid="product-suppliers-combination-78"] input[name^="pack_quantity["]', value: '6' }
+      - fill: { selector: '[data-testid="product-suppliers-combination-78"] input[name^="minimum_quantity["]', value: '12' }
+      - fill: { selector: '[data-testid="product-suppliers-combination-78"] input[name^="lead_time_days["]', value: '14' }
+      - click: '[data-testid="product-suppliers-combination-78"] [data-testid="product-supplier-save"]'
+      - waitFor: '[data-testid="bo-flash-success"]'
