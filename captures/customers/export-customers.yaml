@@ -1,0 +1,22 @@
+# Screens of src/content/docs/customers/export-customers.md, replayed by "npm run capture".
+# The customer exports are numbers 1 (Mailing) and 2 (Clients) of a fresh install: the number depends on the install.
+# The export form is looked at, never submitted.
+page: customers/export-customers
+login: admin
+shots:
+  - name: menu
+    url: '/admin/export'
+    waitFor: '[data-testid="export-page"] table'
+    highlight: 'a[href$="/admin/export"]'
+    clip: '[data-testid="bo-nav-tools"]'
+  - name: list
+    url: '/admin/export'
+    waitFor: '[data-testid="export-page"] table'
+    highlight: 'a[href$="/admin/export/2"]'
+    clip: '[data-testid="export-page"] .card:has(a[href$="/admin/export/2"])'
+  - name: form
+    url: '/admin/export/2'
+    waitFor: '[data-testid="export-form"]'
+    # The description above the form follows the default language of the shop, not the language of the screen.
+    hide: ['[data-testid="export-form"] .alert-info']
+    clip: '[data-testid="export-form"]'
