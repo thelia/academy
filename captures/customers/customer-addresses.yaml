@@ -1,0 +1,43 @@
+# Screens of src/content/docs/customers/customer-addresses.md, replayed by "npm run capture".
+# Customer 1 (thelia thelia) has three addresses in the demo data. The windows are filled as in the page, never sent.
+page: customers/customer-addresses
+login: admin
+viewport: { width: 1440, height: 1500 }
+shots:
+  - name: addresses
+    url: '/admin/customer/update?customer_id=1'
+    waitFor: '[data-testid="customer-addresses-section"]'
+    clip: '[data-testid="customer-addresses-section"]'
+    highlight: '[data-testid="customer-address-create-button"]'
+  - name: create
+    url: '/admin/customer/update?customer_id=1'
+    waitFor: '[data-testid="customer-address-create-button"]'
+    actions:
+      - click: '[data-testid="customer-address-create-button"]'
+      - waitFor: '#customer-address-create-modal.show [data-testid="customer-address-create-submit"]'
+      - fill: { selector: '#customer-address-create-modal [name="thelia_address_create[label]"]', value: { fr: 'Bureau', en: 'Office' } }
+      - fill: { selector: '#customer-address-create-modal [name="thelia_address_create[firstname]"]', value: 'Camille' }
+      - fill: { selector: '#customer-address-create-modal [name="thelia_address_create[lastname]"]', value: 'Martin' }
+      - fill: { selector: '#customer-address-create-modal [name="thelia_address_create[address1]"]', value: '12 rue des Lilas' }
+      - fill: { selector: '#customer-address-create-modal [name="thelia_address_create[zipcode]"]', value: '69003' }
+      - fill: { selector: '#customer-address-create-modal [name="thelia_address_create[city]"]', value: 'Lyon' }
+      - select: { selector: '#customer-address-create-modal [name="thelia_address_create[country]"]', value: '64' }
+    clip: '#customer-address-create-modal .modal-content'
+  - name: edit
+    url: '/admin/address/update?address_id=2'
+    waitFor: '[data-testid="address-edit-form"]'
+    clip: '[data-testid="address-edit-page"]'
+  - name: set-default
+    url: '/admin/customer/update?customer_id=1'
+    waitFor: '[data-testid="customer-addresses-section"]'
+    actions:
+      - click: '[data-testid="datatable-action-set-default"]'
+      - waitFor: '#address-set-default-modal.show .modal-content'
+    clip: '#address-set-default-modal .modal-content'
+  - name: delete
+    url: '/admin/customer/update?customer_id=1'
+    waitFor: '[data-testid="customer-addresses-section"]'
+    actions:
+      - click: '[data-testid="datatable-customer-addresses-row"]:nth-child(3) [data-testid="datatable-action-delete"]'
+      - waitFor: '#address-delete-modal.show .modal-content'
+    clip: '#address-delete-modal .modal-content'
