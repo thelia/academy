@@ -1,0 +1,40 @@
+# Screens of src/content/docs/catalog/create-feature.md, replayed by "npm run capture".
+page: catalog/create-feature
+login: admin
+shots:
+  - name: configuration
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    highlight: '[data-testid="configuration-link-admin.configuration.features.default"]'
+  - name: list
+    url: /admin/configuration/features
+    waitFor: '[data-testid="features-page"]'
+    highlight: '[data-testid="feature-create-button"]'
+  - name: modal
+    url: /admin/configuration/features
+    waitFor: '[data-testid="features-page"]'
+    actions:
+      - click: '[data-testid="feature-create-button"]'
+      - waitFor: '#feature-create-modal.show [data-testid="feature-create-submit"]'
+      - fill:
+          selector: '#feature-create-modal input[type="text"]'
+          value: { fr: 'Poids', en: 'Weight' }
+    clip: '#feature-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/features/update?feature_id=1&edit_language_id=1'
+      en: '/admin/configuration/features/update?feature_id=1&edit_language_id=2'
+    waitFor: '[data-testid="featureav-table"]'
+    highlight: '[data-testid="featureav-create-button"]'
+  - name: value-modal
+    url:
+      fr: '/admin/configuration/features/update?feature_id=1&edit_language_id=1'
+      en: '/admin/configuration/features/update?feature_id=1&edit_language_id=2'
+    waitFor: '[data-testid="featureav-table"]'
+    actions:
+      - click: '[data-testid="featureav-create-button"]'
+      - waitFor: '#feature-av-create-modal.show [data-testid="featureav-create-submit"]'
+      - fill:
+          selector: '#feature-av-create-modal input[type="text"]'
+          value: { fr: 'Céramique', en: 'Ceramic' }
+    clip: '#feature-av-create-modal .modal-content'
