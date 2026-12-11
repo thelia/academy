@@ -1,0 +1,14 @@
+# Screens of src/content/docs/orders/enable-returns.md, replayed by "npm run capture".
+page: orders/enable-returns
+login: admin
+shots:
+  - name: variables-list
+    url: /admin/configuration/variables
+    waitFor: '[data-testid="datatable-variables-table"]'
+    clip: 'tr:has([data-testid="variable-inline-value-84"])'
+    highlight: '[data-testid="variable-inline-value-84"]'
+  - name: window-days
+    url: /admin/configuration/variables
+    waitFor: '[data-testid="datatable-variables-table"]'
+    clip: 'tr:has([data-testid="variable-inline-value-85"])'
+    highlight: '[data-testid="variable-inline-value-85"]'
