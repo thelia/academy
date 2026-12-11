@@ -1,0 +1,37 @@
+# Screens of src/content/docs/customers/find-customer.md, replayed by "npm run capture".
+# Nothing is saved: the search is a read, the filters are opened and filled, never stored.
+page: customers/find-customer
+login: admin
+shots:
+  - name: menu
+    url: /admin
+    waitFor: '[data-testid="bo-nav-customer"]'
+    actions:
+      - click: '[data-testid="bo-nav-customer"] a.bo-side-nav__toggle'
+      - waitFor: '#bo-nav-customer-collapse.show'
+    clip: '[data-testid="bo-nav-customer"]'
+    highlight: '#bo-nav-customer-collapse li:first-child a'
+  - name: list
+    url: /admin/customers
+    waitFor: '[data-testid="datatable-customers-table"]'
+    highlight: '[data-testid="customer-search-form"] .row'
+  - name: search
+    url: /admin/customers?q=garcia
+    waitFor: '[data-testid="datatable-customers-table"]'
+    highlight: '[data-testid="customer-search-input"]'
+  - name: quick-filters
+    url: /admin/customers?period=top_spenders
+    waitFor: '[data-testid="datatable-customers-table"]'
+    highlight: '[data-testid="customer-quick-filters"]'
+  - name: advanced
+    url: /admin/customers
+    waitFor: '[data-testid="customer-advanced-toggle"]'
+    actions:
+      - click: '[data-testid="customer-advanced-toggle"]'
+      - waitFor: '#bo-customer-advanced.show [data-testid="customer-filter-phone"]'
+    clip: '[data-testid="customer-search-form"]'
+    highlight: '[data-testid="customer-advanced-panel"]'
+  - name: active-filters
+    url: /admin/customers?min_total=10000&min_orders=5
+    waitFor: '[data-testid="customer-active-chips"]'
+    highlight: '[data-testid="customer-active-chips"]'
