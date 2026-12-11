@@ -1,0 +1,24 @@
+# Screens of src/content/docs/marketing/newsletter-subscribers.md, replayed by "npm run capture".
+page: marketing/newsletter-subscribers
+login: admin
+shots:
+  - name: menu
+    url: /admin
+    waitFor: '[data-testid="bo-nav-tools"]'
+    actions:
+      - click: '[data-testid="bo-nav-tools"] a.bo-side-nav__toggle'
+      - waitFor: '#bo-nav-tools-collapse.show'
+    highlight: '[data-testid="bo-nav-tools"] a[href$="/admin/newsletter"]'
+    clip: '[data-testid="bo-nav-tools"]'
+  - name: list
+    url: /admin/newsletter
+    waitFor: '[data-testid="datatable-newsletter-row"]'
+    highlight: '[data-testid="datatable-newsletter"]'
+  - name: export
+    url: /admin/newsletter
+    waitFor: '[data-testid="datatable-newsletter-row"]'
+    highlight: '[data-testid="newsletter-export-button"]'
+  - name: switch
+    url: /admin/newsletter
+    waitFor: '[data-testid="newsletter-switch-form"]'
+    highlight: '[data-testid="newsletter-switch-form"]'
