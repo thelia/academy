@@ -1,0 +1,12 @@
+# Screens of src/content/docs/getting-started/switch-language.md, replayed by "npm run capture".
+# The menu is only opened: no language is picked, so the account keeps its language.
+page: getting-started/switch-language
+login: admin
+shots:
+  - name: menu
+    url: /admin
+    waitFor: '[data-testid="bo-top-nav-langs"]'
+    actions:
+      - click: '[data-testid="bo-top-nav-langs"] a.dropdown-toggle'
+      - waitFor: '[data-testid="bo-top-nav-langs"] .dropdown-menu.show'
+    highlight: '[data-testid="bo-top-nav-langs"] .dropdown-menu.show'
