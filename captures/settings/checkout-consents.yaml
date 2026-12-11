@@ -1,0 +1,24 @@
+# Screens of src/content/docs/settings/checkout-consents.md, replayed by "npm run capture".
+page: settings/checkout-consents
+login: admin
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    clip: '[data-testid="configuration-section"]:nth-of-type(3)'
+    highlight: '[data-testid="configuration-link-admin.consent.default"]'
+  - name: list
+    url: /admin/configuration/consent
+    waitFor: '[data-testid="consents-page"]'
+  - name: edit
+    url:
+      fr: '/admin/configuration/consent/update/1?edit_language_id=1'
+      en: '/admin/configuration/consent/update/1?edit_language_id=2'
+    waitFor: '[data-testid="consent-edit-form"]'
+  - name: create
+    url: /admin/configuration/consent
+    waitFor: '[data-testid="consent-create-button"]'
+    actions:
+      - click: '[data-testid="consent-create-button"]'
+      - waitFor: '#consent-create-modal.show'
+    clip: '#consent-create-modal .modal-content'
