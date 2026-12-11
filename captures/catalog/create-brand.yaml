@@ -1,0 +1,40 @@
+# Screens of src/content/docs/catalog/create-brand.md, replayed by "npm run capture".
+page: catalog/create-brand
+login: admin
+shots:
+  - name: list
+    url: /admin/brand
+    waitFor: '[data-testid="brands-page"]'
+    highlight: '[data-testid="brand-create-button"]'
+  - name: modal
+    url: /admin/brand
+    waitFor: '[data-testid="brands-page"]'
+    actions:
+      - click: '[data-testid="brand-create-button"]'
+      - waitFor: '#brand-create-modal.show [data-testid="brand-create-submit"]'
+      - fill: { selector: '[data-testid="brand-create-title"]', value: 'Atelier Lumière' }
+    clip: '#brand-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/brand/update/1?edit_language_id=1'
+      en: '/admin/brand/update/1?edit_language_id=2'
+    waitFor: '[data-testid="brand-edit-form"]'
+  - name: seo
+    url:
+      fr: '/admin/brand/update/1?edit_language_id=1&current_tab=seo'
+      en: '/admin/brand/update/1?edit_language_id=2&current_tab=seo'
+    waitFor: '#tab-seo.show [data-testid="brand-seo-form"]'
+    clip: '[data-testid="brand-seo-form"]'
+  - name: product-brand
+    url:
+      fr: '/admin/products/update?product_id=1&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-brand"]'
+    highlight: '[data-testid="product-edit-brand"]'
+    clip: 'div.mb-3:has([data-testid="product-edit-brand"])'
+  - name: shop-page
+    login: none
+    url:
+      fr: '/milan.html'
+      en: '/milan-1.html?lang=en_US'
+    waitFor: 'h1'
