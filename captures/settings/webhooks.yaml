@@ -1,0 +1,40 @@
+# Screens of src/content/docs/settings/webhooks.md, replayed by "npm run capture".
+# The states webhooks-a-subscription and webhooks-b-test-request leave one subscription and one failed test delivery.
+page: settings/webhooks
+login: admin
+prepare: [webhooks-a-subscription, webhooks-b-test-request]
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-link-admin.configuration.webhooks.default"]'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.configuration.webhooks.default"])'
+    highlight: '[data-testid="configuration-link-admin.configuration.webhooks.default"]'
+  - name: list
+    url: /admin/configuration/webhooks
+    waitFor: '[data-testid="datatable-webhooks-row"]'
+    clip: '[data-testid="webhooks-page"]'
+    highlight: '[data-testid="webhook-create-button"]'
+  - name: create-form
+    url: /admin/configuration/webhooks
+    waitFor: '[data-testid="webhook-create-button"]'
+    actions:
+      - click: '[data-testid="webhook-create-button"]'
+      - waitFor: '#webhook-create-modal.show [data-testid="webhook-events"]'
+      - fill: { selector: '#webhook-create-modal input[name="thelia_webhook_create[title]"]', value: { fr: 'Prévenir le logiciel de gestion', en: 'Notify the management software' } }
+      - fill: { selector: '#webhook-create-modal input[name="thelia_webhook_create[url]"]', value: 'https://gestion.ma-boutique.fr/webhooks/thelia' }
+      - check: '#webhook-create-modal input[name="thelia_webhook_create[events][]"][value="order.paid"]'
+    clip: '#webhook-create-modal .modal-content'
+    highlight: '#webhook-create-modal [data-testid="webhook-events"]'
+  - name: edit
+    url: '/admin/configuration/webhooks/update/{{webhook_subscription_id}}'
+    waitFor: '[data-testid="webhook-edit-page"] form'
+    clip: '[data-testid="webhook-edit-page"]'
+    highlight: '[data-testid="webhook-rotate-button"], [data-testid="webhook-test-button"], [data-testid="webhook-edit-page"] a[data-testid="webhook-journal-link"]'
+  - name: deliveries
+    url: '/admin/configuration/webhooks/deliveries?subscription_id={{webhook_subscription_id}}'
+    waitFor: '[data-testid="datatable-webhook-deliveries-row"]'
+    clip: '[data-testid="webhook-deliveries-page"]'
+  - name: delivery
+    url: '/admin/configuration/webhooks/deliveries/{{webhook_delivery_id}}'
+    waitFor: '[data-testid="webhook-delivery-page"]'
+    clip: '[data-testid="webhook-delivery-page"]'
