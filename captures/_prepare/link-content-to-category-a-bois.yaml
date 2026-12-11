@@ -1,0 +1,15 @@
+# The content "Entretien du bois" / "Maintenance of wood" (demo content 10) related to the category "Salle à manger"
+# (demo category 2), which has no related content in the demo data. Links an existing content to a category and
+# deletes nothing.
+done:
+  url: '/admin/categories/update?category_id=2&edit_language_id=1&current_tab=associations'
+  selector: '[data-testid="category-associations-tab"] tbody tr:has-text("Entretien du bois")'
+steps:
+  - url: '/admin/categories/update?category_id=2&edit_language_id=1&current_tab=associations'
+    actions:
+      - waitFor: '[data-testid="category-associations-tab"].show [data-testid="category-related-content-search"]'
+      - fill: { selector: '[data-testid="category-related-content-search"]', value: 'Entretien du bois' }
+      - waitFor: '#category-related-content-menu li[data-selectable]'
+      - click: '#category-related-content-menu li[data-selectable]'
+      - click: '[data-testid="category-related-content-add"]'
+      - waitFor: '[data-testid="category-associations-tab"] tbody tr:has-text("Entretien du bois")'
