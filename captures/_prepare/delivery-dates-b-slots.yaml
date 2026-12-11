@@ -1,0 +1,23 @@
+# Two slots for CustomDelivery: "Matin" 08:00-12:00 (capacity 10) and "Après-midi" 14:00-18:00 (no limit).
+done:
+  url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+  waitFor: '[data-testid="delivery-date-carrier-page"]'
+  selector: '[data-testid="delivery-date-slots"] input[value="Après-midi"]'
+steps:
+  - url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="delivery-date-slot-add"]'
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="title"]', value: 'Matin' }
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="start_time"]', value: '08:00' }
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="end_time"]', value: '12:00' }
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="capacity"]', value: '10' }
+      - click: '[data-testid="delivery-date-slot-add"] button[type="submit"]'
+      - waitFor: '[data-testid="delivery-date-slots"] input[value="Matin"]'
+  - url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="delivery-date-slot-add"]'
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="title"]', value: 'Après-midi' }
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="start_time"]', value: '14:00' }
+      - fill: { selector: '[data-testid="delivery-date-slot-add"] [name="end_time"]', value: '18:00' }
+      - click: '[data-testid="delivery-date-slot-add"] button[type="submit"]'
+      - waitFor: '[data-testid="delivery-date-slots"] input[value="Après-midi"]'

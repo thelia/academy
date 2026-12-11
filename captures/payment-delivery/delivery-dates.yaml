@@ -1,0 +1,35 @@
+# Screens of src/content/docs/payment-delivery/delivery-dates.md, replayed by "npm run capture".
+page: payment-delivery/delivery-dates
+login: admin
+prepare: [delivery-dates-a-rule, delivery-dates-b-slots, delivery-dates-c-closure]
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-link-admin.delivery-date.list"]'
+    highlight: '[data-testid="configuration-link-admin.delivery-date.list"]'
+  - name: list
+    url: /admin/configuration/delivery-dates
+    waitFor: '[data-testid="delivery-date-carriers"]'
+    highlight: '[data-testid="delivery-date-carrier-edit-CustomDelivery"]'
+  - name: shop-days
+    url: /admin/configuration/delivery-dates
+    waitFor: '[data-testid="delivery-date-shop"]'
+    clip: '[data-testid="delivery-date-shop"]'
+  - name: rule
+    url:
+      fr: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+      en: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=2'
+    waitFor: '[data-testid="delivery-date-rule-form"]'
+    clip: '.card:has([data-testid="delivery-date-rule-form"])'
+  - name: slots
+    url:
+      fr: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+      en: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=2'
+    waitFor: '[data-testid="delivery-date-slots"] tbody tr[data-testid^="delivery-date-slot-"]'
+    clip: '[data-testid="delivery-date-slots"]'
+  - name: closures
+    url:
+      fr: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+      en: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=2'
+    waitFor: '[data-testid="delivery-date-closures"]'
+    clip: '[data-testid="delivery-date-closures"]'

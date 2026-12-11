@@ -1,0 +1,14 @@
+# A closure of CustomDelivery: summer break 2027-08-01 to 2027-08-15, noted "Congés d'été".
+done:
+  url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+  waitFor: '[data-testid="delivery-date-carrier-page"]'
+  selector: '[data-testid^="delivery-date-closure-"]:has-text("Congés d")'
+steps:
+  - url: '/admin/configuration/delivery-dates/carrier/6?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="delivery-date-closure-add-form"]'
+      - fill: { selector: '[data-testid="delivery-date-closure-add-form"] [name="start_date"]', value: '2027-08-01' }
+      - fill: { selector: '[data-testid="delivery-date-closure-add-form"] [name="end_date"]', value: '2027-08-15' }
+      - fill: { selector: '[data-testid="delivery-date-closure-add-form"] [name="label"]', value: "Congés d'été" }
+      - click: '[data-testid="delivery-date-closure-add-form"] button[type="submit"]'
+      - waitFor: '[data-testid^="delivery-date-closure-"]:has-text("Congés d")'
