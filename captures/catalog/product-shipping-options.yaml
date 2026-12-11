@@ -1,0 +1,40 @@
+# Screens of src/content/docs/catalog/product-shipping-options.md, replayed by "npm run capture".
+page: catalog/product-shipping-options
+login: admin
+prepare: [product-shipping-options-a-bench, product-shipping-options-b-surcharge, product-shipping-options-c-english, product-shipping-options-d-exclude]
+shots:
+  - name: shipping-card
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-shipping"]'
+    highlight: '[data-testid="product-edit-shipping"]'
+    clip: '[data-controller="bo-virtual-toggle"]'
+  - name: surcharge
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-shipping"]'
+    clip: '[data-testid="product-edit-shipping"]'
+  - name: free-shipping
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-edit-shipping"]'
+    actions:
+      - check: '[data-testid="product-edit-free-shipping"]'
+    highlight: '[data-testid="product-edit-free-shipping"]'
+    clip: '[data-testid="product-edit-shipping"]'
+  - name: excluded-carriers
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-excluded-carriers"]'
+    highlight: '[data-testid="product-excluded-carriers"]'
+    clip: '[data-testid="product-excluded-carriers"]'
+  - name: no-carrier-warning
+    url:
+      fr: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=1'
+      en: '/admin/products/update?product_id={{shipping_product_id}}&edit_language_id=2'
+    waitFor: '[data-testid="product-every-carrier-excluded"]'
+    clip: '[data-testid="product-every-carrier-excluded"]'
