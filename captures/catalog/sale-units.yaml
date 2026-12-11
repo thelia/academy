@@ -1,0 +1,36 @@
+# Screens of src/content/docs/catalog/sale-units.md, replayed by "npm run capture".
+page: catalog/sale-units
+login: admin
+prepare: [sale-units-a-lyon]
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    highlight: '[data-testid="configuration-link-admin.sale-unit.default"]'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.sale-unit.default"])'
+  - name: list
+    url: /admin/configuration/sale-units
+    waitFor: '[data-testid="datatable-sale-units-table"]'
+    highlight: '[data-testid="sale-unit-create-button"]'
+  - name: create
+    url: /admin/configuration/sale-units
+    waitFor: '[data-testid="sale-unit-create-button"]'
+    actions:
+      - click: '[data-testid="sale-unit-create-button"]'
+      - waitFor: '#sale-unit-create-modal.show input[name$="[code]"]'
+      - fill: { selector: '#sale-unit-create-modal input[name$="[code]"]', value: 'boutique-nantes' }
+      - fill: { selector: '#sale-unit-create-modal input[name$="[title]"]', value: 'Boutique de Nantes' }
+      - fill: { selector: '#sale-unit-create-modal input[name$="[url]"]', value: 'nantes.ma-boutique.fr' }
+    clip: '#sale-unit-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/sale-units/update/{{sale_units_lyon_id}}?edit_language_id=1'
+      en: '/admin/configuration/sale-units/update/{{sale_units_lyon_id}}?edit_language_id=2'
+    waitFor: '[data-testid="sale-unit-edit-form"]'
+    clip: '[data-testid="sale-unit-edit-page"]'
+  - name: product-values
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=pse&other_prices_tab=sale-units&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=pse&other_prices_tab=sale-units&edit_language_id=2'
+    waitFor: '[data-testid="sale-unit-values-section"]'
+    clip: '[data-testid="other-prices-section"]'
