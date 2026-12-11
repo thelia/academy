@@ -1,0 +1,30 @@
+# Screens of src/content/docs/catalog/relation-types.md, replayed by "npm run capture".
+page: catalog/relation-types
+login: admin
+shots:
+  - name: list
+    url: /admin/configuration/product-association-type
+    waitFor: '[data-testid="product-association-types-page"] table'
+    highlight: '[data-testid="product-association-type-create-button"]'
+  - name: create
+    url: /admin/configuration/product-association-type
+    waitFor: '[data-testid="product-association-type-create-button"]'
+    actions:
+      - click: '[data-testid="product-association-type-create-button"]'
+      - waitFor: '#product-association-type-create-modal.show input[name$="[code]"]'
+      - fill: { selector: '#product-association-type-create-modal.show input[name$="[code]"]', value: 'spare_parts' }
+      - fill: { selector: '#product-association-type-create-modal.show input[name$="[title]"]', value: 'Pièces détachées' }
+      - fill: { selector: '#product-association-type-create-modal.show textarea[name$="[description]"]', value: 'Les pièces à changer avec le temps' }
+    clip: '#product-association-type-create-modal.show .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/product-association-type/update/2?edit_language_id=1'
+      en: '/admin/configuration/product-association-type/update/2?edit_language_id=2'
+    waitFor: '[data-testid="product-association-type-edit-form"]'
+  - name: product-block
+    url:
+      fr: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=1'
+      en: '/admin/products/update?product_id=1&current_tab=related&edit_language_id=2'
+    waitFor: '[data-testid="product-relation-cross-selling-form"]'
+    highlight: '.col-lg-6:has([data-testid="product-relation-cross-selling-form"]) h2'
+    clip: '.col-lg-6:has([data-testid="product-relation-cross-selling-form"])'
