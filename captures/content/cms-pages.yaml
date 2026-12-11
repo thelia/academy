@@ -1,0 +1,51 @@
+# Screens of src/content/docs/content/cms-pages.md, replayed by "npm run capture".
+page: content/cms-pages
+login: admin
+prepare: [cms-pages-a-create, cms-pages-b-english, cms-pages-c-section, cms-pages-d-draft, cms-pages-e-draft-english, cms-pages-f-publish]
+shots:
+  - name: list
+    url: '/admin/cms/pages?edit_language_id=1'
+    waitFor: '[data-testid="cms-pages-list"]'
+    highlight: '[data-testid="cms-pages-new"]'
+  - name: new
+    url: '/admin/cms/pages/new?edit_language_id=1'
+    waitFor: '[data-testid="cms-page-save"]'
+    actions:
+      - fill: { selector: '#cms-page-settings-form input[name$="[title]"]', value: 'Notre histoire' }
+      - fill: { selector: '#cms-page-settings-form input[name$="[slug]"]', value: 'notre-histoire' }
+    highlight: '#cms-page-settings-form input[name$="[title]"]'
+  - name: edit
+    url: '/admin/cms/pages/{{story_page_id}}?edit_language_id=1'
+    waitFor: '[data-testid="cms-page-save"]'
+    highlight: 'a[href*="/content"].btn-primary'
+  - name: empty
+    url: '/admin/cms/pages/{{draft_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-testid="cms-content-add-open"]'
+    highlight: '[data-testid="cms-content-add-open"]'
+  - name: add
+    url: '/admin/cms/pages/{{draft_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-testid="cms-content-add-open"]'
+    actions:
+      - click: '[data-testid="cms-content-add-open"]'
+      - waitFor: '[data-testid="cms-content-add"][open]'
+    highlight: '[data-testid="cms-content-add-cms:richtext"]'
+  - name: sections
+    url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-cms-section-item]'
+    clip: '.cms-content__panel'
+    highlight: '[data-cms-edit-open]'
+  - name: edit-section
+    url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-cms-section-item]'
+    actions:
+      - click: '[data-cms-edit-open]'
+      - waitFor: 'dialog[data-cms-edit][open]'
+    clip: 'dialog[data-cms-edit][open]'
+  - name: published
+    url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+    waitFor: '[data-testid="cms-content-publish"]'
+    clip: '.cms-content__bar'
+  - name: list-published
+    url: '/admin/cms/pages?edit_language_id=1'
+    waitFor: '[data-testid="cms-pages-list"]'
+    highlight: '[data-testid="cms-page-row-{{story_page_id}}"]'

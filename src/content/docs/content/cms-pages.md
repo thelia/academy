@@ -1,0 +1,115 @@
+---
+title: Composer ses pages à la souris
+description: Créer une page de votre site, y ajouter des sections de texte et d'images, puis la publier.
+thelia: '3.5.0'
+verified: 2026-12-11
+sidebar:
+  order: 60
+sources:
+  - capture:content/cms-pages
+  - thelia-modules/TheliaCMS:Page/Admin/CmsPageAdminController.php:108
+  - thelia-modules/TheliaCMS:Page/Admin/CmsPageType.php:54
+  - thelia-modules/TheliaCMS:Page/Admin/PageStatus.php:24
+  - thelia-modules/TheliaCMS:Page/Admin/PageOnlineMessage.php
+  - thelia-modules/TheliaCMS:Generation/Admin/SectionChoices.php:58
+  - thelia-modules/TheliaCMS:Content/Theme/ThemeComponentSection.php:95
+  - capture:content/cms-forms
+  - thelia-modules/TheliaCMS:Generation/Admin/PageScreenTarget.php:151
+  - thelia-modules/TheliaCMS:templates/backOffice/default-twig/content/edit.html.twig:119
+  - thelia-modules/TheliaCMS:templates/backOffice/default-twig/pages/edit.html.twig:253
+  - thelia-modules/TheliaCMS:README.md:325
+  - thelia-modules/TheliaCMS:Preview/PreviewLink.php:32
+  - thelia-modules/TheliaCMS:templates/backOffice/default-twig/assets/page-address.js:12
+---
+
+Une page est un texte de votre site qui a sa propre adresse, par exemple « Notre histoire » ou « Livraison ». Vous la construisez en empilant des sections (un texte, une image, des colonnes), sans écrire de code, puis vous la publiez.
+
+**Avant de commencer :** le menu de gauche affiche **CMS**, la partie du back-office qui gère les pages du site (présente avec une installation standard).
+
+## Comprendre le brouillon et la publication
+
+Une page a deux états de travail. Ce que vous écrivez reste un **brouillon** que vos visiteurs ne voient pas. Le bouton **Publier** met le brouillon en ligne. Vous pouvez ainsi modifier une page déjà en ligne sans que les visiteurs voient le travail en cours.
+
+La publication se fait langue par langue : une page peut être **Publiée** en français et **Brouillon** en anglais.
+
+## Étape 1 : créer la page
+
+1. Dans le menu de gauche, cliquez sur **CMS**, puis sur **Pages**.
+2. Cliquez sur **Nouvelle page**.
+
+![La liste des pages](../../../assets/captures/fr/content/cms-pages/list.png)
+
+3. Dans **Titre**, saisissez le titre de la page. Exemple : `Notre histoire`.
+4. Dans **Adresse de la page**, saisissez la fin de l'adresse de la page sur votre site. Exemple : `notre-histoire`, pour l'adresse `/notre-histoire`. Si vous laissez ce champ vide, l'adresse est déduite du titre à l'enregistrement. Le bouton **Régénérer depuis le titre** remplit le champ à partir du titre.
+5. Laissez les autres réglages tels quels pour une première page : **En ligne** sur **Oui**, **Bandeau de titre** sur **Afficher le bandeau de titre** et **Gabarit** sur `default`.
+6. Cliquez sur **Enregistrer**.
+
+![Le formulaire de création d'une page](../../../assets/captures/fr/content/cms-pages/new.png)
+
+Ces réglages se changent plus tard :
+
+- **Page parente** : pour ranger la page sous une autre. L'adresse de la page parente se place alors devant la sienne ;
+- **Bandeau de titre** : le bandeau montre le titre en grand en haut de la page. Avec **Ouvrir sur les sections**, la page commence directement par ses sections, comme une page d'accueil ;
+- **En ligne** : sur **Non**, la page est masquée même publiée ;
+- **Gabarit** : la mise en page de la page et les champs supplémentaires qu'elle porte.
+
+Enregistrer ne met en ligne que ces réglages. Le contenu, lui, n'est visible qu'une fois publié (étape 5). La page apparaît dans la liste avec la mention **Brouillon** tant qu'elle n'est pas publiée.
+
+## Étape 2 : ouvrir l'écran du contenu
+
+1. Après l'enregistrement, l'écran **Modifier la page** s'ouvre. Cliquez sur **Modifier le contenu**.
+
+![L'écran Modifier la page, avec le bouton Modifier le contenu](../../../assets/captures/fr/content/cms-pages/edit.png)
+
+Pour y revenir plus tard, ouvrez la page depuis **CMS** > **Pages** en cliquant sur son titre, puis sur **Modifier le contenu**.
+
+## Étape 3 : ajouter une section
+
+Une section est un bloc de la page. Sur une page neuve, l'écran du contenu est vide.
+
+![L'écran du contenu d'une page encore vide](../../../assets/captures/fr/content/cms-pages/empty.png)
+
+1. Cliquez sur **Ou ajoutez une section à la main**.
+2. Dans la fenêtre **Ajouter une section**, cliquez sur le type de section voulu. Exemple : **Texte libre**, pour des paragraphes, des intertitres et des listes.
+
+![La fenêtre « Ajouter une section »](../../../assets/captures/fr/content/cms-pages/add.png)
+
+Les sections sont rangées par groupes :
+
+- **Texte et médias** : texte libre, titre, image, colonnes, mises en avant, vidéo, bandeau de titre ;
+- **Boutique** : rangée de produits, catégories principales, carte de catégorie ;
+- **Avis et réassurance** : avis clients, et réassurance, c'est-à-dire de courtes lignes qui rassurent l'acheteur sur la livraison, les retours ou le paiement ;
+- **Contenu du site** : par exemple un formulaire, voir [Créer un formulaire de contact](/content/cms-forms/) ;
+- **Autres composants** : d'autres éléments du thème, dont les noms et descriptions s'affichent en anglais.
+
+La section est ajoutée à la fin de la page avec un texte d'exemple, à remplacer par le vôtre.
+
+## Étape 4 : écrire le contenu de la section
+
+1. Dans la liste **Les sections du brouillon**, à gauche, cliquez sur **Modifier à la main** sous la section.
+2. Remplacez le texte d'exemple par le vôtre. Dans l'éditeur, les boutons du haut mettent en gras, en italique, créent une liste ou un lien.
+3. Cliquez sur **Enregistrer cette section**.
+
+![La liste des sections du brouillon](../../../assets/captures/fr/content/cms-pages/sections.png)
+
+![La fenêtre d'édition d'une section de texte libre](../../../assets/captures/fr/content/cms-pages/edit-section.png)
+
+À droite de chaque section, deux icônes la dupliquent ou la retirent. Avec plusieurs sections, des flèches (ou la poignée de déplacement) changent leur ordre dans la page. Le bouton **Aperçu du brouillon** ouvre le brouillon dans un nouvel onglet, sans le mettre en ligne ; ce lien fonctionne 72 heures et peut être partagé.
+
+## Étape 5 : publier la page
+
+1. En haut de l'écran, cliquez sur **Publier**.
+
+L'étiquette à côté du titre passe de **Brouillon** à **Publiée**.
+
+![La barre du haut de l'écran du contenu, avec le badge Publiée](../../../assets/captures/fr/content/cms-pages/published.png)
+
+Après une modification du brouillon, cliquez à nouveau sur **Publier** pour que les visiteurs voient la nouvelle version.
+
+Pour retirer une page du site, ouvrez ses réglages (**Retour aux réglages**) et cliquez sur **Dépublier**.
+
+## Le résultat
+
+Dans **CMS** > **Pages**, la page affiche **Publiée** dans la colonne **Publication**, et son adresse devient un lien vers la page en ligne.
+
+![La page Notre histoire publiée dans la liste](../../../assets/captures/fr/content/cms-pages/list-published.png)

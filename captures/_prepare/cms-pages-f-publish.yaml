@@ -1,0 +1,11 @@
+# Publishes the page created by cms-pages-a-create with its first section, from its content screen.
+done:
+  url: '/admin/cms/pages?edit_language_id=1'
+  waitFor: '[data-testid="cms-pages-list"]'
+  selector: '[data-testid="cms-page-row-{{story_page_id}}"]:has-text("Publiée")'
+steps:
+  - url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-content-publish"] button'
+      - click: '[data-testid="cms-content-publish"] button'
+      - waitFor: '.cms-content__bar .badge:has-text("Publiée")'

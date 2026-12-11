@@ -1,0 +1,19 @@
+# A new page "Notre histoire" (address notre-histoire) in French, saved from the new-page form with the default
+# settings: a draft with no content yet. Its English title is written by cms-pages-b-english.
+done:
+  url: '/admin/cms/pages?edit_language_id=1'
+  waitFor: '[data-testid="cms-pages-list"]'
+  selector: '[data-testid^="cms-page-row-"]:has-text("Notre histoire")'
+steps:
+  - url: '/admin/cms/pages/new?edit_language_id=1'
+    actions:
+      - waitFor: '[data-testid="cms-page-save"]'
+      - fill: { selector: '#cms-page-settings-form input[name$="[title]"]', value: 'Notre histoire' }
+      - click: '[data-testid="cms-page-save"]'
+      - waitForUrl: '/admin/cms/pages/\d+'
+      - waitFor: '[data-testid="cms-page-back-to-list"]'
+vars:
+  story_page_id:
+    selector: '[data-testid^="cms-page-row-"]:has-text("Notre histoire")'
+    attribute: data-row-id
+    pattern: '(\d+)'
