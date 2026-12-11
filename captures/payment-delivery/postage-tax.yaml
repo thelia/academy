@@ -1,0 +1,21 @@
+# Screens of src/content/docs/payment-delivery/postage-tax.md, replayed by "npm run capture".
+page: payment-delivery/postage-tax
+login: admin
+shots:
+  - name: shop-default
+    url: /admin/configuration/taxes_rules
+    waitFor: '[data-testid="tax-rule-delivery-form"]'
+    actions:
+      - select: { selector: '#delivery-module-tax-rule', value: '1' }
+    highlight: '#delivery-module-tax-rule'
+    clip: '[data-testid="tax-rule-delivery-form"]'
+  - name: per-module
+    url: /admin/configuration/taxes_rules
+    waitFor: '[data-testid="postage-tax-rule-form"]'
+    highlight: '[data-testid="postage-tax-rule-form"] select'
+    clip: '[data-testid="postage-tax-rule-card"]'
+  - name: breakdown
+    url: /admin/configuration/taxes_rules
+    waitFor: '[data-testid="postage-tax-strategy-form"]'
+    highlight: '[data-testid="postage-tax-strategy-form"] fieldset'
+    clip: '[data-testid="postage-tax-strategy-section"]'
