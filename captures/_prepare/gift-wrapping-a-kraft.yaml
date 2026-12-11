@@ -1,0 +1,23 @@
+# A paid gift wrapping "Papier kraft et ruban" (code kraft-ruban, 3.90 excl. tax, default tax rule).
+done:
+  url: '/admin/configuration/gift-wrapping'
+  waitFor: '[data-testid="gift-wrappings-page"]'
+  selector: '[data-testid="gift-wrappings-page"] tr:has-text("kraft-ruban")'
+steps:
+  - url: '/admin/configuration/gift-wrapping'
+    actions:
+      - waitFor: '[data-testid="gift-wrapping-create-button"]'
+      - click: '[data-testid="gift-wrapping-create-button"]'
+      - waitFor: '#gift-wrapping-create-modal.show [name="thelia_gift_wrapping_creation[code]"]'
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[code]"]', value: 'kraft-ruban' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[title]"]', value: 'Papier kraft et ruban' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[description]"]', value: 'Papier kraft recyclé et ruban en coton, carte comprise.' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[price]"]', value: '3.90' }
+      - select: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[tax_rule_id]"]', value: '1' }
+      - click: '[data-testid="gift-wrapping-create-submit"]'
+      - waitFor: '[data-testid="gift-wrappings-page"] tr:has-text("kraft-ruban")'
+vars:
+  kraft_wrapping_id:
+    selector: '[data-testid="gift-wrappings-page"] tr:has-text("kraft-ruban") a[href*="/gift-wrapping/update/"]'
+    attribute: href
+    pattern: '/gift-wrapping/update/(\d+)'

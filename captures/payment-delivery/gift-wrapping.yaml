@@ -1,0 +1,29 @@
+# Screens of src/content/docs/payment-delivery/gift-wrapping.md, replayed by "npm run capture".
+page: payment-delivery/gift-wrapping
+login: admin
+prepare: [gift-wrapping-a-kraft, gift-wrapping-b-simple]
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-link-admin.gift-wrapping.default"]'
+    highlight: '[data-testid="configuration-link-admin.gift-wrapping.default"]'
+  - name: list
+    url: /admin/configuration/gift-wrapping
+    waitFor: '[data-testid="gift-wrappings-page"] tr:has-text("kraft-ruban")'
+    highlight: '[data-testid="gift-wrapping-create-button"]'
+  - name: create
+    url: /admin/configuration/gift-wrapping
+    waitFor: '[data-testid="gift-wrapping-create-button"]'
+    actions:
+      - click: '[data-testid="gift-wrapping-create-button"]'
+      - waitFor: '#gift-wrapping-create-modal.show [name="thelia_gift_wrapping_creation[code]"]'
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[code]"]', value: 'coffret-bois' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[title]"]', value: 'Coffret en bois' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[description]"]', value: 'Coffret en bois gravé, fermeture par ficelle.' }
+      - fill: { selector: '#gift-wrapping-create-modal [name="thelia_gift_wrapping_creation[price]"]', value: '6.50' }
+    clip: '#gift-wrapping-create-modal .modal-content'
+  - name: edit
+    url:
+      fr: '/admin/configuration/gift-wrapping/update/{{kraft_wrapping_id}}?edit_language_id=1'
+      en: '/admin/configuration/gift-wrapping/update/{{kraft_wrapping_id}}?edit_language_id=2'
+    waitFor: '[data-testid="gift-wrapping-edit-form"]'
