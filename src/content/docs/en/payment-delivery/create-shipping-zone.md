@@ -1,14 +1,14 @@
 ---
-translatedFrom: '8e3f2d491857'
+translatedFrom: '0a049e24057a'
 title: Create a shipping zone
 description: Group countries into a zone, to say where your carriers deliver.
 sidebar:
   order: 40
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:36
+  - thelia-templates/default-twig:configuration/index.html.twig:60
   - thelia-templates/default-twig:configuration/area/list.html.twig:22
   - thelia-templates/default-twig:configuration/area/list.html.twig:52
   - thelia-templates/default-twig:configuration/area/edit.html.twig:40
@@ -37,13 +37,13 @@ A shipping zone is a group of countries, for example "France" or "Europe". You c
 ## Step 1: open the shipping zones
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** section, click the **Shipping zones management** card.
+2. In the **Shipping** section, click the **Shipping zones** card.
 
 ![The Shipping zones management card on the Configuration page](../../../../assets/captures/en/payment-delivery/create-shipping-zone/configuration-hub.png)
 
-Do not confuse it with the **Shipping configuration** card next to it, which attaches zones to delivery methods (see [Enable a delivery method](/en/payment-delivery/enable-delivery/)).
+Do not confuse it with the **Delivery modes per zone** card next to it, which attaches zones to delivery methods (see [Enable a delivery method](/en/payment-delivery/enable-delivery/)).
 
-The **Shipping zones management** page lists the existing zones, with their countries and the delivery modules attached to them.
+The **Shipping zones** page lists the existing zones, with their countries and the delivery modules attached to them.
 
 ![List of shipping zones](../../../../assets/captures/en/payment-delivery/create-shipping-zone/zones-list.png)
 
@@ -87,4 +87,4 @@ To rename the zone:
 
 ## The result
 
-The zone's countries appear in the right column of the zone page, and in the **Included countries** column of the list. You still need to attach the zone to a delivery method: a zone with no delivery method is flagged by a warning in **Shipping configuration**.
+The zone's countries appear in the right column of the zone page, and in the **Included countries** column of the list. You still need to attach the zone to a delivery method: a zone with no delivery method is flagged by a warning in **Delivery modes per zone**.

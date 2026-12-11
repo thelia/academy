@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2010e26ea987'
+translatedFrom: '5cc8b53f0ea7'
 title: Create a brand
 description: Add a brand, give it a presentation and a logo, then attach products to it so that it has its own page in the store.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/create-brand
-  - thelia-templates/default-twig:_side_nav.html.twig:263
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:291
   - thelia-templates/default-twig:catalog/brand/list.html.twig:23
   - thelia-templates/default-twig:catalog/brand/list.html.twig:34
   - thelia-templates/default-twig:catalog/brand/_create_modal.html.twig:13
@@ -42,7 +42,7 @@ A brand groups the products of one maker, for example **MILAN** or **MAGIS** in 
 
 ## Step 1: open the brand list
 
-1. In the left menu, click **Tools**.
+1. In the left menu, click **Catalog**.
 2. Click **Brands**.
 
 The **Brands management** page lists the existing brands with their logo, their status (**Online**) and their **Position**.
@@ -114,4 +114,4 @@ To attach the brand to many products at once, see [Edit several products at once
 
 The brand page shows its name, its summary, the number of online products attached to it and their list, with filters, then its description. At the top, it shows the online images of the brand's **Images** tab, not only the image chosen as the logo: keep a single online image, the one of the logo.
 
-The page of each attached product shows the brand name with a link to this page, when the brand is online. You find the brand under **Tools**, **Brands**.
+The page of each attached product shows the brand name with a link to this page, when the brand is online. You find the brand under **Catalog**, **Brands**.

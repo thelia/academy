@@ -3,7 +3,7 @@ title: Expédier une commande et saisir le suivi du colis
 description: Enregistrer le départ d'un colis avec son numéro de suivi, et savoir ce que le client reçoit.
 sidebar:
   order: 40
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/ship-order
@@ -98,7 +98,7 @@ Quand la commande entre dans le statut **Envoyée**, le client reçoit un e-mail
 - le numéro de suivi du premier colis, s'il a été saisi ;
 - un lien de suivi, s'il y a un numéro et que le transporteur en fournit un.
 
-Le lien de suivi demande un numéro et une adresse de suivi. Le module de livraison la construit lui-même ou, sinon, vous la saisissez pour ce mode de livraison dans **Configuration du transport**, dans le champ **Adresse de suivi**, avec `%ID%` à la place du numéro. Sans adresse, le client reçoit le numéro sans lien.
+Le lien de suivi demande un numéro et une adresse de suivi. Le module de livraison la construit lui-même ou, sinon, vous la saisissez pour ce mode de livraison dans **Modes de livraison par zone**, dans le champ **Adresse de suivi**, avec `%ID%` à la place du numéro. Sans adresse, le client reçoit le numéro sans lien.
 
 Cet e-mail part au passage à **Envoyée**. Il n'est pas renvoyé si vous corrigez ensuite le numéro de suivi. Pour ne pas l'envoyer, décochez **Envoyer un e-mail au client quand sa commande est expédiée** dans [Informations de la boutique](/getting-started/store-info/). Cela coupe l'e-mail de Thelia, pas celui qu'un module de livraison enverrait de lui-même.
 

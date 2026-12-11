@@ -1,10 +1,10 @@
 ---
-translatedFrom: '2243a8d3ac9b'
+translatedFrom: '10ee3e7e7032'
 title: Check that the store sends emails
 description: Send a test email from the back office to find out whether the store's emails go out.
 sidebar:
   order: 110
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/mailing-test
@@ -18,7 +18,7 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-mailing-system-test_controller.js:57
   - thelia-templates/default-twig:configuration/mailing-system/index.html.twig:23
   - thelia-templates/default-twig:translations/messages.fr_FR.php:1716
-  - thelia-templates/default-twig:configuration/index.html.twig:76
+  - thelia-templates/default-twig:configuration/index.html.twig:114
   - thelia-templates/default-twig:translations/messages.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Model/ConfigQuery.php:418
   - thelia/thelia:core/lib/Thelia/Config/Resources/services.php:111
@@ -35,7 +35,7 @@ Your store sends emails to your customers, for example to confirm an order. This
 ## Step 1: open the page
 
 1. In the left menu, click **Configuration**.
-2. In the **System** group, click **Mailing system**.
+2. In the **E-mails** group, click **Mailing system**.
 
 ![Mailing system configuration page](../../../../assets/captures/en/settings/mailing-test/page.png)
 

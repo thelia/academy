@@ -42,7 +42,7 @@ sources:
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:278
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:284
   - thelia-templates/default-twig:configuration/store/index.html.twig:205
-  - thelia-templates/default-twig:configuration/index.html.twig:72
+  - thelia-templates/default-twig:configuration/index.html.twig:26
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:216
   - thelia-templates/default-twig:file/_video_card.html.twig:7
   - thelia-templates/default-twig:form/bo_form_theme.html.twig:58
@@ -141,7 +141,7 @@ Pour changer plus que le titre, cliquez sur l'image ou l'icône en haut de la ca
 Votre boutique accepte par défaut YouTube, Vimeo et Dailymotion. Pour en retirer une :
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Système**, cliquez sur **Informations de la boutique** (voir [Renseigner les informations de sa boutique](/getting-started/store-info/)).
+2. Dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique** (voir [Renseigner les informations de sa boutique](/getting-started/store-info/)).
 3. Dans le bloc **Vidéos produit**, décochez la plateforme dont vous ne voulez plus.
 4. Cliquez sur **Enregistrer**.
 

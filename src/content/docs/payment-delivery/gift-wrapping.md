@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/gift-wrapping
-  - thelia-templates/default-twig:configuration/index.html.twig:52
+  - thelia-templates/default-twig:configuration/index.html.twig:76
   - thelia-templates/default-twig:configuration/gift-wrapping/list.html.twig
   - thelia-templates/default-twig:configuration/gift-wrapping/list.html.twig:30
   - thelia-templates/default-twig:configuration/gift-wrapping/edit.html.twig

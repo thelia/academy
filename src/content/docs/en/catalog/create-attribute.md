@@ -1,5 +1,5 @@
 ---
-translatedFrom: '1f49662cb7da'
+translatedFrom: 'ae03c8bd349b'
 title: Create an attribute (size, color)
 description: Define a choice offered to the customer, such as size or color, and the list of its values.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/create-attribute
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:22
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:40
   - thelia-templates/default-twig:configuration/attribute/list.html.twig:21
   - thelia-templates/default-twig:configuration/attribute/list.html.twig:23
   - thelia-templates/default-twig:configuration/attribute/list.html.twig:65
@@ -49,7 +49,7 @@ An attribute is a choice the customer makes before buying a product, for example
 ## Step 1: open the list of attributes
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** block, click the **Product attributes** card.
+2. In the **Catalog** group, click the **Product attributes** card.
 
 ![Configuration page, Product attributes card](../../../../assets/captures/en/catalog/create-attribute/configuration.png)
 

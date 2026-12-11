@@ -3,7 +3,7 @@ title: Vendre un produit par abonnement
 description: Créer des plans d'abonnement sur un produit, choisir la période, l'essai, l'engagement et le prix d'une échéance, et savoir ce que voit le client.
 sidebar:
   order: 340
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/sell-by-subscription
@@ -82,4 +82,4 @@ Sur la fiche du produit, les plans s'affichent à côté de **Achat unique**, av
 
 ## Le résultat
 
-Le produit propose ses plans en ligne. Chaque abonnement pris apparaît ensuite dans le menu **Abonnements** (voir [Suivre les abonnements](/orders/follow-subscriptions/)).
+Le produit propose ses plans en ligne. Chaque abonnement pris apparaît ensuite dans le menu **Commandes**, entrée **Abonnements** (voir [Suivre les abonnements](/orders/follow-subscriptions/)).

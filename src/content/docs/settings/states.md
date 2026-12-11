@@ -18,7 +18,7 @@ sources:
   - thelia-templates/default-twig:configuration/state/list.html.twig:31
   - thelia-templates/default-twig:configuration/state/list.html.twig:51
   - thelia-templates/default-twig:configuration/state/edit.html.twig:38
-  - thelia-templates/default-twig:configuration/index.html.twig:36
+  - thelia-templates/default-twig:configuration/index.html.twig:60
   - thelia-templates/default-twig:components/DataTable/cells/toggle.html.twig:5
   - thelia/thelia:core/lib/Thelia/Action/State.php:64
   - thelia/thelia:core/lib/Thelia/Form/AddressCreateForm.php:267

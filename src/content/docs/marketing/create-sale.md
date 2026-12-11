@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:marketing/create-sale
-  - thelia-templates/default-twig:_side_nav.html.twig:269
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:306
   - thelia-templates/default-twig:sale/list.html.twig:22
   - thelia-templates/default-twig:sale/list.html.twig:65
   - thelia-templates/default-twig:sale/list.html.twig:77
@@ -40,7 +40,7 @@ Une promotion baisse le prix d'une sélection de produits pendant une période, 
 
 ## Étape 1 : ouvrir la liste des promotions
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**.
 2. Cliquez sur **Promotions**.
 
 La liste montre les promotions déjà créées : leur **Titre**, leur **Libellé**, les dates, le **Type de remise**, le nombre de **Produits** concernés et leur **État**. Sur un écran étroit, les colonnes **Libellé**, dates, **Type de remise** et **Produits** sont repliées. Cliquez sur le bouton au début d'une ligne pour les afficher. La colonne **État** reste toujours visible.

@@ -3,7 +3,7 @@ title: Régler la TVA (taxes et règles de taxes)
 description: Comprendre la différence entre une taxe et une règle de taxe, et appliquer 20 % de TVA à vos produits.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/tax-rules
@@ -49,7 +49,7 @@ Pour changer la TVA de vos produits, vous changez donc de règle, ou vous modifi
 ## Étape 1 : ouvrir les règles de taxes
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Catalogue produits**, cliquez sur **Règles de taxes**.
+2. Dans le groupe **Taxes et comptabilité**, cliquez sur **Règles de taxes**.
 
 L'écran affiche deux phrases d'aide, puis deux listes.
 

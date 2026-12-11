@@ -1,5 +1,5 @@
 ---
-translatedFrom: '295e8501bace'
+translatedFrom: 'adfd8123f43b'
 title: Reserve a promotion for certain customers
 description: Limit a promotion to named customers or to customer groups, hide the products from the others and show a countdown before the end.
 sidebar:
@@ -39,7 +39,7 @@ A promotion can concern only certain customers: for example a private sale at 15
 
 ## Step 1: open the promotion
 
-1. In the left menu, click **Tools**.
+1. In the left menu, click **Prices and promotions**.
 2. Click **Sales**.
 3. In the list, click the title of the promotion.
 

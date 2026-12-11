@@ -1,15 +1,15 @@
 ---
-translatedFrom: '64b8152e963a'
+translatedFrom: 'ffc42826d522'
 title: Read your sales by category, product and customer
 description: Open the sales report, choose a period, read the revenue by category, by product and by customer, and export what is shown.
 sidebar:
   order: 100
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/read-sales-reports
-  - thelia-templates/default-twig:_side_nav.html.twig:105
-  - thelia-templates/default-twig:_side_nav.html.twig:119
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:350
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:reports/sales.html.twig:38
   - thelia-templates/default-twig:reports/sales.html.twig:62
   - thelia-templates/default-twig:reports/sales.html.twig:82
@@ -43,12 +43,12 @@ The sales report shows what the shop sold over a period, ranked by category, by 
 
 ## Step 1: open the report
 
-1. In the left menu, click **Reports**.
+1. In the left menu, click **Statistics**.
 2. Click **Sales report**.
 
 ![Reports menu open, Sales report entry framed](../../../../assets/captures/en/orders/read-sales-reports/menu.png)
 
-If your profile has the right on customers but not on orders, the **Reports** menu holds **Sales report** only, and the screen opens on **By customer**.
+If your profile has the right on customers but not on orders, the **Statistics** menu holds **Sales report** only, and the screen opens on **By customer**.
 
 ## Step 2: choose the period
 

@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/sale-units
-  - thelia-templates/default-twig:configuration/index.html.twig:73
+  - thelia-templates/default-twig:configuration/index.html.twig:27
   - thelia-templates/default-twig:configuration/sale-unit/list.html.twig:28
   - thelia-templates/default-twig:configuration/sale-unit/list.html.twig:45
   - thelia-templates/default-twig:configuration/sale-unit/list.html.twig:86
@@ -46,7 +46,7 @@ Un point de vente est une boutique en ligne ou un magasin qui vend le même cata
 ## Étape 1 : ouvrir la liste des points de vente
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans la partie **Système**, cliquez sur **Points de vente**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Points de vente**.
 
 ![Page Configuration, partie Système](../../../assets/captures/fr/catalog/sale-units/menu.png)
 

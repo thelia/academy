@@ -1,14 +1,14 @@
 ---
-translatedFrom: '371285c78d41'
+translatedFrom: '52907c8db00d'
 title: Create customer groups
 description: Gather customers in a group that has its own discount, tax-excluded or tax-included prices, payment methods, categories and registration link.
 sidebar:
   order: 130
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-04
 sources:
   - capture:customers/customer-groups
-  - thelia-templates/default-twig:configuration/index.html.twig:61
+  - thelia-templates/default-twig:configuration/index.html.twig:89
   - thelia-templates/default-twig:configuration/customer-group/list.html.twig
   - thelia-templates/default-twig:configuration/customer-group/edit.html.twig
   - thelia-templates/default-twig:src/Form/Configuration/CustomerGroupType.php:60
@@ -139,7 +139,7 @@ Once created, the group appears in other screens:
 - on a product's page, in the **Combinations** tab, the **Prices per customer group** block gives the group a price of its own, excluding tax, in place of the group's discount (the customer's own discount still applies);
 - in a promo code, the condition **For one or more customer groups** reserves it for certain groups;
 - a catalog price rule or a sale can be reserved for certain groups;
-- a price list (menu **Prices and assortments**, then **Price lists**) can be assigned to a group. Its price is final: neither the group discount, nor the customer's own discount, nor a sale is added to it.
+- a price list (menu **Prices and promotions**, then **Price lists**) can be assigned to a group. Its price is final: neither the group discount, nor the customer's own discount, nor a sale is added to it.
 
 When a price rule or a reserved sale gives a different price from the group's, the customer pays the lower of the two.
 

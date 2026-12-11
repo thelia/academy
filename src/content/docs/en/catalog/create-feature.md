@@ -1,5 +1,5 @@
 ---
-translatedFrom: '7911767bb3a6'
+translatedFrom: 'b897464e3d2e'
 title: Create a product feature (material, weight)
 description: Define a piece of specification information, such as the material, and its possible values.
 sidebar:
@@ -8,8 +8,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/create-feature
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:23
+  - thelia-templates/default-twig:configuration/index.html.twig:35
+  - thelia-templates/default-twig:configuration/index.html.twig:41
   - thelia-templates/default-twig:configuration/feature/list.html.twig:21
   - thelia-templates/default-twig:configuration/feature/list.html.twig:23
   - thelia-templates/default-twig:configuration/feature/list.html.twig:65
@@ -50,7 +50,7 @@ A feature is a piece of information about a product that the customer reads with
 ## Step 1: open the list of features
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** block, click the **Product features** card.
+2. In the **Catalog** group, click the **Product features** card.
 
 ![Configuration page, Product features card](../../../../assets/captures/en/catalog/create-feature/configuration.png)
 

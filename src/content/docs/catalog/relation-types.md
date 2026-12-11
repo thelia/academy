@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/relation-types
-  - thelia-templates/default-twig:configuration/index.html.twig:24
+  - thelia-templates/default-twig:configuration/index.html.twig:42
   - thelia-templates/default-twig:configuration/product-association-type/list.html.twig:21
   - thelia-templates/default-twig:configuration/product-association-type/list.html.twig:29
   - thelia-templates/default-twig:configuration/product-association-type/list.html.twig:31
@@ -40,7 +40,7 @@ Un type de relation est une catégorie d'association entre deux produits, par ex
 ## Étape 1 : ouvrir la liste des types
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans la section **Catalogue produits**, cliquez sur **Types de relation entre produits**.
+2. Dans le groupe **Catalogue**, cliquez sur **Types de relation entre produits**.
 
 ![Liste des types de relation](../../../assets/captures/fr/catalog/relation-types/list.png)
 

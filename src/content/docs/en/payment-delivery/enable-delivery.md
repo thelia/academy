@@ -1,17 +1,17 @@
 ---
-translatedFrom: aa7f531851b2
+translatedFrom: 'f5371877e9be'
 title: Enable a delivery method and attach zones to it
 description: Enable a delivery method, then tell it which zones it delivers to, so your customers can choose it.
 sidebar:
   order: 50
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:payment-delivery/enable-delivery
   - thelia-templates/default-twig:module/list.html.twig:110
   - thelia-templates/default-twig:module/list.html.twig:191
   - thelia-templates/default-twig:src/Service/Module/ModuleListPresenter.php:94
-  - thelia-templates/default-twig:configuration/index.html.twig:37
+  - thelia-templates/default-twig:configuration/index.html.twig:62
   - thelia-templates/default-twig:configuration/shipping-zone/list.html.twig:22
   - thelia-templates/default-twig:configuration/shipping-zone/list.html.twig:35
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:32
@@ -51,13 +51,13 @@ A disabled module is never offered to the customer: the store only looks for del
 ## Step 2: open the shipping configuration
 
 1. In the left menu, click **Configuration**.
-2. In the **Shipping** block, click the **Shipping configuration** card.
+2. In the **Shipping** block, click the **Delivery modes per zone** card.
 
 ![The Shipping configuration card on the Configuration page](../../../../assets/captures/en/payment-delivery/enable-delivery/hub.png)
 
-Do not confuse it with the neighboring **Shipping zones management** card, which is used to create zones and choose their countries.
+Do not confuse it with the neighboring **Shipping zones** card, which is used to create zones and choose their countries.
 
-The **Shipping configuration** screen lists each delivery method and, next to it, the zones it delivers to.
+The **Delivery modes per zone** screen lists each delivery method and, next to it, the zones it delivers to.
 
 ![List of delivery methods and their zones](../../../../assets/captures/en/payment-delivery/enable-delivery/zones-list.png)
 
@@ -93,4 +93,4 @@ The **VirtualProductDelivery** module does not need a zone: for a cart that cont
 
 ## The result
 
-The delivery method is enabled and each zone you deliver to is attached to it: the **Shipping configuration** table shows its zones and the **Warning** banner no longer lists those zones. Customers in the countries concerned can then choose it at checkout.
+The delivery method is enabled and each zone you deliver to is attached to it: the **Delivery modes per zone** table shows its zones and the **Warning** banner no longer lists those zones. Customers in the countries concerned can then choose it at checkout.

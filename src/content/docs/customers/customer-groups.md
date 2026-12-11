@@ -3,11 +3,11 @@ title: Créer des groupes de clients
 description: Réunir des clients dans un groupe qui a sa remise, ses prix HT ou TTC, ses moyens de paiement, ses catégories et son lien d'inscription.
 sidebar:
   order: 130
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:customers/customer-groups
-  - thelia-templates/default-twig:configuration/index.html.twig:61
+  - thelia-templates/default-twig:configuration/index.html.twig:89
   - thelia-templates/default-twig:configuration/customer-group/list.html.twig
   - thelia-templates/default-twig:configuration/customer-group/edit.html.twig
   - thelia-templates/default-twig:src/Form/Configuration/CustomerGroupType.php:60
@@ -138,7 +138,7 @@ Une fois créé, le groupe apparaît dans d'autres écrans :
 - sur la fiche d'un produit, onglet **Combinaisons**, le bloc **Prix par groupe de clients** donne au groupe un prix à lui, hors taxes, à la place de la remise du groupe (la remise propre du client s'applique encore) ;
 - dans un code promo, la condition **Valable pour un ou plusieurs groupes de clients** le réserve à certains groupes ;
 - une règle de prix catalogue ou une promotion peut être réservée à certains groupes ;
-- une grille tarifaire (menu **Prix et assortiments**, puis **Grilles tarifaires**) peut être attribuée à un groupe. Son prix est définitif : ni la remise du groupe, ni la remise propre du client, ni une promotion ne s'y ajoutent.
+- une grille tarifaire (menu **Prix et promotions**, puis **Grilles tarifaires**) peut être attribuée à un groupe. Son prix est définitif : ni la remise du groupe, ni la remise propre du client, ni une promotion ne s'y ajoutent.
 
 Quand une règle de prix ou une promotion réservée donne un autre prix que celui du groupe, le client paie le moins cher des deux.
 

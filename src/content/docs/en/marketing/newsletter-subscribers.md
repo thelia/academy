@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fced64374183'
+translatedFrom: 'c83e9a2f9400'
 title: View and export newsletter subscribers
 description: See the list of people signed up to your newsletter, download it as a file and stop new sign-ups.
 sidebar:
@@ -33,12 +33,12 @@ sources:
 
 A newsletter is an information e-mail you send to customers who asked to receive it, for example to announce a sale. Thelia keeps the list of these people and lets you download it to use in your e-mail sending tool. Thelia does not write or send the newsletter itself.
 
-**Before you start:** you need an administrator account with access to the **Tools** menu.
+**Before you start:** you need an administrator account with access to the **Customers** menu.
 
 ## Step 1: open the list
 
-1. In the left menu, click **Tools**.
-2. Click **Newsletter**.
+1. In the left menu, click **Customers**.
+2. Click **Newsletter sign-ups**.
 
 ![The Tools menu with the Newsletter entry](../../../../assets/captures/en/marketing/newsletter-subscribers/menu.png)
 

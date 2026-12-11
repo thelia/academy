@@ -41,7 +41,7 @@ A consent is a box the customer must tick before paying, for example to accept y
 ## Step 1: open the list
 
 1. In the left menu, click **Configuration**.
-2. In the **Order path** group, click **Checkout consents**.
+2. In the **Checkout** group, click **Checkout consents**.
 
 ![Checkout consents card in the configuration](../../../../assets/captures/en/settings/checkout-consents/menu.png)
 

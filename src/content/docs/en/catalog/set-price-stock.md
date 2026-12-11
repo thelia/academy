@@ -1,10 +1,10 @@
 ---
-translatedFrom: '189713ba8dc9'
+translatedFrom: '866ef8447965'
 title: Set the price, VAT and stock of a product
 description: Change a product's price before tax, sale price and stock quantity, and see where VAT is set.
 sidebar:
   order: 30
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/set-price-stock
@@ -83,7 +83,7 @@ The table shows a block of three lines per combination. The combination's name i
 3. For a sale, tick **On promotion** on the third line. The **Sale price excluding taxes** and **Sale price including taxes** fields unlock.
 4. Enter the reduced price in **Sale price excluding taxes**, for example `899`.
 
-Without the **On promotion** box, the customer pays the **Price excl. taxes**, not the **Sale price excluding taxes**. A sale scheduled in **Tools**, **Sales** ticks this box itself.
+Without the **On promotion** box, the customer pays the **Price excl. taxes**, not the **Sale price excluding taxes**. A sale scheduled in **Prices and promotions**, **Sales** ticks this box itself.
 
 A price excl. tax is a price before VAT is added. A price incl. tax is a price with all taxes included. You can enter either one: the other is calculated with the product's **Tax rule**, shown above the table. Only the price excl. tax is saved.
 

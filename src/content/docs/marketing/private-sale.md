@@ -38,7 +38,7 @@ Une promotion peut ne concerner que certains clients : par exemple une vente pri
 
 ## Étape 1 : ouvrir la promotion
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**.
 2. Cliquez sur **Promotions**.
 3. Dans la liste, cliquez sur le titre de la promotion.
 

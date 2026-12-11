@@ -4,7 +4,7 @@ title: Track your orders
 description: Find the orders you have received, spot the ones waiting for payment or shipment, and filter the list.
 sidebar:
   order: 10
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:orders/list-orders
@@ -15,7 +15,7 @@ sources:
   - thelia-templates/default-twig:order/list.html.twig:73
   - thelia-templates/default-twig:order/list.html.twig:349
   - thelia-templates/default-twig:order/list.html.twig:379
-  - thelia-templates/default-twig:_side_nav.html.twig:72
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:184
   - thelia-templates/default-twig:src/Twig/SidebarCountersExtension.php:27
   - thelia-templates/default-twig:src/Repository/OrderRepository.php:193
   - thelia-templates/default-twig:src/Repository/OrderRepository.php:470

@@ -1,10 +1,10 @@
 ---
-translatedFrom: 'c7d8f1cb2584'
+translatedFrom: '5e1c302fe17a'
 title: Sell on preorder and follow your stock
 description: Choose what happens when a product runs out of stock, set a restock date, reserve the stock of carts and follow the preorders.
 sidebar:
   order: 310
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-09
 sources:
   - capture:catalog/sell-on-preorder
@@ -25,7 +25,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3477
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3482
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3485
-  - thelia-templates/default-twig:configuration/index.html.twig:69
+  - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:configuration/store/index.html.twig:154
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:241
   - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:246
@@ -34,7 +34,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3488
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3490
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3493
-  - thelia-templates/default-twig:_side_nav.html.twig:147
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:238
   - thelia-templates/default-twig:catalog/preorders.html.twig:63
   - thelia-templates/default-twig:catalog/preorders.html.twig:69
   - thelia-templates/default-twig:src/Controller/Catalog/PreorderTrackingController.php:42
@@ -111,7 +111,7 @@ Under the **Stock** field (or **Stock quantity** for a product without combinati
 When a customer puts the last item in their cart, another customer can take it before they have paid. The reservation holds the items for the customer who is ordering, for a few minutes. During that time, nobody else can buy them.
 
 1. In the left menu, click **Configuration**.
-2. In the **System** block, click **Store info**.
+2. In the **Your store** group, click **Store info**.
 3. Scroll down to the **Stock** block.
 
 ![Stock block of the store configuration](../../../../assets/captures/en/catalog/sell-on-preorder/store-settings.png)
@@ -138,8 +138,8 @@ It is sent to the addresses in the **Email addresses of notification recipients*
 
 When customers have ordered below zero stock, you need to know how many to order from your supplier.
 
-1. In the left menu, click **Catalog**.
-2. Click **Preorder follow-up**.
+1. In the left menu, click **Orders**.
+2. Click **Preorders**.
 
 ![Catalog menu, with Preorder follow-up](../../../../assets/captures/en/catalog/sell-on-preorder/menu.png)
 

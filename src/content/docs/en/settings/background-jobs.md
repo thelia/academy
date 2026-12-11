@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'b20c47be1057'
+translatedFrom: '2db07092b077'
 title: Follow background jobs
 description: Read the Background jobs page to know whether an email, an export or an import went out, and retry what failed.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/background-jobs
-  - thelia-templates/default-twig:configuration/index.html.twig:89
+  - thelia-templates/default-twig:configuration/index.html.twig:136
   - thelia-templates/default-twig:configuration/background-jobs/index.html.twig:26
   - thelia-templates/default-twig:configuration/background-jobs/index.html.twig:51
   - thelia-templates/default-twig:configuration/background-jobs/index.html.twig:57
@@ -54,7 +54,7 @@ Examples of jobs: sending an email to a customer, preparing an export file, impo
 ## Step 1: open the page
 
 1. In the left menu, click **Configuration**.
-2. In the **System** section, click **Background jobs**.
+2. In the **Technical** group, click **Background jobs**.
 
 ![The System section of the Configuration page, with the Background jobs card outlined](../../../../assets/captures/en/settings/background-jobs/menu.png)
 

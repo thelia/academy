@@ -3,7 +3,7 @@ title: Suivre ses commandes
 description: Retrouver les commandes reçues, repérer celles qui attendent un paiement ou un envoi, et filtrer la liste.
 sidebar:
   order: 10
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:orders/list-orders
@@ -14,7 +14,7 @@ sources:
   - thelia-templates/default-twig:order/list.html.twig:73
   - thelia-templates/default-twig:order/list.html.twig:349
   - thelia-templates/default-twig:order/list.html.twig:379
-  - thelia-templates/default-twig:_side_nav.html.twig:72
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:184
   - thelia-templates/default-twig:src/Twig/SidebarCountersExtension.php:27
   - thelia-templates/default-twig:src/Repository/OrderRepository.php:193
   - thelia-templates/default-twig:src/Repository/OrderRepository.php:470

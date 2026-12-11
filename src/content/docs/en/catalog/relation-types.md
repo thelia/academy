@@ -1,5 +1,5 @@
 ---
-translatedFrom: '822a60770a8d'
+translatedFrom: '27a38c79739d'
 title: Create a product relation type
 description: Add an association block to product sheets (for example "Spare parts"), rename it, hide it or delete it.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:catalog/relation-types
-  - thelia-templates/default-twig:configuration/index.html.twig:24
+  - thelia-templates/default-twig:configuration/index.html.twig:42
   - thelia-templates/default-twig:configuration/product-association-type/list.html.twig:21
   - thelia-templates/default-twig:configuration/product-association-type/list.html.twig:29
   - thelia-templates/default-twig:configuration/product-association-type/list.html.twig:31
@@ -41,7 +41,7 @@ A relation type is a category of association between two products, for example "
 ## Step 1: open the list of types
 
 1. In the menu, click **Configuration**.
-2. In the **Product catalog** section, click **Product relation types**.
+2. In the **Catalog** group, click **Product relation types**.
 
 ![List of relation types](../../../../assets/captures/en/catalog/relation-types/list.png)
 

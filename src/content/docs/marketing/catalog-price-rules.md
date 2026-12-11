@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:marketing/catalog-price-rules
-  - thelia-templates/default-twig:_side_nav.html.twig:276
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:314
   - thelia-templates/default-twig:catalog-price-rule/list.html.twig:22
   - thelia-templates/default-twig:catalog-price-rule/list.html.twig:26
   - thelia-templates/default-twig:catalog-price-rule/list.html.twig:32
@@ -57,8 +57,8 @@ Une règle de prix change le prix d'un groupe de produits que vous décrivez, pa
 
 ## Étape 1 : créer la règle
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
-2. Cliquez sur **Règles de prix catalogue**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**.
+2. Cliquez sur **Règles de prix**.
 
 La liste montre les règles existantes : leur **Priorité**, leur **Effet** (par exemple −15 %), leurs dates, le nombre de **Produits couverts** et leur état.
 

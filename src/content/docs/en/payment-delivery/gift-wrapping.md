@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/gift-wrapping
-  - thelia-templates/default-twig:configuration/index.html.twig:52
+  - thelia-templates/default-twig:configuration/index.html.twig:76
   - thelia-templates/default-twig:configuration/gift-wrapping/list.html.twig
   - thelia-templates/default-twig:configuration/gift-wrapping/list.html.twig:30
   - thelia-templates/default-twig:configuration/gift-wrapping/edit.html.twig
@@ -40,7 +40,7 @@ A gift wrapping is a service the customer adds to their order so that it arrives
 ## Step 1: open the list of wrappings
 
 1. In the left menu, click **Configuration**.
-2. In the **Order path** section, click **Gift wrappings**. The order path is the customer's buying path, from the cart to payment.
+2. In the **Checkout** group, click **Gift wrappings**. The order path is the customer's buying path, from the cart to payment.
 
 ![Configuration page, Gift wrappings card](../../../../assets/captures/en/payment-delivery/gift-wrapping/menu.png)
 

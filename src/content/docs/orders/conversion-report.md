@@ -7,8 +7,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:orders/conversion-report
-  - thelia-templates/default-twig:_side_nav.html.twig:131
-  - thelia-templates/default-twig:_side_nav.html.twig:145
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:343
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:reports/conversion.html.twig:30
   - thelia-templates/default-twig:reports/conversion.html.twig:38
   - thelia-templates/default-twig:reports/conversion.html.twig:44
@@ -67,11 +67,11 @@ Le rapport de conversion compte combien de paniers aboutissent à une commande p
 
 Le **taux de conversion** est ce pourcentage. Si 8 paniers sur 10 deviennent des commandes payées, il est de 80 %.
 
-**Avant de commencer :** votre profil doit avoir le droit de voir les commandes, sinon le menu **Rapports** n'affiche pas **Conversion**. Le bouton d'export demande en plus le droit d'export.
+**Avant de commencer :** votre profil doit avoir le droit de voir les commandes, sinon le menu **Statistiques** n'affiche pas **Conversion**. Le bouton d'export demande en plus le droit d'export.
 
 ## Étape 1 : ouvrir le rapport
 
-1. Dans le menu de gauche, cliquez sur **Rapports**.
+1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Conversion**.
 
 ![Menu Rapports déplié, entrée Conversion encadrée](../../../assets/captures/fr/orders/conversion-report/menu.png)

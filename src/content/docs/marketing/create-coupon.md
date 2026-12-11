@@ -11,7 +11,7 @@ sources:
   - thelia-templates/default-twig:coupon/list.html.twig:25
   - thelia-templates/default-twig:coupon/type-fragments/remove-x-percent.html.twig:2
   - thelia-templates/default-twig:coupon/type-fragments/remove-x-amount.html.twig:2
-  - thelia-templates/default-twig:_side_nav.html.twig:265
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
   - thelia-templates/default-twig:src/Controller/CouponController.php:411
   - thelia-templates/default-twig:src/Controller/CouponController.php:483
   - thelia-templates/default-twig:src/Controller/CouponController.php:694
@@ -39,7 +39,7 @@ Un code promo est un mot, par exemple `PRINTEMPS15`, que votre client saisit dan
 
 ## Étape 1 : ouvrir la liste des codes promo
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**.
 2. Cliquez sur **Codes promo**.
 
 La liste montre les codes déjà créés, avec leur type et leur priorité. Le tableau est plus large que la page : faites-le défiler vers la droite pour voir les dernières colonnes (état, dates, jours restants, utilisations restantes).

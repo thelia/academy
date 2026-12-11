@@ -1,15 +1,15 @@
 ---
-translatedFrom: 56b6c68774b3
+translatedFrom: '16c0b47ce343'
 title: Add an administrator
 description: Give a colleague their own access to the back office, with an account in their name.
 sidebar:
   order: 100
-thelia: '3.3'
+thelia: '3.5.0'
 verified: 2026-10-30
 sources:
   - capture:settings/admin-users
-  - thelia-templates/default-twig:configuration/index.html.twig:64
-  - thelia-templates/default-twig:configuration/index.html.twig:72
+  - thelia-templates/default-twig:configuration/index.html.twig:91
+  - thelia-templates/default-twig:configuration/index.html.twig:26
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:32
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:34
   - thelia-templates/default-twig:configuration/administrator/list.html.twig:47
@@ -38,7 +38,7 @@ Everyone who works in the store should have their own administrator account: you
 ## Step 1: open the list of administrators
 
 1. In the menu, click **Configuration**.
-2. In the **System** section, click **Administrators**.
+2. In the **Team and access** group, click **Administrators**.
 
 ![List of administrators](../../../../assets/captures/en/settings/admin-users/list.png)
 

@@ -33,7 +33,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Config/Resources/packages/framework.php:301
   - thelia/thelia:setup/insert.sql:74
   - thelia/thelia:setup/insert.sql:75
-  - thelia-templates/default-twig:configuration/index.html.twig:74
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia-templates/email:admin_password.html.twig:24
   - thelia-templates/email:admin_password.html.twig:23
 ---

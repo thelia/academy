@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'b22bbb6671fc'
+translatedFrom: '018f52dfbdb6'
 title: Create a folder of contents
 description: Create a folder to hold your text pages (terms of sale, about us, advice), then publish it.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:content/create-folder
-  - thelia-templates/default-twig:_side_nav.html.twig:227
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:330
   - thelia-modules/TheliaCMS:templates/backOffice/default-twig/side-nav.html.twig:32
   - thelia-templates/default-twig:folder/list.html.twig:34
   - thelia-templates/default-twig:folder/list.html.twig:66
@@ -47,7 +47,7 @@ A folder holds the text pages of your store, called contents. For example, a fol
 
 ![Left menu with the Folders entry under CMS](../../../../assets/captures/en/content/create-folder/menu.png)
 
-Without the CMS module, **Folders** is an entry of its own in the left menu.
+Without the CMS module, the **Folders and contents** entry is in the **Content and SEO** section of the left menu.
 
 The **Folders** page lists the top-level folders:
 

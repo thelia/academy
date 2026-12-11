@@ -3,12 +3,12 @@ title: Ajouter une langue à la boutique
 description: Ajouter une langue, choisir si elle est proposée aux visiteurs et savoir quoi traduire ensuite.
 sidebar:
   order: 90
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:settings/languages
-  - thelia-templates/default-twig:configuration/index.html.twig:64
-  - thelia-templates/default-twig:configuration/index.html.twig:73
+  - thelia-templates/default-twig:configuration/index.html.twig:91
+  - thelia-templates/default-twig:configuration/index.html.twig:27
   - thelia-templates/default-twig:configuration/lang/list.html.twig:23
   - thelia-templates/default-twig:configuration/lang/list.html.twig:39
   - thelia-templates/default-twig:configuration/lang/list.html.twig:58
@@ -52,7 +52,7 @@ Vendre en plusieurs langues, par exemple en français et en anglais, permet d'ac
 ## Étape 1 : ouvrir la liste des langues
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans la section **Système**, cliquez sur **Langues et URLs**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Langues et URLs**.
 
 ![Liste des langues de la boutique](../../../assets/captures/fr/settings/languages/list.png)
 

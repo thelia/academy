@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:customers/export-customers
-  - thelia-templates/default-twig:_side_nav.html.twig:284
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:384
   - thelia-templates/default-twig:export/list.html.twig:44
   - thelia-templates/default-twig:export/edit.html.twig:73
   - thelia-templates/default-twig:export/edit.html.twig:82

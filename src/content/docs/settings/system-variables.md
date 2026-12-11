@@ -20,7 +20,7 @@ sources:
   - thelia-templates/default-twig:src/Form/Config/ConfigType.php:36
   - thelia-templates/default-twig:configuration/variable/list.html.twig:43
   - thelia-templates/default-twig:configuration/variable/list.html.twig:57
-  - thelia-templates/default-twig:configuration/index.html.twig:74
+  - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia/thelia:core/lib/Thelia/Model/Config.php:22
   - thelia/thelia:core/lib/Thelia/Model/ConfigQuery.php:174
   - thelia/thelia:core/lib/Thelia/Action/Config.php:84
@@ -42,7 +42,7 @@ Cette page montre où lire ces réglages et comment en changer un.
 ## Étape 1 : ouvrir la liste des paramètres
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans la partie **Système**, cliquez sur **Paramètres de configuration**.
+2. Dans le groupe **Technique**, cliquez sur **Paramètres de configuration**.
 
 ![Liste des paramètres de configuration](../../../assets/captures/fr/settings/system-variables/list.png)
 

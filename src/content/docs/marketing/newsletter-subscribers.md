@@ -32,12 +32,12 @@ sources:
 
 Une newsletter est un e-mail d'information que vous envoyez à des clients qui ont demandé à le recevoir, par exemple pour annoncer des soldes. Thelia garde la liste de ces personnes et vous permet de la télécharger pour l'utiliser dans votre outil d'envoi d'e-mails. Thelia ne fabrique ni n'envoie la newsletter elle-même.
 
-**Avant de commencer :** il vous faut un compte administrateur qui a accès au menu **Outils**.
+**Avant de commencer :** il vous faut un compte administrateur qui a accès au menu **Clients**.
 
 ## Étape 1 : ouvrir la liste
 
-1. Dans le menu à gauche, cliquez sur **Outils**.
-2. Cliquez sur **Newsletter**.
+1. Dans le menu à gauche, cliquez sur **Clients**.
+2. Cliquez sur **Inscrits à la newsletter**.
 
 ![Le menu Outils avec l'entrée Newsletter](../../../assets/captures/fr/marketing/newsletter-subscribers/menu.png)
 

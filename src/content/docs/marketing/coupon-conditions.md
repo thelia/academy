@@ -37,7 +37,7 @@ Une condition décide dans quels cas un code promo fonctionne : à partir de 100
 
 ## Étape 1 : ouvrir le code promo
 
-1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Codes promo**.
+1. Dans le menu à gauche, cliquez sur **Prix et promotions**, puis sur **Codes promo**.
 2. Dans la liste, cliquez sur le crayon de la ligne du code à limiter.
 3. Faites défiler la page jusqu'au bloc **Conditions d'utilisation**.
 

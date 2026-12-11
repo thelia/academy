@@ -8,7 +8,7 @@ verified: 2026-12-11
 sources:
   - capture:payment-delivery/zip-code-rules
   - capture:payment-delivery/create-shipping-zone
-  - thelia-templates/default-twig:configuration/index.html.twig:37
+  - thelia-templates/default-twig:configuration/index.html.twig:62
   - thelia-templates/default-twig:configuration/area/list.html.twig:19
   - thelia-templates/default-twig:configuration/area/edit.html.twig:110
   - thelia-templates/default-twig:configuration/area/edit.html.twig:117

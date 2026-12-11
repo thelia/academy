@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/checkout-steps
-  - thelia-templates/default-twig:configuration/index.html.twig:49
+  - thelia-templates/default-twig:configuration/index.html.twig:74
   - thelia-templates/default-twig:configuration/checkout-step/list.html.twig:23
   - thelia-templates/default-twig:configuration/checkout-step/list.html.twig:49
   - thelia-templates/default-twig:configuration/checkout-step/list.html.twig:59

@@ -7,8 +7,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/admin-profiles
-  - thelia-templates/default-twig:configuration/index.html.twig:75
-  - thelia-templates/default-twig:configuration/index.html.twig:103
+  - thelia-templates/default-twig:configuration/index.html.twig:115
+  - thelia-templates/default-twig:configuration/index.html.twig:165
   - thelia-templates/default-twig:configuration/profile/list.html.twig:21
   - thelia-templates/default-twig:configuration/profile/list.html.twig:33
   - thelia-templates/default-twig:configuration/profile/list.html.twig:39
@@ -26,9 +26,9 @@ sources:
   - thelia-templates/default-twig:src/Form/Profile/ProfileType.php:40
   - thelia-templates/default-twig:src/Form/Profile/ProfileType.php:42
   - thelia-templates/default-twig:src/Service/Admin/AdminAccessChecker.php:62
-  - thelia-templates/default-twig:_side_nav.html.twig:47
-  - thelia-templates/default-twig:_side_nav.html.twig:85
-  - thelia-templates/default-twig:_side_nav.html.twig:188
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:256
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:184
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1978
   - thelia/thelia:core/lib/Thelia/Core/Security/User/UserPermissionsTrait.php:31
   - thelia/thelia:core/lib/Thelia/Core/Security/AccessManager.php:23
@@ -47,7 +47,7 @@ Un administrateur sans profil a tous les droits (c'est un superadministrateur). 
 ## Étape 1 : ouvrir la liste des profils
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans la section **Système**, cliquez sur **Profils d'administration**.
+2. Dans le groupe **Équipe et accès**, cliquez sur **Profils d'administration**.
 
 ![Liste des profils](../../../assets/captures/fr/settings/admin-profiles/list.png)
 
@@ -126,7 +126,7 @@ Ces droits servent à ouvrir et à enregistrer la page de réglage d'un module. 
 
 Le profil n'a d'effet que lorsqu'un compte l'utilise.
 
-1. Dans **Configuration**, section **Système**, cliquez sur **Administrateurs**.
+1. Dans **Configuration**, groupe **Équipe et accès**, cliquez sur **Administrateurs**.
 2. Créez le compte ou modifiez-le, puis choisissez votre profil dans le champ **Profil**.
 
 La marche à suivre complète est dans [Ajouter un administrateur](/settings/admin-users/).

@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c3f96c4791d3'
+translatedFrom: 'b88d325f537f'
 title: Give products away (buy X, get Y)
 description: Create a coupon that gives away items, in full or with a discount, when the cart contains a certain number of them, for example 3 chairs bought and 1 free.
 sidebar:
@@ -32,7 +32,7 @@ This type of coupon gives away items when the customer puts a certain number of 
 
 ## Step 1: choose the "Buy X, get Y offered" type
 
-1. In the menu on the left, click **Tools**, then **Coupons**.
+1. In the menu on the left, click **Prices and promotions**, then **Coupons**.
 2. Click **Create a new coupon**.
 3. In **Coupon type**, choose **Buy X, get Y offered**.
 

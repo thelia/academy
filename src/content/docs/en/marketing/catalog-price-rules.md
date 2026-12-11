@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'd78d654d4e3b'
+translatedFrom: '52f32d098924'
 title: Apply a price rule to part of the catalog
 description: Lower or fix the price of all the chairs, of a brand or of a material for a period, check the new prices before putting them online and set the order of the rules.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:marketing/catalog-price-rules
-  - thelia-templates/default-twig:_side_nav.html.twig:276
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:314
   - thelia-templates/default-twig:catalog-price-rule/list.html.twig:22
   - thelia-templates/default-twig:catalog-price-rule/list.html.twig:26
   - thelia-templates/default-twig:catalog-price-rule/list.html.twig:32
@@ -58,8 +58,8 @@ A price rule changes the price of a group of products that you describe, for exa
 
 ## Step 1: create the rule
 
-1. In the left menu, click **Tools**.
-2. Click **Catalog price rules**.
+1. In the left menu, click **Prices and promotions**.
+2. Click **Price rules**.
 
 The list shows the existing rules: their **Priority**, their **Effect** (for example 15% off), their dates, the number of **Products covered** and their state.
 

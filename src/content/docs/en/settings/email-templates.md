@@ -1,5 +1,5 @@
 ---
-translatedFrom: '58862a347b33'
+translatedFrom: '4557deada5a3'
 title: Change the text of the e-mails sent to customers
 description: Change the subject and text of the store's automatic e-mails, preview them, then send yourself a test.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/email-templates
-  - thelia-templates/default-twig:configuration/index.html.twig:25
+  - thelia-templates/default-twig:configuration/index.html.twig:106
   - thelia-templates/default-twig:configuration/message/list.html.twig:21
   - thelia-templates/default-twig:configuration/message/list.html.twig:33
   - thelia-templates/default-twig:configuration/message/edit.html.twig:42
@@ -53,7 +53,7 @@ Your store sends automatic e-mails: order confirmation, shipping notice, forgott
 Each automatic e-mail matches one message in the list, for example the order confirmation sent to the customer.
 
 1. In the left menu, click **Configuration**.
-2. In the **Product catalog** group, click **Mailing templates**.
+2. In the **E-mails** group, click **Email templates**.
 
 ![Mailing templates card in the configuration](../../../../assets/captures/en/settings/email-templates/menu.png)
 

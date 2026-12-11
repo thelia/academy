@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/webhooks
-  - thelia-templates/default-twig:configuration/index.html.twig:82
+  - thelia-templates/default-twig:configuration/index.html.twig:124
   - thelia-templates/default-twig:configuration/webhook/list.html.twig:20
   - thelia-templates/default-twig:configuration/webhook/list.html.twig:28
   - thelia-templates/default-twig:configuration/webhook/_fields.html.twig:1
@@ -67,7 +67,7 @@ Un webhook est un message que votre boutique envoie toute seule à un autre outi
 ## Étape 1 : ouvrir la page
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
-2. Dans le groupe **Système**, cliquez sur **Webhooks**.
+2. Dans le groupe **Services connectés**, cliquez sur **Webhooks**.
 
 ![Le groupe Système de la page Configuration, avec la carte Webhooks encadrée](../../../assets/captures/fr/settings/webhooks/menu.png)
 

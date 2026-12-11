@@ -6,8 +6,8 @@ sidebar:
 thelia: '3.5.0'
 verified: 2026-11-23
 sources:
-  - thelia-templates/default-twig:_side_nav.html.twig:107
-  - thelia-templates/default-twig:_side_nav.html.twig:123
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:358
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
   - thelia-templates/default-twig:reports/customers.html.twig:43
   - thelia-templates/default-twig:reports/customers.html.twig:65
   - thelia-templates/default-twig:reports/customers.html.twig:71
@@ -46,8 +46,8 @@ Le rapport Fidélité clients montre si vos clients reviennent : combien repasse
 
 ## Étape 1 : ouvrir le rapport
 
-1. Dans le menu de gauche, cliquez sur **Rapports**.
-2. Cliquez sur **Fidélité clients**.
+1. Dans le menu de gauche, cliquez sur **Statistiques**.
+2. Cliquez sur **Fidélité**.
 
 L'écran s'ouvre sur l'onglet **Cohortes**. Les onglets **Valeur vie** et **Segments** sont à côté, puis **Meilleurs clients**, qui renvoie au rapport des ventes.
 

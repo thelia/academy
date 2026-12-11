@@ -1,14 +1,14 @@
 ---
-translatedFrom: 'f7d847475582'
+translatedFrom: 'f6e93362cbf4'
 title: Follow and manage subscriptions
 description: Find the subscriptions of the shop, read their installments and history, then pause, resume, reactivate or cancel them.
 sidebar:
   order: 90
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-16
 sources:
   - capture:orders/follow-subscriptions
-  - thelia-templates/default-twig:_side_nav.html.twig:120
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:234
   - thelia-templates/default-twig:subscription/list.html.twig:20
   - thelia-templates/default-twig:subscription/list.html.twig:33
   - thelia-templates/default-twig:subscription/detail.html.twig:18
@@ -37,7 +37,7 @@ If a charge is declined, the shop tries again after 2 days, up to 3 declined cha
 
 ## Step 1: open the list
 
-1. In the left menu, click **Subscriptions**.
+1. In the left menu, click **Orders**, then **Subscriptions**.
 
 ![Left menu, Subscriptions entry outlined](../../../../assets/captures/en/orders/follow-subscriptions/menu.png)
 

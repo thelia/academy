@@ -7,8 +7,8 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:payment-delivery/postage-tax
-  - thelia-templates/default-twig:configuration/index.html.twig:17
-  - thelia-templates/default-twig:configuration/index.html.twig:27
+  - thelia-templates/default-twig:configuration/index.html.twig:47
+  - thelia-templates/default-twig:configuration/index.html.twig:49
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:89
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:94
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:113
@@ -54,7 +54,7 @@ Chaque mode de livraison est fourni par un module de livraison, par exemple **Li
 ## Étape 1 : choisir une règle pour toute la boutique
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans le bloc **Catalogue produits**, cliquez sur **Règles de taxes**.
+2. Dans le groupe **Taxes et comptabilité**, cliquez sur **Règles de taxes**.
 3. Faites défiler la page jusqu'au titre **Règle de taxe pour les modules de livraison**.
 4. Dans la liste **Sélectionnez une règle de taxe**, choisissez une règle, par exemple **Règle de taxes par défaut**.
 5. Cliquez sur **Enregistrer**.

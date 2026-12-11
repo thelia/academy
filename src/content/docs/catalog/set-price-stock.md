@@ -3,7 +3,7 @@ title: Fixer le prix, la TVA et le stock d'un produit
 description: Modifier le prix hors taxes, le prix promo et la quantité en stock d'un produit existant, et comprendre où se règle la TVA.
 sidebar:
   order: 30
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-11-19
 sources:
   - capture:catalog/set-price-stock
@@ -82,7 +82,7 @@ Le tableau montre un bloc de trois lignes par combinaison. Le nom de la combinai
 3. Pour une promotion, cochez **En promo** sur la troisième ligne. Les champs **Prix promo HT** et **Prix promo TTC** se débloquent.
 4. Saisissez le prix réduit dans **Prix promo HT**, par exemple `899`.
 
-Sans la case **En promo**, le client paie le **Prix HT**, pas le **Prix promo HT**. Une promotion programmée dans **Outils**, **Promotions** coche elle-même cette case.
+Sans la case **En promo**, le client paie le **Prix HT**, pas le **Prix promo HT**. Une promotion programmée dans **Prix et promotions**, **Promotions** coche elle-même cette case.
 
 Un prix HT est un prix hors taxes, c'est-à-dire avant l'ajout de la TVA. Un prix TTC est un prix toutes taxes comprises. Vous pouvez saisir l'un ou l'autre : l'autre se calcule avec la **Règle de taxe** du produit, affichée au-dessus du tableau. Seul le prix HT est enregistré.
 

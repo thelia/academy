@@ -1,5 +1,5 @@
 ---
-translatedFrom: '671850a6a494'
+translatedFrom: '3548c2fb84ee'
 title: Notify another tool with a webhook
 description: Have another piece of software (management, accounting, logistics) notified automatically when an order is paid or a customer signs up.
 sidebar:
@@ -8,7 +8,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:settings/webhooks
-  - thelia-templates/default-twig:configuration/index.html.twig:82
+  - thelia-templates/default-twig:configuration/index.html.twig:124
   - thelia-templates/default-twig:configuration/webhook/list.html.twig:20
   - thelia-templates/default-twig:configuration/webhook/list.html.twig:28
   - thelia-templates/default-twig:configuration/webhook/_fields.html.twig:1
@@ -68,7 +68,7 @@ A webhook is a message your store sends on its own to another tool when somethin
 ## Step 1: open the page
 
 1. In the left menu, click **Configuration**.
-2. In the **System** section, click **Webhooks**.
+2. In the **Connected services** group, click **Webhooks**.
 
 ![The System section of the Configuration page, with the Webhooks card outlined](../../../../assets/captures/en/settings/webhooks/menu.png)
 

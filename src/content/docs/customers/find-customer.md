@@ -7,7 +7,7 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sources:
   - capture:customers/find-customer
-  - thelia-templates/default-twig:_side_nav.html.twig:47
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:256
   - thelia-templates/default-twig:customer/list.html.twig
   - thelia-templates/default-twig:components/DataTable/DataTable.html.twig:59
   - thelia-templates/default-twig:src/Controller/Customer/CustomerController.php:83

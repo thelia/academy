@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a95c41a6a43c'
+translatedFrom: '888531c80729'
 title: Change the back-office language
 description: Switch the admin interface to French, English, or another available language.
 sidebar:
@@ -11,7 +11,7 @@ sources:
   - thelia-templates/default-twig:_top_nav.html.twig:58
   - thelia-templates/default-twig:_top_nav.html.twig:64
   - thelia-templates/default-twig:src/Twig/BackOfficeUrlExtension.php:50
-  - thelia-templates/default-twig:configuration/index.html.twig:77
+  - thelia-templates/default-twig:configuration/index.html.twig:28
   - thelia-templates/default-twig:configuration/lang/list.html.twig:38
   - thelia-templates/default-twig:src/Service/I18n/EditLocaleResolver.php:76
   - thelia-templates/default-twig:components/LanguageSwitcher/LanguageSwitcher.html.twig:26
@@ -64,7 +64,7 @@ Before editing a text, check the language code in the record's selector, for exa
 
 ## If the language you want is missing
 
-The list only shows languages marked **Active** in **Configuration**, **System** section, **Languages and URLs**. To add or activate one, follow [Add a language to the store](/en/settings/languages/).
+The list only shows languages marked **Active** in **Configuration**, **Your store** group, **Languages and URLs**. To add or activate one, follow [Add a language to the store](/en/settings/languages/).
 
 An activated language is not always fully translated. Spanish and Italian are less complete than French. Texts without a translation appear in English.
 

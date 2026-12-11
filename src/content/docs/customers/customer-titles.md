@@ -15,9 +15,8 @@ sources:
   - thelia-templates/default-twig:configuration/customer-title/list.html.twig:21
   - thelia-templates/default-twig:configuration/customer-title/edit.html.twig:21
   - thelia-templates/default-twig:configuration/customer-title/_delete_modal.html.twig:5
-  - thelia-templates/default-twig:_side_nav.html.twig:329
-  - thelia-templates/default-twig:_side_nav.html.twig:341
-  - thelia-templates/default-twig:configuration/index.html.twig:79
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:421
+  - thelia-templates/default-twig:configuration/index.html.twig:87
   - thelia-templates/default-twig:src/Controller/Configuration/TranslationsCustomerTitleController.php:39
   - thelia-templates/default-twig:src/Controller/Configuration/TranslationsCustomerTitleController.php:51
   - thelia-templates/default-twig:src/Controller/Configuration/TranslationsCustomerTitleController.php:95
@@ -54,12 +53,8 @@ Une civilité est la formule d'appel d'un client : « M. », « Mme », « Docte
 
 ## Étape 1 : ouvrir la liste des civilités
 
-Le menu **Configuration** ne mène pas toujours à cette liste. Sur une installation de base, il ouvre une page de cartes qui n'en propose aucune.
-
-1. Dans la barre d'adresse de votre navigateur, tapez l'adresse de votre boutique suivie de `/admin/configuration/customer-titles`, par exemple `https://www.ma-boutique.fr/admin/configuration/customer-titles`.
-2. Appuyez sur la touche Entrée.
-
-Si le menu **Configuration** déroule un sous-menu (un module peut en ajouter un), vous pouvez aussi cliquer sur **Civilités** dans ce sous-menu.
+1. Dans le menu de gauche, cliquez sur **Configuration**.
+2. Dans le groupe **Clients**, cliquez sur la carte **Civilités**.
 
 ![Liste des civilités](../../../assets/captures/fr/customers/customer-titles/list.png)
 
@@ -101,7 +96,7 @@ La page reste ouverte après l'enregistrement. Cliquez sur **Annuler** pour reve
 
 ### Traduire toutes les civilités d'une langue d'un coup
 
-Pour renseigner une langue pour toutes les civilités, utilisez la page **Traduction des civilités**. Dans **Configuration**, section **Système**, cliquez sur la carte **Traductions des civilités**.
+Pour renseigner une langue pour toutes les civilités, utilisez la page **Traduction des civilités**. Dans **Configuration**, groupe **Clients**, cliquez sur la carte **Traductions des civilités**.
 
 1. Choisissez la langue avec le sélecteur en haut à droite.
 2. Remplissez les colonnes **Court** et **Long** de chaque ligne. Aucune ligne ne peut rester vide.

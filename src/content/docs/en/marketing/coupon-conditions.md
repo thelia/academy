@@ -1,5 +1,5 @@
 ---
-translatedFrom: '73648cea9085'
+translatedFrom: 'ac8bb3ee7984'
 title: Restrict a coupon with conditions
 description: Reserve a coupon for certain carts, countries or customers by adding one or more conditions, for example a cart of at least 100 €.
 sidebar:
@@ -38,7 +38,7 @@ A condition decides when a coupon works: from 100 € of purchases, for delivery
 
 ## Step 1: open the coupon
 
-1. In the menu on the left, click **Tools**, then **Coupons**.
+1. In the menu on the left, click **Prices and promotions**, then **Coupons**.
 2. In the list, click the pencil on the row of the coupon to restrict.
 3. Scroll down to the **Coupon conditions** block.
 

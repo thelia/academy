@@ -7,8 +7,8 @@ thelia: '3.5.0'
 verified: 2026-12-03
 sources:
   - capture:settings/translate-theme
-  - thelia-templates/default-twig:configuration/index.html.twig:67
-  - thelia-templates/default-twig:configuration/index.html.twig:77
+  - thelia-templates/default-twig:configuration/index.html.twig:29
+  - thelia-templates/default-twig:configuration/index.html.twig:28
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:33
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:41
   - thelia-templates/default-twig:configuration/translations/edit.html.twig:66
@@ -41,7 +41,7 @@ Chaque bouton et chaque phrase de votre boutique vient du thème, par exemple **
 ## Étape 1 : ouvrir l'éditeur du thème
 
 1. Dans le menu, cliquez sur **Configuration**.
-2. Dans la section **Système**, cliquez sur **Traductions**.
+2. Dans le groupe **Votre boutique**, cliquez sur **Traductions**.
 3. Dans **Modifier la langue**, choisissez la langue à changer, par exemple **Français**.
 4. Dans **Elément à traduire**, choisissez **Templates Front-office**.
 5. Dans **Template front-office à traduire**, choisissez **flexy**.
