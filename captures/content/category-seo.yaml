@@ -1,0 +1,28 @@
+# Screens of src/content/docs/content/category-seo.md, replayed by "npm run capture".
+page: content/category-seo
+login: admin
+shots:
+  - name: list
+    url: '/admin/categories?category_id=2'
+    waitFor: '[data-testid="categories-page"]'
+    highlight: 'a[href*="/admin/categories/update?category_id=3"]'
+  - name: tab
+    url:
+      fr: '/admin/categories/update?category_id=3&edit_language_id=1'
+      en: '/admin/categories/update?category_id=3&edit_language_id=2'
+    waitFor: '[data-testid="category-tab-seo"]'
+    actions:
+      - click: '[data-testid="category-tab-seo"]'
+      - waitFor: '#tab-seo.show [data-testid="category-seo-form"]'
+    highlight: '[data-testid="category-tab-seo"]'
+  - name: fields
+    url:
+      fr: '/admin/categories/update?category_id=3&edit_language_id=1'
+      en: '/admin/categories/update?category_id=3&edit_language_id=2'
+    waitFor: '[data-testid="category-tab-seo"]'
+    actions:
+      - click: '[data-testid="category-tab-seo"]'
+      - waitFor: '#tab-seo.show [data-testid="category-seo-form"]'
+      - fill: { selector: '#thelia_category_seo_meta_title', value: { fr: 'Chaises pour salle à manger | Ma boutique', en: 'Dining chairs | My shop' } }
+      - fill: { selector: '#thelia_category_seo_meta_description', value: { fr: 'Découvrez toutes nos chaises et choisissez celle qui va avec votre table.', en: 'Browse all our chairs and pick the one that goes with your table.' } }
+    clip: '[data-testid="category-seo-form"]'
