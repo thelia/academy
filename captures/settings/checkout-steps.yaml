@@ -1,0 +1,17 @@
+# Screens of src/content/docs/settings/checkout-steps.md, replayed by "npm run capture".
+page: settings/checkout-steps
+login: admin
+shots:
+  - name: menu
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-page"]'
+    clip: '[data-testid="configuration-section"]:nth-of-type(3)'
+    highlight: '[data-testid="configuration-link-admin.checkout-step.list"]'
+  - name: page
+    url: /admin/configuration/checkout-step
+    waitFor: '[data-testid="checkout-steps-page"]'
+  - name: layout
+    url: /admin/configuration/checkout-step
+    waitFor: '[data-testid="checkout-display-mode-select"]'
+    clip: '[data-testid="checkout-display-mode-form"]'
+    highlight: '[data-testid="checkout-display-mode-select"]'
