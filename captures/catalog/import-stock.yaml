@@ -1,0 +1,34 @@
+# Screens of src/content/docs/catalog/import-stock.md, replayed by "npm run capture".
+# The state import-stock-a-run sends captures/_prepare/files/stock-mise-a-jour.csv (see the state for what it writes).
+page: catalog/import-stock
+login: admin
+prepare: [import-stock-a-run]
+shots:
+  - name: export-list
+    url: /admin/export
+    waitFor: '[data-testid="export-page"]'
+    clip: '.card:has(tr:has-text("excluding taxes"))'
+    highlight: 'tr:has-text("excluding taxes")'
+  - name: export-form
+    url: /admin/export/3
+    waitFor: '[data-testid="export-form"]'
+    clip: '[data-testid="export-edit-page"]'
+    highlight: '[data-testid="export-form"] button[type="submit"]'
+  - name: tools
+    url: /admin/tools
+    waitFor: '[data-testid="tools-link-import.list"]'
+    highlight: '[data-testid="tools-link-import.list"]'
+  - name: list
+    url: /admin/import
+    waitFor: '[data-testid="import-page"]'
+    clip: '.card:has(tr:has-text("Import your stock"))'
+    highlight: 'tr:has-text("Import your stock")'
+  - name: form
+    url: /admin/import/1
+    waitFor: '[data-testid="import-form"]'
+    clip: '[data-testid="import-edit-page"]'
+    highlight: '#bo-import-file'
+  - name: result
+    url: '/admin/import/job/{{import_stock_job_id}}'
+    waitFor: '[data-testid="import-job-rows"]'
+    clip: '[data-testid="import-job-page"]'
