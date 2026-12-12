@@ -1,0 +1,131 @@
+---
+translatedFrom: '404506161488'
+title: Value your stock and measure its rotation
+description: Read the three Stock reports (valuation, rotation, dormant stock), enter the purchase price that feeds them, export the figures or receive them by e-mail.
+sidebar:
+  order: 600
+thelia: '3.5.0'
+verified: 2026-12-12
+sources:
+  - capture:purchasing/value-your-stock
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:394
+  - thelia-templates/default-twig:src/Service/Report/StockReportProvider.php:57
+  - thelia-templates/default-twig:src/Service/Report/StockReportProvider.php:97
+  - thelia-templates/default-twig:src/Controller/ReportsController.php:173
+  - thelia-templates/default-twig:src/Controller/ReportsController.php:190
+  - thelia-templates/default-twig:reports/stock.html.twig:48
+  - thelia-templates/default-twig:reports/stock.html.twig:58
+  - thelia-templates/default-twig:reports/stock.html.twig:67
+  - thelia-templates/default-twig:reports/stock.html.twig:104
+  - thelia-templates/default-twig:reports/stock.html.twig:140
+  - thelia-templates/default-twig:reports/stock.html.twig:164
+  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:33
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:327
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:330
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/AbstractStockReportExport.php:40
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/AbstractStockReportExport.php:42
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/AbstractStockReportExport.php:54
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/StockValuationExport.php:51
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/StockRotationExport.php:26
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/DormantStockExport.php:32
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/Type/DormantStockExport.php:88
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Cost/ReferenceCostProvider.php:98
+  - thelia/thelia:core/lib/Thelia/Domain/Reporting/Mailing/ReportMailer.php:95
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/ExportHandler.php:210
+---
+
+The three **Stock report** tabs tell you what your stock is worth, how fast it turns over and what no longer sells. You decide where to order less and what to clear.
+
+For example, a shop that keeps 50 units of an item and has sold none for six months finds it under **Dormant stock**, with the money it ties up.
+
+**Before you start:** to value the stock at purchase cost, a cost must be known and you need the right to see purchase prices and margins. See step 5. Without a cost the report still works: it values at the selling price.
+
+## Step 1: open the reports
+
+1. In the left menu, click **Statistics**, then **Stock report**.
+
+Three tabs share the screen: **Stock value**, **Stock rotation** and **Dormant stock**. Each line is a combination, that is a variant of the product, for example a colour. Virtual products are not listed, as they have no stock. Lists show 25 lines per page.
+
+## Step 2: read the valuation
+
+![Stock value tab: total stock value and value of each combination](../../../../assets/captures/en/purchasing/value-your-stock/valuation.png)
+
+The **Stock value** tab shows the **Total stock value**, then the list of combinations in stock, biggest value first. A combination at zero is not listed.
+
+The columns:
+
+- **Stock**: the quantity available.
+- **Unit value**: the cost of the combination or, failing that, its selling price excl. tax. Below it, **Cost** or **Selling price excl. tax** says which one was used.
+- **Value**: the quantity times the unit value.
+
+Two buttons choose the method:
+
+- **Cost, else selling price**: the starting method.
+- **Selling price excl. tax**: the cost is ignored.
+
+The cost of a combination is its purchase price. Failing that, it is the price of its main supplier. If neither is known, the shop does not make one up: it takes the selling price, and a combination with no cost and no price shows no value, never zero.
+
+Mixing costs and selling prices skews the total: the screen says it, **this is not an accounting value**. The value also uses today's cost, not the cost of a year ago.
+
+## Step 3: measure the rotation
+
+![Stock rotation tab: quantity sold and estimated rotation of each combination](../../../../assets/captures/en/purchasing/value-your-stock/rotation.png)
+
+1. Click the **Stock rotation** tab.
+2. Choose the period with the buttons (**Today**, **7 days**, **30 days**, **90 days**, **This month**, **This year**) or with the **From** and **to** dates, then **Apply**.
+
+The rotation is the quantity sold divided by the average stock of the period. It says how many times the stock was renewed: 0.35 means a little over a third of the stock was sold.
+
+The average stock is an **estimate**: today's stock plus half of the sales of the period. The shop does not keep the stock level day by day.
+
+Only orders that are **paid, in processing or sent** count. A combination with no sale stays listed with a rotation of 0, unless its stock is empty too.
+
+The list starts with the slowest. Click **Rotation (estimate)** to reverse the order.
+
+## Step 4: spot the dormant stock
+
+![Dormant stock tab: combinations with no sale for 180 days](../../../../assets/captures/en/purchasing/value-your-stock/dormant.png)
+
+1. Click the **Dormant stock** tab.
+2. In **Days without sale**, enter the number of days, from 1 to 3,650, then click **Apply**.
+
+The tab lists the combinations with no sale at all for that number of days, the biggest stock first. The report opens on 180 days. A combination with an empty stock is listed too. A number outside the limits is refused: the screen says so and applies 180 days.
+
+The same **Cost, else selling price** and **Selling price excl. tax** buttons value the stock that is left. Sales are counted as for the rotation: orders paid, in processing or sent.
+
+## Step 5: enter the purchase price of a combination
+
+1. Open the product, then the **Combinations** tab.
+2. On the row of the combination, click **Show the other fields**.
+3. In **Own cost excl. tax**, enter what one unit costs you, excl. tax, in the currency of the shop.
+4. Save.
+
+![Own cost excl. tax field of a combination](../../../../assets/captures/en/purchasing/value-your-stock/purchase-price.png)
+
+Left empty, this field means the cost is the price of the main supplier. It is only shown if you have the right to see purchase prices, and can only be changed with the right to write them. The purchase price never appears on the shop.
+
+It is also updated by itself when a supplier order is received. In the **Reception** block, the **Update the purchase price of the articles** box is ticked at the start: the price of the line becomes the purchase price. Untick it to leave the price as it is. The box is only offered with the right on purchase prices. See [Order from a supplier and receive the goods](/purchasing/order-from-supplier/).
+
+## Step 6: export or schedule the sending
+
+1. Click **Export**, at the top right of the tab.
+
+You receive a CSV file with the lines of the tab on display: for the rotation, the period chosen; for the dormant stock, the number of days entered. The valuation and dormant stock files give two values: at cost else selling price, and at selling price.
+
+To receive a report every week, create a scheduled report: in **Statistics**, **Scheduled reports**, **New report**, then choose **Stock valuation**, **Stock rotation** or **Dormant stock** in **Export**. See [Schedule reports by e-mail](/orders/schedule-email-reports/).
+
+A scheduled dormant stock report has no duration setting: it always takes 180 days.
+
+## What the right on purchase prices changes
+
+Without the right to see purchase prices and margins:
+
+- the screen values the stock at the selling price excl. tax, with no method button;
+- the exported file no longer has the cost and value-at-cost columns;
+- the valuation file is sorted by value at the selling price, so that the order does not give the costs away.
+
+A report received by e-mail never has these columns, whatever the right of its author.
+
+## The result
+
+You see what your stock is worth, what turns fast or slowly and what sleeps. The figures are management guides, not an accounting value.
