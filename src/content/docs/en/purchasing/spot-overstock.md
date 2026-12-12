@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fbf154d25c08'
+translatedFrom: 'e745959418ed'
 title: Spot the articles in overstock
 description: Read the Overstock report to see what you hold beyond what you sell, set the duration, export the list or receive it by e-mail every week.
 sidebar:
@@ -8,17 +8,18 @@ thelia: '3.5.0'
 verified: 2026-12-12
 sources:
   - capture:purchasing/spot-overstock
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:400
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:397
   - thelia-templates/default-twig:src/Service/Purchasing/OverstockScreens.php:39
   - thelia-templates/default-twig:src/Service/Purchasing/OverstockScreens.php:75
   - thelia-templates/default-twig:src/Form/Reporting/ScheduledReportType.php:104
-  - thelia-templates/default-twig:reports/overstock.html.twig:44
-  - thelia-templates/default-twig:reports/overstock.html.twig:54
-  - thelia-templates/default-twig:reports/overstock.html.twig:70
-  - thelia-templates/default-twig:reports/overstock.html.twig:76
-  - thelia-templates/default-twig:reports/overstock.html.twig:107
-  - thelia-templates/default-twig:reports/overstock.html.twig:118
-  - thelia-templates/default-twig:reports/overstock.html.twig:143
+  - thelia-templates/default-twig:reports/_stock_tabs.html.twig:6
+  - thelia-templates/default-twig:reports/overstock.html.twig:49
+  - thelia-templates/default-twig:reports/overstock.html.twig:59
+  - thelia-templates/default-twig:reports/overstock.html.twig:75
+  - thelia-templates/default-twig:reports/overstock.html.twig:81
+  - thelia-templates/default-twig:reports/overstock.html.twig:112
+  - thelia-templates/default-twig:reports/overstock.html.twig:123
+  - thelia-templates/default-twig:reports/overstock.html.twig:148
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Replenishment/OverstockCalculator.php:79
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Replenishment/OverstockCalculator.php:91
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Replenishment/OverstockCalculator.php:93
@@ -36,7 +37,7 @@ For example, a shop that sells one shirt a day and keeps 400 in stock has more t
 
 ## Step 1: open the report
 
-1. In the left menu, click **Statistics**, then **Overstock**.
+1. In the left menu, click **Statistics**, then **Stock report**, and open the **Overstock** tab.
 
 ![Overstock report: duration, totals and list of articles](../../../../assets/captures/en/purchasing/spot-overstock/screen.png)
 

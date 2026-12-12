@@ -7,17 +7,18 @@ thelia: '3.5.0'
 verified: 2026-12-12
 sources:
   - capture:purchasing/spot-overstock
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:400
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:397
   - thelia-templates/default-twig:src/Service/Purchasing/OverstockScreens.php:39
   - thelia-templates/default-twig:src/Service/Purchasing/OverstockScreens.php:75
   - thelia-templates/default-twig:src/Form/Reporting/ScheduledReportType.php:104
-  - thelia-templates/default-twig:reports/overstock.html.twig:44
-  - thelia-templates/default-twig:reports/overstock.html.twig:54
-  - thelia-templates/default-twig:reports/overstock.html.twig:70
-  - thelia-templates/default-twig:reports/overstock.html.twig:76
-  - thelia-templates/default-twig:reports/overstock.html.twig:107
-  - thelia-templates/default-twig:reports/overstock.html.twig:118
-  - thelia-templates/default-twig:reports/overstock.html.twig:143
+  - thelia-templates/default-twig:reports/_stock_tabs.html.twig:6
+  - thelia-templates/default-twig:reports/overstock.html.twig:49
+  - thelia-templates/default-twig:reports/overstock.html.twig:59
+  - thelia-templates/default-twig:reports/overstock.html.twig:75
+  - thelia-templates/default-twig:reports/overstock.html.twig:81
+  - thelia-templates/default-twig:reports/overstock.html.twig:112
+  - thelia-templates/default-twig:reports/overstock.html.twig:123
+  - thelia-templates/default-twig:reports/overstock.html.twig:148
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Replenishment/OverstockCalculator.php:79
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Replenishment/OverstockCalculator.php:91
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Replenishment/OverstockCalculator.php:93
@@ -35,7 +36,7 @@ Par exemple, une boutique qui vend une chemise par jour et en garde 400 en stock
 
 ## Étape 1 : ouvrir le rapport
 
-1. Dans le menu de gauche, cliquez sur **Statistiques**, puis sur **Surstock**.
+1. Dans le menu de gauche, cliquez sur **Statistiques**, puis sur **Stock**, et ouvrez l'onglet **Surstock**.
 
 ![Rapport Surstock : durée, totaux et liste des articles](../../../assets/captures/fr/purchasing/spot-overstock/screen.png)
 
