@@ -1,5 +1,5 @@
 ---
-translatedFrom: '404506161488'
+translatedFrom: '041e4aaf2165'
 title: Value your stock and measure its rotation
 description: Read the three Stock reports (valuation, rotation, dormant stock), enter the purchase price that feeds them, export the figures or receive them by e-mail.
 sidebar:
@@ -65,7 +65,9 @@ Two buttons choose the method:
 
 The cost of a combination is its purchase price. Failing that, it is the price of its main supplier. If neither is known, the shop does not make one up: it takes the selling price, and a combination with no cost and no price shows no value, never zero.
 
-Mixing costs and selling prices skews the total: the screen says it, **this is not an accounting value**. The value also uses today's cost, not the cost of a year ago.
+In the capture, combination PROD024-3 is worth 45 units at a cost of €845.53, that is €38,048.85. The three lines above it have no cost: they are at the selling price.
+
+A total that mixes costs and selling prices is not an accounting value: the screen says so. The value also uses today's cost, not the cost of a year ago.
 
 ## Step 3: measure the rotation
 
@@ -90,6 +92,8 @@ The list starts with the slowest. Click **Rotation (estimate)** to reverse the o
 2. In **Days without sale**, enter the number of days, from 1 to 3,650, then click **Apply**.
 
 The tab lists the combinations with no sale at all for that number of days, the biggest stock first. The report opens on 180 days. A combination with an empty stock is listed too. A number outside the limits is refused: the screen says so and applies 180 days.
+
+In the capture, PROD006-4 has 50 units at a cost of €357.28, that is €17,864.00 tied up.
 
 The same **Cost, else selling price** and **Selling price excl. tax** buttons value the stock that is left. Sales are counted as for the rotation: orders paid, in processing or sent.
 
