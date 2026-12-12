@@ -1,0 +1,24 @@
+# Screens of src/content/docs/purchasing/value-your-stock.md, replayed by "npm run capture".
+page: purchasing/value-your-stock
+login: admin
+shots:
+  - name: valuation
+    url: '/admin/reports/stock/valuation'
+    waitFor: '[data-testid="report-stock-table"]'
+    clip: '[data-testid="report-stock"]'
+  - name: rotation
+    url: '/admin/reports/stock/rotation?dir=desc'
+    waitFor: '[data-testid="report-stock-table"]'
+    clip: '[data-testid="report-stock"]'
+  - name: dormant
+    url: '/admin/reports/stock/dormant?days=180'
+    waitFor: '[data-testid="report-stock-table"]'
+    clip: '[data-testid="report-stock"]'
+  - name: purchase-price
+    url: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=pse'
+    waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+    actions:
+      - click: '[data-testid="combinations-more-toggle-24"]'
+      - waitFor: '[data-testid="combinations-purchase-price-24"]'
+    highlight: '[data-testid="combinations-purchase-price-24"]'
+    clip: '[data-testid="combinations-stock-fields-24"]'
