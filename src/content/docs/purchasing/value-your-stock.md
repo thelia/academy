@@ -43,7 +43,7 @@ Par exemple, une boutique qui garde 50 exemplaires d'une référence sans en ven
 
 1. Dans le menu de gauche, cliquez sur **Statistiques**, puis sur **Stock**.
 
-Trois onglets se partagent l'écran : **Valorisation**, **Rotation** et **Stock dormant**. Chaque ligne est une déclinaison, c'est-à-dire une variante du produit, par exemple une couleur. Les produits virtuels n'y figurent pas, faute de stock. Les listes se lisent par pages de 25 lignes.
+Quatre onglets se partagent l'écran : **Valorisation**, **Rotation**, **Stock dormant** et **Surstock**, ce dernier détaillé dans [Repérer les articles en surstock](/purchasing/spot-overstock/). Chaque ligne est une déclinaison, c'est-à-dire une variante du produit, par exemple une couleur. Les produits virtuels n'y figurent pas, faute de stock. Les listes se lisent par pages de 25 lignes.
 
 ## Étape 2 : lire la valorisation
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '041e4aaf2165'
+translatedFrom: '8dc0f8b0de5c'
 title: Value your stock and measure its rotation
 description: Read the three Stock reports (valuation, rotation, dormant stock), enter the purchase price that feeds them, export the figures or receive them by e-mail.
 sidebar:
@@ -44,7 +44,7 @@ For example, a shop that keeps 50 units of an item and has sold none for six mon
 
 1. In the left menu, click **Statistics**, then **Stock report**.
 
-Three tabs share the screen: **Stock value**, **Stock rotation** and **Dormant stock**. Each line is a combination, that is a variant of the product, for example a colour. Virtual products are not listed, as they have no stock. Lists show 25 lines per page.
+Four tabs share the screen: **Stock value**, **Stock rotation**, **Dormant stock** and **Overstock**, the last one covered in [Spot the articles in overstock](/purchasing/spot-overstock/). Each line is a combination, that is a variant of the product, for example a colour. Virtual products are not listed, as they have no stock. Lists show 25 lines per page.
 
 ## Step 2: read the valuation
 
