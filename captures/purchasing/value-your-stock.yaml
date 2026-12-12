@@ -18,7 +18,7 @@ shots:
     url: '/admin/products/update?product_id=6&edit_language_id=1&current_tab=pse'
     waitFor: '#tab-pse.show [data-testid="combinations-table"]'
     actions:
-      - click: '[data-testid="combinations-more-toggle-24"]'
-      - waitFor: '[data-testid="combinations-purchase-price-24"]'
-    highlight: '[data-testid="combinations-purchase-price-24"]'
-    clip: '[data-testid="combinations-stock-fields-24"]'
+      - click: '[data-testid="combinations-more-toggle-25"]'
+      - waitFor: '[data-testid="combinations-purchase-price-25"]'
+    highlight: '[data-testid="combinations-purchase-price-25"]'
+    clip: '[data-testid="combinations-stock-fields-25"]'

@@ -64,7 +64,9 @@ Deux boutons choisissent la méthode :
 
 Le coût d'une déclinaison est son prix d'achat. À défaut, c'est le prix de son fournisseur principal. Si aucun n'est connu, la boutique n'invente rien : elle prend le prix de vente, et une déclinaison sans coût ni prix n'a pas de valeur affichée, jamais zéro.
 
-Le mélange de coûts et de prix de vente fausse le total : l'écran le dit, **ce n'est pas une valeur comptable**. La valeur utilise aussi le coût d'aujourd'hui, pas celui d'il y a un an.
+Dans la capture, la déclinaison PROD024-3 vaut 45 pièces à 845,53 € de coût, soit 38 048,85 €. Les trois lignes du dessus n'ont pas de coût : elles sont au prix de vente.
+
+Un total qui mélange coûts et prix de vente n'est pas une valeur comptable : l'écran le dit. La valeur utilise aussi le coût d'aujourd'hui, pas celui d'il y a un an.
 
 ## Étape 3 : mesurer la rotation
 
@@ -89,6 +91,8 @@ La liste part des plus lentes. Cliquez sur **Rotation (estimation)** pour invers
 2. Dans **Jours sans vente**, saisissez le nombre de jours, de 1 à 3 650, puis cliquez sur **Appliquer**.
 
 L'onglet liste les déclinaisons sans aucune vente depuis ce nombre de jours, le plus gros stock en tête. Le rapport s'ouvre sur 180 jours. Une déclinaison à stock vide est listée aussi. Une durée hors limites est refusée : l'écran le dit et applique 180 jours.
+
+Dans la capture, PROD006-4 compte 50 pièces à 357,28 € de coût, soit 17 864,00 € immobilisés.
 
 Les mêmes boutons **Coût, sinon prix de vente** et **Prix de vente HT** valorisent le stock qui reste. Les ventes se comptent comme pour la rotation : commandes payées, en traitement ou expédiées.
 
