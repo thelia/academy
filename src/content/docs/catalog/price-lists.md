@@ -111,7 +111,7 @@ Une grille à la fois **Exclusive** et **Pour tous les acheteurs** ferme à tout
 Une ligne donne, pour une combinaison et une quantité minimale, un prix ou une remise.
 
 1. Ouvrez la grille, puis l'onglet **Lignes**.
-2. Dans **Ajouter une ligne**, saisissez la référence de la combinaison dans **Référence de la combinaison**, par exemple `TSHIRT-M`.
+2. Dans **Ajouter une ligne**, saisissez la référence de la combinaison dans **Référence de la déclinaison**, par exemple `TSHIRT-M`.
 3. Dans **Quantité minimale**, saisissez un entier, `1` ou plus.
 4. Saisissez soit un **Prix (HT)**, soit une **Remise (%)** sur le prix catalogue. Jamais les deux.
 5. Cliquez sur le bouton d'ajout.
