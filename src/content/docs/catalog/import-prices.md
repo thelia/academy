@@ -43,6 +43,7 @@ Un fichier de tableur permet de changer le prix de dizaines d'articles en une se
 - Le prix du fichier remplace le prix actuel.
 - Il n'y a pas de simulation et pas de retour en arrière. Gardez le fichier d'export d'avant la modification : il contient les anciens prix et permet de les renvoyer.
 - Cette page concerne le prix de base du produit. Les prix propres à un groupe de clients se gèrent dans les grilles tarifaires : voir [Créer des grilles tarifaires et des assortiments](/catalog/price-lists/).
+- Le fichier des lignes d'une grille tarifaire est un autre import, lancé depuis la grille. Il accepte une colonne `product_ref` pour écrire un palier sur toutes les déclinaisons d'un produit : voir [Créer des grilles tarifaires et des assortiments](/catalog/price-lists/).
 
 ## Étape 1 : préparer le fichier
 

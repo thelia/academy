@@ -4,7 +4,7 @@ description: Donner à un groupe de clients ou à un client ses propres prix, lu
 sidebar:
   order: 330
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-15
 sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:318
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:319
@@ -28,6 +28,18 @@ sources:
   - thelia/thelia:CHANGELOG.md:113
   - thelia/thelia:CHANGELOG.md:117
   - thelia/thelia:CHANGELOG.md:118
+  - thelia/thelia:CHANGELOG.md:184
+  - thelia/thelia:CHANGELOG.md:186
+  - thelia/thelia:CHANGELOG.md:187
+  - thelia/thelia:CHANGELOG.md:188
+  - thelia/thelia:setup/update/sql/3.5.0.sql:2342
+  - thelia-templates/default-twig:pricing/price-list/list.html.twig:30
+  - thelia-templates/default-twig:src/Service/PriceList/PriceListTierPolicySetting.php:26
+  - thelia-templates/default-twig:pricing/price-list/_lines.html.twig:118
+  - thelia-templates/default-twig:pricing/price-list/import.html.twig:34
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:5150
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:392
+  - thelia-templates/flexy:components/Organisms/CartItem/Base.html.twig:138
 ---
 
 Une grille tarifaire donne à un groupe de clients, ou à un client précis, des prix négociés. Un assortiment réserve une partie du catalogue à ceux qui y ont droit. C'est utile pour vendre à des professionnels : chacun voit son catalogue à ses tarifs.
@@ -42,9 +54,31 @@ Une combinaison est une variante du produit, par exemple une contenance.
 
 Un client peut être concerné par plusieurs grilles. La boutique les consulte par priorité, la plus petite d'abord. À priorité égale, la grille affectée au client passe avant celle de son groupe.
 
-La première grille qui a une ligne pour la combinaison et la quantité commandée fixe le prix. Ce prix est définitif : aucun prix de groupe, remise de groupe, règle de prix catalogue, vente réservée ou remise client ne s'ajoute.
+La première grille qui a une ligne pour la combinaison et la quantité commandée fixe le prix. Par défaut, ce prix est définitif : aucun prix de groupe, remise de groupe, règle de prix catalogue, vente réservée ou remise client ne s'ajoute. Le réglage décrit plus bas change ce comportement pour les lignes à quantité minimale.
 
 Exemple : une grille de groupe (priorité 30) donne 50 pour A et 60 pour B. Une grille du client (priorité 10) donne 45 pour A. Le client paie 45 pour A, 60 pour B et le prix catalogue pour le reste.
+
+## Choisir comment un palier rencontre une promotion
+
+Un palier est une ligne dont la quantité minimale dépasse 1 : « à partir de 10 : 85 ». Quand le produit est aussi en promotion, ou que le client a une remise, la boutique doit savoir qui l'emporte. Ce choix vaut pour toute la boutique et pour toutes les grilles.
+
+1. Dans le menu de gauche, cliquez sur **Prix et promotions**, puis sur **Grilles tarifaires**.
+2. Dans le bloc **Règle de cumul des paliers**, sous **Quand un palier rencontre une promotion ou une remise**, choisissez une règle.
+3. Cliquez sur **Enregistrer**.
+
+Les trois règles, avec un produit à 100 au catalogue, en promotion à 70, un client qui a 10 % de remise et un palier à 85 dès 10 unités :
+
+| Règle | Ce que fait la boutique | Prix de l'unité |
+|---|---|---|
+| **Le prix le plus bas gagne** | Le palier s'applique, sauf si la promotion et la remise donnent un prix plus bas. | 63 |
+| **Le palier prime, ni promo ni remise** | Le palier est définitif, comme avant la version 3.5. | 85 |
+| **Un palier en pourcentage s'applique au prix promotionnel ; un palier en prix remplace le prix catalogue, la promotion ne joue pas ; la remise client s'applique ensuite** | Un palier de 15 % s'applique au prix promo, puis la remise client. | 59,50 sans remise client, 53,55 avec |
+
+Pour la première règle, le prix de départ de l'acheteur, sans promotion ni remise, ne passe jamais devant le palier. Un groupe qui a son propre prix de 80 et un palier à 85 paie 85. Avec 10 % de remise client, il paie 72.
+
+Pour la troisième règle, un palier exprimé en prix remplace le prix catalogue : la promotion ne s'applique pas, la remise client oui.
+
+Une nouvelle boutique démarre sur **Le prix le plus bas gagne**. Une boutique mise à jour démarre sur **Le palier prime, ni promo ni remise** : ses prix ne changent pas tant que vous ne choisissez pas une autre règle.
 
 ## Étape 1 : créer la grille
 
@@ -56,14 +90,21 @@ Exemple : une grille de groupe (priorité 30) donne 50 pour A et 60 pour B. Une 
 6. Dans **Priorité**, saisissez un nombre. Le plus petit est consulté en premier. La valeur de départ est `100`.
 7. Dans **Début** et **Fin**, saisissez une période de validité, ou laissez vides pour une grille sans limite.
 8. Cochez **Exclusive** pour réserver l'achat aux seuls produits de la grille (voir l'encadré plus bas).
-9. Laissez **Actif** coché. Une grille désactivée ne s'applique à personne.
-10. Cliquez sur **Créer**.
+9. Cochez **Pour tous les acheteurs** pour que la grille s'applique à tout le monde (voir l'encadré plus bas).
+10. Laissez **Actif** coché. Une grille désactivée ne s'applique à personne.
+11. Cliquez sur **Créer**.
 
 Une grille dans une autre devise que celle de la navigation du client ne tarife rien.
 
 ### Grille exclusive
 
 Avec une grille exclusive, le client ne peut acheter que les combinaisons qu'elle contient. Les autres restent visibles au prix catalogue, mais ne s'ajoutent pas au panier. Si une grille de rang supérieur tarife la combinaison, elle reste achetable.
+
+### Grille pour tous les acheteurs
+
+Une grille cochée **Pour tous les acheteurs** s'applique aux visiteurs, aux invités et aux clients de n'importe quel groupe, y compris ceux créés plus tard. Les groupes et les clients que vous lui affectez s'ajoutent. L'onglet **Affectations** le rappelle.
+
+Une grille à la fois **Exclusive** et **Pour tous les acheteurs** ferme à tout le monde les combinaisons qu'elle ne contient pas, sauf à un acheteur qu'une grille de rang supérieur tarife. La page de la grille affiche un avertissement.
 
 ## Étape 2 : ajouter les lignes
 
@@ -79,17 +120,29 @@ Pour un prix dégressif, ajoutez plusieurs lignes pour la même combinaison : `1
 
 La même combinaison avec la même quantité minimale ne peut figurer qu'une fois.
 
+### Saisir un palier pour toutes les déclinaisons d'un produit
+
+Pour un produit qui a plusieurs déclinaisons (une taille, une couleur), évitez de saisir le même palier déclinaison par déclinaison.
+
+1. Dans l'onglet **Lignes**, repérez **Ajouter un palier pour toutes les déclinaisons d'un produit**.
+2. Dans **Référence du produit**, saisissez la référence du produit, par exemple `TSHIRT`.
+3. Dans **Quantité minimale**, saisissez un entier.
+4. Saisissez soit un **Prix (HT)**, soit une **Remise (%)**, jamais les deux.
+5. Cliquez sur **Ajouter**.
+
+Le même palier est écrit sur chaque déclinaison du produit, en une seule opération. Si une déclinaison a déjà un palier à partir de cette quantité, la boutique refuse tout et n'écrit rien : choisissez une autre quantité ou modifiez le palier existant. Une déclinaison créée après coup n'a pas ce palier : ajoutez-lui sa ligne, ou importez de nouveau le palier.
+
 ### Importer les lignes depuis un fichier
 
 Pour une grille longue, importez un fichier CSV de 5 Mo au plus.
 
 1. Dans l'onglet **Lignes**, repérez **Importer des lignes depuis un fichier CSV**.
-2. Préparez un fichier avec les colonnes `pse_ref` (ou `pse_id`), `min_quantity`, et `price` ou `discount_percent`.
+2. Préparez un fichier avec les colonnes `pse_ref` (ou `pse_id`), `min_quantity`, et `price` ou `discount_percent`. Pour écrire une ligne sur toutes les déclinaisons d'un produit, remplacez `pse_ref` par une colonne `product_ref`, avec la référence du produit.
 3. Choisissez le fichier, puis cliquez sur **Prévisualiser l'import**.
 4. Lisez les chiffres : **Lignes à créer**, **Lignes à mettre à jour**, **Lignes refusées**, avec la raison de chaque refus et son numéro de ligne dans le fichier.
 5. Cliquez sur **Confirmer l'import**, ou sur **Abandonner**.
 
-Rien n'est écrit avant la confirmation.
+Rien n'est écrit avant la confirmation. Une ligne `product_ref` est comptée une fois par déclinaison. Trois raisons de refus lui sont propres : **Aucun produit n'a cette référence**, **Le produit n'a aucune déclinaison** et **La ligne nomme un produit et une déclinaison : il en faut un seul.**
 
 ## Étape 3 : affecter la grille
 
@@ -146,7 +199,8 @@ Le tableau donne, pour chaque combinaison : le prix retenu (hors taxes), sa **So
 
 ## Ce que voit le client
 
-- Sur la page produit, le client voit son prix et, quand le prix change avec la quantité, la liste **Prix par quantité** (« À partir de 10 : … »).
+- Sur la page produit, le client voit son prix et, quand le prix change avec la quantité, la liste **Prix par quantité** (« À partir de 10 : … »). La liste donne le prix que chaque palier donne vraiment avec la règle de cumul choisie. Quand le client change la quantité, le prix affiché suit (**Votre prix**) et le palier atteint est repéré.
+- Dans le panier, sous la ligne d'un produit, une phrase indique combien d'unités de plus atteignent le palier suivant et à quel prix l'unité : par exemple « Dès 10 : 85 € l'unité (3 de plus) ».
 - Un visiteur d'une boutique en mode **Clients identifiés seulement** lit « Connectez-vous pour voir les prix » avec un bouton de connexion. En mode **Sur demande**, il lit « Prix sur demande » avec le bouton **Demander un tarif**.
 - Un client dont la grille est exclusive voit les autres produits avec la mention « Non disponible à l'achat », sans bouton d'ajout.
 - Quand une grille est désactivée, ou quand un visiteur se connecte et possède une grille, le panier est de nouveau tarifé avant le paiement.
@@ -155,6 +209,7 @@ Le tableau donne, pour chaque combinaison : le prix retenu (hors taxes), sa **So
 
 - Une grille ne s'affecte pas à une société : seulement à un groupe ou à un client.
 - La commande rapide sans panier et les listes d'achat choisissent le palier d'après la quantité saisie seule.
+- Une déclinaison créée après la saisie d'un palier pour tout le produit ne reçoit pas ce palier.
 - Une ligne de panier garde la trace d'une grille supprimée jusqu'à ce que le panier soit utilisé ou purgé.
 
 ## Le résultat

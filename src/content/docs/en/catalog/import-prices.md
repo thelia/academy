@@ -1,5 +1,5 @@
 ---
-translatedFrom: '0b928f5d4c5d'
+translatedFrom: '694ce8522297'
 title: Update prices from a file
 description: Upload a spreadsheet file to change the prices excluding taxes, and optionally the promo prices, of several items at once.
 sidebar:
@@ -44,6 +44,7 @@ A spreadsheet file lets you change the price of dozens of items in one go. It he
 - The price in the file replaces the current price.
 - There is no simulation and no undo. Keep the export file from before the change: it holds the old prices and lets you send them back.
 - This page covers the product's base price. Prices specific to a customer group are managed in price lists: see [Create price lists and assortments](/en/catalog/price-lists/).
+- The file of the lines of a price list is another import, started from the list. It accepts a `product_ref` column to write a tier on all the combinations of a product: see [Create price lists and assortments](/en/catalog/price-lists/).
 
 ## Step 1: prepare the file
 
