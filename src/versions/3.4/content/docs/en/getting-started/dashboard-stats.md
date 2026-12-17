@@ -1,5 +1,5 @@
 ---
-translatedFrom: '077a43305fa9'
+translatedFrom: 'a5465d89be81'
 title: Read the dashboard statistics
 description: Know what each figure on the home page counts, over which period and with which orders.
 sidebar:
@@ -105,6 +105,8 @@ If your store offers subscriptions and your profile can see them, a **Monthly re
 - **Low stock (Default threshold ≤ 5)**: a combination is a sellable variant of a product, for example a size or a color. The list shows up to 5 combinations, across all products, whose stock has reached the threshold, lowest first, whatever the period. The default threshold is 5 units; you change it in **Configuration**, **Store info**, **Stock** block, **Low stock threshold** field. A combination that has its own threshold is judged on that one. Each line shows the product name, the combination reference and its stock. A product that is offline appears too. Bundles do not: if some can no longer be ordered, an **Unsellable bundles** line gives their number and opens their list.
 
 ## Step 5: read the Sales statistics block
+
+This block and the chart of step 6 come from the HookAdminHome module, which is not shipped with a standard installation. Without it, they do not appear on the dashboard.
 
 Further down, the **Sales statistics** block does not follow the period buttons. It has three tabs: **Today**, **This month** (the current month) and **This year** (the current year).
 

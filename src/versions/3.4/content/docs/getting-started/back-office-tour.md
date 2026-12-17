@@ -47,11 +47,12 @@ Après la connexion, vous arrivez sur le tableau de bord. Il résume l'activité
 
 De haut en bas :
 
-- **Les compteurs** : nombre de clients, de rubriques, de produits (en ligne et hors ligne) et de commandes.
 - **La période** : les boutons **Aujourd'hui**, **7 jours**, **30 jours**, **90 jours**, **Ce mois-ci** et **Cette année** changent la période des chiffres en dessous.
 - **Les alertes** : par exemple les commandes impayées depuis plus de 48 heures ou en attente d'envoi. Cliquez sur une alerte pour ouvrir la liste des commandes concernées. Une alerte n'apparaît que s'il y a quelque chose à traiter.
 - **Les indicateurs** : chiffre d'affaires, commandes, panier moyen et nouveaux clients, plus le **Revenu mensuel récurrent** si votre boutique propose des abonnements et que votre profil peut les voir. Le pourcentage compare la période choisie à la période précédente de même durée.
 - **Les graphiques** : l'évolution du chiffre d'affaires jour par jour et la répartition des commandes par statut.
+
+Le module HookAdminHome, absent d'une installation standard, ajoute en haut des compteurs (clients, rubriques, produits, commandes) et des blocs de statistiques en bas de page.
 
 Plus bas, faites défiler la page pour voir les **Commandes récentes**, les **Meilleures ventes** et le **Stock faible** (les 5 stocks les plus bas parmi ceux qui ont atteint leur seuil d'alerte, 5 unités par défaut, une ligne par variante de produit).
 
@@ -63,7 +64,7 @@ La barre du haut contient les outils disponibles sur toutes les pages :
 
 ![Barre du haut du back-office](../../../assets/captures/fr/getting-started/back-office-tour/top-bar.png)
 
-- le champ **Rechercher...** pour retrouver un produit, une rubrique, une marque, un contenu, un client ou une commande (voir [Rechercher dans le back-office](/getting-started/search-back-office/)) ;
+- le champ **Rechercher...** pour retrouver un produit, une rubrique, une marque, un contenu, un client ou une commande ;
 - la version de Thelia installée, à indiquer quand vous demandez de l'aide ;
 - la **langue de l'interface** : cliquez sur le drapeau pour passer le back-office dans une autre langue ;
 - l'œil : **Voir le site**, ouvre votre boutique dans un nouvel onglet ;
