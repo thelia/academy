@@ -3,6 +3,7 @@
 // so that search engines and AI assistants know what a page is and where it sits.
 import Default from '@astrojs/starlight/components/Head.astro';
 import { sections } from '../../sidebar.config.mjs';
+import { next } from '../../versions.config.mjs';
 
 const { entry, lang, locale, id } = Astro.locals.starlightRoute;
 const site = Astro.site;
@@ -13,7 +14,9 @@ const sectionDirectory = id.replace(/^en\//, '').split('/')[0];
 const section = sections.find(({ directory }) => directory === sectionDirectory);
 const isTutorial = Boolean(section) && id.replace(/^en\//, '').includes('/');
 
-const graph = isTutorial
+// Pages of the coming version (/next/) stay out of search engines: the published page is the reference.
+const inNext = new RegExp(`^(en/)?${next.path}(/|$)`).test(id);
+const graph = isTutorial && !inNext
 	? [
 			{
 				'@type': 'TechArticle',
@@ -40,4 +43,5 @@ const jsonLd = graph.length ? JSON.stringify({ '@context': 'https://schema.org',
 ---
 
 <Default />
+{inNext && <meta name="robots" content="noindex" />}
 {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}

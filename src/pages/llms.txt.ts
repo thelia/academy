@@ -3,9 +3,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { sections } from '../../sidebar.config.mjs';
+import { next } from '../../versions.config.mjs';
 
 export const GET: APIRoute = async ({ site }) => {
-	const docs = await getCollection('docs');
+	// The published version only: pages under /next/ describe a Thelia version not released yet.
+	const docs = await getCollection('docs', ({ id }) => !new RegExp(`^(en/)?${next.path}(/|$)`).test(id));
 	const link = (id: string) => new URL(`/${id}/`, site).href;
 	const order = (entry: (typeof docs)[number]) => entry.data.sidebar?.order ?? 1000;
 
