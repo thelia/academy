@@ -1,0 +1,22 @@
+# Order 9 (demo data, "Non payée", delivered in France) paid, then sent to Spain: the shop gives a paid order its invoice,
+# so the one-stop shop screen has a sale to another member state to count. The delivery address gets one "Delivery address updated" line in its history.
+done:
+  url: '/admin/order/update/9'
+  waitFor: '[data-testid="order-status-form"]'
+  selector: '[data-testid="order-delivery-address"]:has-text("Espagne")'
+steps:
+  - url: '/admin/order/update/9'
+    actions:
+      - waitFor: '[data-testid="order-status-form"]'
+      - select: { selector: '#order-status-select', value: '2' }
+      - click: '[data-testid="order-status-submit"]'
+      - waitFor: '[data-testid="order-status-badge"]'
+  - url: '/admin/order/update/9'
+    actions:
+      - click: '[data-testid="order-tab-bill"]'
+      - waitFor: '#tab-bill.show [data-testid="order-delivery-address-edit"]'
+      - click: '[data-testid="order-delivery-address-edit"]'
+      - waitFor: '#order-address-modal.show [data-testid="order-address-submit"]'
+      - select: { selector: '#order-address-country', value: '58' }
+      - click: '[data-testid="order-address-submit"]'
+      - waitFor: '[data-testid="order-status-form"]'

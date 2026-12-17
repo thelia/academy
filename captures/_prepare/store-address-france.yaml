@@ -1,0 +1,14 @@
+# The demo shop has no postal code and no country in its address (the country list then shows its first entry): the shop is set in Clermont-Ferrand, France.
+# The VAT regime of the one-stop shop is refused for a shop whose country is not a member state of the European Union.
+done:
+  url: '/admin/configuration/store'
+  waitFor: '[data-testid="config-store-form"]'
+  selector: '#thelia_configuration_store_store_country option[value="64"]:checked'
+steps:
+  - url: '/admin/configuration/store'
+    actions:
+      - waitFor: '[data-testid="config-store-form"]'
+      - fill: { selector: '#thelia_configuration_store_store_zipcode', value: '63000' }
+      - select: { selector: '#thelia_configuration_store_store_country', value: '64' }
+      - click: '[data-testid="config-store-save-stay"]'
+      - waitFor: '[data-testid="config-store-form"]'
