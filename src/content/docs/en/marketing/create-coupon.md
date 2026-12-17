@@ -1,11 +1,11 @@
 ---
-translatedFrom: '4cec52e008c0'
+translatedFrom: 'bd9b803bb426'
 title: Create a coupon
 description: Create a code that customers type in their cart to get a discount, with its validity period and number of uses.
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-17
 sources:
   - capture:marketing/create-coupon
   - thelia-templates/default-twig:coupon/edit.html.twig:48
@@ -32,6 +32,8 @@ sources:
   - thelia-templates/default-twig:src/Controller/CouponController.php:667
   - thelia-templates/default-twig:src/Service/Coupon/CouponEditContextBuilder.php:371
   - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:268
+  - thelia/thelia:CHANGELOG.md:174
+  - thelia/thelia:docs/sale-unit.md:146
 ---
 
 A coupon is a word, for example `PRINTEMPS15`, that your customer types in their cart to get a discount. Here you create the code, the discount it gives, how long it is valid and how many times it can be used.
@@ -115,6 +117,10 @@ This setting adds to the discount type: a coupon can take 15% off the cart and g
 2. The fields marked with a star (**Coupon code**, **Coupon type**, **Title**, **Expiration date**) are required: the form is not sent while they are empty.
 
 After **Save**, the page reopens in edit mode and shows the **Coupon conditions** block below. With no condition, the coupon is valid for all carts.
+
+## Coupons and sale units
+
+If your shop has several sale units, a promo code created here is national: it is valid on all of them. This form cannot yet restrict a code to one sale unit; see [Manage several sale units](/catalog/sale-units/).
 
 ## The result
 

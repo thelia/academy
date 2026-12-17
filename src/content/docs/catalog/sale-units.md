@@ -4,7 +4,7 @@ description: Déclarer un point de vente (un site sur son propre domaine, un mag
 sidebar:
   order: 250
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-17
 sources:
   - capture:catalog/sale-units
   - thelia-templates/default-twig:configuration/index.html.twig:27
@@ -37,6 +37,9 @@ sources:
   - thelia/thelia:CHANGELOG.md:76
   - thelia/thelia:CHANGELOG.md:557
   - thelia/thelia:CHANGELOG.md:560
+  - thelia/thelia:CHANGELOG.md:174
+  - thelia/thelia:docs/sale-unit.md:146
+  - thelia/thelia:core/lib/Thelia/Domain/Promotion/Coupon/Service/CouponSaleUnitScope.php:33
 ---
 
 Un point de vente est une boutique en ligne ou un magasin qui vend le même catalogue de produits, avec ses propres prix, son propre stock et ses propres commandes. Par exemple, votre site `www.ma-boutique.fr` et votre magasin de Lyon, qui vend les mêmes produits un peu plus cher et avec son propre stock.
@@ -125,6 +128,19 @@ Dans la liste, cliquez sur la corbeille de la colonne **Actions**. Ses prix et s
 
 - des commandes ont été passées sur ce point de vente : désactivez-le plutôt ;
 - des administrateurs sont limités à ce point de vente : retirez-le d'abord de leur fiche, ou désactivez-le.
+
+## Coupons et promotions automatiques par point de vente
+
+Une promotion (code promo ou promotion automatique) est soit nationale, soit réservée à un point de vente. Celles que vous avez déjà créées sont nationales.
+
+- **Un code national** vaut sur tous les points de vente.
+- **Un code réservé à un point de vente** vaut sur ce point de vente seulement : sur un autre, la boutique le refuse comme un code qui n'existe pas.
+- **Un même code peut exister pour plusieurs points de vente**, avec pour chacun ses dates, ses conditions, sa remise et son nombre d'utilisations. Un point de vente sans promotion à ce code garde le code national, s'il existe.
+- **Une promotion automatique** réservée à un point de vente ne s'applique que sur lui ; une promotion automatique nationale s'applique partout.
+
+Un visiteur qui change de point de vente garde son panier : la boutique relit les codes saisis sur le nouveau point de vente. Un code qui n'y désigne aucune promotion quitte le panier ; la remise est recalculée. Le résumé du changement est mis à disposition du thème, qui peut en informer le visiteur : le thème Flexy ne l'affiche pas encore.
+
+Le back-office ne permet pas encore de choisir le point de vente d'une promotion : le formulaire de code promo crée des promotions nationales, et le rattachement à un point de vente passe pour l'instant par un développement sur mesure. Un point de vente qui porte encore des promotions ne peut pas être supprimé : supprimez-les ou rattachez-les ailleurs d'abord.
 
 ## Le résultat
 

@@ -4,7 +4,7 @@ description: Créer un code que vos clients saisissent dans leur panier pour obt
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-17
 sources:
   - capture:marketing/create-coupon
   - thelia-templates/default-twig:coupon/edit.html.twig:48
@@ -31,6 +31,8 @@ sources:
   - thelia-templates/default-twig:src/Controller/CouponController.php:667
   - thelia-templates/default-twig:src/Service/Coupon/CouponEditContextBuilder.php:371
   - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:268
+  - thelia/thelia:CHANGELOG.md:174
+  - thelia/thelia:docs/sale-unit.md:146
 ---
 
 Un code promo est un mot, par exemple `PRINTEMPS15`, que votre client saisit dans son panier pour obtenir une remise. Vous créez ici le code, la remise qu'il donne, sa durée de validité et le nombre de fois qu'il peut servir.
@@ -114,6 +116,10 @@ Ce réglage s'ajoute au type de remise : un code peut retirer 15 % du panier et 
 2. Les champs marqués d'une étoile (**Code promo**, **Type de code promo**, **Titre**, **Date de fin de validité**) sont obligatoires : le formulaire ne part pas tant qu'ils sont vides.
 
 Après **Enregistrer**, la page s'ouvre en modification et affiche en dessous le bloc **Conditions d'utilisation**. Sans condition, le code vaut pour tous les paniers.
+
+## Coupons et points de vente
+
+Si votre boutique a plusieurs points de vente, un code promo créé ici est national : il vaut sur tous. Le choix d'un point de vente dans ce formulaire n'existe pas encore ; voir [Gérer plusieurs points de vente](/catalog/sale-units/).
 
 ## Le résultat
 
