@@ -28,6 +28,8 @@ npm run build    # static site in dist/, internal links validated
 | `src/assets/captures/<fr\|en>/…` | the PNG files produced from those manifests |
 | `sidebar.config.mjs` | sections and their order; a section shows up once its folder exists |
 | `src/styles/theme.css` | Thelia 2026 charter (colours, fonts) |
+| `public/robots.txt` | crawlers: everything open, AI crawlers kept out of `/next/` |
+| `public/google0d5f96485771044a.html` | Google Search Console ownership: never delete it, Google checks it again from time to time |
 | `scripts/` | maintenance scripts, described below |
 | `docs/` | style guide and maintenance procedure |
 
