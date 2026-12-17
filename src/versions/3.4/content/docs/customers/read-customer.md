@@ -56,10 +56,9 @@ Pour trouver un client dans une longue liste, voir [Retrouver un client](/custom
 
 La fiche s'ouvre sur le titre **Modifier le client**, suivi du nom et de la référence du client. Un client qui a commandé sans créer de compte porte en plus le repère **Commande passée sans création de compte**.
 
-À droite du titre, deux boutons et deux flèches :
+À droite du titre, un bouton et deux flèches :
 
 - **Envoyer un lien de réinitialisation du mot de passe** : voir [Envoyer un lien de réinitialisation de mot de passe](/customers/send-password-link/). Le bouton n'est pas proposé pour un client sans compte.
-- **Compte** : le solde de crédit du client, voir [Créditer ou débiter un client à la main](/customers/credit-a-customer/). Il n'apparaît que si votre compte a ce droit.
 - Les flèches **<** et **>** ouvrent le client précédent ou le suivant, dans l'ordre des références. Elles ignorent la recherche et les filtres de la liste.
 
 ![L'en-tête de la fiche](../../../assets/captures/fr/customers/read-customer/sheet.png)
@@ -130,9 +129,8 @@ La boutique supprime les paniers sans commande au bout d'un certain nombre de jo
 
 ## Étape 8 : repérer les autres sections
 
-D'autres sections complètent la fiche, selon les droits de votre compte. **Société**, **Moyens de paiement** et **Abonnements** se trouvent entre les adresses et les commandes ; **Données personnelles** est la dernière section de la fiche.
+D'autres sections complètent la fiche, selon les droits de votre compte. **Moyens de paiement** et **Abonnements** se trouvent entre les adresses et les commandes ; **Données personnelles** est la dernière section de la fiche.
 
-- **Société** : l'entreprise à laquelle le client est rattaché (compte professionnel) ou **Ce client n'appartient à aucune société.**
 - **Moyens de paiement** : les moyens de paiement que le client a enregistrés sur votre boutique, par exemple une carte. Sur la démonstration, la section affiche **Ce client n'a enregistré aucun moyen de paiement.**
 - **Abonnements** : les abonnements du client.
 - **Données personnelles** : le téléchargement des données du client et son anonymisation, voir [Exporter ou anonymiser les données d'un client (RGPD)](/customers/personal-data/).
