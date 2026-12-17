@@ -1,5 +1,5 @@
 ---
-translatedFrom: '562445b057b7'
+translatedFrom: '7e0755f57624'
 title: Have an order approved before payment
 description: Understand when the order of a business buyer waits for approval, follow it in the back office, accept or reject it, extend or close a request, and see what the buyer and the approver find in their account.
 sidebar:
@@ -71,7 +71,11 @@ The request is created when the buyer pays, never while they fill their cart. It
 
 The **Approval threshold** is set on the company sheet, **Details** tab. It applies to the order amount, taxes and delivery included, in the default currency. Left empty, there is no threshold; at 0, every order of a non-zero amount waits for approval.
 
+![The Approval threshold field on the Details tab of the company, outlined](../../../../assets/captures/en/orders/approve-company-orders/threshold.png)
+
 The **Always approve** box is in the **Buyers** tab, on the buyer's row: tick it, then click **Save** on the same row. Every order of this buyer then waits for an approver, whatever its amount.
+
+![The Always approve box on the buyer's row, outlined](../../../../assets/captures/en/orders/approve-company-orders/always-approve.png)
 
 Before this version, an order over a limit was refused. It now waits for approval. A suspended company and a role that cannot place orders are still refused. A customer without a company is not concerned.
 

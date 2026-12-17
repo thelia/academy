@@ -1,0 +1,11 @@
+# The approval threshold of "Atelier Dupont SARL" set to 500 (company sheet, tab Details).
+done:
+  url: '/admin/companies/{{atelier_company_id}}?tab=infos'
+  selector: '[data-testid="company-approval-threshold"][value^="500"]'
+steps:
+  - url: '/admin/companies/{{atelier_company_id}}?tab=infos'
+    actions:
+      - waitFor: '[data-testid="company-approval-threshold"]'
+      - fill: { selector: '[data-testid="company-approval-threshold"]', value: '500' }
+      - click: '[data-testid="company-edit-submit"]'
+      - waitFor: '[data-testid="company-approval-threshold"][value^="500"]'

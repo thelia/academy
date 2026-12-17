@@ -1,0 +1,22 @@
+# Camille Martin, buyer of the company, with "Always approve" ticked and saved.
+done:
+  url: '/admin/companies/{{atelier_company_id}}?tab=buyers'
+  selector: '[data-testid^="company-buyer-approval-"]:checked'
+steps:
+  - url: '/admin/companies/{{atelier_company_id}}?tab=buyers'
+    actions:
+      - waitFor: '[data-testid="company-buyer-create-form"]'
+      - fill: { selector: '#company-create-firstname', value: 'Camille' }
+      - fill: { selector: '#company-create-lastname', value: 'Martin' }
+      - fill: { selector: '#company-create-email', value: 'camille.martin@atelier-dupont.example' }
+      - click: '[data-testid="company-buyer-create-submit"]'
+      - waitFor: '[data-testid="company-buyers-total"]'
+      - select: { selector: 'tr:has-text("camille.martin@atelier-dupont.example") select[name="role_code"]', value: 'buyer' }
+      - check: 'tr:has-text("camille.martin@atelier-dupont.example") input[name="approval_always"]'
+      - click: 'tr:has-text("camille.martin@atelier-dupont.example") [data-testid^="company-buyer-save-"]'
+      - waitFor: '[data-testid^="company-buyer-approval-"]:checked'
+vars:
+  atelier_buyer_id:
+    selector: 'tr:has-text("camille.martin@atelier-dupont.example")'
+    attribute: data-testid
+    pattern: 'company-buyer-(\d+)'
