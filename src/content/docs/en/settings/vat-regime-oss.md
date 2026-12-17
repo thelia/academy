@@ -1,5 +1,5 @@
 ---
-translatedFrom: '52826e8e68bd'
+translatedFrom: '8c7535dbf3c0'
 title: Choose your VAT regime and follow the one-stop shop threshold
 description: Tell Thelia how to tax consumers in other countries of the European Union, watch the 10,000 EUR threshold and read the VAT by country for your return.
 sidebar:
@@ -43,7 +43,7 @@ In all three cases, a sale outside the Union keeps its destination country, and 
 
 1. In the left menu, click **Configuration**.
 2. In the **Your store** group, click **Store info**.
-3. Check that **Country**, in the address block, is your store's country: as long as no country is saved, the list shows Afghanistan.
+3. Check that **Country**, in the address block, is your store's country.
 4. In **VAT regime for consumers of other member states**, choose the regime.
 5. In **Yearly threshold of the sales to consumers of other member states, excluding VAT**, check the amount. The original value is `10000`, in the store currency.
 6. Click **Save**.
@@ -99,7 +99,6 @@ An order placed before 3.5.0 did not keep its country of taxation: Thelia gives 
 ## What is not handled
 
 - **A credit note** is filed in one block in the country of taxation of its order, even if it refunds only part of the lines.
-- **The discount of a cart** that mixes shipped products and products that are not shipped (download, service) is untaxed at the rate of each line.
 - **The threshold** is not converted to euros for a store outside the euro area (see step 1).
 
 ## The result
