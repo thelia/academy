@@ -1,0 +1,13 @@
+# A first buyer, Julie Durand, administrator of the company: a company always keeps one, which lets the buyer of company-d-… change role.
+done:
+  url: '/admin/companies/{{atelier_company_id}}?tab=buyers'
+  selector: '[data-testid^="company-buyer-"]:has-text("julie.durand@atelier-dupont.example")'
+steps:
+  - url: '/admin/companies/{{atelier_company_id}}?tab=buyers'
+    actions:
+      - waitFor: '[data-testid="company-buyer-create-form"]'
+      - fill: { selector: '#company-create-firstname', value: 'Julie' }
+      - fill: { selector: '#company-create-lastname', value: 'Durand' }
+      - fill: { selector: '#company-create-email', value: 'julie.durand@atelier-dupont.example' }
+      - click: '[data-testid="company-buyer-create-submit"]'
+      - waitFor: '[data-testid="company-buyers-total"]'

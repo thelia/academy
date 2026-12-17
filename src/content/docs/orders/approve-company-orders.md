@@ -6,6 +6,7 @@ sidebar:
 thelia: '3.5.0'
 verified: 2026-12-17
 sources:
+  - capture:orders/approve-company-orders
   - thelia/thelia:CHANGELOG.md:50
   - thelia/thelia:CHANGELOG.md:53
   - thelia/thelia:CHANGELOG.md:54
@@ -70,7 +71,11 @@ La demande est créée au moment où l'acheteur paie, jamais quand il remplit so
 
 Le **Seuil d'approbation** se règle sur la fiche de la société, onglet **Détails**. Il porte sur le montant de la commande, taxes et livraison comprises, dans la devise par défaut. Laissé vide, il n'y a pas de seuil ; à 0, toute commande d'un montant non nul attend une validation.
 
+![Le champ Seuil d'approbation, sur l'onglet Détails de la société, entouré](../../../assets/captures/fr/orders/approve-company-orders/threshold.png)
+
 La case **Toujours approuver** se trouve dans l'onglet **Acheteurs**, sur la ligne de l'acheteur : cochez-la, puis cliquez sur **Enregistrer** sur la même ligne. Chaque commande de cet acheteur attend alors un valideur, quel que soit son montant.
+
+![La case Toujours approuver sur la ligne de l'acheteur, entourée](../../../assets/captures/fr/orders/approve-company-orders/always-approve.png)
 
 Avant cette version, une commande hors plafond était refusée. Elle attend désormais une validation. Une société suspendue et un rôle qui ne peut pas commander restent refusés. Un client sans société n'est jamais concerné.
 

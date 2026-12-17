@@ -1,0 +1,16 @@
+# Screens of src/content/docs/orders/approve-company-orders.md, replayed by "npm run capture".
+# The company "Atelier Dupont SARL" is created by the company-* states: threshold 500, a buyer who always needs approval.
+page: orders/approve-company-orders
+login: admin
+prepare: [company-a-atelier, company-b-threshold, company-c-admin, company-d-always-approve]
+shots:
+  - name: threshold
+    url: '/admin/companies/{{atelier_company_id}}?tab=infos'
+    waitFor: '[data-testid="company-approval-threshold"]'
+    highlight: '[data-testid="company-approval-threshold"]'
+    clip: '[data-testid="company-edit-form"]'
+  - name: always-approve
+    url: '/admin/companies/{{atelier_company_id}}?tab=buyers'
+    waitFor: '[data-testid="company-buyer-approval-{{atelier_buyer_id}}"]'
+    highlight: '[data-testid="company-buyer-approval-{{atelier_buyer_id}}"]'
+    clip: '[data-testid="company-buyers"]'

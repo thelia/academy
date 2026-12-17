@@ -1,0 +1,17 @@
+# The company "Atelier Dupont SARL", created empty. Named company-a-… so it plays before the states that fill it.
+done:
+  url: '/admin/companies?q=Atelier%20Dupont'
+  selector: 'a.bo-action--edit[href*="/admin/companies/"]'
+steps:
+  - url: '/admin/companies'
+    actions:
+      - click: '[data-testid="company-create-button"]'
+      - waitFor: '#company-create-modal.show #company-create-name'
+      - fill: { selector: '#company-create-name', value: 'Atelier Dupont SARL' }
+      - click: '[data-testid="company-create-submit"]'
+      - waitFor: '[data-testid="company-edit-form"]'
+vars:
+  atelier_company_id:
+    selector: 'a.bo-action--edit[href*="/admin/companies/"]'
+    attribute: href
+    pattern: '/admin/companies/(\d+)'
