@@ -1,10 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import starlightLinksValidator from 'starlight-links-validator';
 import { sidebar } from './sidebar.config.mjs';
 import versionedPages from './src/versioned-pages.mjs';
-import { published } from './versions.config.mjs';
+import { next, published } from './versions.config.mjs';
 
 export default defineConfig({
 	site: 'https://academy.thelia.net',
@@ -44,6 +45,12 @@ export default defineConfig({
 			markdown: { processedDirs: [`./${published.dir}/content/docs/`] },
 			sidebar,
 			plugins: [starlightLinksValidator()],
+		}),
+		// Declared here, Starlight leaves its own sitemap out: same locales, without the pages of the
+		// coming version, which are noindex and must not be submitted to search engines.
+		sitemap({
+			i18n: { defaultLocale: 'root', locales: { root: 'fr', en: 'en' } },
+			filter: (page) => !new RegExp(`^/(en/)?${next.path}/`).test(new URL(page).pathname),
 		}),
 	],
 });
