@@ -97,11 +97,11 @@ Il signifie ceci :
 - Ici, « commande de maintenance » ne désigne pas une commande de client : c'est une tâche d'entretien lancée sur le serveur de la boutique.
 - Cette tâche supprime les paniers qui n'ont pas donné de commande, une fois le délai passé. Par défaut, ce délai est de 30 jours pour les paniers des visiteurs non connectés et de 60 jours pour les autres. Le rapport retient le plus court des deux.
 - Les commandes, elles, restent. Comparer des commandes à des paniers qui n'existent plus fausserait le résultat.
-- Le rapport commence donc à la date limite. L'encadré donne les dates utilisées, par exemple **du 11 nov. 2026 au 11 déc. 2026**.
+- Le rapport commence donc à la date limite. L'encadré donne les dates utilisées, par exemple **du 17 nov. 2026 au 17 déc. 2026**.
 
 Avec les délais par défaut, l'encadré n'apparaît pas sur **Aujourd'hui**, **7 jours** et **30 jours**.
 
-Sous l'encadré, le **Taux de conversion** est écrit en gros, avec son calcul : **Commandes payées ÷ paniers avec au moins une ligne**. Dans la capture, 8 commandes payées pour 10 paniers avec un article donnent 80,0 %.
+Sous l'encadré, le **Taux de conversion** est écrit en gros, avec son calcul : **Commandes payées ÷ paniers avec au moins une ligne**. Dans la capture, 10 commandes payées pour 14 paniers avec un article donnent 71,4 %.
 
 Une commande compte comme payée quand son statut est **Payée**, **Traitement** ou **Envoyée**. Un tiret à la place du taux signifie qu'il n'y a aucun panier avec un article sur la période : le calcul est impossible.
 
@@ -114,7 +114,7 @@ Le tunnel de commande est le chemin d'un client, du panier à la commande payée
 Les trois colonnes :
 
 - **Nombre** : combien de paniers ou de commandes sont arrivés à cette étape.
-- **vs étape préc.** : le pourcentage par rapport à la ligne du dessus. Exemple : 10 paniers avec un article sur 75 paniers créés donnent 13,3 %.
+- **vs étape préc.** : le pourcentage par rapport à la ligne du dessus. Exemple : 14 paniers avec un article sur 85 paniers créés donnent 16,5 %.
 - **vs paniers avec une ligne** : le pourcentage par rapport à la ligne **Paniers avec au moins une ligne**, avec une barre pour le voir d'un coup d'œil.
 
 Un tiret s'affiche à la place du pourcentage quand le calcul est impossible, par exemple quand la ligne du dessus est à 0.
@@ -134,9 +134,15 @@ Le bloc **Commandes** suit les commandes :
 Deux lignes demandent de la prudence :
 
 - Sous **Mode de livraison choisi** et **Mode de paiement choisi**, la mention **Valeur minimale : effacé si l'acheteur revient au panier** prévient que ces deux choix sont effacés quand l'acheteur retourne sur la page du panier. Le vrai nombre peut donc être plus élevé.
-- **Commandes passées** peut dépasser **Paniers avec au moins une ligne** : sur la capture, 12 commandes pour 10 paniers, soit 120,0 %. Une commande passée sur la période peut venir d'un panier créé avant. Une phrase sous le tableau le rappelle quand les commandes dépassent les paniers qui portent un mode de paiement.
+- **Commandes passées** peut dépasser **Paniers avec au moins une ligne** : par exemple 12 commandes pour 10 paniers, soit 120,0 %. Une commande passée sur la période peut venir d'un panier créé avant. Une phrase sous le tableau le rappelle quand les commandes dépassent les paniers qui portent un mode de paiement.
 
 Ce tunnel ne compte pas les visites. Pour savoir combien de personnes ont vu une page, la phrase grise sous les boutons de période conseille un outil de mesure d'audience, par exemple avec le module GoogleTagManager.
+
+## Un second onglet : les recherches sans résultat
+
+Sous la phrase grise, la page a deux onglets : **Tunnel de commande**, ouvert au départ, et **Recherches sans résultat**. Ce second onglet lit le journal du module TntSearch.
+
+Il liste les mots que vos visiteurs ont cherchés sans rien trouver, avec leur langue et le nombre de recherches, et propose **Gérer les synonymes de recherche** quand le module le permet. Si le module n'est pas installé ou pas activé, l'onglet vous le dit.
 
 ## Étape 5 : exporter le détail par jour
 
