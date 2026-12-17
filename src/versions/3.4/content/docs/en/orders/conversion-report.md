@@ -1,5 +1,5 @@
 ---
-translatedFrom: '72a4fdc33aeb'
+translatedFrom: '95bb07b75aea'
 title: Read the conversion report
 description: Open the conversion report, choose a period, read the rate and the checkout funnel, and export the daily detail.
 sidebar:
@@ -98,11 +98,11 @@ It means this:
 - Here, "maintenance command" does not mean a customer order. It is a cleanup task run on the store's server.
 - This task deletes the carts that did not lead to an order, once the delay has passed. By default, the delay is 30 days for the carts of visitors who are not logged in and 60 days for the others. The report uses the shorter one.
 - The orders stay. Comparing orders with carts that no longer exist would distort the result.
-- The report therefore starts at the cut-off date. The box gives the dates used, for example **from Nov 11, 2026 to Dec 11, 2026**.
+- The report therefore starts at the cut-off date. The box gives the dates used, for example **from Nov 17, 2026 to Dec 17, 2026**.
 
 With the default delays, the box does not appear on **Today**, **7 days** and **30 days**.
 
-Under the box, the **Conversion rate** is written in large figures, with its calculation: **Paid orders ÷ carts with at least one line**. In the capture, 8 paid orders for 10 carts with an item give 80.0%.
+Under the box, the **Conversion rate** is written in large figures, with its calculation: **Paid orders ÷ carts with at least one line**. In the capture, 10 paid orders for 14 carts with an item give 71.4%.
 
 An order counts as paid when its status is **Paid**, **Processing** or **Sent**. A dash in place of the rate means there is no cart with an item over the period: the calculation is impossible.
 
@@ -115,7 +115,7 @@ The checkout funnel is the path of a customer, from the cart to the paid order. 
 The three columns:
 
 - **Count**: how many carts or orders reached this step.
-- **VS PREVIOUS STEP**: the percentage compared with the row above. Example: 10 carts with an item out of 75 carts created give 13.3%.
+- **VS PREVIOUS STEP**: the percentage compared with the row above. Example: 14 carts with an item out of 85 carts created give 16.5%.
 - **VS CARTS WITH A LINE**: the percentage compared with the **Carts with at least one line** row, with a bar to see it at a glance.
 
 A dash replaces the percentage when the calculation is impossible, for example when the row above is at 0.
@@ -135,11 +135,15 @@ The **Orders** block follows the orders:
 Two rows need care:
 
 - Under **Delivery module chosen** and **Payment module chosen**, the note **Lower bound: cleared when the shopper goes back to the cart.** warns that these two choices are cleared when the buyer goes back to the cart page. The real number can therefore be higher.
-- **Orders placed** can exceed **Carts with at least one line**: on the capture, 12 orders for 10 carts, or 120.0%. An order placed over the period can come from a cart created earlier. A sentence under the table reminds you of this when orders exceed the carts that hold a payment method.
+- **Orders placed** can exceed **Carts with at least one line**: for example 12 orders for 10 carts, or 120.0%. An order placed over the period can come from a cart created earlier. A sentence under the table reminds you of this when orders exceed the carts that hold a payment method.
 
 This funnel does not count visits. To know how many people viewed a page, the gray sentence under the period buttons suggests a web analytics tool, for instance with the GoogleTagManager module.
 
-## Step 5: export the daily detail
+## A second tab: searches without result
+
+Under the grey sentence, the page has two tabs: **Checkout funnel**, open at first, and **Searches without result**. The second tab reads the log of the TntSearch module.
+
+It lists the words your visitors searched for without finding anything, with their language and the number of searches, and offers **Manage the search synonyms** when the module allows it. If the module is not installed or not activated, the tab says so.
 
 The daily detail puts the same figures in a file, one day per row.
 
