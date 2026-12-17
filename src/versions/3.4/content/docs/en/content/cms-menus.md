@@ -6,6 +6,9 @@ thelia: '3.4'
 verified: 2026-12-11
 sidebar:
   order: 70
+  badge:
+    text: Module
+    variant: note
 sources:
   - capture:content/cms-menus
   - thelia-modules/TheliaCMS:Menu/Admin/CmsMenuAdminController.php:52

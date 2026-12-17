@@ -64,7 +64,7 @@ Ce que fait chaque champ :
 
 Thelia revient sur l'onglet **SEO**. Ce bouton enregistre les quatre champs pour la langue affichée.
 
-Sous ce bouton, le bloc **SEOne** propose les mêmes réglages avancés que sur un produit (cases **Ne pas indexer (noindex)** et **Ne pas suivre les liens (nofollow)**, **Balise H1**, **Surcharge de l'URL canonique**…). Il a son propre bouton **Enregistrer**. Les cases **noindex** et **nofollow** sont expliquées dans [Optimiser le référencement d'un produit](/content/product-seo/).
+Sous ce bouton, le bloc **SEOne** (fourni par le module SEOne, absent d'une installation standard) propose les mêmes réglages avancés que sur un produit (cases **Ne pas indexer (noindex)** et **Ne pas suivre les liens (nofollow)**, **Balise H1**, **Surcharge de l'URL canonique**…). Il a son propre bouton **Enregistrer**. Les cases **noindex** et **nofollow** sont expliquées dans [Optimiser le référencement d'un produit](/content/product-seo/).
 
 ## Le résultat
 

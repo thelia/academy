@@ -3,6 +3,9 @@ title: Mettre en place le parrainage de vos clients
 description: Régler la récompense du parrain et du filleul, suivre les parrainages dans le back-office, annuler une récompense, et voir ce que les clients trouvent dans leur compte.
 sidebar:
   order: 60
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-12-02
 sources:
@@ -29,7 +32,7 @@ sources:
 
 Le parrainage récompense un client (le parrain) qui amène un ami (le filleul). Le parrain partage un code personnel ; son ami s'inscrit avec, puis passe une première commande ; vous leur offrez chacun un bon de réduction. Par exemple, 10 € de réduction pour chacun.
 
-**Avant de commencer :** le module **Referral** est installé et activé, sur Thelia 3.4 ou plus avec le thème Flexy 1.4 ou plus : le formulaire d'inscription, le lien de parrainage et l'onglet du compte sont des pages de Flexy. Modifier les réglages demande le droit de modification du module, lire la liste le droit de lecture.
+**Avant de commencer :** le module **Referral** est installé et activé (il n'est pas livré avec une installation standard), sur Thelia 3.4 ou plus avec le thème Flexy 1.4 ou plus : le formulaire d'inscription, le lien de parrainage et l'onglet du compte sont des pages de Flexy. Modifier les réglages demande le droit de modification du module, lire la liste le droit de lecture.
 
 ## Étape 1 : ouvrir les réglages
 

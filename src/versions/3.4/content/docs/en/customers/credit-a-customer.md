@@ -1,9 +1,12 @@
 ---
-translatedFrom: '002290d3b9ed'
+translatedFrom: 'a9a4da6cc982'
 title: Credit or debit a customer by hand
 description: Add or take back credit on a customer account with a reason, read their balance and journal, and see what the customer reads in their account.
 sidebar:
   order: 50
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-12-02
 sources:
@@ -22,7 +25,7 @@ sources:
 
 A goodwill gesture becomes credit: you add an amount to the customer's account, and they spend it on their next order. Conversely, you can take back credit added by mistake. For example, 50 of goodwill after a late delivery.
 
-**Before you start:** the **CreditAccount** module is active. Reading a customer's balance and history needs the customers right. Writing a movement needs a separate right, `module.creditaccount.manual-credit`, which your administrator profile must have: without it, the form does not appear and the customer is read-only.
+**Before you start:** the **CreditAccount** module must be installed and active (it is not shipped with a standard installation). Reading a customer's balance and history needs the customers right. Writing a movement needs a separate right, `module.creditaccount.manual-credit`, which your administrator profile must have: without it, the form does not appear and the customer is read-only.
 
 ## Step 1: open the customer sheet
 

@@ -1,9 +1,12 @@
 ---
-translatedFrom: '7540d921ca02'
+translatedFrom: '3becc573a603'
 title: Create a free page
 description: Create a page that is not part of the catalog (delivery and returns, about us), fill it with blocks, choose its address, then publish or hide it.
 sidebar:
   order: 90
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-12-11
 sources:
@@ -35,7 +38,7 @@ A free page is a page of your site that shows no product and no category, for ex
 
 For a text page filed in a folder (terms of sale, legal notices), see [Write a content item](/en/content/create-content/).
 
-**Before you start:** your account must be allowed to edit pages. The screenshots on this page show the creation of the page "Delivery and returns".
+**Before you start:** the **Page** module must be installed and enabled (it is not shipped with a standard installation; see [Install, enable or disable a module](/en/settings/manage-modules/)). Your account must be allowed to edit pages. The screenshots on this page show the creation of the page "Delivery and returns".
 
 ## Step 1: open the list of pages
 

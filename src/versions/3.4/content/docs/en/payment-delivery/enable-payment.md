@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fe898680ddf3'
+translatedFrom: 'ae6187702d2d'
 title: Enable a payment method
 description: Choose which of the installed payment modules your customers can use to pay for an order.
 sidebar:
@@ -38,7 +38,7 @@ sources:
 
 A payment method is the way your customers pay for their order, for example by check or by credit card. In Thelia, each payment method is a module: you only need to enable the ones you want to offer.
 
-**Before you start:** you need access to the back office (see [Discover the back office](/en/getting-started/back-office-tour/)) and the payment modules installed on the store.
+**Before you start:** you need access to the back office (see [Discover the back office](/en/getting-started/back-office-tour/)) and the payment modules installed on the store. The **PayZen** card module (PayzenEmbedded), shown in the screenshots, is not shipped with a standard installation: it must be installed to get its screen.
 
 ## Step 1: open the list of modules
 

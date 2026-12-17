@@ -3,6 +3,9 @@ title: Générer les balises meta par gabarit
 description: Écrire une fois un modèle de titre et de description pour tous les produits, catégories, contenus et dossiers, au lieu de les saisir page par page.
 sidebar:
   order: 25
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-12-11
 sources:
@@ -39,7 +42,7 @@ sources:
 
 Chaque page de la boutique a un titre et une description, appelés balises meta, que les moteurs de recherche, comme Google, lisent. Les écrire page par page est long sur un grand catalogue. Un gabarit est une phrase modèle, par exemple « nom du produit | catégorie | nom de la boutique », que Thelia remplit avec les données de chaque page.
 
-**Avant de commencer :** le module SEOne doit être actif, ce qui est le cas après une installation standard. Pour régler un produit seul, voir [Optimiser le référencement d'un produit](/content/product-seo/).
+**Avant de commencer :** le module **SEOne** doit être installé et activé (il n'est pas livré avec une installation standard ; voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Pour régler un produit seul, voir [Optimiser le référencement d'un produit](/content/product-seo/).
 
 Un gabarit ne remplace jamais ce que vous avez saisi à la main : il ne sert que lorsque le **Titre de la page** ou la **Méta description** de la fiche est vide.
 
