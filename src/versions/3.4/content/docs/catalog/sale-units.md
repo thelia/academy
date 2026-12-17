@@ -95,7 +95,7 @@ Par défaut, un point de vente vend aux prix et avec le stock du catalogue. Vous
 2. Ouvrez le produit.
 3. Cliquez sur l'onglet **Combinaisons**. Une combinaison est une variante du produit, par exemple une couleur (voir [Créer les combinaisons d'un produit](/catalog/product-combinations/)).
 4. Sous la liste des combinaisons, repérez le bloc **Prix et stock par point de vente**.
-5. Dans **Point de vente**, choisissez le point de vente à régler. Un point de vente inactif est suivi de « (inactive) ».
+5. Dans **Point de vente**, choisissez le point de vente à régler. Un point de vente inactif est suivi de « (inactifs) ».
 
 ![Prix et stocks d'un produit par point de vente](../../../assets/captures/fr/catalog/sale-units/product-values.png)
 
