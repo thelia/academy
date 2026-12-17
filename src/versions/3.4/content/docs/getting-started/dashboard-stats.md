@@ -116,6 +116,8 @@ Si votre boutique propose des abonnements et que votre profil peut les voir, une
 
 ## Étape 5 : lire le bloc Statistiques de vente
 
+Ce bloc et le graphique de l'étape 6 viennent du module HookAdminHome, qui n'est pas livré avec une installation standard. Sans lui, ils n'apparaissent pas sur le tableau de bord.
+
 Plus bas, le bloc **Statistiques de vente** ne suit pas les boutons de période. Il a trois onglets : **Aujourd'hui**, **Ce mois** (le mois en cours) et **Cette année** (l'année en cours).
 
 ![Le bloc Statistiques de vente](../../../assets/captures/fr/getting-started/dashboard-stats/sales-block.png)

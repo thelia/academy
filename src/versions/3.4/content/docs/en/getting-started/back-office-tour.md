@@ -1,5 +1,5 @@
 ---
-translatedFrom: '4ed1a2e5ad7c'
+translatedFrom: '1091b13c0e3d'
 title: Discover the back office
 description: Log in to the store administration and read the dashboard.
 sidebar:
@@ -33,11 +33,12 @@ Once logged in, you land on the dashboard. It summarizes the store's activity.
 
 From top to bottom:
 
-- **The counters**: number of customers, categories, products (online and offline) and orders.
 - **The period**: the **Today**, **7 days**, **30 days**, **90 days**, **This month** and **This year** buttons change the period of the figures below.
 - **The alerts**: for example orders unpaid for more than 48 hours, or awaiting shipment. Click an alert to open the list of the orders concerned. An alert only shows up when there is something to handle.
 - **The indicators**: revenue, orders, average order and new customers, plus the **Monthly recurring revenue** if your store offers subscriptions and your profile can see them. The percentage compares the selected period with the previous period of the same length.
 - **The charts**: daily revenue trend and the split of orders by status.
+
+The HookAdminHome module, which is not part of a standard installation, adds counters at the top (customers, categories, products, orders) and statistics blocks at the bottom of the page.
 
 Further down, scroll to see **Recent orders**, **Top selling products** and **Low stock** (the 5 lowest stocks among those that have reached their alert threshold, 5 units by default, one line per product variant).
 
@@ -49,7 +50,7 @@ The top bar holds the tools available on every page:
 
 ![Back office top bar](../../../../assets/captures/en/getting-started/back-office-tour/top-bar.png)
 
-- the **Search...** field, to find a product, a category, a brand, a content, a customer or an order (see [Search the back office](/en/getting-started/search-back-office/));
+- the **Search...** field, to find a product, a category, a brand, a content, a customer or an order;
 - the installed Thelia version, to give when you ask for help;
 - the **interface language**: click the flag to switch the back office to another language;
 - the eye: **View site**, opens your store in a new tab;
