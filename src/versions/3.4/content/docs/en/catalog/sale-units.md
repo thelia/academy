@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'cedf174adac1'
+translatedFrom: 'c7f8c4d1facb'
 title: Manage several sale units
 description: Declare a sale unit (a site on its own domain, a shop) and give it its own prices and stock.
 sidebar:
