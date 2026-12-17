@@ -1,9 +1,12 @@
 ---
-translatedFrom: '6d81dbfddaa7'
+translatedFrom: '8258ccef993f'
 title: Build the content of a record with blocks
 description: Add titles, texts, buttons or tables to a product, category, brand or page record, put them in order and save them.
 sidebar:
   order: 100
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-12-11
 sources:
@@ -39,7 +42,7 @@ sources:
 
 Blocks are ready-made page elements: a title, a text, a button, a table. You stack them in the order you want to enrich a record without writing code, for example by adding to a product page a title **Chair care** followed by a button to download the instructions.
 
-**Before you start:** you need the item to enrich, here the product **Horatio**. The same editor exists on the records of categories, contents, folders, brands, and on the **Block** tab of a [free page](/en/content/manage-pages/).
+**Before you start:** the **TheliaBlocks** module must be installed and enabled (it is not shipped with a standard installation; see [Install, enable or disable a module](/en/settings/manage-modules/)). You also need the item to enrich, here the product **Horatio**. The same editor exists on the records of categories, contents, folders, brands, and on the **Block** tab of a [free page](/en/content/manage-pages/).
 
 ## Step 1: open the blocks tab
 

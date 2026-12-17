@@ -3,6 +3,9 @@ title: Créditer ou débiter un client à la main
 description: Ajouter ou retirer du crédit sur le compte d'un client avec un motif, lire son solde et son historique, et voir ce que le client en lit dans son compte.
 sidebar:
   order: 50
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-12-02
 sources:
@@ -21,7 +24,7 @@ sources:
 
 Un geste commercial se matérialise en crédit : vous ajoutez une somme sur le compte du client, il la dépense sur sa prochaine commande. À l'inverse, vous pouvez retirer du crédit ajouté par erreur. Par exemple, 50 € de geste commercial après un retard de livraison.
 
-**Avant de commencer :** le module **CreditAccount** est activé. Lire le solde et l'historique d'un client demande le droit sur les clients. Écrire un mouvement demande un droit à part, `module.creditaccount.manual-credit`, que votre profil d'administrateur doit avoir : sans lui, le formulaire n'apparaît pas et le client n'est que lisible.
+**Avant de commencer :** le module **CreditAccount** doit être installé et activé (il n'est pas livré avec une installation standard). Lire le solde et l'historique d'un client demande le droit sur les clients. Écrire un mouvement demande un droit à part, `module.creditaccount.manual-credit`, que votre profil d'administrateur doit avoir : sans lui, le formulaire n'apparaît pas et le client n'est que lisible.
 
 ## Étape 1 : ouvrir la fiche du client
 

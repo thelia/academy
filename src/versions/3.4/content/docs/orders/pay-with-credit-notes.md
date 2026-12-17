@@ -3,6 +3,9 @@ title: Accorder un avoir et le faire utiliser
 description: Créer un avoir à partir d'une commande facturée, choisir comment le client peut le dépenser, et savoir ce qui se passe quand il règle une commande avec.
 sidebar:
   order: 110
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-11-19
 sources:
@@ -16,7 +19,7 @@ sources:
 
 Un avoir est une somme que la boutique doit à un client, par exemple après un retour de produit ou une erreur de facturation. Le client peut la dépenser sur une prochaine commande, en une fois ou en plusieurs.
 
-**Avant de commencer :** il vous faut le module CreditNote 5.0 ou plus récent, installé et activé (voir [Gérer les modules](/settings/manage-modules/)), le thème Flexy pour la boutique, et un droit d'accès aux commandes et au module dans votre profil d'administrateur.
+**Avant de commencer :** il vous faut le module CreditNote 5.0 ou plus récent, installé et activé (il n'est pas livré avec une installation standard ; voir [Gérer les modules](/settings/manage-modules/)), le thème Flexy pour la boutique, et un droit d'accès aux commandes et au module dans votre profil d'administrateur.
 
 ## Étape 1 : ouvrir la commande concernée
 
