@@ -4,9 +4,13 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { published } from '../versions.config.mjs';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
+// Pages of the coming version (main), served under /next/.
 export const DOCS = join(ROOT, 'src/content/docs');
+// Frozen pages of the latest release, served at the root (versions.config.mjs).
+export const PUBLISHED_DOCS = join(ROOT, published.dir, 'content/docs');
 export const CAPTURES_SRC = join(ROOT, 'captures');
 export const CAPTURES_OUT = join(ROOT, 'src/assets/captures');
 export const LOCALES = ['fr', 'en'];
@@ -25,12 +29,12 @@ export function splitFrontMatter(text) {
 	return { data: YAML.parse(match[1]) ?? {}, body: text.slice(match[0].length), raw: match[1] };
 }
 
-// One entry per page: locale, id shared by both languages ("catalog/create-product"), file path.
-export function listPages() {
-	return walk(DOCS)
+// One entry per page of one version (DOCS by default): locale, id shared by both languages ("catalog/create-product"), file path.
+export function listPages(docs = DOCS) {
+	return walk(docs)
 		.filter((path) => /\.mdx?$/.test(path))
 		.map((path) => {
-			const rel = relative(DOCS, path).split(sep).join('/');
+			const rel = relative(docs, path).split(sep).join('/');
 			const locale = rel.startsWith('en/') ? 'en' : DEFAULT_LOCALE;
 			const id = (locale === 'en' ? rel.slice(3) : rel).replace(/\.mdx?$/, '');
 			const text = readFileSync(path, 'utf8');
