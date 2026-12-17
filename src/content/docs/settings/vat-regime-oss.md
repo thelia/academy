@@ -42,7 +42,7 @@ Dans les trois cas, une vente hors de l'Union garde le pays de destination, et u
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Votre boutique**, cliquez sur **Informations de la boutique**.
-3. Vérifiez que **Pays**, dans le bloc d'adresse, est bien celui de votre boutique : tant qu'aucun pays n'est enregistré, la liste affiche Afghanistan.
+3. Vérifiez que **Pays**, dans le bloc d'adresse, est bien celui de votre boutique.
 4. Dans **Régime de TVA des particuliers des autres États membres**, choisissez le régime.
 5. Dans **Seuil annuel des ventes aux particuliers des autres États membres, hors TVA**, vérifiez le montant. La valeur d'origine est `10000`, dans la devise de la boutique.
 6. Cliquez sur **Enregistrer**.
@@ -98,7 +98,6 @@ Une commande passée avant la 3.5.0 n'a pas gardé son pays de taxation : Thelia
 ## Ce qui n'est pas géré
 
 - **Un avoir** est classé en un seul bloc dans le pays de taxation de sa commande, même s'il ne rembourse qu'une partie des lignes.
-- **La remise d'un panier** qui mêle des produits livrés et des produits qui ne s'expédient pas (téléchargement, service) est détaxée au taux de chaque ligne.
 - **Le seuil** n'est pas converti en euros pour une boutique hors zone euro (voir l'étape 1).
 
 ## Le résultat
