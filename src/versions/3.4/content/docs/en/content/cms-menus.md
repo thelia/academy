@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'b4359df11a59'
+translatedFrom: '0b5ede0ea9de'
 title: Edit the site menus
 description: Add, order and nest the links of your store's header and footer menus.
 thelia: '3.4'
@@ -25,7 +25,7 @@ sources:
 
 A menu is the list of links your visitors see at the top and bottom of your store, for example "Living room", "Contact" or "Delivery". You add them, order them and nest them under one another from the **CMS** menu of the back office.
 
-**Before you start:** the left menu shows **CMS** (included in a standard installation). If you want an entry to lead to a page you created, the page must already exist: see [Build pages with the mouse](/en/content/cms-pages/).
+**Before you start:** the TheliaCMS module must be installed and activated (it is not shipped with a standard installation): the left menu then shows **CMS**. If you want an entry to lead to a page you created, the page must already exist: see [Build pages with the mouse](/en/content/cms-pages/).
 
 ## The two menus provided
 
