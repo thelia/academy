@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c2138e1e9435'
+translatedFrom: '5c3c15aaac67'
 title: Optimize the search ranking of a product
 description: Choose the address, title and description that search engines read on a product page.
 sidebar:
@@ -66,7 +66,7 @@ Thelia takes you back to the **SEO** tab. This button saves the four fields abov
 
 ## The SEOne block under the form
 
-Under the button, the **SEOne** block appears if the SEOne module is active, which is the case after a standard installation. It is a second form with its own **Save** button: saving one does not save the other.
+Under the button, the **SEOne** block appears if the SEOne module is installed and active (it is not shipped with a standard installation). It is a second form with its own **Save** button: saving one does not save the other.
 
 ![SEOne block of the SEO tab](../../../../assets/captures/en/content/product-seo/seone.png)
 

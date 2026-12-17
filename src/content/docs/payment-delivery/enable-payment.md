@@ -38,7 +38,7 @@ sources:
 
 Un moyen de paiement est la façon dont vos clients règlent leur commande, par exemple le chèque ou la carte bancaire. Dans Thelia, chaque moyen de paiement est un module : il suffit d'activer ceux que vous voulez proposer.
 
-**Avant de commencer :** il vous faut un accès au back-office (voir [Découvrir le back-office](/getting-started/back-office-tour/)) et les modules de paiement installés sur la boutique.
+**Avant de commencer :** il vous faut un accès au back-office (voir [Découvrir le back-office](/getting-started/back-office-tour/)) et les modules de paiement installés sur la boutique. Le module de carte bancaire **PayZen** (PayzenEmbedded), montré dans les captures, n'est pas livré avec une installation standard : il faut l'installer pour retrouver son écran.
 
 ## Étape 1 : ouvrir la liste des modules
 

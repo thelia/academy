@@ -3,6 +3,9 @@ title: Créer une page libre
 description: Créer une page qui n'appartient pas au catalogue (livraison et retours, à propos), la remplir avec des blocs, choisir son adresse, puis la publier ou la retirer.
 sidebar:
   order: 90
+  badge:
+    text: Module
+    variant: note
 thelia: '3.5.0'
 verified: 2026-12-11
 sources:
@@ -34,7 +37,7 @@ Une page libre est une page de votre site qui ne montre ni produit ni rubrique, 
 
 Pour une page de texte rangée dans un dossier (conditions de vente, mentions légales), voir [Rédiger un contenu](/content/create-content/).
 
-**Avant de commencer :** votre compte doit pouvoir modifier les pages. Les captures de cette page montrent la création de la page « Livraison et retours ».
+**Avant de commencer :** le module **Page** doit être installé et activé (il n'est pas livré avec une installation standard ; voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Votre compte doit pouvoir modifier les pages. Les captures de cette page montrent la création de la page « Livraison et retours ».
 
 ## Étape 1 : ouvrir la liste des pages
 

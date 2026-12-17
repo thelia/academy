@@ -3,6 +3,9 @@ title: Composer le contenu d'une fiche avec des blocs
 description: Ajouter à une fiche produit, rubrique, marque ou page des titres, textes, boutons ou tableaux, les ordonner et les enregistrer.
 sidebar:
   order: 100
+  badge:
+    text: Module
+    variant: note
 thelia: '3.5.0'
 verified: 2026-12-11
 sources:
@@ -38,7 +41,7 @@ sources:
 
 Les blocs sont des éléments de page prêts à l'emploi : un titre, un texte, un bouton, un tableau. Vous les empilez dans l'ordre voulu pour enrichir une fiche sans écrire de code, par exemple ajouter à une fiche produit un titre **Entretien du fauteuil** suivi d'un bouton de téléchargement de la notice.
 
-**Avant de commencer :** il vous faut l'objet à enrichir, ici le produit **Horatio**. Le même éditeur existe sur les fiches des rubriques, des contenus, des dossiers, des marques et sur l'onglet **Bloc** d'une [page libre](/content/manage-pages/).
+**Avant de commencer :** le module **TheliaBlocks** doit être installé et activé (il n'est pas livré avec une installation standard ; voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Il vous faut aussi l'objet à enrichir, ici le produit **Horatio**. Le même éditeur existe sur les fiches des rubriques, des contenus, des dossiers, des marques et sur l'onglet **Bloc** d'une [page libre](/content/manage-pages/).
 
 ## Étape 1 : ouvrir l'onglet des blocs
 

@@ -55,6 +55,8 @@ De haut en bas :
 
 Plus bas, faites défiler la page pour voir les **Commandes récentes**, les **Meilleures ventes** et le **Stock faible** (les 5 stocks les plus bas parmi ceux qui ont atteint leur seuil d'alerte, 5 unités par défaut, une ligne par variante de produit).
 
+Les compteurs en haut du tableau de bord viennent du module HookAdminHome, qui n'est pas livré avec une installation standard : sans lui, ils n'apparaissent pas.
+
 ## Étape 3 : se repérer dans le menu
 
 Le menu à gauche donne accès à chaque partie de la boutique : **Clients**, **Commandes**, **Catalogue**, **Configuration**, etc. Une flèche à droite d'une entrée signale un sous-menu.

@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fe56002b08ce'
+translatedFrom: '8dc5c706f54e'
 title: Optimize the search ranking of a category
 description: Choose the address, title and description that search engines read on the page of a shop section.
 sidebar:
@@ -65,7 +65,7 @@ What each field does:
 
 Thelia returns to the **SEO** tab. This button saves the four fields for the language shown.
 
-Under this button, the **SEOne** block offers the same advanced settings as on a product (the **No index** and **No follow** boxes, **H1**, **Canonical URL override**…). It has its own **Save** button. The **No index** and **No follow** boxes are explained in [Optimize the search ranking of a product](/en/content/product-seo/).
+Under this button, the **SEOne** block (provided by the SEOne module, which is not part of a standard installation) offers the same advanced settings as on a product (the **No index** and **No follow** boxes, **H1**, **Canonical URL override**…). It has its own **Save** button. The **No index** and **No follow** boxes are explained in [Optimize the search ranking of a product](/en/content/product-seo/).
 
 ## The result
 

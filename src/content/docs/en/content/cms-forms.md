@@ -1,11 +1,14 @@
 ---
-translatedFrom: 'ec7917f090c2'
+translatedFrom: 'b40da2b53925'
 title: Create a contact form
 description: Build a form (contact, call-back request), place it on a page and read the answers received.
 thelia: '3.5.0'
 verified: 2026-12-11
 sidebar:
   order: 80
+  badge:
+    text: Module
+    variant: note
 sources:
   - capture:content/cms-forms
   - thelia-modules/TheliaCMS:Form/Admin/CmsFormAdminController.php:46
@@ -28,7 +31,7 @@ sources:
 
 A form collects what your visitors write to you: a request for information, a quote, a call-back request. You build it field by field, then place it on a page of your site.
 
-**Before you start:** the left menu shows **CMS** (included in a standard installation). For the form to be visible, you need a page: see [Build pages with the mouse](/en/content/cms-pages/).
+**Before you start:** the TheliaCMS module must be installed and activated (it is not shipped with a standard installation): the left menu then shows **CMS**. For the form to be visible, you need a page: see [Build pages with the mouse](/en/content/cms-pages/).
 
 ## Step 1: create the form
 

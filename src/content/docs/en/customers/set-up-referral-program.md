@@ -1,9 +1,12 @@
 ---
-translatedFrom: '6170899d61df'
+translatedFrom: 'e114a7b032b0'
 title: Set up your customers referral program
 description: Set the sponsor and friend rewards, follow the referrals in the back office, cancel a reward, and see what customers find in their account.
 sidebar:
   order: 60
+  badge:
+    text: Module
+    variant: note
 thelia: '3.5.0'
 verified: 2026-12-02
 sources:
@@ -30,7 +33,7 @@ sources:
 
 A referral program rewards a customer (the sponsor) who brings a friend. The sponsor shares a personal code; the friend signs up with it, then places a first order; you give each of them a discount coupon. For example, 10 off for each.
 
-**Before you start:** the **Referral** module is installed and active, on Thelia 3.4 or later with the Flexy theme 1.4 or later: the sign-up form, the referral link and the account tab are Flexy pages. Changing the settings needs the update right on the module, reading the list needs the view right.
+**Before you start:** the **Referral** module is installed and active (it is not shipped with a standard installation), on Thelia 3.4 or later with the Flexy theme 1.4 or later: the sign-up form, the referral link and the account tab are Flexy pages. Changing the settings needs the update right on the module, reading the list needs the view right.
 
 ## Step 1: open the settings
 

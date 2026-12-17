@@ -1,9 +1,12 @@
 ---
-translatedFrom: '5daad223b179'
+translatedFrom: 'a2cd49f3cf6a'
 title: Grant a credit note and let customers spend it
 description: Create a credit note from an invoiced order, choose how the customer can spend it, and know what happens when they pay an order with it.
 sidebar:
   order: 110
+  badge:
+    text: Module
+    variant: note
 thelia: '3.4'
 verified: 2026-11-19
 sources:
@@ -17,7 +20,7 @@ sources:
 
 A credit note is an amount the store owes a customer, for example after a returned product or a billing error. The customer can spend it on a later order, in one go or over several purchases.
 
-**Before you start:** you need the CreditNote module, version 5.0 or later, installed and active (see [Manage modules](/en/settings/manage-modules/)), the Flexy theme on the storefront, and the right on orders and on the module in your administrator profile.
+**Before you start:** you need the CreditNote module, version 5.0 or later, installed and active (it is not shipped with a standard installation; see [Manage modules](/en/settings/manage-modules/)), the Flexy theme on the storefront, and the right on orders and on the module in your administrator profile.
 
 ## Step 1: open the order
 
