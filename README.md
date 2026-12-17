@@ -19,8 +19,10 @@ npm run build    # static site in dist/, internal links validated
 
 | Path | What it holds |
 |---|---|
-| `src/content/docs/<section>/<page>.md` | French pages (the reference) |
+| `src/content/docs/<section>/<page>.md` | French pages (the reference), following `main`: served under `/next/` until the release |
 | `src/content/docs/en/<section>/<page>.md` | English translations, same path |
+| `src/versions/<version>/` | frozen copy of the pages and captures of the latest release, served at the root |
+| `versions.config.mjs` | which version is published, which one is coming |
 | `captures/<section>/<page>.yaml` | screens of a page, replayed by `npm run capture` |
 | `captures/_prepare/<state>.yaml` | states the demo data lacks (an offline product, a disabled module…), created through the back office before the shots; see [its README](captures/_prepare/README.md) |
 | `src/assets/captures/<fr\|en>/…` | the PNG files produced from those manifests |
