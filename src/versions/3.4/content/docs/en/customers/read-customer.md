@@ -1,5 +1,5 @@
 ---
-translatedFrom: '7171f195efaf'
+translatedFrom: 'df3e6add234c'
 title: Read a customer page
 description: Open a customer page to see what they bought, their addresses and their current cart.
 sidebar:
@@ -57,10 +57,9 @@ To find a customer in a long list, see [Find a customer](/en/customers/find-cust
 
 The page opens with the title **Edit customer**, followed by the customer's name and reference. A customer who ordered without creating an account also carries the mark **Ordered without creating an account**.
 
-To the right of the title, there are two buttons and two arrows:
+To the right of the title, there is one button and two arrows:
 
 - **Send a password reset link**: see [Send a password reset link](/en/customers/send-password-link/). The button is not offered for a customer without an account.
-- **Account**: the customer's credit balance, see [Credit or debit a customer by hand](/en/customers/credit-a-customer/). It only appears if your account has this right.
 - The **<** and **>** arrows open the previous or the next customer, in reference order. They ignore the search and filters of the list.
 
 ![The page header](../../../../assets/captures/en/customers/read-customer/sheet.png)
@@ -131,9 +130,8 @@ The store deletes carts without an order after a number of days (60 by default, 
 
 ## Step 8: spot the other sections
 
-Other sections complete the page, depending on your account's rights. **Company**, **Payment methods** and **Subscriptions** sit between the addresses and the orders; **Personal data** is the last section of the page.
+Other sections complete the page, depending on your account's rights. **Payment methods** and **Subscriptions** sit between the addresses and the orders; **Personal data** is the last section of the page.
 
-- **Company**: the company the customer is attached to (business account) or **This customer belongs to no company.**
 - **Payment methods**: the payment methods the customer saved in your store, for example a card. On the demo, the section shows **This customer has no saved payment method.**
 - **Subscriptions**: the customer's subscriptions.
 - **Personal data**: downloading the customer's data and anonymizing it, see [Export or anonymize a customer's data (GDPR)](/en/customers/personal-data/).
