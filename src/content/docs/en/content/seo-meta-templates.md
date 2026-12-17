@@ -1,9 +1,12 @@
 ---
-translatedFrom: '054de54b2581'
+translatedFrom: '4c7dac76c70a'
 title: Generate meta tags from templates
 description: Write a title and description model once for all products, categories, contents and folders, instead of typing them page by page.
 sidebar:
   order: 25
+  badge:
+    text: Module
+    variant: note
 thelia: '3.5.0'
 verified: 2026-12-11
 sources:
@@ -40,7 +43,7 @@ sources:
 
 Each page of the shop has a title and a description, called meta tags, that search engines such as Google read. Writing them page by page takes a long time on a large catalog. A template is a model sentence, for example "product name | category | shop name", that Thelia fills in with the data of each page.
 
-**Before you start:** the SEOne module must be active, which is the case after a standard installation. To set a single product, see [Optimize the search ranking of a product](/en/content/product-seo/).
+**Before you start:** the **SEOne** module must be installed and enabled (it is not shipped with a standard installation; see [Install, enable or disable a module](/en/settings/manage-modules/)). To set a single product, see [Optimize the search ranking of a product](/en/content/product-seo/).
 
 A template never replaces what you typed by hand: it is used only when the **Page title** or the **Meta description** of the sheet is empty.
 

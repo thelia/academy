@@ -3,6 +3,9 @@ title: Configurer le crédit client de vos clients
 description: Régler l'expiration du crédit, la façon dont une commande en fait gagner (pourcentage ou paliers), les produits exclus, et planifier l'expiration.
 sidebar:
   order: 40
+  badge:
+    text: Module
+    variant: note
 thelia: '3.5.0'
 verified: 2026-12-02
 sources:
@@ -27,7 +30,7 @@ sources:
 
 Le crédit client est une cagnotte : une somme que votre boutique met sur le compte d'un client, et qu'il dépense sur une commande suivante. Il se remplit seul quand le client commande (fidélité), ou à la main (voir [Créditer ou débiter un client](/customers/credit-a-customer/)). Par exemple, 5 % de chaque commande payée reviennent en crédit.
 
-**Avant de commencer :** le module **CreditAccount** (version 4.0 ou plus) est installé et activé, sur Thelia 3.3 ou plus. Changer la configuration demande le droit de modification du module. Si l'ancien module **Loyalty** est actif, désactivez-le d'abord : tant qu'il l'est, il crédite lui-même les commandes, et le gain de CreditAccount reste en pause pour qu'une commande ne rapporte jamais deux fois.
+**Avant de commencer :** le module **CreditAccount** (version 4.0 ou plus) est installé et activé (il n'est pas livré avec une installation standard), sur Thelia 3.3 ou plus. Changer la configuration demande le droit de modification du module. Si l'ancien module **Loyalty** est actif, désactivez-le d'abord : tant qu'il l'est, il crédite lui-même les commandes, et le gain de CreditAccount reste en pause pour qu'une commande ne rapporte jamais deux fois.
 
 ## Étape 1 : ouvrir la configuration
 

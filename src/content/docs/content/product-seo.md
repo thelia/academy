@@ -65,7 +65,7 @@ Thelia vous ramène sur l'onglet **SEO**. Ce bouton enregistre les quatre champs
 
 ## Le bloc SEOne sous le formulaire
 
-Sous le bouton, le bloc **SEOne** apparaît si le module SEOne est actif, ce qui est le cas après une installation standard. C'est un second formulaire, avec son propre bouton **Enregistrer** : enregistrer l'un n'enregistre pas l'autre.
+Sous le bouton, le bloc **SEOne** apparaît si le module SEOne est installé et actif (il n'est pas livré avec une installation standard). C'est un second formulaire, avec son propre bouton **Enregistrer** : enregistrer l'un n'enregistre pas l'autre.
 
 ![Bloc SEOne de l'onglet SEO](../../../assets/captures/fr/content/product-seo/seone.png)
 

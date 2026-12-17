@@ -1,5 +1,5 @@
 ---
-translatedFrom: '4ed1a2e5ad7c'
+translatedFrom: '1fa0ecdd6276'
 title: Discover the back office
 description: Log in to the store administration and read the dashboard.
 sidebar:
@@ -40,6 +40,8 @@ From top to bottom:
 - **The charts**: daily revenue trend and the split of orders by status.
 
 Further down, scroll to see **Recent orders**, **Top selling products** and **Low stock** (the 5 lowest stocks among those that have reached their alert threshold, 5 units by default, one line per product variant).
+
+The counters at the top of the dashboard come from the HookAdminHome module, which is not shipped with a standard installation: without it, they do not appear.
 
 ## Step 3: find your way in the menu
 

@@ -5,6 +5,9 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sidebar:
   order: 70
+  badge:
+    text: Module
+    variant: note
 sources:
   - capture:content/cms-menus
   - thelia-modules/TheliaCMS:Menu/Admin/CmsMenuAdminController.php:52
@@ -24,7 +27,7 @@ sources:
 
 Un menu est la liste de liens que vos visiteurs voient en haut et en bas de votre boutique, par exemple « Salon », « Contact » ou « Livraison ». Vous les ajoutez, les ordonnez et les rangez les uns sous les autres depuis le menu **CMS** du back-office.
 
-**Avant de commencer :** le menu de gauche affiche **CMS** (présent avec une installation standard). Si vous voulez qu'une entrée mène à une page que vous avez créée, la page doit exister : voir [Composer ses pages à la souris](/content/cms-pages/).
+**Avant de commencer :** le module TheliaCMS doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**. Si vous voulez qu'une entrée mène à une page que vous avez créée, la page doit exister : voir [Composer ses pages à la souris](/content/cms-pages/).
 
 ## Comprendre les deux menus fournis
 

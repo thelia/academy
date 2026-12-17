@@ -1,9 +1,12 @@
 ---
-translatedFrom: '4291db993860'
+translatedFrom: 'ea24a75b350b'
 title: Set up customer store credit
 description: Set the credit expiration, how an order earns credit (percentage or tiers), the excluded products, and schedule the expiration.
 sidebar:
   order: 40
+  badge:
+    text: Module
+    variant: note
 thelia: '3.5.0'
 verified: 2026-12-02
 sources:
@@ -28,7 +31,7 @@ sources:
 
 Store credit is a pot of money your shop puts on a customer's account, and that the customer spends on a later order. It fills by itself when the customer orders (loyalty), or by hand (see [Credit or debit a customer by hand](/en/customers/credit-a-customer/)). For example, 5% of every paid order comes back as credit.
 
-**Before you start:** the **CreditAccount** module (version 4.0 or later) is installed and active, on Thelia 3.3 or later. Changing the configuration needs the update right on the module. If the old **Loyalty** module is active, deactivate it first: while it is, it credits the orders itself, and the earning of CreditAccount stays paused so that an order never earns twice.
+**Before you start:** the **CreditAccount** module (version 4.0 or later) is installed and active (it is not shipped with a standard installation), on Thelia 3.3 or later. Changing the configuration needs the update right on the module. If the old **Loyalty** module is active, deactivate it first: while it is, it credits the orders itself, and the earning of CreditAccount stays paused so that an order never earns twice.
 
 ## Step 1: open the configuration
 

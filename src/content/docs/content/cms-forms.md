@@ -5,6 +5,9 @@ thelia: '3.5.0'
 verified: 2026-12-11
 sidebar:
   order: 80
+  badge:
+    text: Module
+    variant: note
 sources:
   - capture:content/cms-forms
   - thelia-modules/TheliaCMS:Form/Admin/CmsFormAdminController.php:46
@@ -27,7 +30,7 @@ sources:
 
 Un formulaire recueille ce que vos visiteurs vous écrivent : une demande de renseignements, un devis, une demande de rappel. Vous le construisez champ par champ, puis vous le placez sur une page de votre site.
 
-**Avant de commencer :** le menu de gauche affiche **CMS** (présent avec une installation standard). Pour que le formulaire soit visible, vous avez besoin d'une page : voir [Composer ses pages à la souris](/content/cms-pages/).
+**Avant de commencer :** le module TheliaCMS doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**. Pour que le formulaire soit visible, vous avez besoin d'une page : voir [Composer ses pages à la souris](/content/cms-pages/).
 
 ## Étape 1 : créer le formulaire
 
