@@ -4,7 +4,7 @@ description: Comprendre quand la commande d'un acheteur professionnel attend une
 sidebar:
   order: 140
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-17
 sources:
   - thelia/thelia:CHANGELOG.md:50
   - thelia/thelia:CHANGELOG.md:53
@@ -30,6 +30,9 @@ sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:221
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4592
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4621
+  - thelia-templates/default-twig:company/_infos.html.twig:45
+  - thelia-templates/default-twig:company/_buyers.html.twig:53
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4099
   - thelia-templates/flexy:src/Controller/OrderApprovalController.php:89
   - thelia-templates/flexy:src/Controller/OrderApprovalController.php:151
   - thelia-templates/flexy:src/AccountMenu/OrderApprovalAccountMenuItemProvider.php:38
@@ -62,8 +65,12 @@ La demande est créée au moment où l'acheteur paie, jamais quand il remplit so
 
 - la commande dépasse le **Plafond par commande** de l'acheteur ;
 - la commande fait dépasser son **Plafond par période** ;
-- la commande dépasse un seuil de validation fixé pour la société ;
-- la société demande de valider toutes les commandes de cet acheteur.
+- la commande dépasse le **Seuil d'approbation** de la société ;
+- la case **Toujours approuver** est cochée pour cet acheteur.
+
+Le **Seuil d'approbation** se règle sur la fiche de la société, onglet **Détails**. Il porte sur le montant de la commande, taxes et livraison comprises, dans la devise par défaut. Laissé vide, il n'y a pas de seuil ; à 0, toute commande d'un montant non nul attend une validation.
+
+La case **Toujours approuver** se trouve dans l'onglet **Acheteurs**, sur la ligne de l'acheteur : cochez-la, puis cliquez sur **Enregistrer** sur la même ligne. Chaque commande de cet acheteur attend alors un valideur, quel que soit son montant.
 
 Avant cette version, une commande hors plafond était refusée. Elle attend désormais une validation. Une société suspendue et un rôle qui ne peut pas commander restent refusés. Un client sans société n'est jamais concerné.
 

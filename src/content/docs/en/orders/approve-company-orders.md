@@ -1,11 +1,11 @@
 ---
-translatedFrom: '547e744818d2'
+translatedFrom: '562445b057b7'
 title: Have an order approved before payment
 description: Understand when the order of a business buyer waits for approval, follow it in the back office, accept or reject it, extend or close a request, and see what the buyer and the approver find in their account.
 sidebar:
   order: 140
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-17
 sources:
   - thelia/thelia:CHANGELOG.md:50
   - thelia/thelia:CHANGELOG.md:53
@@ -31,6 +31,9 @@ sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:221
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4592
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4621
+  - thelia-templates/default-twig:company/_infos.html.twig:45
+  - thelia-templates/default-twig:company/_buyers.html.twig:53
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:4099
   - thelia-templates/flexy:src/Controller/OrderApprovalController.php:89
   - thelia-templates/flexy:src/Controller/OrderApprovalController.php:151
   - thelia-templates/flexy:src/AccountMenu/OrderApprovalAccountMenuItemProvider.php:38
@@ -63,8 +66,12 @@ The request is created when the buyer pays, never while they fill their cart. It
 
 - the order goes over the buyer's **Limit per order**;
 - the order makes the buyer go over their **Limit per period**;
-- the order goes over an approval threshold set for the company;
-- the company asks to approve every order of this buyer.
+- the order goes over the company's **Approval threshold**;
+- **Always approve** is ticked for this buyer.
+
+The **Approval threshold** is set on the company sheet, **Details** tab. It applies to the order amount, taxes and delivery included, in the default currency. Left empty, there is no threshold; at 0, every order of a non-zero amount waits for approval.
+
+The **Always approve** box is in the **Buyers** tab, on the buyer's row: tick it, then click **Save** on the same row. Every order of this buyer then waits for an approver, whatever its amount.
 
 Before this version, an order over a limit was refused. It now waits for approval. A suspended company and a role that cannot place orders are still refused. A customer without a company is not concerned.
 
