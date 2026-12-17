@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'd255d06f2ade'
+translatedFrom: '71ebcbe61020'
 title: Find a product in the list
 description: Search for a product by its title or reference, filter the list and sort it.
 sidebar:
@@ -35,7 +35,7 @@ sources:
 
 The product list can hold hundreds of rows. This tutorial shows how to find one product, or a group of products, without scrolling through all of them. For example, you can list every product of a brand that is offline.
 
-**Before you start:** you need at least one product (see [Create a product](/en/catalog/create-product/)). To search the whole store, not only the products, use the field at the top of the page described in [Search the back office](/en/getting-started/search-back-office/).
+**Before you start:** you need at least one product (see [Create a product](/en/catalog/create-product/)).
 
 ## Step 1: search for a word
 
