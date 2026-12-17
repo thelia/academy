@@ -1,5 +1,5 @@
 ---
-translatedFrom: '36feb753f713'
+translatedFrom: 'ea7b81940352'
 title: Build pages with the mouse
 description: Create a page on your site, add text and image sections, then publish it.
 thelia: '3.4'
@@ -25,7 +25,7 @@ sources:
 
 A page is a piece of your site with its own address, for example "Our story" or "Delivery". You build it by stacking sections (a text, an image, columns) without writing any code, then you publish it.
 
-**Before you start:** the left menu shows **CMS**, the part of the back office that manages the site's pages (included in a standard installation).
+**Before you start:** the TheliaCMS module must be installed and activated (it is not shipped with a standard installation): the left menu then shows **CMS**, the part of the back office that manages the site's pages.
 
 ## How draft and publishing work
 

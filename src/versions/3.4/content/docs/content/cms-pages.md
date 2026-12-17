@@ -24,7 +24,7 @@ sources:
 
 Une page est un texte de votre site qui a sa propre adresse, par exemple « Notre histoire » ou « Livraison ». Vous la construisez en empilant des sections (un texte, une image, des colonnes), sans écrire de code, puis vous la publiez.
 
-**Avant de commencer :** le menu de gauche affiche **CMS**, la partie du back-office qui gère les pages du site (présente avec une installation standard).
+**Avant de commencer :** le module TheliaCMS doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**, la partie du back-office qui gère les pages du site.
 
 ## Comprendre le brouillon et la publication
 
