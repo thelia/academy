@@ -34,7 +34,7 @@ sources:
 
 La liste des produits peut compter des centaines de lignes. Ce tutoriel montre comment trouver un produit, ou un groupe de produits, sans la parcourir en entier, par exemple tous les produits d'une marque qui sont hors ligne.
 
-**Avant de commencer :** il faut avoir créé au moins un produit (voir [Créer un produit](/catalog/create-product/)). Pour chercher dans toute la boutique, et pas seulement parmi les produits, utilisez plutôt le champ du haut de page décrit dans [Rechercher dans le back-office](/getting-started/search-back-office/).
+**Avant de commencer :** il faut avoir créé au moins un produit (voir [Créer un produit](/catalog/create-product/)).
 
 ## Étape 1 : chercher un mot
 
