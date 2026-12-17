@@ -1,13 +1,21 @@
 import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+import { pageId, pagePatterns } from '../versions.config.mjs';
 
-// Extra front matter used by scripts/check-content.mjs and scripts/impacted.mjs.
-// Never rendered: it records where each statement was checked.
+// Two copies of the pages share one collection: the published release at the root, main under
+// /next/ (versions.config.mjs, pageId).
 export const collections = {
 	docs: defineCollection({
-		loader: docsLoader(),
+		loader: glob({
+			base: './src',
+			pattern: pagePatterns,
+			generateId: ({ entry }) => pageId(entry) ?? entry,
+		}),
+		// Extra front matter used by scripts/check-content.mjs and scripts/impacted.mjs.
+		// Never rendered: it records where each statement was checked.
 		schema: docsSchema({
 			extend: z.object({
 				// Thelia version the page was checked against, e.g. "3.3".

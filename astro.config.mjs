@@ -3,11 +3,15 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import { sidebar } from './sidebar.config.mjs';
+import versionedPages from './src/versioned-pages.mjs';
+import { published } from './versions.config.mjs';
 
 export default defineConfig({
 	site: 'https://academy.thelia.net',
 	trailingSlash: 'always',
 	integrations: [
+		// Before Starlight: pages of main served under /next/, links checked per version (versions.config.mjs).
+		versionedPages(),
 		starlight({
 			title: { fr: 'Académie Thelia', en: 'Thelia Academy' },
 			description: 'Apprendre à gérer une boutique Thelia, pas à pas.',
@@ -36,6 +40,8 @@ export default defineConfig({
 				Head: './src/components/Head.astro',
 				EditLink: './src/components/EditLink.astro',
 			},
+			// The frozen pages of the published version get the same Markdown treatment as src/content/docs.
+			markdown: { processedDirs: [`./${published.dir}/content/docs/`] },
 			sidebar,
 			plugins: [starlightLinksValidator()],
 		}),
