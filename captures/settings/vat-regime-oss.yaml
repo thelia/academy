@@ -1,0 +1,40 @@
+# Screens of src/content/docs/settings/vat-regime-oss.md, replayed by "npm run capture".
+# The first shot puts the shop back under the default regime and the last one switches it to the one-stop shop,
+# so that replaying the manifest always starts from the same state.
+page: settings/vat-regime-oss
+login: admin
+prepare: [store-address-france, oss-orders-a-belgium, oss-orders-b-germany, oss-orders-c-spain]
+shots:
+  - name: store-regime
+    url: /admin/configuration/store
+    waitFor: '[data-testid="config-store-form"]'
+    actions:
+      - select: { selector: '[data-testid="store-vat-regime"]', value: 'per_country_rules' }
+      - fill: { selector: '[data-testid="store-oss-threshold"]', value: '8000' }
+      - click: '[data-testid="config-store-save-stay"]'
+      - waitFor: '[data-testid="store-vat-regime"]'
+    clip: '.card:has([data-testid="store-vat-regime"])'
+    highlight: '[data-testid="store-vat-regime"]'
+  - name: home-notice
+    url: /admin
+    waitFor: '[data-testid="one-stop-shop-notice"]'
+    clip: '[data-testid="one-stop-shop-notice"]'
+  - name: threshold
+    url: /admin/configuration/one-stop-shop
+    waitFor: '[data-testid="one-stop-shop-threshold"]'
+    clip: '[data-testid="one-stop-shop-threshold"]'
+  - name: vat-by-country
+    url: '/admin/configuration/one-stop-shop?from=2026-10-01&to=2026-12-31'
+    waitFor: '[data-testid="one-stop-shop-period"]'
+    clip: '[data-testid="one-stop-shop-page"] .card:has([data-testid="one-stop-shop-period"])'
+    highlight: '[data-testid="one-stop-shop-export"]'
+  - name: uncovered
+    url: /admin/configuration/store
+    waitFor: '[data-testid="one-stop-shop-uncovered"]'
+    actions:
+      - select: { selector: '[data-testid="store-vat-regime"]', value: 'one_stop_shop' }
+      - click: '[data-testid="config-store-save-stay"]'
+      - waitFor: '[data-testid="store-vat-regime"]'
+      - goto: { fr: '/admin/configuration/one-stop-shop?lang=fr', en: '/admin/configuration/one-stop-shop?lang=en' }
+      - waitFor: '[data-testid="one-stop-shop-uncovered"]'
+    clip: '[data-testid="one-stop-shop-uncovered"]'
