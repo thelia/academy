@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'dbea7815d0aa'
+translatedFrom: '32ab1c29ea57'
 title: Manage several sale units
 description: Declare a sale unit (a site on its own domain, a shop) and give it its own prices and stock.
 sidebar:
   order: 250
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-17
 sources:
   - capture:catalog/sale-units
   - thelia-templates/default-twig:configuration/index.html.twig:27
@@ -38,6 +38,9 @@ sources:
   - thelia/thelia:CHANGELOG.md:76
   - thelia/thelia:CHANGELOG.md:557
   - thelia/thelia:CHANGELOG.md:560
+  - thelia/thelia:CHANGELOG.md:174
+  - thelia/thelia:docs/sale-unit.md:146
+  - thelia/thelia:core/lib/Thelia/Domain/Promotion/Coupon/Service/CouponSaleUnitScope.php:33
 ---
 
 A sale unit is an online store or a physical shop that sells the same product catalog with its own prices, its own stock and its own orders. For example, your website `www.my-store.com` and your shop in Lyon, which sells the same products a little higher and has its own stock.
@@ -126,6 +129,19 @@ In the list, click the trash can in the **Actions** column. Its own prices and s
 
 - orders were placed on this sale unit: turn it off instead;
 - administrators are limited to this sale unit: remove it from their pages first, or turn it off.
+
+## Coupons and automatic promotions per sale unit
+
+A promotion (a promo code or an automatic promotion) is either national or reserved for one sale unit. The ones you already created are national.
+
+- **A national code** is valid on every sale unit.
+- **A code reserved for a sale unit** is valid on that sale unit only: on another one, the shop refuses it like a code that does not exist.
+- **The same code can exist for several sale units**, each with its own dates, conditions, discount and usage count. A sale unit with no promotion for that code keeps the national code, if there is one.
+- **An automatic promotion** reserved for a sale unit applies on it only; a national automatic promotion applies everywhere.
+
+A visitor who changes sale unit keeps their cart: the shop reads the codes they typed again on the new sale unit. A code that names no promotion there leaves the cart, and the discount is recalculated. A summary of the change is made available to the theme, which can tell the visitor: the Flexy theme does not display it yet.
+
+The back office cannot yet set the sale unit of a promotion: the promo code form creates national promotions, and attaching one to a sale unit currently takes custom development. A sale unit that still holds promotions cannot be deleted: delete them or move them elsewhere first.
 
 ## The result
 
