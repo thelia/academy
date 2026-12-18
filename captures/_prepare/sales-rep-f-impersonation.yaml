@@ -1,0 +1,15 @@
+# One impersonation of Yasmine Benali (demo customer 2), started from her sheet and ended with the banner button,
+# so the impersonation log has a line.
+done:
+  url: '/admin/configuration/impersonation-log'
+  selector: 'tbody tr:has-text("Repris par l")'
+steps:
+  - url: '/admin/customer/update?customer_id=2'
+    actions:
+      - waitFor: '[data-testid="customer-impersonate-button"]'
+      - click: '[data-testid="customer-impersonate-button"]'
+      - waitFor: '#customer-impersonate-modal.show [data-testid="customer-impersonate-submit"]'
+      - click: '[data-testid="customer-impersonate-submit"]'
+      - waitFor: '[data-testid="impersonation-banner-stop"]'
+      - click: '[data-testid="impersonation-banner-stop"]'
+      - waitForUrl: '/admin/'

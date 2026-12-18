@@ -1,0 +1,17 @@
+# Yasmine Benali and Kenji Tanaka (demo customers 2 and 3) added to the portfolio of Camille Martin.
+done:
+  url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+  selector: '[data-testid="portfolio-assignments"] :text("Benali")'
+steps:
+  - url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio?customer_q=Benali'
+    actions:
+      - waitFor: '[data-testid="portfolio-customer-2"]'
+      - check: '[data-testid="portfolio-customer-2"]'
+      - click: '[data-testid="portfolio-customers-submit"]'
+      - waitFor: '[data-testid="portfolio-assignments"] :text("Benali")'
+  - url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio?customer_q=Tanaka'
+    actions:
+      - waitFor: '[data-testid="portfolio-customer-3"]'
+      - check: '[data-testid="portfolio-customer-3"]'
+      - click: '[data-testid="portfolio-customers-submit"]'
+      - waitFor: '[data-testid="portfolio-assignments"] :text("Tanaka")'

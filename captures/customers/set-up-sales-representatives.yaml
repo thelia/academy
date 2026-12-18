@@ -1,0 +1,35 @@
+# Screens of src/content/docs/customers/set-up-sales-representatives.md, replayed by "npm run capture".
+# The administrator "camille" and her portfolio come from captures/_prepare/sales-rep-*.yaml.
+page: customers/set-up-sales-representatives
+login: admin
+prepare: [group-a-pro, company-a-atelier, sales-rep-a-admin, sales-rep-b-marker, sales-rep-c-group, sales-rep-d-company, sales-rep-e-customers]
+shots:
+  - name: portfolio-tab
+    url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+    waitFor: '[data-testid="portfolio-marker"]'
+    highlight: '[data-testid="administrator-tab-portfolio"]'
+    clip: '[data-testid="administrator-tabs"]'
+  - name: marker
+    url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+    waitFor: '[data-testid="portfolio-marker"]'
+    highlight: '[data-testid="portfolio-marker-submit"]'
+    clip: '[data-testid="portfolio-marker"]'
+  - name: add-group-company
+    url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio?company_q=Atelier'
+    waitFor: '[data-testid="portfolio-company-search"]'
+    highlight: '[data-testid="portfolio-group-submit"]'
+    clip: 'div.row:has([data-testid="portfolio-add-group"])'
+  - name: add-customers
+    url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio?customer_q=Rossi'
+    waitFor: '[data-testid="portfolio-customers-submit"]'
+    highlight: '[data-testid="portfolio-customers-submit"]'
+    clip: '[data-testid="portfolio-add-customers"]'
+  - name: assignments
+    url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+    waitFor: '[data-testid="portfolio-assignments"] tbody tr'
+    clip: '[data-testid="portfolio-assignments"]'
+  - name: customer-list
+    url: '/admin/customers'
+    waitFor: '[data-testid="datatable-customers"] tbody tr'
+    highlight: '[data-testid="datatable-customers"] th:has-text("Commercial"), [data-testid="datatable-customers"] th:has-text("Sales rep")'
+    clip: '[data-testid="datatable-customers"]'

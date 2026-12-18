@@ -1,0 +1,10 @@
+# The company "Atelier Dupont SARL" added to the portfolio of Camille Martin.
+done:
+  url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+  selector: '[data-testid="portfolio-assignments"] :text("Atelier Dupont")'
+steps:
+  - url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio?company_q=Atelier'
+    actions:
+      - waitFor: '[data-testid="portfolio-company-{{atelier_company_id}}"]'
+      - click: '[data-testid="portfolio-company-{{atelier_company_id}}"] button'
+      - waitFor: '[data-testid="portfolio-assignments"] :text("Atelier Dupont")'

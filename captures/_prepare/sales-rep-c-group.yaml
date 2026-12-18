@@ -1,0 +1,10 @@
+# The group "Professionnels" added to the portfolio of Camille Martin.
+done:
+  url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+  selector: '[data-testid="portfolio-assignments"] :text("Professionnels")'
+steps:
+  - url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+    actions:
+      - select: { selector: '#portfolio-group', value: '{{pro_group_id}}' }
+      - click: '[data-testid="portfolio-group-submit"]'
+      - waitFor: '[data-testid="portfolio-assignments"] :text("Professionnels")'
