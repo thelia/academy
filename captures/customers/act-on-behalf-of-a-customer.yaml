@@ -1,0 +1,36 @@
+# Screens of src/content/docs/customers/act-on-behalf-of-a-customer.md, replayed by "npm run capture".
+# One impersonation is played first (captures/_prepare/sales-rep-f-impersonation.yaml) so the log has a line.
+# The last shot leaves an impersonation open: keep it last.
+page: customers/act-on-behalf-of-a-customer
+login: admin
+prepare: [sales-rep-f-impersonation]
+shots:
+  - name: customer-button
+    url: '/admin/customer/update?customer_id=2'
+    waitFor: '[data-testid="customer-impersonate-button"]'
+    highlight: '[data-testid="customer-impersonate-button"]'
+    clip: 'div:has(> [data-testid="customer-impersonate-button"])'
+  - name: confirm
+    url: '/admin/customer/update?customer_id=2'
+    waitFor: '[data-testid="customer-impersonate-button"]'
+    actions:
+      - click: '[data-testid="customer-impersonate-button"]'
+      - waitFor: '#customer-impersonate-modal.show [data-testid="customer-impersonate-submit"]'
+    highlight: '[data-testid="customer-impersonate-submit"]'
+    clip: '#customer-impersonate-modal.show .modal-content'
+  - name: log
+    url: '/admin/configuration/impersonation-log'
+    waitFor: '[data-testid="datatable-impersonation-log"] tbody tr'
+    hide: ['[data-testid="datatable-impersonation-log-cell-ip_address"]']
+    clip: '[data-testid="configuration-impersonation-log"]'
+  - name: banner
+    url: '/admin/customer/update?customer_id=2'
+    actions:
+      - waitFor: '[data-testid="customer-impersonate-button"]'
+      - click: '[data-testid="customer-impersonate-button"]'
+      - waitFor: '#customer-impersonate-modal.show [data-testid="customer-impersonate-submit"]'
+      - click: '[data-testid="customer-impersonate-submit"]'
+      - waitFor: '[data-testid="impersonation-banner-stop"]'
+      - goto: { fr: '/?lang=fr', en: '/?lang=en' }
+      - waitFor: '[data-testid="impersonation-banner-stop"]'
+    highlight: '[data-testid="impersonation-banner-stop"]'

@@ -1,0 +1,23 @@
+# The administrator "camille" (Camille Martin), created for the sales representative pages. Named sales-rep-a-…
+# so it plays before the states that fill her portfolio, and after group-* and company-* whose ids they read.
+done:
+  url: '/admin/configuration/administrators'
+  selector: '[data-testid="datatable-administrators-row"]:has-text("camille")'
+steps:
+  - url: '/admin/configuration/administrators'
+    actions:
+      - waitFor: '[data-testid="administrator-create-button"]'
+      - click: '[data-testid="administrator-create-button"]'
+      - waitFor: '#administrator-create-modal.show [name="thelia_administrator_create[login]"]'
+      - fill: { selector: '#administrator-create-modal [name="thelia_administrator_create[login]"]', value: 'camille' }
+      - fill: { selector: '#administrator-create-modal [name="thelia_administrator_create[email]"]', value: 'camille@ma-boutique.fr' }
+      - fill: { selector: '#administrator-create-modal [name="thelia_administrator_create[firstname]"]', value: 'Camille' }
+      - fill: { selector: '#administrator-create-modal [name="thelia_administrator_create[lastname]"]', value: 'Martin' }
+      - fill: { selector: '#administrator-create-modal [name="thelia_administrator_create[password]"]', value: 'motdepasse-exemple' }
+      - click: '#administrator-create-modal [type="submit"]'
+      - waitFor: '[data-testid="datatable-administrators-row"]:has-text("camille")'
+vars:
+  sales_rep_id:
+    selector: '[data-testid="datatable-administrators-row"]:has-text("camille")'
+    attribute: data-row-id
+    pattern: '(\d+)'

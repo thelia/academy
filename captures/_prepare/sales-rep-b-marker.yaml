@@ -1,0 +1,9 @@
+# Camille Martin marked as a sales representative.
+done:
+  url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+  selector: '[data-testid="portfolio-marker-state"]:has-text("Oui")'
+steps:
+  - url: '/admin/configuration/administrators/{{sales_rep_id}}/portfolio'
+    actions:
+      - click: '[data-testid="portfolio-marker-submit"]'
+      - waitFor: '[data-testid="portfolio-marker-state"]:has-text("Oui")'
