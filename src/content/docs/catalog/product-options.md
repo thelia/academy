@@ -125,10 +125,8 @@ Par défaut, la boutique accepte les fichiers PDF, JPG, JPEG et PNG, de 5 Mo au 
 
 1. Sur la page de configuration du module, repérez le bloc **Fichiers joints**.
 2. Modifiez **Extensions acceptées, séparées par des virgules** ou **Taille maximale, en Mo** (100 au plus).
-3. Au besoin, changez **Fichiers sans panier ni commande, en Mo au total** (500 par défaut).
+3. Au besoin, changez **Fichiers sans commande, en Mo au total** (500 par défaut) ou **Fichiers d'une même adresse par jour, en Mo** (50 par défaut). Ces deux limites ne peuvent pas être plus basses que la taille maximale d'un fichier.
 4. Cliquez sur **Enregistrer**.
-
-![Bloc Fichiers joints avec les extensions, la taille maximale et le total des fichiers non commandés](../../../assets/captures/fr/catalog/product-options/files.png)
 
 Les fichiers sont privés. Vous les téléchargez depuis la commande, si votre compte a le droit de voir les commandes. Un client ne peut télécharger que les fichiers de son panier ou de ses commandes.
 
@@ -137,15 +135,17 @@ Les limites à connaître :
 - Le contenu du fichier doit correspondre à son extension.
 - La boutique ne cherche pas les virus. Ouvrez les fichiers reçus avec un antivirus à jour.
 - Votre hébergement peut imposer une taille maximale plus basse.
-- Une même adresse Internet peut envoyer 20 fichiers en 10 minutes.
+- Une même adresse Internet peut envoyer 20 fichiers en 10 minutes, et 50 Mo par jour avec le réglage par défaut.
 
 La boutique ne garde pas les fichiers abandonnés :
 
 - un fichier jamais mis au panier est supprimé après 2 heures ;
 - un fichier sorti de tout panier et de toute commande est supprimé après 48 heures ;
-- quand ces fichiers dépassent le total réglé, les plus anciens sont supprimés tout de suite. Si cela ne suffit pas, le nouveau fichier est refusé.
+- quand les fichiers sans commande dépassent le total réglé, les plus anciens qui ne sont dans aucun panier sont supprimés tout de suite. Si cela ne suffit pas, le nouveau fichier est refusé.
 
 Les deux premières suppressions se font au passage du nettoyage automatique. Demandez à la personne qui gère votre site s'il est programmé.
+
+Les fichiers d'un panier sont gardés aussi longtemps que le panier, et comptent dans ce total. Si vos clients envoient beaucoup de fichiers, augmentez-le.
 
 ## Les réponses sur les documents
 

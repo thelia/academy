@@ -57,13 +57,6 @@ shots:
       en: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=2'
     waitFor: '.option-product-tab'
     clip: '.option-product-tab'
-  - name: files
-    url:
-      fr: '/admin/products/update?product_id=24&edit_language_id=1'
-      en: '/admin/products/update?product_id=24&edit_language_id=2'
-    actions:
-      - goto: '/admin/module/Option'
-    clip: '.option-configuration > .card:nth-child(2)'
   - name: shop-product
     login: none
     url:
