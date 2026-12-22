@@ -4,16 +4,12 @@ description: Recevoir par e-mail un lien pour choisir un nouveau mot de passe du
 sidebar:
   order: 74
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:getting-started/reset-admin-password
   - thelia-templates/default-twig:login.html.twig:70
-  - thelia-templates/default-twig:src/Controller/PasswordResetController.php:63
-  - thelia-templates/default-twig:src/Controller/PasswordResetController.php:103
-  - thelia-templates/default-twig:src/Controller/PasswordResetController.php:161
+  - thelia-templates/default-twig:src/Controller/PasswordResetController.php:66
   - thelia-templates/default-twig:src/Controller/PasswordResetController.php:176
-  - thelia-templates/default-twig:src/Controller/PasswordResetController.php:200
-  - thelia-templates/default-twig:src/Controller/PasswordResetController.php:242
   - thelia-templates/default-twig:auth/lost-password.html.twig
   - thelia-templates/default-twig:auth/create-password.html.twig
   - thelia-templates/default-twig:auth/create-password-success.html.twig
@@ -55,17 +51,19 @@ Si le lien **Mot de passe oublié ?** n'est pas là, la récupération est désa
 
 ![Formulaire Mot de passe perdu](../../../assets/captures/fr/getting-started/reset-admin-password/request.png)
 
-Le message **Un lien de réinitialisation de votre mot de passe a été envoyé à votre adresse e-mail.** confirme l'envoi.
+Le message **Si un administrateur correspond à cet identifiant ou à cette adresse e-mail, un lien de réinitialisation du mot de passe lui a été envoyé par e-mail.** s'affiche.
 
 ![Confirmation d'envoi du lien](../../../assets/captures/fr/getting-started/reset-admin-password/sent.png)
 
-Le lien est envoyé à l'adresse e-mail enregistrée dans votre compte, même si vous avez saisi votre identifiant. Si cette adresse n'est plus la bonne, vous ne recevrez rien : passez par un autre administrateur (voir plus bas).
+Ce message s'affiche toujours, que le compte existe ou non : Thelia ne dit pas à un inconnu quels comptes existent. Le lien est envoyé à l'adresse e-mail enregistrée dans votre compte, même si vous avez saisi votre identifiant.
 
-Messages d'erreur possibles :
+Vous ne recevez donc rien, sans message d'erreur, dans trois cas :
 
-- **Identifiant ou adresse e-mail invalide.** : aucun compte ne correspond à ce que vous avez saisi. Vérifiez l'orthographe.
-- **Aucune adresse e-mail n'est définie pour cet administrateur.** : le compte n'a pas d'adresse, Thelia ne peut rien envoyer. Passez par un autre administrateur.
-- **Trop de tentatives, veuillez réessayer plus tard.** : Thelia accepte 5 demandes par heure pour un même compte, et limite aussi les essais répétés depuis une même connexion internet (10 essais en 10 minutes par défaut). Attendez avant de recommencer.
+- l'identifiant ou l'adresse saisie ne correspond à aucun compte : vérifiez l'orthographe ;
+- le compte n'a pas d'adresse e-mail, ou pas la bonne : passez par un autre administrateur (voir plus bas) ;
+- le même compte a déjà reçu 5 demandes dans l'heure : attendez avant de recommencer.
+
+Si **Trop de tentatives, veuillez réessayer plus tard.** s'affiche, trop d'essais viennent de la même connexion internet (10 essais en 10 minutes par défaut). Attendez avant de recommencer.
 
 ## Étape 2 : ouvrir l'e-mail
 
