@@ -7,8 +7,9 @@ shots:
   - name: configuration-card
     url: /admin/configuration
     waitFor: '[data-testid="configuration-link-admin.order-return-settings.default"]'
-    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.order-return-settings.default"])'
-    highlight: '[data-testid="configuration-link-admin.order-return-settings.default"]'
+    clip: '[data-testid^="configuration-group-"]:has([data-testid="configuration-link-admin.order-return-settings.default"])'
+    # The text of the card, not the card: in the last row, a frame around the card leaves the clip.
+    highlight: '[data-testid="configuration-link-admin.order-return-settings.default"] .bo-settings__text'
   - name: settings
     url: /admin/configuration/order-returns
     waitFor: '[data-testid="order-return-settings-form"]'

@@ -5,7 +5,7 @@ login: admin
 prepare: [import-prices-a-run]
 shots:
   - name: form
-    url: /admin/import/3
+    url: /admin/import/4
     waitFor: '[data-testid="import-form"]'
     clip: '[data-testid="import-edit-page"]'
     highlight: '#bo-import-file'

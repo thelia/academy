@@ -23,11 +23,11 @@ shots:
   - name: list
     url: '/admin/export'
     waitFor: '[data-testid="export-page"] table'
-    clip: '[data-testid="export-page"] .col-md-6:has(a[href$="/admin/export/10"])'
-    highlight: 'tr:has(a[href$="/admin/export/10"])'
-  # The export of the sales journal is number 10 of a fresh 3.4 install, the tax summary 11.
+    clip: '[data-testid="export-page"] .col-md-6:has(a[href$="/admin/export/11"])'
+    highlight: 'tr:has(a[href$="/admin/export/11"])'
+  # The export of the sales journal is number 11 of a fresh 3.5 install, the tax summary 12.
   - name: form
-    url: '/admin/export/10'
+    url: '/admin/export/11'
     waitFor: '[data-testid="export-form"]'
     actions:
       - select: { selector: 'select[name="range_date_start[year]"]', value: '2026' }

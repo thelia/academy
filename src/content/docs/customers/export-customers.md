@@ -37,7 +37,7 @@ Exporter, c'est enregistrer des informations de la boutique dans un fichier que 
 
 ## Ce que vous pouvez exporter
 
-La catégorie **Clients** contient deux exports (elle s'appelle **Customers** si la boutique est en anglais par défaut, voir l'étape 2). Les statistiques sur vos clients (ventes par client, cohortes, valeur vie client, segments) sont rangées ailleurs, dans la catégorie **Rapports**.
+La catégorie **Clients** contient les exports **Clients** et **Mailing**, ainsi que le **Journal des endossements** pour les administrateurs qui peuvent le voir (voir [Agir au nom d'un client](/customers/act-on-behalf-of-a-customer/)). Cette page traite les deux premiers. Les statistiques sur vos clients (ventes par client, cohortes, valeur vie client, segments) sont rangées ailleurs, dans la catégorie **Rapports**.
 
 - **Clients** : une ligne par client. Colonnes : `ref` (la référence du client), `title` (sa civilité), `first_name` (son prénom), `last_name` (son nom), `email`, `discount` (sa remise), `customer_group` et `customer_group_title` (son groupe de clients), `is_registered_to_newsletter` (un numéro si son e-mail figure dans la liste de la newsletter, vide sinon ; un abonné qui s'est désinscrit garde son numéro dans cette colonne), `sign_up_date` (sa date d'inscription), puis son adresse par défaut : `company` (la société), `address1`, `address2`, `address3` (les lignes de l'adresse), `zipcode` (le code postal), `city` (la ville), `country` (le pays), `phone` et `cellphone` (les téléphones fixe et portable). Seule l'adresse par défaut est exportée, pas les autres adresses du client. Le mot de passe n'est pas exporté.
 - **Mailing** : une ligne par abonné à la newsletter qui ne s'est pas désinscrit. Colonnes : `Identifier`, `Email`, `FirstName`, `LastName`, `Locale` (la langue de l'abonné).
@@ -56,11 +56,11 @@ La page **Exports disponibles** s'ouvre. Les exports sont rangés par catégorie
 ## Étape 2 : choisir l'export
 
 1. Repérez la carte de la catégorie des clients.
-2. Cliquez sur **Exporter**, à droite de la ligne voulue : **Customers** pour tous les clients, **Mailing** pour les abonnés à la newsletter.
+2. Cliquez sur **Exporter**, à droite de la ligne voulue : **Clients** pour tous les clients, **Mailing** pour les abonnés à la newsletter.
 
 ![Les exports de clients](../../../assets/captures/fr/customers/export-customers/list.png)
 
-Les noms et les descriptions suivent la langue par défaut de la boutique : sur la capture elle est en anglais, d'où **Customers** et non **Clients**. Avec le français par défaut, l'export s'appelle **Clients** et sa description est « Exporter toutes les informations à propos de vos clients ».
+Les noms et les descriptions des exports suivent la langue de votre interface.
 
 ## Étape 3 : régler le fichier
 

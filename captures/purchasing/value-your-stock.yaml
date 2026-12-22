@@ -20,5 +20,11 @@ shots:
     actions:
       - click: '[data-testid="combinations-more-toggle-25"]'
       - waitFor: '[data-testid="combinations-purchase-price-25"]'
+      # Typed, never saved: the demo data has no purchase price.
+      - fill: { selector: '[data-testid="combinations-purchase-price-25"]', value: '319' }
+      # Leaves the field, so its spinner does not show.
+      - click: '[data-testid="combinations-purchase-price-help-25"]'
+    # The bar that offers to save what was typed floats over the fields.
+    hide: ['[data-testid="combinations-savebar"]']
     highlight: '[data-testid="combinations-purchase-price-25"]'
     clip: '[data-testid="combinations-stock-fields-25"]'

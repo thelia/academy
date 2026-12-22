@@ -65,7 +65,7 @@ Dans le fichier, chaque ligne désigne une combinaison par son identifiant, un n
 Les numéros ne s'affichent pas dans les fiches produit. Le plus simple est de les prendre dans un export de vos prix : il liste toutes les combinaisons avec leur numéro.
 
 1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Exporter**.
-2. Dans le groupe **Produits** (**Products** sur la capture), sur la ligne **Prix hors taxes** (**Prices excluding taxes** quand la langue par défaut de la boutique est l'anglais, voir plus bas), cliquez sur **Exporter**.
+2. Dans le groupe **Produits**, sur la ligne **Prix hors taxes**, cliquez sur **Exporter**.
 
 ![Les exports du groupe Produits](../../../assets/captures/fr/catalog/import-stock/export-list.png)
 
@@ -76,7 +76,7 @@ Les numéros ne s'affichent pas dans les fiches produit. Le plus simple est de l
 
 Le fichier se télécharge. Si votre boutique traite les exports en tâche de fond, une page s'ouvre avec le bouton **Télécharger** suivi du nom du fichier. Ouvrez le fichier dans votre tableur.
 
-Les titres des exports et des imports s'affichent dans la langue par défaut de la boutique, pas dans la langue de l'interface. C'est pourquoi la capture est en anglais alors que les menus sont en français. Sur une boutique dont la langue par défaut est le français, les titres sont en français.
+Les titres des exports et des imports s'affichent dans la langue de votre interface, comme les menus.
 
 La colonne **id** contient le numéro cherché. Les autres colonnes aident à reconnaître l'article : **product_title** (le nom du produit) et **attributes** (la variante, par exemple sa couleur).
 
@@ -116,7 +116,7 @@ Le bouton **Télécharger un gabarit CSV** de l'étape suivante donne un fichier
 
 ![La page Outils avec la carte Importer encadrée](../../../assets/captures/fr/catalog/import-stock/tools.png)
 
-2. Dans le groupe **Produits** (**Products** sur la capture), sur la ligne **Importer votre stock** (**Import your stock** sur la capture), cliquez sur **Importer**. Le formulaire de l'import s'ouvre.
+2. Dans le groupe **Produits**, sur la ligne **Importer votre stock**, cliquez sur **Importer**. Le formulaire de l'import s'ouvre.
 
 ![La liste des imports disponibles](../../../assets/captures/fr/catalog/import-stock/list.png)
 

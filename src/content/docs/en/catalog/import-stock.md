@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c54e8d3c9db8'
+translatedFrom: '1aa0822970d2'
 title: Update stock from a file
 description: Upload a spreadsheet file to change the stock quantity of several items at once, after a stocktake or a delivery.
 sidebar:
@@ -77,7 +77,7 @@ The numbers do not appear on product pages. The easiest way is to take them from
 
 The file downloads. If your shop runs exports in the background, a page opens with a **Download** button followed by the file name. Open the file in your spreadsheet program.
 
-Export and import titles appear in the shop's default language, not in the language of the interface. A shop whose default language is English shows them in English.
+Export and import titles appear in the language of your interface, like the menus.
 
 The **id** column holds the number you are looking for. The other columns help you recognize the item: **product_title** (the product name) and **attributes** (the variant, for example its color).
 

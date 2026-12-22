@@ -1,5 +1,5 @@
 ---
-translatedFrom: '9fc450b2d50f'
+translatedFrom: 'bc1b86fe02f3'
 title: Export your customers
 description: Download the list of your customers, or of your newsletter subscribers, in a file you open in a spreadsheet.
 sidebar:
@@ -37,7 +37,7 @@ To export is to save information from the shop in a file that you open on your c
 
 ## What you can export
 
-The **Customers** category holds two exports (it is called **Clients** if the shop is in French by default, see step 2). Statistics about your customers (sales per customer, cohorts, customer lifetime value, segments) are in another category, **Reports**.
+The **Customers** category holds the **Customers** and **Mailing** exports, plus the **Impersonation log** for administrators who can see it (see [Act on behalf of a customer](/en/customers/act-on-behalf-of-a-customer/)). This page covers the first two. Statistics about your customers (sales per customer, cohorts, customer lifetime value, segments) are in another category, **Reports**.
 
 - **Customers**: one row per customer. Columns: `ref` (the customer reference), `title` (their title), `first_name`, `last_name`, `email`, `discount`, `customer_group` and `customer_group_title` (their customer group), `is_registered_to_newsletter` (a number if their email is in the newsletter list, empty otherwise; a subscriber who unsubscribed keeps their number in this column), `sign_up_date` (their sign-up date), then their default address: `company`, `address1`, `address2`, `address3` (the address lines), `zipcode` (the postal code), `city`, `country`, `phone` and `cellphone` (the landline and mobile numbers). Only the default address is exported, not the customer's other addresses. The password is not exported.
 - **Mailing**: one row per newsletter subscriber who has not unsubscribed. Columns: `Identifier`, `Email`, `FirstName`, `LastName`, `Locale` (the subscriber's language).
@@ -60,7 +60,7 @@ The **Available exports** page opens. The exports are sorted by category.
 
 ![The customer exports](../../../../assets/captures/en/customers/export-customers/list.png)
 
-The names and descriptions follow the shop's default language. In the screenshot it is English, hence **Customers**. With French as the default, the export is called **Clients** and its description is "Exporter toutes les informations à propos de vos clients".
+The names and descriptions of the exports follow the language of your interface.
 
 ## Step 3: set up the file
 

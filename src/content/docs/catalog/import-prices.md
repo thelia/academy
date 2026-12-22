@@ -104,7 +104,7 @@ Dans l'exemple, la ligne 13 n'a pas de promotion : `promo_price` vaut `0` et `pr
 ## Étape 3 : envoyer le fichier
 
 1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Importer**.
-2. Dans le groupe **Produits**, sur la ligne **Prix hors taxes** (**Prices excluding taxes** quand la langue par défaut de la boutique est l'anglais), cliquez sur **Importer**. Le formulaire de l'import s'ouvre.
+2. Dans le groupe **Produits**, sur la ligne **Prix hors taxes**, cliquez sur **Importer**. Le formulaire de l'import s'ouvre.
 
 Sous le titre, **Partir de l'export :** vous mène à l'export des prix, pour récupérer un fichier à jour. Ce lien demande le droit d'exporter. Il figure aussi sur le formulaire de l'import.
 3. Dans **Fichier**, cliquez sur **Choisir un fichier** et choisissez votre fichier.
@@ -112,7 +112,7 @@ Sous le titre, **Partir de l'export :** vous mène à l'export des prix, pour r�
 
 ![Le formulaire d'import des prix, avec le champ Fichier encadré](../../../assets/captures/fr/catalog/import-prices/form.png)
 
-Le texte bleu rappelle les colonnes attendues. Le champ **Langue** n'a pas d'effet sur cet import. Le titre de l'import est dans la langue par défaut de la boutique, d'où l'anglais de la capture.
+Le texte bleu rappelle les colonnes attendues. Le champ **Langue** n'a pas d'effet sur cet import.
 
 ## Étape 4 : lire le compte rendu
 

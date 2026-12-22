@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'aeea0093be77'
+translatedFrom: '6e54a37dccf2'
 title: Turn on product returns
 description: Let your customers request a product return, and set the period, the restocking and the expiry of unanswered requests.
 sidebar:
@@ -45,7 +45,11 @@ A return is a request from a customer who sends back a product they already boug
 1. In the left menu, click **Configuration**.
 2. In the **Checkout** group, click the **Returns** card.
 
+![Returns card in the Checkout group of the configuration](../../../../assets/captures/en/orders/enable-returns/configuration-card.png)
+
 The **Return settings** page opens. It has two blocks: **Who can ask for a return** and **What happens to a return**.
+
+![Return settings page and its two blocks](../../../../assets/captures/en/orders/enable-returns/settings.png)
 
 ## Step 2: turn returns on
 
