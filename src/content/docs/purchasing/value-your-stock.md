@@ -4,7 +4,7 @@ description: Lire les trois rapports Stock (valorisation, rotation, stock dorman
 sidebar:
   order: 600
 thelia: '3.5.0'
-verified: 2026-12-12
+verified: 2026-12-22
 sources:
   - capture:purchasing/value-your-stock
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:394
@@ -31,6 +31,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Cost/ReferenceCostProvider.php:98
   - thelia/thelia:core/lib/Thelia/Domain/Reporting/Mailing/ReportMailer.php:95
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/ExportHandler.php:210
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:418
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:502
 ---
 
 Les trois rapports **Stock** disent ce que votre stock vaut, à quelle vitesse il tourne et ce qui ne se vend plus. Vous décidez où commander moins et quoi écouler.
@@ -107,7 +109,7 @@ Les mêmes boutons **Coût, sinon prix de vente** et **Prix de vente HT** valori
 
 Laissé vide, ce champ veut dire que le coût est le prix du fournisseur principal. Il ne s'affiche que si vous avez le droit de voir les prix d'achat, et ne se modifie qu'avec le droit de les écrire. Le prix d'achat n'apparaît jamais sur la boutique.
 
-Il se met aussi à jour tout seul à la réception d'une commande fournisseur. Dans le bloc **Réception**, la case **Mettre à jour le prix d'achat des articles** est cochée au départ : le prix de la ligne devient le prix d'achat. Décochez-la pour le garder tel quel. La case n'est proposée qu'avec le droit sur les prix d'achat. Voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/).
+Il est aussi recalculé à la réception d'une commande fournisseur. Dans le bloc **Réception**, la case **Recalculer le coût moyen** est cochée au départ : le prix d'achat devient la moyenne de votre stock et de ce qui arrive. Décochez-la pour le garder tel quel. La case n'est proposée qu'avec le droit sur les prix d'achat. Voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/).
 
 ## Étape 6 : exporter ou programmer l'envoi
 

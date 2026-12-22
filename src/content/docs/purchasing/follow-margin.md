@@ -4,7 +4,7 @@ description: Lire la marge d'une combinaison, d'une commande et d'une période, 
 sidebar:
   order: 400
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:purchasing/follow-margin
   - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:302
@@ -27,6 +27,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Margin/BulkPriceFromCost.php:34
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Margin/BulkPriceFromCost.php:37
   - thelia/thelia:core/lib/Thelia/Core/Security/Resource/AdminResources.php:134
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:418
 ---
 
 La marge est ce qu'il vous reste d'une vente une fois le produit payé à votre fournisseur. La boutique la calcule pour une combinaison, pour une commande et pour une période, et elle vous aide à fixer un prix à partir de ce que le produit vous coûte.
@@ -39,7 +40,7 @@ Par exemple, le canapé Nigel vous coûte 380 € HT et se vend 638 € HT.
 
 Tout est hors taxes (HT), dans la devise de la boutique.
 
-- Le **coût** d'une combinaison est le prix d'achat chez son fournisseur principal, converti dans la devise de la boutique si besoin. Sans fournisseur ni prix, le coût est inconnu et aucune marge n'est calculée : la boutique ne prend jamais un coût inconnu pour un coût de zéro.
+- Le **coût** d'une combinaison est son prix d'achat. À défaut, c'est le prix chez son fournisseur principal, converti dans la devise de la boutique si besoin. La réception d'une commande fournisseur peut recalculer le prix d'achat en coût moyen : voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/). Sans prix d'achat ni prix fournisseur, le coût est inconnu et aucune marge n'est calculée : la boutique ne prend jamais un coût inconnu pour un coût de zéro.
 - La **marge** est le prix moins le coût : 638 € moins 380 € donnent 258 €.
 - Le **taux de marque** est la marge divisée par le prix : 258 sur 638 donnent 40,44 %.
 - Le **coefficient** est le prix divisé par le coût : 638 sur 380 donnent 1,68.
