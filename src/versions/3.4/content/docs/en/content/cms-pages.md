@@ -1,9 +1,9 @@
 ---
-translatedFrom: 'ea7b81940352'
+translatedFrom: 'a561bebdaadf'
 title: Build pages with the mouse
 description: Create a page on your site, add text and image sections, then publish it.
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-22
 sidebar:
   order: 60
   badge:
@@ -73,7 +73,7 @@ A section is a block of the page. On a new page, the content screen is empty.
 
 ![The content screen of a page that is still empty](../../../../assets/captures/en/content/cms-pages/empty.png)
 
-1. Click **Or add a section by hand**.
+1. Click **Or add a section by hand**. On a page that already has sections, click **Add a section**, under the last section of the preview.
 2. In the **Add a section** window, click the type of section you want. Example: **Free text**, for paragraphs, headings and lists.
 
 ![The "Add a section" window](../../../../assets/captures/en/content/cms-pages/add.png)
@@ -90,9 +90,10 @@ The section is added at the end of the page with a sample text, which you replac
 
 ## Step 4: write the content of the section
 
-1. In the **The sections of the draft** list, on the left, click **Edit by hand** under the section.
-2. Replace the sample text with your own. In the editor, the buttons at the top set bold or italic, and create a list or a link.
-3. Click **Save this section**.
+1. In the left column, click the **Sections** tab. The **The sections of the draft** list appears.
+2. Click **Edit by hand** under the section.
+3. Replace the sample text with your own. In the editor, the buttons at the top set bold or italic, and create a list or a link.
+4. Click **Save this section**.
 
 ![The list of sections of the draft](../../../../assets/captures/en/content/cms-pages/sections.png)
 

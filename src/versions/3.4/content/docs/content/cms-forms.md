@@ -2,7 +2,7 @@
 title: Créer un formulaire de contact
 description: Construire un formulaire (contact, demande de rappel), le placer sur une page et lire les réponses reçues.
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-22
 sidebar:
   order: 80
   badge:
@@ -88,6 +88,7 @@ Sous la liste des champs, le cadre **Réglages du formulaire** regroupe ce qui s
 - **Envoyer un accusé de réception à la personne qui a écrit** : le visiteur reçoit un e-mail de confirmation, dont vous écrivez le titre dans **Objet de l’accusé de réception** et le texte dans **Message de l’accusé de réception**. Le formulaire doit avoir un champ de type adresse e-mail, et une même adresse reçoit trois accusés par jour au plus.
 - **Conserver les réponses dans le back-office** : décochez pour n'envoyer les réponses que par e-mail et ne rien garder.
 - **Supprimer les réponses après** : un nombre de jours, 365 par défaut. Avec `0`, les réponses sont gardées jusqu'à ce que vous les supprimiez.
+- **Signaler un envoi aux outils de mesure** : utile si vous suivez la fréquentation du site avec un outil de mesure d'audience. Laissez la case telle quelle si vous n'en avez pas.
 
 Cliquez sur **Enregistrer** après toute modification.
 
@@ -102,7 +103,7 @@ Le formulaire n'apparaît sur le site que lorsqu'une page le contient.
 
 ![La fenêtre « Ajouter une section », avec la section Formulaire](../../../assets/captures/fr/content/cms-forms/add.png)
 
-5. Dans la liste des sections de gauche, cliquez sur **Modifier à la main** sous la section **Formulaire**.
+5. Dans la colonne de gauche, cliquez sur l'onglet **Sections**, puis sur **Modifier à la main** sous la section **Formulaire**.
 6. Dans **Formulaire**, choisissez le nom de votre formulaire. Exemple : `Demande de rappel`. Vérifiez ce choix : la section arrive avec un formulaire déjà sélectionné, qui n'est pas forcément le vôtre.
 7. Cliquez sur **Enregistrer cette section**.
 
@@ -115,8 +116,9 @@ La page ne garde qu'une référence au formulaire : ajouter ou modifier un champ
 ## Étape 5 : lire les réponses
 
 1. Dans **CMS** > **Formulaires**, cliquez sur **Réponses** sur la ligne du formulaire. Depuis l'écran du formulaire, le bouton **Réponses** en haut à droite fait la même chose.
-2. Des onglets filtrent les réponses par statut : **En cours**, **Nouvelle**, **Traitée**, **Archivée** ou **Toutes**. **En cours** réunit les réponses nouvelles et traitées, sans les archivées.
-3. Pour retrouver un message, saisissez l'adresse e-mail de la personne dans **Chercher par adresse e-mail**.
+2. Si vous faites un essai, prenez au moins quelques secondes avant d'envoyer. Pour arrêter les robots, un envoi fait moins de trois secondes après l'affichage de la page n'est pas enregistré, même si le message de remerciement s'affiche.
+3. Des onglets filtrent les réponses par statut : **En cours**, **Nouvelle**, **Traitée**, **Archivée** ou **Toutes**. **En cours** réunit les réponses nouvelles et traitées, sans les archivées.
+4. Pour retrouver un message, saisissez l'adresse e-mail de la personne dans **Chercher par adresse e-mail**.
 
 ![La liste des réponses, vide tant que le formulaire n'a rien reçu](../../../assets/captures/fr/content/cms-forms/answers.png)
 

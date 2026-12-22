@@ -1,9 +1,9 @@
 ---
-translatedFrom: 'b40da2b53925'
+translatedFrom: '9899f3e2b983'
 title: Create a contact form
 description: Build a form (contact, call-back request), place it on a page and read the answers received.
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-22
 sidebar:
   order: 80
   badge:
@@ -89,6 +89,7 @@ Under the list of fields, the **Form settings** box groups what happens after se
 - **Send a receipt to the person who wrote**: the visitor receives a confirmation e-mail, whose title you write in **Receipt subject** and whose text you write in **Receipt message**. The form must have a field of the e-mail address type, and the same address receives three receipts a day at most.
 - **Keep the answers in the back office**: untick to send the answers by e-mail only and keep nothing.
 - **Delete answers after**: a number of days, 365 by default. With `0`, the answers are kept until you delete them.
+- **Report a sent form to the measurement tools**: useful if you follow the visits to your site with an audience measurement tool. Leave the box as it is if you have none.
 
 Click **Save** after any change.
 
@@ -103,7 +104,7 @@ The form appears on the site only when a page contains it.
 
 ![The "Add a section" window, with the Form section](../../../../assets/captures/en/content/cms-forms/add.png)
 
-5. In the list of sections on the left, click **Edit by hand** under the **Form** section.
+5. In the left column, click the **Sections** tab, then **Edit by hand** under the **Form** section.
 6. In **Form**, choose the name of your form. Example: `Call-back request`. Check this choice: the section comes with a form already selected, which is not necessarily yours.
 7. Click **Save this section**.
 
@@ -116,8 +117,9 @@ The page keeps only a reference to the form: adding or changing a field later sh
 ## Step 5: read the answers
 
 1. In **CMS** > **Forms**, click **Answers** on the form's row. From the form screen, the **Answers** button at the top right does the same.
-2. Tabs filter the answers by status: **Current**, **New**, **Handled**, **Archived** or **All**. **Current** gathers the new and handled answers, without the archived ones.
-3. To find a message, enter the person's e-mail address in **Search by email address**.
+2. If you are testing, wait a few seconds before you send. To stop robots, a form sent less than three seconds after the page appeared is not saved, even though the thank-you message is shown.
+3. Tabs filter the answers by status: **Current**, **New**, **Handled**, **Archived** or **All**. **Current** gathers the new and handled answers, without the archived ones.
+4. To find a message, enter the person's e-mail address in **Search by email address**.
 
 ![The list of answers, empty while the form has received nothing](../../../../assets/captures/en/content/cms-forms/answers.png)
 

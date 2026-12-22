@@ -33,8 +33,8 @@ shots:
     highlight: '[data-testid="cms-content-add-Partial:cms-form"]'
   - name: section
     url: '/admin/cms/pages/{{contact_page_id}}/content?edit_language_id=1'
-    waitFor: '[data-cms-section-item]'
     actions:
+      - click: '[data-testid="cms-content-tab-sections"]'
       - click: '[data-cms-edit-open]'
       - waitFor: 'dialog[data-cms-edit][open]'
     clip: 'dialog[data-cms-edit][open]'

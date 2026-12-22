@@ -2,7 +2,7 @@
 title: Modifier les menus du site
 description: Ajouter, ordonner et ranger les liens du menu de l'en-tête et du pied de page de votre boutique.
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-22
 sidebar:
   order: 70
   badge:
@@ -105,7 +105,7 @@ Par défaut, toutes les langues suivent le même menu : un changement s'applique
 1. Ouvrez le menu et choisissez la langue dans le sélecteur de l'encadré **Entrées**.
 2. Cliquez sur **Donner à cette langue son propre menu**.
 
-Le menu propre de la langue démarre comme une copie du menu partagé. Le badge passe de **Menu partagé** à **Menu propre**, et ce que vous modifiez ensuite ne concerne que cette langue. Le bouton **Revenir au menu partagé** annule ce choix.
+Le menu propre de la langue démarre comme une copie du menu partagé. Le badge passe de **Menu partagé** à **Menu propre**, et ce que vous modifiez ensuite ne concerne que cette langue. Le bouton **Revenir au menu partagé** annule ce choix : après confirmation, le menu de cette langue est supprimé.
 
 ## Le résultat
 

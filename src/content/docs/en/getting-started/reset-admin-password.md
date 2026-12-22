@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'feca121dbcee'
+translatedFrom: '43018104ded1'
 title: Regain access after forgetting your password
 description: Receive an email with a link to choose a new back-office password.
 sidebar:
   order: 74
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:getting-started/reset-admin-password
   - thelia-templates/default-twig:login.html.twig:70
@@ -56,17 +56,19 @@ If the **Forgot your password?** link is not there, recovery is turned off on yo
 
 ![Lost password form](../../../../assets/captures/en/getting-started/reset-admin-password/request.png)
 
-The message **A link to reset your password has been sent to your email address.** confirms the email was sent.
+The message **If an administrator matches this username or e-mail address, a link to reset the password has been sent to their e-mail address.** appears.
 
 ![Confirmation that the link was sent](../../../../assets/captures/en/getting-started/reset-admin-password/sent.png)
 
-The link goes to the email address saved in your account, even if you entered your username. If that address is no longer correct, you will receive nothing: ask another administrator (see below).
+This message always appears, whether the account exists or not: Thelia does not tell a stranger which accounts exist. The link goes to the email address saved in your account, even if you entered your username.
 
-Possible error messages:
+So you receive nothing, with no error message, in three cases:
 
-- **Invalid username or email.**: no account matches what you entered. Check the spelling.
-- **Sorry, no email defined for this administrator.**: the account has no email address, so Thelia cannot send anything. Ask another administrator.
-- **Too many attempts, please try again later.**: Thelia accepts 5 requests per hour for the same account. It also limits repeated attempts from the same internet connection (10 attempts in 10 minutes by default). Wait before trying again.
+- the username or address you entered matches no account: check the spelling;
+- the account has no email address, or the wrong one: ask another administrator (see below);
+- the same account has already had 5 requests within the hour: wait before trying again.
+
+If **Too many attempts, please try again later.** appears, too many attempts come from the same internet connection (10 attempts in 10 minutes by default). Wait before trying again.
 
 ## Step 2: open the email
 

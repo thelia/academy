@@ -31,13 +31,15 @@ shots:
     highlight: '[data-testid="cms-content-add-cms:richtext"]'
   - name: sections
     url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
+    actions:
+      - click: '[data-testid="cms-content-tab-sections"]'
     waitFor: '[data-cms-section-item]'
     clip: '.cms-content__panel'
     highlight: '[data-cms-edit-open]'
   - name: edit-section
     url: '/admin/cms/pages/{{story_page_id}}/content?edit_language_id=1'
-    waitFor: '[data-cms-section-item]'
     actions:
+      - click: '[data-testid="cms-content-tab-sections"]'
       - click: '[data-cms-edit-open]'
       - waitFor: 'dialog[data-cms-edit][open]'
     clip: 'dialog[data-cms-edit][open]'
