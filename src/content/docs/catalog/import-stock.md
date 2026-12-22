@@ -4,7 +4,7 @@ description: Envoyer un fichier de tableur pour changer en une fois la quantité
 sidebar:
   order: 260
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:catalog/import-stock
   - thelia/thelia:core/lib/Thelia/Config/Resources/import.xml:18
@@ -65,7 +65,7 @@ Dans le fichier, chaque ligne désigne une combinaison par son identifiant, un n
 Les numéros ne s'affichent pas dans les fiches produit. Le plus simple est de les prendre dans un export de vos prix : il liste toutes les combinaisons avec leur numéro.
 
 1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Exporter**.
-2. Dans le groupe **Produits** (**Products** sur la capture), sur la ligne **Prix des produits Hors-Taxes** (**Product prices excluding taxes** sur la capture, voir plus bas), cliquez sur le bouton à flèche de la colonne **Actions**.
+2. Dans le groupe **Produits** (**Products** sur la capture), sur la ligne **Prix hors taxes** (**Prices excluding taxes** quand la langue par défaut de la boutique est l'anglais, voir plus bas), cliquez sur **Exporter**.
 
 ![Les exports du groupe Produits](../../../assets/captures/fr/catalog/import-stock/export-list.png)
 
@@ -116,7 +116,7 @@ Le bouton **Télécharger un gabarit CSV** de l'étape suivante donne un fichier
 
 ![La page Outils avec la carte Importer encadrée](../../../assets/captures/fr/catalog/import-stock/tools.png)
 
-2. Dans le groupe **Produits** (**Products** sur la capture), sur la ligne **Importer votre stock** (**Import your stock** sur la capture), cliquez sur le bouton **...**. Il ouvre le formulaire de l'import.
+2. Dans le groupe **Produits** (**Products** sur la capture), sur la ligne **Importer votre stock** (**Import your stock** sur la capture), cliquez sur **Importer**. Le formulaire de l'import s'ouvre.
 
 ![La liste des imports disponibles](../../../assets/captures/fr/catalog/import-stock/list.png)
 

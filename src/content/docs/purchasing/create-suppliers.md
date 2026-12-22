@@ -4,7 +4,7 @@ description: Noter chez qui vous achetez, avec ses coordonnées, son délai et s
 sidebar:
   order: 100
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:purchasing/create-suppliers
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:312
@@ -33,6 +33,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Supplier/SupplierLinkService.php:35
   - thelia/thelia:core/lib/Thelia/Core/Security/Resource/AdminResources.php:132
   - thelia/thelia:core/lib/Thelia/Api/Resource/Supplier.php:46
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Import/Type/SupplierLinksImport.php:81
+  - thelia/thelia:core/lib/Thelia/Config/Resources/export.xml:68
+  - thelia-templates/default-twig:export/list.html.twig:43
 ---
 
 Un fournisseur est l'entreprise chez qui vous achetez vos produits. Vous le notez une fois. Ensuite, pour chaque combinaison d'un produit, vous dites chez qui elle s'achète, à quel prix et en combien de jours.
@@ -112,6 +115,16 @@ Pour créer un fournisseur sans quitter le produit, cliquez sur **Nouveau fourni
 ## Plusieurs fournisseurs pour une combinaison
 
 Une combinaison peut avoir plusieurs fournisseurs. Le premier rattaché est **Principal** : c'est chez lui que la boutique propose de commander. Pour changer, cliquez sur **Rendre principal** sur la ligne d'un autre fournisseur. Si vous retirez le fournisseur principal, le suivant le devient.
+
+## Mettre à jour un tarif par fichier
+
+Quand un fournisseur change ses prix, vous pouvez les corriger en une fois.
+
+1. Dans **Outils**, **Exporter**, sur la ligne **Références et prix fournisseurs**, cliquez sur **Exporter**, puis lancez l'export.
+2. Changez les prix dans le fichier.
+3. Sous le titre de l'export, cliquez sur **Réimporter ce fichier :** et envoyez le fichier.
+
+Il faut le droit de voir les prix d'achat pour exporter ce fichier. Le lien n'apparaît que si vous avez aussi le droit d'importer.
 
 ## Désactiver un fournisseur
 

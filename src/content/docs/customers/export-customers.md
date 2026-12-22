@@ -4,7 +4,7 @@ description: Télécharger la liste de vos clients, ou celle des abonnés à la 
 sidebar:
   order: 120
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:customers/export-customers
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:384
@@ -28,6 +28,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Job/ExportJobLauncher.php:31
   - thelia/thelia:core/lib/Thelia/Config/Resources/packages/framework.php:350
   - thelia-templates/default-twig:src/Repository/DataTransferRepository.php:208
+  - thelia-templates/default-twig:export/list.html.twig:45
 ---
 
 Exporter, c'est enregistrer des informations de la boutique dans un fichier que vous ouvrez sur votre ordinateur, par exemple dans un tableur (Excel, LibreOffice Calc). Pour vos clients, c'est utile pour préparer un courrier, alimenter un outil d'envoi d'e-mails en nombre ou garder une copie de votre fichier clients.
@@ -55,11 +56,11 @@ La page **Exports disponibles** s'ouvre. Les exports sont rangés par catégorie
 ## Étape 2 : choisir l'export
 
 1. Repérez la carte de la catégorie des clients.
-2. Cliquez sur le bouton de téléchargement, à droite de la ligne voulue : **2 - Customers** pour tous les clients, **1 - Mailing** pour les abonnés à la newsletter.
+2. Cliquez sur **Exporter**, à droite de la ligne voulue : **Customers** pour tous les clients, **Mailing** pour les abonnés à la newsletter.
 
 ![Les exports de clients](../../../assets/captures/fr/customers/export-customers/list.png)
 
-Le numéro devant le nom est celui de l'export. Les noms et les descriptions suivent la langue par défaut de la boutique : sur la capture elle est en anglais, d'où **Customers** et non **Clients**. Avec le français par défaut, l'export s'appelle **Clients** et sa description est « Exporter toutes les informations à propos de vos clients ».
+Les noms et les descriptions suivent la langue par défaut de la boutique : sur la capture elle est en anglais, d'où **Customers** et non **Clients**. Avec le français par défaut, l'export s'appelle **Clients** et sa description est « Exporter toutes les informations à propos de vos clients ».
 
 ## Étape 3 : régler le fichier
 

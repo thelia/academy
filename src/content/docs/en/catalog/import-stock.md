@@ -1,5 +1,5 @@
 ---
-translatedFrom: '292a7ba330f5'
+translatedFrom: 'c54e8d3c9db8'
 title: Update stock from a file
 description: Upload a spreadsheet file to change the stock quantity of several items at once, after a stocktake or a delivery.
 sidebar:
@@ -66,7 +66,7 @@ In the file, each row names a combination by its identifier, a number unique to 
 The numbers do not appear on product pages. The easiest way is to take them from an export of your prices: it lists every combination with its number.
 
 1. In the left menu, click **Tools**, then **Export**.
-2. In the **Products** group, on the **Product prices excluding taxes** row, click the arrow button in the **Actions** column.
+2. In the **Products** group, on the **Prices excluding taxes** row, click **Export**.
 
 ![The exports in the Products group](../../../../assets/captures/en/catalog/import-stock/export-list.png)
 
@@ -117,7 +117,7 @@ The **Download a CSV template** button in the next step gives a file that contai
 
 ![The Tools page with the Import card outlined](../../../../assets/captures/en/catalog/import-stock/tools.png)
 
-2. In the **Products** group, on the **Import your stock** row, click the **...** button. It opens the import form.
+2. In the **Products** group, on the **Import your stock** row, click **Import**. The import form opens.
 
 ![The list of available imports](../../../../assets/captures/en/catalog/import-stock/list.png)
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '4c2fe261500c'
+translatedFrom: '559887fa47bd'
 title: Export your orders
 description: Download your orders, their order lines or your returns for a period, in a file you can open in a spreadsheet.
 sidebar:
@@ -95,9 +95,7 @@ The order exports are in the **Orders** card. Three of them help you follow your
 ![Orders card, three exports highlighted](../../../../assets/captures/en/orders/export-orders/list.png)
 
 1. Find the row of the export you want.
-2. Click the download button on the right of the row.
-
-The number in front of each name depends on your installation.
+2. Click **Export** on the right of the row.
 
 The other rows of the card:
 
