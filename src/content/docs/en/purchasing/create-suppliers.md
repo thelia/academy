@@ -1,5 +1,5 @@
 ---
-translatedFrom: '9f452235ea18'
+translatedFrom: '7f2974162ab3'
 title: Create your suppliers and link them to your products
 description: Note who you buy from, with contact details, lead time and closures, then record for each combination of a product its reference and purchase price at that supplier.
 sidebar:
@@ -113,6 +113,16 @@ To create a supplier without leaving the product, click **New supplier** at the 
 ## Several suppliers for a combination
 
 A combination can have several suppliers. The first one linked is the **Main** one: it is the one the shop offers to order from. To change it, click **Make main** on the row of another supplier. If you remove the main supplier, the next one becomes main.
+
+## Update a price list by file
+
+When a supplier changes their prices, you can correct them in one go.
+
+1. In **Tools**, **Export**, on the **Supplier references and prices** row, click **Export**, then run the export.
+2. Change the prices in the file.
+3. Under the title of the export, click **Import this file back:** and send the file.
+
+You need the right to see purchase prices to export this file. The link only appears if you also have the right to import.
 
 ## Deactivate a supplier
 

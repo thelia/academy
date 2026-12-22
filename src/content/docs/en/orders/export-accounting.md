@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c638f456a839'
+translatedFrom: 'a82b864f4181'
 title: Export your sales for accounting
 description: Set the chart of accounts, then export the sales journal (FEC or CSV file) and the tax summary of a period.
 sidebar:
@@ -86,8 +86,8 @@ Click **Save**. The message **The chart of accounts has been saved.** appears.
 ## Step 5: choose the sales journal
 
 1. In the menu, click **Tools**, then **Export**.
-2. In the **Orders** card, find **Sales journal**. The number in front of the name depends on your installation.
-3. Click the download button on that row.
+2. In the **Orders** card, find **Sales journal**.
+3. Click **Export** on that row.
 
 ![The exports of the Orders card](../../../../assets/captures/en/orders/export-accounting/list.png)
 

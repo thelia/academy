@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ca70ef8e1b4b'
+translatedFrom: '9fc450b2d50f'
 title: Export your customers
 description: Download the list of your customers, or of your newsletter subscribers, in a file you open in a spreadsheet.
 sidebar:
@@ -56,11 +56,11 @@ The **Available exports** page opens. The exports are sorted by category.
 ## Step 2: choose the export
 
 1. Find the card for the customers category.
-2. Click the download button at the right of the line you want: **2 - Customers** for all customers, **1 - Mailing** for the newsletter subscribers.
+2. Click **Export** at the right of the line you want: **Customers** for all customers, **Mailing** for the newsletter subscribers.
 
 ![The customer exports](../../../../assets/captures/en/customers/export-customers/list.png)
 
-The number before the name is the number of the export. The names and descriptions follow the shop's default language. In the screenshot it is English, hence **Customers**. With French as the default, the export is called **Clients** and its description is "Exporter toutes les informations à propos de vos clients".
+The names and descriptions follow the shop's default language. In the screenshot it is English, hence **Customers**. With French as the default, the export is called **Clients** and its description is "Exporter toutes les informations à propos de vos clients".
 
 ## Step 3: set up the file
 

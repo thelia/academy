@@ -1,5 +1,5 @@
 ---
-translatedFrom: '694ce8522297'
+translatedFrom: 'e27bc72dcd1b'
 title: Update prices from a file
 description: Upload a spreadsheet file to change the prices excluding taxes, and optionally the promo prices, of several items at once.
 sidebar:
@@ -48,7 +48,7 @@ A spreadsheet file lets you change the price of dozens of items in one go. It he
 
 ## Step 1: prepare the file
 
-1. Run the **Product prices excluding taxes** export described in step 1 of [Update stock from a file](/en/catalog/import-stock/). It gives one row per combination with its number (**id** column) and its current price (**price** column).
+1. Run the **Prices excluding taxes** export described in step 1 of [Update stock from a file](/en/catalog/import-stock/). It gives one row per combination with its number (**id** column) and its current price (**price** column).
 2. Create a new table with two columns. On the first row, write the column names `id` and `price`, in lowercase.
 3. Copy below it the numbers of the combinations to change and their new price excluding taxes.
 
@@ -101,7 +101,9 @@ In the example, row 13 has no promotion: `promo_price` is `0` and `promo` is `0`
 ## Step 3: upload the file
 
 1. In the left menu, click **Tools**, then **Import**.
-2. In the **Products** group, on the **Import your prices excluding taxes** row, click the **...** button. It opens the import form.
+2. In the **Products** group, on the **Prices excluding taxes** row, click **Import**. The import form opens.
+
+Under the title, **Start from the export:** takes you to the price export, to get an up-to-date file. This link needs the right to export. It is also on the import form.
 3. In **File**, click **Choose File** and pick your file.
 4. Click **Import this file**.
 

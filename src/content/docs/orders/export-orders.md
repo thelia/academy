@@ -4,7 +4,7 @@ description: Télécharger vos commandes, leurs lignes d'articles ou vos retours
 sidebar:
   order: 75
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:orders/export-orders
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:384
@@ -94,9 +94,9 @@ Les exports de commandes sont dans la carte **Commandes**. Trois d'entre eux ser
 ![Carte Commandes, trois exports encadrés](../../../assets/captures/fr/orders/export-orders/list.png)
 
 1. Repérez la ligne de l'export voulu.
-2. Cliquez sur le bouton de téléchargement, à droite de la ligne.
+2. Cliquez sur **Exporter**, à droite de la ligne.
 
-Les noms des cartes, des exports et leurs descriptions s'affichent dans la langue par défaut de la boutique. Sur la capture, elle est en anglais : la carte s'appelle **Orders** et les exports **Full orders**, **Order lines**, **Returns**. Le numéro devant le nom dépend de votre installation.
+Les noms des cartes, des exports et leurs descriptions s'affichent dans la langue par défaut de la boutique. Sur la capture, elle est en anglais : la carte s'appelle **Orders** et les exports **Full orders**, **Order lines**, **Returns**.
 
 Les autres lignes de la carte :
 

@@ -4,7 +4,7 @@ description: Télécharger dans un fichier les prix, les informations de référ
 sidebar:
   order: 280
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:catalog/export-products
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:384
@@ -32,6 +32,11 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/AbstractExport.php:36
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/AbstractExport.php:39
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/AbstractExport.php:237
+  - thelia-templates/default-twig:import/list.html.twig:44
+  - thelia-templates/default-twig:export/list.html.twig:43
+  - thelia-templates/default-twig:src/Service/Admin/DataTransferPairs.php:61
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Import/Type/ProductPricesImport.php:47
+  - thelia-templates/default-twig:export/list.html.twig:45
 ---
 
 Exporter, c'est enregistrer des informations de la boutique dans un fichier que vous ouvrez sur votre ordinateur, par exemple dans un tableur (Excel, LibreOffice Calc). C'est utile pour relire tous vos prix d'un coup, les envoyer à votre comptable ou vérifier les textes de vos fiches.
@@ -40,11 +45,11 @@ Exporter, c'est enregistrer des informations de la boutique dans un fichier que 
 
 ## Ce que vous pouvez exporter
 
-Quatre exports concernent les produits. Leur nom suit la langue par défaut de la boutique : sur la capture ci-dessous elle est en anglais, d'où les noms anglais. Avec le français par défaut, ils s'appellent **Prix des produits Hors-Taxes**, **Prix des produits TTC**, **Informations SEO des produits** et **Informations I18n des produits**.
+Quatre exports concernent les produits. Leur nom suit la langue par défaut de la boutique : sur la capture ci-dessous elle est en anglais, d'où les noms anglais. Avec le français par défaut, ils s'appellent **Prix hors taxes**, **Prix des produits TTC**, **Informations SEO des produits** et **Informations I18n des produits**.
 
 ![Les exports de produits](../../../assets/captures/fr/catalog/export-products/list.png)
 
-- **Prix des produits Hors-Taxes** : une ligne par combinaison de produit (une combinaison est une variante, par exemple une couleur). Colonnes : `id`, `product_id`, `product_title`, `attributes`, `ean`, `mpn`, `price`, `promo_price`, `currency`, `promo`. Les prix sont hors taxes. `ean` et `mpn` sont les codes d'identification du produit (code-barres et référence du fabricant). `promo` indique si la combinaison est en promotion. Attention : dans cet export, chaque combinaison est répétée une fois par langue dans laquelle le produit est traduit, avec son titre dans cette langue. Elle est aussi répétée une fois par devise et une fois par caractéristique (par exemple couleur et taille) si elle en a plusieurs.
+- **Prix hors taxes** : une ligne par combinaison de produit (une combinaison est une variante, par exemple une couleur). Colonnes : `id`, `product_id`, `product_title`, `attributes`, `ean`, `mpn`, `price`, `promo_price`, `currency`, `promo`. Les prix sont hors taxes. `ean` et `mpn` sont les codes d'identification du produit (code-barres et référence du fabricant). `promo` indique si la combinaison est en promotion. Attention : dans cet export, chaque combinaison est répétée une fois par langue dans laquelle le produit est traduit, avec son titre dans cette langue. Elle est aussi répétée une fois par devise et une fois par caractéristique (par exemple couleur et taille) si elle en a plusieurs.
 - **Prix des produits TTC** : une ligne par combinaison, avec les prix toutes taxes comprises. Les colonnes sont les mêmes, sauf `product_title` qui s'appelle ici `title`, et deux colonnes en plus, `tax_id` et `tax_title`, qui donnent la règle de taxe du produit.
 - **Informations SEO des produits** : une ligne par adresse de page de produit, toutes langues confondues, anciennes adresses comprises. Un produit traduit en français et en anglais, dont l'adresse n'a jamais changé, occupe donc deux lignes, qui ne diffèrent que par la colonne `url`. Colonnes : `id`, `ref`, `product_title`, `visible`, `url`, `page_title`, `meta_description`, `meta_keywords`. Le SEO est ce qui permet aux moteurs de recherche de trouver vos pages : titre de la page, description affichée dans les résultats et adresse de la page.
 - **Informations I18n des produits** : une ligne par produit, avec `ref`, `product_title`, `product_chapo`, `product_description` et `product_postscriptum`. Les textes sont donnés sans mise en forme. Le chapo est le court texte d'introduction de la fiche, le postscriptum le texte placé après la description.
@@ -62,7 +67,9 @@ La page **Exports disponibles** s'ouvre. Les exports sont rangés par catégorie
 
 ## Étape 2 : choisir l'export
 
-Cliquez sur le bouton de téléchargement, à droite de la ligne de l'export voulu, par exemple **3 - Product prices excluding taxes**. Le numéro devant le nom est celui de l'export.
+Cliquez sur **Exporter**, à droite de la ligne voulue, par exemple **Prices excluding taxes**. Un clic sur le titre ouvre la même page.
+
+Sous le titre des prix hors taxes, **Réimporter ce fichier :** ouvre l'import qui relit ce fichier. Ce lien demande le droit d'importer. Avant de renvoyer des prix, lisez [Mettre à jour les prix par fichier](/catalog/import-prices/).
 
 ## Étape 3 : régler le fichier
 

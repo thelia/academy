@@ -4,7 +4,7 @@ description: Renseigner le plan de comptes, puis exporter le journal des ventes 
 sidebar:
   order: 80
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-22
 sources:
   - capture:orders/export-accounting
   - thelia/docs:docs/features/accounting-exports.md:15
@@ -29,6 +29,7 @@ sources:
   - thelia-templates/default-twig:export/job.html.twig:60
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3566
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3583
+  - thelia-templates/default-twig:export/list.html.twig:45
 ---
 
 Le journal des ventes donne à votre comptable les factures d'une période sous la forme d'écritures comptables, dans un fichier que son logiciel sait charger. Vous évitez de retraiter à la main l'export des commandes.
@@ -85,8 +86,8 @@ Cliquez sur **Enregistrer**. Le message **Le plan de comptes a été enregistré
 ## Étape 5 : choisir le journal des ventes
 
 1. Dans le menu, cliquez sur **Outils**, puis sur **Exporter**.
-2. Dans la carte **Commandes**, repérez **Journal des ventes**. Le numéro devant le nom dépend de votre installation.
-3. Cliquez sur le bouton de téléchargement de cette ligne.
+2. Dans la carte **Commandes**, repérez **Journal des ventes**.
+3. Cliquez sur **Exporter**, à droite de cette ligne.
 
 ![Les exports de la carte Commandes](../../../assets/captures/fr/orders/export-accounting/list.png)
 

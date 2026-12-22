@@ -4,7 +4,7 @@ description: Envoyer un fichier de tableur pour changer en une fois les prix hor
 sidebar:
   order: 270
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:catalog/import-prices
   - capture:catalog/import-stock
@@ -30,6 +30,10 @@ sources:
   - thelia-templates/default-twig:import/job.html.twig:44
   - thelia-templates/default-twig:src/Service/Admin/ImportLaunchAction.php:83
   - thelia-templates/default-twig:src/Controller/ImportController.php:67
+  - thelia-templates/default-twig:import/list.html.twig:44
+  - thelia-templates/default-twig:export/list.html.twig:43
+  - thelia-templates/default-twig:src/Service/Admin/DataTransferPairs.php:61
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Import/Type/ProductPricesImport.php:47
 ---
 
 Un fichier de tableur permet de changer le prix de dizaines d'articles en une seule opération. C'est utile pour une hausse de tarif du fournisseur ou pour des soldes : au lieu d'ouvrir chaque fiche produit, vous envoyez une liste « article, nouveau prix ».
@@ -47,7 +51,7 @@ Un fichier de tableur permet de changer le prix de dizaines d'articles en une se
 
 ## Étape 1 : préparer le fichier
 
-1. Faites l'export **Prix des produits Hors-Taxes** décrit à l'étape 1 de [Mettre à jour le stock par fichier](/catalog/import-stock/). Il donne une ligne par combinaison avec son numéro (colonne **id**) et son prix actuel (colonne **price**).
+1. Faites l'export **Prix hors taxes** décrit à l'étape 1 de [Mettre à jour le stock par fichier](/catalog/import-stock/). Il donne une ligne par combinaison avec son numéro (colonne **id**) et son prix actuel (colonne **price**).
 2. Créez un nouveau tableau de deux colonnes. Sur la première ligne, écrivez les noms de colonnes `id` et `price`, en minuscules.
 3. Recopiez dessous les numéros des combinaisons à modifier et leur nouveau prix hors taxes.
 
@@ -100,7 +104,9 @@ Dans l'exemple, la ligne 13 n'a pas de promotion : `promo_price` vaut `0` et `pr
 ## Étape 3 : envoyer le fichier
 
 1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Importer**.
-2. Dans le groupe **Produits**, sur la ligne **Importer vos prix Hors-Taxes** (**Import your prices excluding taxes** sur la capture), cliquez sur le bouton **...**. Il ouvre le formulaire de l'import.
+2. Dans le groupe **Produits**, sur la ligne **Prix hors taxes** (**Prices excluding taxes** quand la langue par défaut de la boutique est l'anglais), cliquez sur **Importer**. Le formulaire de l'import s'ouvre.
+
+Sous le titre, **Partir de l'export :** vous mène à l'export des prix, pour récupérer un fichier à jour. Ce lien demande le droit d'exporter. Il figure aussi sur le formulaire de l'import.
 3. Dans **Fichier**, cliquez sur **Choisir un fichier** et choisissez votre fichier.
 4. Cliquez sur **Importer ce fichier**.
 
