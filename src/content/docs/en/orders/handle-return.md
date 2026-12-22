@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'e18ac0bae222'
+translatedFrom: '2be1767b9f63'
 title: Handle a customer return
 description: Read a return request, accept or refuse it, note the arrival of the parcel and close the file, or open a return yourself.
 sidebar:
@@ -94,13 +94,15 @@ To find a request, type a return or order reference, a name or an email address 
 
 | Status | What it means | What you can do next |
 |---|---|---|
-| **Requested** | The customer made the request and you have not handled it yet. | **Accept the return**, **Refuse the return** or **Ask for more information** |
+| **Requested** | The customer made the request and you have not handled it yet. | **Accept the return**, **Refuse the return**, **Ask for more information** or **Mark as expired** |
 | **Information awaited** | You are waiting for an answer from the customer. | **Put back in the queue** |
 | **Accepted** | You said yes, the customer can send the product back. | **Record the reception** or **Mark as expired** |
 | **Received** | The parcel has arrived. | **Mark as settled** |
 | **Refused**, **Settled**, **Expired** | The file is closed. | Nothing: no more buttons |
 
 Only these transitions exist: you cannot skip a status, or go back after a final one.
+
+A request left at **Requested** without an answer expires by itself after 30 days. The customer receives an e-mail and can ask to return the items again, if the return period allows it. You set the number of days in [Turn on product returns](/en/orders/enable-returns/).
 
 ## Step 2: read the request
 
@@ -144,7 +146,7 @@ When the customer's parcel arrives, open the accepted return.
 
 The return moves to **Received** and the refundable amount is recalculated on the received quantities.
 
-The **Put back in stock** box is ticked by default. A store setting, `order_return_restock_mode`, can lock it: set to `auto`, everything received goes back into stock; set to `never`, nothing does. A message at the top of the page says so. You change this setting as described in [Edit a configuration parameter](/en/settings/system-variables/).
+The **Put back in stock** box is ticked by default. A store setting, `order_return_restock_mode`, can lock it: set to `auto`, everything received goes back into stock; set to `never`, nothing does. A message at the top of the page says so. You find this setting in **Configuration**, on the **Returns** card, as described in [Turn on product returns](/en/orders/enable-returns/).
 
 If the parcel never arrives, click **Mark as expired** from the accepted return. The file is closed.
 

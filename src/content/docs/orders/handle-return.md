@@ -4,7 +4,7 @@ description: Lire une demande de retour, l'accepter ou la refuser, noter l'arriv
 sidebar:
   order: 160
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:orders/handle-return
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:79
@@ -63,6 +63,10 @@ sources:
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.html.twig:15
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:20
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:75
+  - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/UnansweredRequestExpirer.php:46
+  - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/OrderReturnStateMachine.php:45
+  - thelia-templates/default-twig:src/Service/OrderReturn/OrderReturnDetailPresenter.php:171
+  - thelia-templates/default-twig:configuration/index.html.twig:78
 ---
 
 Un retour est la demande d'un client qui renvoie un produit déjà reçu. Ce tutoriel suit une demande de bout en bout : vous la lisez, vous répondez oui ou non, vous notez l'arrivée du colis, puis vous clôturez le dossier.
@@ -93,13 +97,15 @@ Pour retrouver une demande, tapez une référence de retour ou de commande, un n
 
 | État | Ce que cela veut dire | Ce que vous pouvez faire ensuite |
 |---|---|---|
-| **Demandé** | Le client a fait sa demande, vous ne l'avez pas encore traitée. | **Accepter le retour**, **Refuser le retour** ou **Demander un complément** |
+| **Demandé** | Le client a fait sa demande, vous ne l'avez pas encore traitée. | **Accepter le retour**, **Refuser le retour**, **Demander un complément** ou **Marquer comme expiré** |
 | **En attente d'informations** | Vous attendez une réponse du client. | **Remettre en attente de traitement** |
 | **Accepté** | Vous avez dit oui, le client peut renvoyer le produit. | **Enregistrer la réception** ou **Marquer comme expiré** |
 | **Reçu** | Le colis est arrivé chez vous. | **Marquer comme soldé** |
 | **Refusé**, **Réglé**, **Expiré** | Le dossier est clos. | Rien : plus aucun bouton |
 
 Seuls ces passages existent : on ne peut pas sauter une étape, ni revenir en arrière après un état final.
+
+Une demande restée à **Demandé** sans réponse expire toute seule au bout de 30 jours. Le client reçoit un e-mail et peut de nouveau demander le retour des articles, si le délai de retour le permet. Le nombre de jours se règle dans [Activer les retours produits](/orders/enable-returns/).
 
 ## Étape 2 : lire la demande
 
@@ -143,7 +149,7 @@ Quand le colis du client arrive, ouvrez le retour accepté.
 
 Le retour passe à **Reçu** et le montant remboursable est recalculé sur les quantités reçues.
 
-La case **Remettre en stock** est cochée par défaut. Un réglage de la boutique, `order_return_restock_mode`, peut la verrouiller : à `auto`, tout ce qui est reçu retourne en stock ; à `never`, rien n'y retourne. Un message en haut de la page l'indique alors. Ce réglage se modifie comme décrit dans [Modifier un paramètre de configuration](/settings/system-variables/).
+La case **Remettre en stock** est cochée par défaut. Un réglage de la boutique, `order_return_restock_mode`, peut la verrouiller : à `auto`, tout ce qui est reçu retourne en stock ; à `never`, rien n'y retourne. Un message en haut de la page l'indique alors. Ce réglage se trouve dans **Configuration**, carte **Retours**, comme décrit dans [Activer les retours produits](/orders/enable-returns/).
 
 Si le colis n'arrive jamais, cliquez sur **Marquer comme expiré** depuis la fiche du retour accepté. Le dossier est clos.
 
