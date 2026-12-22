@@ -4,9 +4,15 @@ description: Annuler une commande depuis sa fiche, savoir ce que l'annulation ch
 sidebar:
   order: 42
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:orders/cancel-order
+  - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidOrderFollowup.php:137
+  - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidOrderPaymentLinkGenerator.php:47
+  - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidFollowupSettings.php:31
+  - thelia/thelia:core/lib/Thelia/Command/OrderUnpaidFollowupCommand.php:48
+  - thelia/thelia:setup/insert.sql:166
+  - thelia/thelia:UPDATE.md:132
   - thelia-templates/default-twig:order/detail.html.twig:109
   - thelia-templates/default-twig:order/detail.html.twig:807
   - thelia-templates/default-twig:src/Controller/Order/OrderController.php:342
@@ -64,6 +70,16 @@ Pour renoncer, cliquez sur **Fermer** : rien n'est modifié.
 - **Notes :** les notes déjà écrites sur la commande ne peuvent plus être modifiées. Vous pouvez en ajouter de nouvelles (voir [Ajouter une note à une commande](/orders/add-order-note/)).
 
 L'annulation ne rembourse pas le client. Aucun e-mail d'annulation n'est livré avec Thelia : prévenez le client vous-même.
+
+## Laisser la boutique relancer et annuler
+
+La boutique peut relancer le client d'une commande impayée, puis l'annuler si vous le voulez. L'annulation remet le stock en vente, comme à la main. Rien ne part tant que le calendrier des étapes est vide.
+
+Le rappel arrive par e-mail. Son lien mène le client au paiement de sa commande quand le thème de la boutique le permet, sinon à son compte.
+
+Le calendrier se compte en heures depuis la commande. Il se règle dans le paramètre `unpaid_order_followup_schedule` (voir [Modifier un paramètre de configuration](/settings/system-variables/)). Demandez à votre développeur de le remplir et de planifier la tâche qui envoie les rappels.
+
+Avant de l'activer, faites exclure les paiements qui arrivent plus tard, comme le chèque ou le virement. Faites aussi un essai à blanc : les anciennes commandes impayées reçoivent tout de suite leur dernière étape, annulation comprise.
 
 ## Annuler par erreur
 
