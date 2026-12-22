@@ -1,0 +1,23 @@
+# The paid option "Gravure du prénom" (ref GRAVURE), made with the "Ajouter une option" window of the Option module.
+done:
+  url: '/admin/module/Option'
+  selector: '.option-configuration td a:text-is("GRAVURE")'
+steps:
+  # Opening a product sheet in French makes French the edit language of the session.
+  - url: '/admin/products/update?product_id=24&edit_language_id=1'
+  - url: '/admin/module/Option'
+    actions:
+      - click: '[data-bs-target="#option-create-modal"]'
+      - waitFor: '#option-create-modal.show #option-create-input-type'
+      - fill: { selector: '#option-create-modal [name="option_creation_form[ref]"]', value: 'GRAVURE' }
+      - fill: { selector: '#option-create-modal [name="option_creation_form[title]"]', value: 'Gravure du prénom' }
+      - fill: { selector: '#option-create-modal [name="option_creation_form[price]"]', value: '10' }
+      - select: { selector: '#option-create-input-type', value: 'text' }
+      - check: '#option-create-is-required'
+      - click: '#option-create-modal button[type="submit"]'
+      - waitFor: '.option-configuration td a:text-is("GRAVURE")'
+vars:
+  engraving_option_id:
+    selector: '.option-configuration td a:text-is("GRAVURE")'
+    attribute: href
+    pattern: 'option_id=(\d+)'

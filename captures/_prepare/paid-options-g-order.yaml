@@ -1,0 +1,40 @@
+# An order of the demo customer test@thelia.net: the sofa "Kyle" with the three options, paid by cheque.
+# Done when the list of orders at the back office holds its total, 2 196,30.
+done:
+  url: '/admin/orders'
+  selector: 'tr:has-text("2 196,30")'
+steps:
+  - url: '/customer/login'
+    actions:
+      - goto: '/customer/logout'
+      - goto: '/customer/login'
+      - fill: { selector: '[name="thelia_customer_login[email]"]', value: 'test@thelia.net' }
+      - fill: { selector: '[name="thelia_customer_login[password]"]', value: 'thelia' }
+      - click: 'form[name="thelia_customer_login"] button[type="submit"]'
+      - waitForUrl: '/account'
+      - goto: '/kyle-1.html?lang=fr_FR'
+      - fill: { selector: 'input[name^="thelia_cart_add[options]"][type="text"]:not([data-option-file-token])', value: 'Pour Léa' }
+      # Leaving the field is what makes the page count the answer.
+      - click: '.PseSelector-price'
+      - waitFor: '.PseSelector-price span:text-matches("170[.,]80")'
+      - select: { selector: 'select[name^="thelia_cart_add[options]"]', value: '{{glossy_choice_id}}' }
+      # Wait for the page to have redrawn with the choice before sending the file.
+      - waitFor: '.PseSelector-price span:text-matches("176[.,]80")'
+      - upload: { selector: 'input[data-option-file-input]', file: photo-salon.pdf }
+      - waitFor: '[data-option-file-status]:has-text("photo-salon")'
+      - waitFor: '.PseSelector-price span:text-matches("186[.,]40")'
+      - click: '.PseSelector-addToCart [type="submit"]'
+      - waitFor: 'text=Votre produit a été ajouté au panier'
+      - goto: '/checkout/delivery?lang=fr_FR'
+      - click: 'text=Livraison Personnalisée'
+      - click: 'a:has-text("Commander"):visible'
+      - waitForUrl: '/checkout/payment'
+      - click: 'label:has-text("Chèque")'
+      - click: 'label:has(#consent-terms_and_conditions) .Checkbox__checkmark'
+      - click: ':is(a, button):has-text("Commander"):visible'
+      - waitForUrl: '/checkout/confirm'
+vars:
+  option_order_id:
+    selector: 'tr:has-text("2 196,30") a[href*="/admin/order/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

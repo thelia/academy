@@ -1,0 +1,109 @@
+# Screens of src/content/docs/catalog/product-options.md, replayed by "npm run capture".
+# Needs the Option module 3.1.0, installed and active, and a Flexy theme that shows the price of the answers.
+page: catalog/product-options
+login: admin
+prepare: [paid-options-a-engraving, paid-options-b-finish, paid-options-c-photo, paid-options-d-choices, paid-options-e-english, paid-options-f-attach, paid-options-g-order]
+shots:
+  - name: list
+    url:
+      fr: '/admin/products/update?product_id=24&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&edit_language_id=2'
+    actions:
+      - goto: '/admin/module/Option'
+    highlight: '[data-bs-target="#option-create-modal"]'
+    clip: '.option-configuration > .card:first-child'
+  - name: create
+    url:
+      fr: '/admin/products/update?product_id=24&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&edit_language_id=2'
+    actions:
+      - goto: '/admin/module/Option'
+      - click: '[data-bs-target="#option-create-modal"]'
+      - waitFor: '#option-create-modal.show #option-create-input-type'
+      - fill: { selector: '#option-create-modal [name="option_creation_form[ref]"]', value: 'CARTE' }
+      - fill: { selector: '#option-create-modal [name="option_creation_form[title]"]', value: { fr: 'Carte avec un message', en: 'Card with a message' } }
+      - fill: { selector: '#option-create-modal [name="option_creation_form[price]"]', value: '3' }
+      - select: { selector: '#option-create-input-type', value: 'long_text' }
+    clip: '#option-create-modal .modal-content'
+  - name: choices
+    url:
+      fr: '/admin/products/update?product_id=24&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&edit_language_id=2'
+    actions:
+      - goto: '/admin/option/update?option_id={{finish_option_id}}'
+      - click: '[data-bs-target="#option-behaviour"]'
+      # The tab fades in: wait for the end of it.
+      - waitFor: '#option-behaviour.active.show'
+      - hover: '#option-behaviour legend, #option-behaviour label'
+    waitFor: '[data-option-choice-list]'
+    clip: '#option-behaviour'
+  - name: percentage
+    url:
+      fr: '/admin/products/update?product_id=24&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&edit_language_id=2'
+    actions:
+      - goto: '/admin/option/update?option_id={{engraving_option_id}}'
+      - click: '[data-bs-target="#option-behaviour"]'
+      # The tab fades in: wait for the end of it.
+      - waitFor: '#option-behaviour.active.show'
+      - hover: '#option-behaviour legend, #option-behaviour label'
+      - select: { selector: '#option-price-type', value: 'percent' }
+      - fill: { selector: '#option-percentage', value: '10' }
+    highlight: '[data-option-percentage]'
+    clip: '#option-behaviour'
+  - name: attach
+    url:
+      fr: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=2'
+    waitFor: '.option-product-tab'
+    clip: '.option-product-tab'
+  - name: files
+    url:
+      fr: '/admin/products/update?product_id=24&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&edit_language_id=2'
+    actions:
+      - goto: '/admin/module/Option'
+    clip: '.option-configuration > .card:nth-child(2)'
+  - name: shop-product
+    login: none
+    url:
+      fr: '/kyle-1.html?lang=fr_FR'
+      en: '/kyle.html?lang=en_US'
+    actions:
+      - fill: { selector: 'input[name^="thelia_cart_add[options]"][type="text"]:not([data-option-file-token])', value: { fr: 'Pour Léa', en: 'For Lea' } }
+      # Leaving the field is what makes the page count the answer.
+      - click: '.PseSelector-price'
+      - waitFor: '.PseSelector-price span:text-matches("170[.,]80")'
+      - select: { selector: 'select[name^="thelia_cart_add[options]"]', value: '{{glossy_choice_id}}' }
+      # Wait for the page to have redrawn with the choice before sending the file.
+      - waitFor: '.PseSelector-price span:text-matches("176[.,]80")'
+      - upload: { selector: 'input[data-option-file-input]', file: photo-salon.pdf }
+      - waitFor: '[data-option-file-status]:has-text("photo-salon")'
+      - waitFor: '.PseSelector-price span:text-matches("186[.,]40")'
+    hide: ['header']
+    clip: 'form.PseSelector-form'
+  - name: shop-cart
+    login: none
+    url:
+      fr: '/kyle-1.html?lang=fr_FR'
+      en: '/kyle.html?lang=en_US'
+    actions:
+      - fill: { selector: 'input[name^="thelia_cart_add[options]"][type="text"]:not([data-option-file-token])', value: { fr: 'Pour Léa', en: 'For Lea' } }
+      # Leaving the field is what makes the page count the answer.
+      - click: '.PseSelector-price'
+      - waitFor: '.PseSelector-price span:text-matches("170[.,]80")'
+      - select: { selector: 'select[name^="thelia_cart_add[options]"]', value: '{{glossy_choice_id}}' }
+      # Wait for the page to have redrawn with the choice before sending the file.
+      - waitFor: '.PseSelector-price span:text-matches("176[.,]80")'
+      - upload: { selector: 'input[data-option-file-input]', file: photo-salon.pdf }
+      - waitFor: '[data-option-file-status]:has-text("photo-salon")'
+      - waitFor: '.PseSelector-price span:text-matches("186[.,]40")'
+      - click: '.PseSelector-addToCart [type="submit"]'
+      - waitFor: 'text=/Votre produit a été ajouté|Your product has been added/'
+      - goto: { fr: '/checkout/cart?lang=fr_FR', en: '/checkout/cart?lang=en_US' }
+      - click: '#main-content summary'
+    clip: '.CartItem'
+  - name: order
+    url: '/admin/order/update/{{option_order_id}}'
+    waitFor: '[data-testid="order-item-options"]'
+    clip: 'td:has([data-testid="order-item-options"])'

@@ -1,0 +1,22 @@
+# The paid option "Finition" (ref FINITION), made with the "Ajouter une option" window of the Option module.
+done:
+  url: '/admin/module/Option'
+  selector: '.option-configuration td a:text-is("FINITION")'
+steps:
+  # Opening a product sheet in French makes French the edit language of the session.
+  - url: '/admin/products/update?product_id=24&edit_language_id=1'
+  - url: '/admin/module/Option'
+    actions:
+      - click: '[data-bs-target="#option-create-modal"]'
+      - waitFor: '#option-create-modal.show #option-create-input-type'
+      - fill: { selector: '#option-create-modal [name="option_creation_form[ref]"]', value: 'FINITION' }
+      - fill: { selector: '#option-create-modal [name="option_creation_form[title]"]', value: 'Finition' }
+      - fill: { selector: '#option-create-modal [name="option_creation_form[price]"]', value: '0' }
+      - select: { selector: '#option-create-input-type', value: 'choice' }
+      - click: '#option-create-modal button[type="submit"]'
+      - waitFor: '.option-configuration td a:text-is("FINITION")'
+vars:
+  finish_option_id:
+    selector: '.option-configuration td a:text-is("FINITION")'
+    attribute: href
+    pattern: 'option_id=(\d+)'
