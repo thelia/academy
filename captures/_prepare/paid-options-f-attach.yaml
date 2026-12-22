@@ -1,0 +1,20 @@
+# The three options attached to the demo sofa "Kyle" (product 24), from its "Options" tab.
+done:
+  url: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=1'
+  selector: '.option-product-tab .list-group-item:has-text("PHOTO")'
+steps:
+  - url: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=1'
+    actions:
+      - select: { selector: '[name="product_available_option_form[option_id]"]', value: 'Gravure du prénom - GRAVURE' }
+      - click: '.option-product-tab button[type="submit"]:has-text("Appliquer")'
+      - waitFor: '.option-product-tab .list-group-item:has-text("GRAVURE")'
+  - url: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=1'
+    actions:
+      - select: { selector: '[name="product_available_option_form[option_id]"]', value: 'Finition - FINITION' }
+      - click: '.option-product-tab button[type="submit"]:has-text("Appliquer")'
+      - waitFor: '.option-product-tab .list-group-item:has-text("FINITION")'
+  - url: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=1'
+    actions:
+      - select: { selector: '[name="product_available_option_form[option_id]"]', value: 'Photo à imprimer - PHOTO' }
+      - click: '.option-product-tab button[type="submit"]:has-text("Appliquer")'
+      - waitFor: '.option-product-tab .list-group-item:has-text("PHOTO")'

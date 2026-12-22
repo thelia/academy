@@ -1,0 +1,28 @@
+# English titles of the three options and of the two choices.
+# The option pages are edited in the language of the interface: English here.
+done:
+  url: '/admin/option/update?option_id={{photo_option_id}}&lang=en'
+  selector: 'input[value="Photo to print"]'
+steps:
+  - url: '/admin/option/update?option_id={{engraving_option_id}}&lang=en'
+    actions:
+      - fill: { selector: '#option-general [name$="[title]"]', value: 'Name engraving' }
+      - click: '#option-general button[type="submit"]'
+      - waitFor: '#option-general [name$="[title]"][value="Name engraving"]'
+  - url: '/admin/option/update?option_id={{finish_option_id}}&lang=en'
+    actions:
+      - fill: { selector: '#option-general [name$="[title]"]', value: 'Finish' }
+      - click: '#option-general button[type="submit"]'
+      - waitFor: '#option-general [name$="[title]"][value="Finish"]'
+  - url: '/admin/option/update?option_id={{photo_option_id}}&lang=en'
+    actions:
+      - fill: { selector: '#option-general [name$="[title]"]', value: 'Photo to print' }
+      - click: '#option-general button[type="submit"]'
+      - waitFor: '#option-general [name$="[title]"][value="Photo to print"]'
+  - url: '/admin/option/update?option_id={{finish_option_id}}&lang=en'
+    actions:
+      - click: '[data-bs-target="#option-behaviour"]'
+      - fill: { selector: '[name="option_behaviour_form[choices][0][title]"]', value: 'Matte' }
+      - fill: { selector: '[name="option_behaviour_form[choices][1][title]"]', value: 'Glossy' }
+      - click: '#option-behaviour button[type="submit"]'
+      - waitFor: '[name="option_behaviour_form[choices][1][title]"][value="Glossy"]'

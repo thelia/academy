@@ -1,0 +1,19 @@
+# The two choices of the list "Finition": Mat, and Brillant for 5 more.
+done:
+  url: '/admin/option/update?option_id={{finish_option_id}}&edit_language_id=1'
+  selector: '[data-option-choice-list] [data-option-choice]:nth-child(2)'
+steps:
+  - url: '/admin/option/update?option_id={{finish_option_id}}&edit_language_id=1'
+    actions:
+      - click: '[data-bs-target="#option-behaviour"]'
+      - click: '[data-option-choice-add]'
+      - fill: { selector: '[name="option_behaviour_form[choices][0][title]"]', value: 'Mat' }
+      - click: '[data-option-choice-add]'
+      - fill: { selector: '[name="option_behaviour_form[choices][1][title]"]', value: 'Brillant' }
+      - fill: { selector: '[name="option_behaviour_form[choices][1][surcharge]"]', value: '5' }
+      - click: '#option-behaviour button[type="submit"]'
+      - waitFor: '[data-option-choice-list] [data-option-choice]:nth-child(2)'
+vars:
+  glossy_choice_id:
+    selector: '[name="option_behaviour_form[choices][1][id]"]'
+    attribute: value
