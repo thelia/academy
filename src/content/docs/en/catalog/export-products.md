@@ -1,5 +1,5 @@
 ---
-translatedFrom: '447e0ab8965c'
+translatedFrom: 'b40b977fc0e3'
 title: Export your catalog
 description: Download the prices, search engine information or texts of your products in a file, to open in a spreadsheet.
 sidebar:
@@ -97,4 +97,4 @@ If the file is no longer available, the tracking page tells you: run the export 
 
 A file downloads to your browser's folder. Opened in a spreadsheet, it shows the rows and columns described above.
 
-To load products from a file, see [Import your catalog from a CSV file](/en/catalog/import-catalog/).
+To load products from a file, see [Import your catalog from a CSV or Excel file](/en/catalog/import-catalog/).
