@@ -2,7 +2,7 @@
 title: Composer ses pages à la souris
 description: Créer une page de votre site, y ajouter des sections de texte et d'images, puis la publier.
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sidebar:
   order: 60
   badge:
@@ -72,7 +72,7 @@ Une section est un bloc de la page. Sur une page neuve, l'écran du contenu est 
 
 ![L'écran du contenu d'une page encore vide](../../../assets/captures/fr/content/cms-pages/empty.png)
 
-1. Cliquez sur **Ou ajoutez une section à la main**.
+1. Cliquez sur **Ou ajoutez une section à la main**. Sur une page qui a déjà des sections, cliquez sur **Ajouter une section**, sous la dernière section de l'aperçu.
 2. Dans la fenêtre **Ajouter une section**, cliquez sur le type de section voulu. Exemple : **Texte libre**, pour des paragraphes, des intertitres et des listes.
 
 ![La fenêtre « Ajouter une section »](../../../assets/captures/fr/content/cms-pages/add.png)
@@ -89,9 +89,10 @@ La section est ajoutée à la fin de la page avec un texte d'exemple, à remplac
 
 ## Étape 4 : écrire le contenu de la section
 
-1. Dans la liste **Les sections du brouillon**, à gauche, cliquez sur **Modifier à la main** sous la section.
-2. Remplacez le texte d'exemple par le vôtre. Dans l'éditeur, les boutons du haut mettent en gras, en italique, créent une liste ou un lien.
-3. Cliquez sur **Enregistrer cette section**.
+1. Dans la colonne de gauche, cliquez sur l'onglet **Sections**. La liste **Les sections du brouillon** s'affiche.
+2. Cliquez sur **Modifier à la main** sous la section.
+3. Remplacez le texte d'exemple par le vôtre. Dans l'éditeur, les boutons du haut mettent en gras, en italique, créent une liste ou un lien.
+4. Cliquez sur **Enregistrer cette section**.
 
 ![La liste des sections du brouillon](../../../assets/captures/fr/content/cms-pages/sections.png)
 

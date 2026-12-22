@@ -1,9 +1,9 @@
 ---
-translatedFrom: '0b5ede0ea9de'
+translatedFrom: '8f8f552fdf93'
 title: Edit the site menus
 description: Add, order and nest the links of your store's header and footer menus.
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-22
 sidebar:
   order: 70
   badge:
@@ -106,7 +106,7 @@ By default, all languages follow the same menu: a change applies to all of them.
 1. Open the menu and choose the language in the selector of the **Entries** box.
 2. Click **Give this language a menu of its own**.
 
-The language's own menu starts as a copy of the shared menu. The badge changes from **Shared menu** to **Own menu**, and what you change afterwards applies to that language only. The **Go back to the shared menu** button undoes this choice.
+The language's own menu starts as a copy of the shared menu. The badge changes from **Shared menu** to **Own menu**, and what you change afterwards applies to that language only. The **Go back to the shared menu** button undoes this choice: after you confirm, the menu of that language is deleted.
 
 ## The result
 
