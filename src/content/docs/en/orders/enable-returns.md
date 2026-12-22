@@ -1,7 +1,7 @@
 ---
-translatedFrom: 'c977550801c3'
+translatedFrom: 'aeea0093be77'
 title: Turn on product returns
-description: Let your customers request a product return from their account, and make the return management screens appear.
+description: Let your customers request a product return, and set the period, the restocking and the expiry of unanswered requests.
 sidebar:
   order: 150
 thelia: '3.5.0'
@@ -22,57 +22,67 @@ sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
   - thelia-templates/default-twig:configuration/index.html.twig:77
   - thelia-templates/default-twig:configuration/index.html.twig:134
-  - thelia-templates/default-twig:configuration/variable/list.html.twig:38
-  - thelia-templates/default-twig:src/Controller/Configuration/ConfigController.php:350
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.html.twig:15
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.php:74
   - thelia-templates/flexy:src/AccountMenu/OrderReturnsAccountMenuItemProvider.php:38
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:457
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:459
+  - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/UnansweredRequestExpirer.php:46
+  - thelia/thelia:core/lib/Thelia/Scheduler/TheliaSchedule.php:110
+  - thelia/thelia:setup/insert.sql:168
+  - thelia-templates/default-twig:configuration/index.html.twig:78
+  - thelia-templates/default-twig:src/Controller/Configuration/OrderReturnSettingsController.php
+  - thelia-templates/default-twig:src/Form/Configuration/OrderReturnSettingsType.php:50
 ---
 
-A return is a request from a customer who sends back a product they already bought, for example shoes that are too small. This feature is off after installation. This tutorial turns it on: your customers get a request button and you get the screens to handle those requests.
+A return is a request from a customer who sends back a product they already bought, for example shoes that are too small. This feature is off after installation. This tutorial turns it on and sets its conditions: your customers get a request button and you get the screens to handle those requests.
 
-**Before you start:** you need an administrator account that can edit configuration settings.
+**Before you start:** you need an administrator account that can view and change return reasons. This right also opens the settings screen.
 
-## Step 1: open the system variables
-
-A system variable is a shop setting, kept in a list. Turning on returns is one of them.
+## Step 1: open the return settings
 
 1. In the left menu, click **Configuration**.
-2. On the page that opens, in the **Technical** group, click **Configuration parameters**.
+2. In the **Checkout** group, click the **Returns** card.
 
-The list is long and has no search box. To find the line you need, use your browser's search (`Ctrl` + `F`, or `Cmd` + `F` on a Mac) and type `order_return_enabled`. The **Name** column contains this text.
+The **Return settings** page opens. It has two blocks: **Who can ask for a return** and **What happens to a return**.
 
-## Step 2: set the variable to 1
+## Step 2: turn returns on
 
-The **Purpose** column explains what the variable does. The **Value** column holds its current value: `0` means returns are off, `1` means they are on.
+1. Tick **Let customers ask for a return**.
+2. Click **Save**.
 
-![Line of the order_return_enabled variable, value 0](../../../../assets/captures/en/orders/enable-returns/variables-list.png)
+## Step 3: say who can ask for a return
 
-1. In the **order_return_enabled** line, click in the field of the **Value** column.
-2. Replace `0` with `1`.
-3. Scroll down to the bottom of the list.
-4. Click **Save values**.
+In the **Who can ask for a return** block:
 
-This button saves every value you changed in the list. If you edit the wrong line, the round arrow to the right of the field restores the original value before you save.
+1. In **Return period (days)**, enter the number of days, for example `30`. It is 14 at the start. The days are counted from the last time the order went to **Sent**, or from its creation if it was never sent.
+2. In **Order statuses that can be returned**, tick the statuses you want. With no box ticked, any paid status will do.
+3. Leave **Units already returned can't be asked back** ticked. Untick it if you settle an exchange with a new shipment: the same units can then be asked back again.
+4. Click **Save**.
 
-For more detail on this screen, see [Edit a configuration parameter](/en/settings/system-variables/).
+Whatever the setting, a **Virtual product** (one with no physical shipping) cannot be returned.
 
-## Step 3: set the return period
+## Step 4: say what happens next
 
-A customer can request a return for a limited number of days. The **order_return_window_days** variable sets it, to 14 days by default. The days are counted from the date the order was shipped, or from the date it was created if it was never marked as shipped.
+In the **What happens to a return** block:
 
-![Line of the order_return_window_days variable, value 14](../../../../assets/captures/en/orders/enable-returns/window-days.png)
+1. In **Putting returned goods back in stock**, choose one of the three options:
+   - **Every item received goes back in stock**;
+   - **Only the items marked resellable on reception go back in stock** (the starting choice);
+   - **Nothing goes back in stock**.
+2. In **Days before an unanswered request expires**, enter a number of days. It is 30 at the start. With `0`, a request never expires.
+3. Click **Save**.
 
-1. In the **order_return_window_days** line, click in the field of the **Value** column.
-2. Enter the number of days you want, for example `30`.
-3. Click **Save values**, at the bottom of the list.
+## Unanswered requests
 
-By default, a customer can request a return on an order with the status **Paid**, **Processing**, **Sent** or **Partially shipped**, and on any status you created by linking it to one of these statuses. To limit returns to orders that have already shipped, enter `sent` as the value of the **order_return_order_statuses** variable (the code of the **Sent** status, in place of the original empty value).
+A request left at **Requested** ends up expiring by itself. The days are counted from its last change: an answer from the customer to one of your questions therefore starts the period again.
 
-Whatever the configuration, a **Virtual product** (one with no physical shipping) cannot be returned.
+The shop checks the requests once a day. The customer receives an e-mail and the items can be asked back again, if the return period allows it.
+
+This daily check needs the scheduled tasks of your shop. Ask your host or your developer to make sure they run.
+
+On an updated shop, old requests may be waiting. They all expire at the first check, with one e-mail each. Handle them before, or set the number of days to `0` while you do.
 
 ## What your customers see
 
@@ -82,8 +92,8 @@ Whatever the configuration, a **Virtual product** (one with no physical shipping
 ## What you see
 
 - In the left menu, under **Orders**, a **Returns** entry, which lists the requests received.
-- In **Configuration**, in the **Checkout** group, the **Return reasons** card, where you set the reasons offered to customers.
+- In **Configuration**, in the **Checkout** group, the **Return reasons** card, where you set the reasons offered to customers. The **Return reasons** button on the settings page also leads there.
 
 ## The result
 
-The **order_return_enabled** variable is `1`, the **Returns** entry appears in your menu, and your customers see **Request a return** on their eligible orders. To turn the feature off, set the value back to `0`: the returns screens are then no longer accessible.
+The **Returns** entry appears in your menu, and your customers see **Request a return** on their eligible orders. To turn the feature off, untick **Let customers ask for a return** and save: the returns screens are then no longer accessible, the settings still are.

@@ -1,14 +1,15 @@
 # Screens of src/content/docs/orders/enable-returns.md, replayed by "npm run capture".
+# Needs Thelia 3.5 with the "Returns" configuration screen; returns switched on (returns-a-enable).
 page: orders/enable-returns
 login: admin
+prepare: [returns-a-enable]
 shots:
-  - name: variables-list
-    url: /admin/configuration/variables
-    waitFor: '[data-testid="datatable-variables-table"]'
-    clip: 'tr:has([data-testid="variable-inline-value-84"])'
-    highlight: '[data-testid="variable-inline-value-84"]'
-  - name: window-days
-    url: /admin/configuration/variables
-    waitFor: '[data-testid="datatable-variables-table"]'
-    clip: 'tr:has([data-testid="variable-inline-value-85"])'
-    highlight: '[data-testid="variable-inline-value-85"]'
+  - name: configuration-card
+    url: /admin/configuration
+    waitFor: '[data-testid="configuration-link-admin.order-return-settings.default"]'
+    clip: '[data-testid="configuration-section"]:has([data-testid="configuration-link-admin.order-return-settings.default"])'
+    highlight: '[data-testid="configuration-link-admin.order-return-settings.default"]'
+  - name: settings
+    url: /admin/configuration/order-returns
+    waitFor: '[data-testid="order-return-settings-form"]'
+    clip: '[data-testid="order-return-settings-page"]'

@@ -1,10 +1,10 @@
 ---
 title: Activer les retours produits
-description: Autoriser vos clients à demander le retour d'un produit depuis leur compte, et faire apparaître les écrans de gestion des retours.
+description: Autoriser vos clients à demander le retour d'un produit, régler le délai, la remise en stock et l'expiration des demandes sans réponse.
 sidebar:
   order: 150
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:orders/enable-returns
   - thelia/thelia:setup/insert.sql:95
@@ -21,57 +21,67 @@ sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
   - thelia-templates/default-twig:configuration/index.html.twig:77
   - thelia-templates/default-twig:configuration/index.html.twig:134
-  - thelia-templates/default-twig:configuration/variable/list.html.twig:38
-  - thelia-templates/default-twig:src/Controller/Configuration/ConfigController.php:350
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:416
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.html.twig:15
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.php:74
   - thelia-templates/flexy:src/AccountMenu/OrderReturnsAccountMenuItemProvider.php:38
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:457
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:459
+  - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/UnansweredRequestExpirer.php:46
+  - thelia/thelia:core/lib/Thelia/Scheduler/TheliaSchedule.php:110
+  - thelia/thelia:setup/insert.sql:168
+  - thelia-templates/default-twig:configuration/index.html.twig:78
+  - thelia-templates/default-twig:src/Controller/Configuration/OrderReturnSettingsController.php
+  - thelia-templates/default-twig:src/Form/Configuration/OrderReturnSettingsType.php:50
 ---
 
-Un retour est la demande d'un client qui renvoie un produit déjà acheté, par exemple des chaussures trop petites. Cette fonction est éteinte à l'installation. Ce tutoriel l'allume : vos clients obtiennent un bouton de demande et vous obtenez les écrans pour traiter ces demandes.
+Un retour est la demande d'un client qui renvoie un produit déjà acheté, par exemple des chaussures trop petites. Cette fonction est éteinte à l'installation. Ce tutoriel l'allume et règle ses conditions : vos clients obtiennent un bouton de demande et vous obtenez les écrans pour traiter ces demandes.
 
-**Avant de commencer :** il vous faut un compte administrateur qui peut modifier les paramètres de configuration.
+**Avant de commencer :** il vous faut un compte administrateur qui peut consulter et modifier les motifs de retour. Ce droit ouvre aussi l'écran des réglages.
 
-## Étape 1 : ouvrir les paramètres de configuration
-
-Un paramètre de configuration est un réglage de la boutique, rangé dans une liste. L'activation des retours en est un.
+## Étape 1 : ouvrir les réglages des retours
 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
-2. Dans la page qui s'affiche, groupe **Technique**, cliquez sur **Paramètres de configuration**.
+2. Dans le groupe **Tunnel de commande**, cliquez sur la carte **Retours**.
 
-La liste est longue et n'a pas de zone de recherche. Pour trouver la ligne voulue, utilisez la recherche de votre navigateur (touches `Ctrl` + `F`, ou `Cmd` + `F` sur Mac) et tapez `order_return_enabled`. La colonne **Nom** contient ce texte.
+La page **Réglages des retours** s'ouvre. Elle a deux blocs : **Qui peut demander un retour** et **Suite donnée à un retour**.
 
-## Étape 2 : passer le paramètre à 1
+## Étape 2 : activer les retours
 
-La colonne **Objet** explique à quoi sert le paramètre. La colonne **Valeur** contient sa valeur actuelle : `0` veut dire que les retours sont éteints, `1` qu'ils sont allumés.
+1. Cochez **Permettre aux clients de demander un retour**.
+2. Cliquez sur **Enregistrer**.
 
-![Ligne du paramètre order_return_enabled, valeur 0](../../../assets/captures/fr/orders/enable-returns/variables-list.png)
+## Étape 3 : dire qui peut demander un retour
 
-1. Dans la ligne **order_return_enabled**, cliquez dans le champ de la colonne **Valeur**.
-2. Remplacez `0` par `1`.
-3. Faites défiler la page jusqu'en bas de la liste.
-4. Cliquez sur **Enregistrer les valeurs**.
+Dans le bloc **Qui peut demander un retour** :
 
-Ce bouton enregistre toutes les valeurs de la liste que vous avez modifiées. Si vous changez la mauvaise ligne, la flèche ronde à droite du champ remet la valeur d'origine avant l'enregistrement.
+1. Dans **Délai de retour (jours)**, saisissez le nombre de jours, par exemple `30`. Il vaut 14 au départ. Le compte part du dernier passage de la commande à **Envoyée**, ou de sa création si elle n'a jamais été envoyée.
+2. Dans **Statuts de commande retournables**, cochez les statuts voulus. Sans aucune case cochée, tout statut payé convient.
+3. Laissez **Les unités déjà retournées ne peuvent pas être redemandées** cochée. Décochez-la si vous réglez un échange par un nouvel envoi : les mêmes unités peuvent alors être redemandées.
+4. Cliquez sur **Enregistrer**.
 
-Pour plus de détails sur cet écran, voir [Modifier un paramètre de configuration](/settings/system-variables/).
+Quel que soit le réglage, un **Produit virtuel** (sans expédition physique) ne se retourne pas.
 
-## Étape 3 : régler le délai de retour
+## Étape 4 : dire ce qui se passe ensuite
 
-Un client peut demander un retour pendant un nombre de jours limité. Le paramètre **order_return_window_days** le fixe, à 14 jours par défaut. Le compte des jours part de la date d'expédition de la commande, ou de sa création si elle n'a jamais été marquée comme expédiée.
+Dans le bloc **Suite donnée à un retour** :
 
-![Ligne du paramètre order_return_window_days, valeur 14](../../../assets/captures/fr/orders/enable-returns/window-days.png)
+1. Dans **Remise en stock des articles retournés**, choisissez une des trois possibilités :
+   - **Tout article reçu est remis en stock** ;
+   - **Seuls les articles marqués revendables à la réception sont remis en stock** (le choix de départ) ;
+   - **Aucun article n'est remis en stock**.
+2. Dans **Jours avant l'expiration d'une demande sans réponse**, saisissez un nombre de jours. Il vaut 30 au départ. Avec `0`, une demande n'expire jamais.
+3. Cliquez sur **Enregistrer**.
 
-1. Dans la ligne **order_return_window_days**, cliquez dans le champ de la colonne **Valeur**.
-2. Saisissez le nombre de jours voulu, par exemple `30`.
-3. Cliquez sur **Enregistrer les valeurs**, en bas de la liste.
+## Les demandes sans réponse
 
-Par défaut, un client peut demander un retour sur une commande au statut **Payée**, **Traitement**, **Envoyée** ou **Partiellement expédiée**, ainsi que sur tout statut que vous avez créé en le rattachant à l'un de ces statuts. Pour le limiter aux commandes déjà expédiées, saisissez `sent` dans la valeur du paramètre **order_return_order_statuses** (le code du statut **Envoyée**, à la place du vide d'origine).
+Une demande restée à **Demandé** finit par expirer toute seule. Le compte part de sa dernière modification : une réponse du client à l'une de vos questions relance donc le délai.
 
-Quelle que soit la configuration, un **Produit virtuel** (sans expédition physique) ne se retourne pas.
+La boutique contrôle les demandes une fois par jour. Le client reçoit un e-mail et les articles peuvent de nouveau être demandés en retour, si le délai de retour le permet.
+
+Ce contrôle quotidien a besoin des tâches planifiées de votre boutique. Demandez à votre hébergeur ou à votre développeur de vérifier qu'elles tournent.
+
+Sur une boutique mise à jour, de vieilles demandes peuvent attendre. Elles expirent toutes au premier contrôle, avec un e-mail pour chacune. Traitez-les avant, ou mettez le nombre de jours à `0` le temps de le faire.
 
 ## Ce que vos clients voient
 
@@ -81,8 +91,8 @@ Quelle que soit la configuration, un **Produit virtuel** (sans expédition physi
 ## Ce que vous voyez
 
 - Dans le menu de gauche, sous **Commandes**, une entrée **Retours**, qui liste les demandes reçues.
-- Dans **Configuration**, groupe **Tunnel de commande**, la carte **Motifs de retour**, où se règlent les raisons proposées aux clients.
+- Dans **Configuration**, groupe **Tunnel de commande**, la carte **Motifs de retour**, où se règlent les raisons proposées aux clients. Le bouton **Motifs de retour** de la page des réglages y mène aussi.
 
 ## Le résultat
 
-Le paramètre **order_return_enabled** vaut `1`, l'entrée **Retours** apparaît dans votre menu et vos clients voient **Demander un retour** sur leurs commandes éligibles. Pour éteindre la fonction, remettez `0` : les écrans de retours ne sont alors plus accessibles.
+L'entrée **Retours** apparaît dans votre menu et vos clients voient **Demander un retour** sur leurs commandes éligibles. Pour éteindre la fonction, décochez **Permettre aux clients de demander un retour** et enregistrez : les écrans de retours ne sont alors plus accessibles, les réglages le restent.
