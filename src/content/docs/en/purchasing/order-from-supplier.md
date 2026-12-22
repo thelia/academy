@@ -1,5 +1,5 @@
 ---
-translatedFrom: '3804e26bc645'
+translatedFrom: '34580d757b15'
 title: Order from a supplier and receive the goods
 description: Prepare a purchase order, send it to the supplier by e-mail, note its confirmation, then receive the goods to bring your stock up to date.
 sidebar:
@@ -107,11 +107,23 @@ If everything arrived, click **Receive everything**.
 
 ![Reception block: ordered, already received, still expected and received now](../../../../assets/captures/en/purchasing/order-from-supplier/reception.png)
 
+Before you confirm, look at the **Recalculate the average cost** box. It is ticked at the start. The cost of each article becomes the average of your stock and of what arrives, according to the quantities.
+
+For example, you have 100 pieces at €3.00 and you receive 10 at €4.50. The cost becomes about €3.14, not €4.50.
+
+- Untick the box to keep the cost as it is.
+- A line without a price does not change the cost.
+- Without a known cost, or with an empty or negative stock, the price received becomes the cost.
+- A price in another currency is first converted into the shop's currency.
+- The calculation does not count the stock held by a single point of sale.
+
+The box only appears with the right to change purchase prices.
+
 The stock of the combinations goes up by what you typed. You can type more than expected: the surplus is accepted. Each reception is dated and signed in the **Receptions** block.
 
 ![Receptions block: date, person, rows and state](../../../../assets/captures/en/purchasing/order-from-supplier/received.png)
 
-To undo a typing mistake, click **Cancel the last reception**: it takes the added stock back out, even if it has been sold since, and puts the order back in the state it was in.
+To undo a typing mistake, click **Cancel the last reception**: it takes the added stock back out, even if it has been sold since, and puts the order back in the state it was in. The cost from before the reception comes back too, unless it has changed since.
 
 ## Step 6: follow the state of the order
 

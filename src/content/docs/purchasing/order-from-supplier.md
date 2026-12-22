@@ -4,7 +4,7 @@ description: Préparer un bon de commande, l'envoyer au fournisseur par e-mail, 
 sidebar:
   order: 200
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:purchasing/order-from-supplier
   - thelia-templates/default-twig:purchasing/supplier-order/list.html.twig:50
@@ -38,6 +38,10 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:144
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/ExpectedQuantityReader.php:26
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/RestockDateUpdater.php:20
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:380
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:418
+  - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:502
+  - thelia-templates/default-twig:purchasing/supplier-order/view.html.twig:337
 ---
 
 Une commande fournisseur est le bon de commande que vous envoyez à un fournisseur pour réapprovisionner votre stock. La boutique le prépare, l'envoie par e-mail, puis remet votre stock à jour quand la marchandise arrive.
@@ -106,11 +110,23 @@ Si tout est arrivé, cliquez sur **Tout reçu**.
 
 ![Bloc Réception : commandé, déjà reçu, reste attendu et reçu maintenant](../../../assets/captures/fr/purchasing/order-from-supplier/reception.png)
 
+Avant de valider, regardez la case **Recalculer le coût moyen**. Elle est cochée au départ. Le coût de chaque article devient la moyenne de votre stock et de ce qui arrive, selon les quantités.
+
+Par exemple, vous avez 100 pièces à 3,00 € et vous en recevez 10 à 4,50 €. Le coût devient environ 3,14 €, et non 4,50 €.
+
+- Décochez la case pour garder le coût tel quel.
+- Une ligne sans prix ne change pas le coût.
+- Sans coût connu, ou avec un stock vide ou négatif, le prix reçu devient le coût.
+- Un prix dans une autre devise est d'abord converti dans celle de la boutique.
+- Le calcul ne compte pas le stock propre à un point de vente.
+
+La case n'apparaît qu'avec le droit de modifier les prix d'achat.
+
 Le stock des combinaisons augmente de ce que vous avez saisi. Vous pouvez saisir plus que prévu : le surplus est accepté. Chaque réception est datée et signée dans le bloc **Réceptions**.
 
 ![Bloc Réceptions : date, personne, lignes et état](../../../assets/captures/fr/purchasing/order-from-supplier/received.png)
 
-Pour défaire une erreur de saisie, cliquez sur **Annuler la dernière réception** : elle retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant.
+Pour défaire une erreur de saisie, cliquez sur **Annuler la dernière réception** : elle retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant. Le coût d'avant la réception revient aussi, sauf s'il a changé entre-temps.
 
 ## Étape 6 : suivre l'état de la commande
 

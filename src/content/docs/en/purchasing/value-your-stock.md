@@ -1,5 +1,5 @@
 ---
-translatedFrom: '8dc0f8b0de5c'
+translatedFrom: '0ae975fa2340'
 title: Value your stock and measure its rotation
 description: Read the three Stock reports (valuation, rotation, dormant stock), enter the purchase price that feeds them, export the figures or receive them by e-mail.
 sidebar:
@@ -108,7 +108,7 @@ The same **Cost, else selling price** and **Selling price excl. tax** buttons va
 
 Left empty, this field means the cost is the price of the main supplier. It is only shown if you have the right to see purchase prices, and can only be changed with the right to write them. The purchase price never appears on the shop.
 
-It is also updated by itself when a supplier order is received. In the **Reception** block, the **Update the purchase price of the articles** box is ticked at the start: the price of the line becomes the purchase price. Untick it to leave the price as it is. The box is only offered with the right on purchase prices. See [Order from a supplier and receive the goods](/purchasing/order-from-supplier/).
+It is also recalculated when a supplier order is received. In the **Reception** block, the **Recalculate the average cost** box is ticked at the start: the purchase price becomes the average of your stock and of what arrives. Untick it to leave the price as it is. The box is only offered with the right on purchase prices. See [Order from a supplier and receive the goods](/purchasing/order-from-supplier/).
 
 ## Step 6: export or schedule the sending
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '6aa349cf1578'
+translatedFrom: '70f190c66773'
 title: Follow your margin and set your selling prices
 description: Read the margin of a combination, of an order and of a period, then set a selling price from its cost, for one combination or for several products at once.
 sidebar:
@@ -40,7 +40,7 @@ For example, the Nigel sofa costs you 380 € excl. tax and sells for 638 € ex
 
 Everything is excluding taxes, in the currency of the shop.
 
-- The **cost** of a combination is the purchase price at its main supplier, converted into the currency of the shop if needed. With no supplier or no price, the cost is unknown and no margin is computed: the shop never takes an unknown cost for a cost of zero.
+- The **cost** of a combination is its purchase price. Failing that, it is the price at its main supplier, converted into the currency of the shop if needed. Receiving a supplier order can recalculate the purchase price as an average cost: see [Order from a supplier and receive the goods](/en/purchasing/order-from-supplier/). With no purchase price and no supplier price, the cost is unknown and no margin is computed: the shop never takes an unknown cost for a cost of zero.
 - The **margin** is the price minus the cost: 638 € minus 380 € gives 258 €.
 - The **markup rate** is the margin divided by the price: 258 over 638 gives 40.44 %.
 - The **coefficient** is the price divided by the cost: 638 over 380 gives 1.68.
