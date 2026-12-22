@@ -1,6 +1,6 @@
 ---
-translatedFrom: 495cce8f04d2
-title: Import your catalog from a CSV file
+translatedFrom: '463d743a71c3'
+title: Import your catalog from a CSV or Excel file
 description: Load several products at once from a spreadsheet, check the result with a simulation, then write it to the catalog.
 sidebar:
   order: 300
@@ -8,46 +8,46 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.4'
-verified: 2026-11-04
+verified: 2026-12-22
 sources:
   - capture:catalog/import-catalog
-  - thelia-modules/CsvImporter:Hook/ToolsHook.php:44
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/tools_entry.html.twig:4
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/index.html.twig:26
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:46
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:101
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:110
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:147
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:164
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:186
-  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/_status.html.twig:253
-  - thelia-modules/CsvImporter:Controller/Admin/ImportScreenController.php:66
-  - thelia-modules/CsvImporter:Controller/Admin/ImportScreenController.php:395
+  - thelia-modules/CsvImporter:Controller/Admin/ImportScreenController.php:482
+  - thelia-modules/CsvImporter:Mapping/HeaderGuesser.php:20
   - thelia-modules/CsvImporter:Mapping/HeaderGuesser.php:22
-  - thelia-modules/CsvImporter:Mapping/MappingValidator.php:45
-  - thelia-modules/CsvImporter:Import/RowProcessor.php:88
-  - thelia-modules/CsvImporter:Import/RowProcessor.php:302
-  - thelia-modules/CsvImporter:Import/CatalogImportRunner.php:178
-  - thelia-modules/CsvImporter:Import/CatalogImportRunner.php:215
-  - thelia-modules/CsvImporter:Lookup/CatalogLookup.php:194
-  - thelia-modules/CsvImporter:Import/ImportOptions.php:28
+  - thelia-modules/CsvImporter:Mapping/CatalogField.php:20
+  - thelia-modules/CsvImporter:Mapping/MappingValidator.php:68
   - thelia-modules/CsvImporter:Admin/UploadStore.php:28
+  - thelia-modules/CsvImporter:Reader/ReaderFactory.php:38
+  - thelia-modules/CsvImporter:Reader/XlsxFileReader.php
+  - thelia-modules/CsvImporter:Import/RowProcessor.php
+  - thelia-modules/CsvImporter:Lookup/SaleElementLocator.php:34
+  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/index.html.twig:29
+  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/job.html.twig:78
+  - thelia-modules/CsvImporter:README.md:58
+  - thelia-modules/CsvImporter:README.md:71
+  - thelia-modules/CsvImporter:README.md:82
+  - thelia-modules/CsvImporter:README.md:110
+  - thelia-modules/CsvImporter:Config/module.xml:10
+  - thelia-modules/CsvImporter:Hook/ToolsHook.php
+  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/tools_entry.html.twig
+  - thelia-modules/CsvImporter:templates/backOffice/default-twig/CsvImporter/_status.html.twig
+  - thelia-modules/CsvImporter:Import/CatalogImportRunner.php
+  - thelia-modules/CsvImporter:Lookup/CatalogLookup.php
+  - thelia-modules/CsvImporter:Import/ImportOptions.php
   - thelia-modules/CsvImporter:I18n/backOffice/default-twig/fr_FR.php
-  - thelia-modules/CsvImporter:README.md:32
-  - thelia-modules/CsvImporter:README.md:35
-  - thelia-modules/CsvImporter:README.md:36
-  - thelia-modules/CsvImporter:Config/module.xml:8
   - thelia-modules/CsvImporter:Resources/example/catalog-example.csv
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Product/DTO/ProductWithPSECreateDTO.php:28
 ---
 
 You will add or update several products at once, from a spreadsheet file. This is useful when a supplier sends you its list of new items, or when you move over a catalog kept in a spreadsheet: ten products load in one go instead of ten product pages to fill in.
 
-**Before you start:** the **CSV Importer** module must be installed and enabled (see [Install, enable or disable a module](/en/settings/manage-modules/)). You also need a CSV file, that is, a table saved as text, which any spreadsheet can produce with **Save as**, CSV format.
+**Before you start:** the **CSV Importer** module must be installed and enabled (see [Install, enable or disable a module](/en/settings/manage-modules/)). You also need your table: an Excel workbook (`.xlsx`) or a CSV file, that is, a table saved as text, which any spreadsheet can produce with **Save as**, CSV format.
+
+This page describes version 2.1 of the module.
 
 ## Step 1: prepare the file
 
-The file holds one product per line. The first line gives the names of the columns. Here is an example with four products for a tableware shop:
+The file holds one product per line. The first line gives the names of the columns. Here is an example with four products for a tableware shop, in CSV; in a workbook, each value goes in its own cell:
 
 ```csv
 Référence;Titre;Prix HT;Stock;Catégorie;Marque;Description
@@ -64,11 +64,27 @@ The rules to know:
 - The price is excluding tax. A comma or a point is accepted for the cents: `39,90` or `39.90`.
 - The category is written from the highest level to the lowest, separated by `>`: `Maison > Cuisine`. A category or a brand that does not exist yet is created by the import.
 - A column whose name starts with `C:` becomes a feature of the product, for example `C:Material` with the value `Cast iron`.
-- The separator (semicolon, comma) and the encoding of the file are recognized automatically.
+- For a CSV file, the separator (semicolon, comma) and the encoding are recognized automatically.
+- In an Excel workbook, the first sheet is read. A formula gives its last saved result: a cell without one gets the file refused, and saving it again in the spreadsheet usually fixes that.
 
 The last line of the example has an unreadable price on purpose: you will see below what the report does with it.
 
-The import only handles simple products. Combinations (sizes, colors) are not imported yet: a `D:Size` column is refused.
+## Sizes or colors: combinations
+
+A combination is one version of a product, for example the helmet in size M. In the file, each combination has its own line, with its own reference, price and stock.
+
+```csv
+Référence;Modèle;Titre;Prix HT;Stock;Catégorie;D:Taille
+CASQUE-S;CASQUE;Casque jet;72,90;4;Sport > Casques;S
+CASQUE-M;CASQUE;Casque jet;72,90;6;Sport > Casques;M
+CASQUE-L;CASQUE;Casque jet;75,90;2;Sport > Casques;L
+```
+
+- A column whose name starts with `D:` holds what tells the combinations apart: `D:Size`, `D:Color`. The attribute (here the size, **Taille**) and its values are created if they do not exist.
+- Another column, here **Modèle**, gives the reference shared by the product. In step 3, choose **Product reference** in its **Holds** list: this choice is not guessed. Without it, each line creates a separate product.
+- Each combination to create needs a price. The first line of a product to create also needs a title and a category.
+- A product that already exists without combinations is not turned into a product with combinations: the line is refused with its reason.
+- The values of an existing combination (its size, its color) are never rewritten. If the file gives other ones, the report says so.
 
 ## Step 2: send the file
 
@@ -81,7 +97,7 @@ The **Import a file** block appears.
 
 ![The Import a file form](../../../../assets/captures/en/catalog/import-catalog/upload-form.png)
 
-3. In **CSV file**, click **Choose File** and pick your file. It can be 50 MB at most.
+3. In **File (CSV, TSV, TXT or XLSX)**, click **Choose File** and pick your file. It can be 50 MB at most.
 4. Leave **Column mapping** on **New profile, guessed from the file** for a first import.
 5. In **Name of the new profile**, type a name that says something, for example `Maison Dorée supplier`. Left empty, the name of the file is used.
 6. In **The import may**, keep **Create new products and update existing ones**. The other two choices limit the import: **Update existing products only** or **Create new products only**.
@@ -97,8 +113,8 @@ The next page shows the **What each column holds** table. For each **Column of t
 
 ![The What each column holds table, with the Save and simulate button highlighted](../../../../assets/captures/en/catalog/import-catalog/mapping.png)
 
-1. Read each line of the table.
-2. Fix a badly guessed column by choosing the right field in its **Holds** list, for example **Short description**.
+1. Read each line of the table. A `D:Taille` column already shows as **Combination: Taille**.
+2. Fix a badly guessed column by choosing the right field in its **Holds** list, for example **Short description**. The list also offers the fields meant for search engines, such as **Meta title** and **Meta description**.
 3. Choose **Ignored** for a column you do not want to import, for example a column of internal notes.
 4. Click **Save and simulate**.
 
@@ -153,6 +169,17 @@ The import runs in the background, like the simulation, then shows its own repor
 The real import is only possible from a finished simulation, and only once per simulation. The simulation must be less than 24 hours old, and the column mapping must not have changed since. Otherwise, the page asks you to simulate again.
 
 The products created are online right away, visible on the shop. To prepare products before showing them, see [Put a product online or offline](/en/catalog/publish-product/).
+
+## Texts in several languages and supplier files
+
+A profile can also adapt the file without you editing it. The screen does not offer these settings: ask your developer for them. They are saved once in the profile, and the screen keeps them when you change a column.
+
+- **Languages:** one title or description column per language of the shop, for example French and English.
+- **Rules:** multiply a purchase price to get the selling price, convert grams to kilos, replace `NR` with `Black`, leave a family of products out.
+- **File:** read another sheet of the workbook, or group combinations when the file has no shared reference.
+- **Combination offered first:** for example size M.
+
+With rules, the simulation shows their effect on the first lines: filter the report on **Information**.
 
 ## The result
 

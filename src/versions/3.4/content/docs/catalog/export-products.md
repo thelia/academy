@@ -93,4 +93,4 @@ Si le fichier n'est plus disponible, la page de suivi vous le dit : relancez l'e
 
 Un fichier se télécharge dans le dossier de votre navigateur. Ouvert dans un tableur, il montre les lignes et les colonnes décrites plus haut.
 
-Pour charger des produits depuis un fichier, voir [Importer son catalogue depuis un fichier CSV](/catalog/import-catalog/).
+Pour charger des produits depuis un fichier, voir [Importer son catalogue depuis un fichier CSV ou Excel](/catalog/import-catalog/).
