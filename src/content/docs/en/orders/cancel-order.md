@@ -1,13 +1,19 @@
 ---
-translatedFrom: 'f7160dd77303'
+translatedFrom: 'c54a916838b7'
 title: Cancel an order
 description: Cancel an order from its page, and learn what cancelling changes and what it does not.
 sidebar:
   order: 42
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-22
 sources:
   - capture:orders/cancel-order
+  - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidOrderFollowup.php:137
+  - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidOrderPaymentLinkGenerator.php:47
+  - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidFollowupSettings.php:31
+  - thelia/thelia:core/lib/Thelia/Command/OrderUnpaidFollowupCommand.php:48
+  - thelia/thelia:setup/insert.sql:166
+  - thelia/thelia:UPDATE.md:132
   - thelia-templates/default-twig:order/detail.html.twig:109
   - thelia-templates/default-twig:order/detail.html.twig:807
   - thelia-templates/default-twig:src/Controller/Order/OrderController.php:342
@@ -65,6 +71,16 @@ To back out, click **Close**: nothing is changed.
 - **Notes:** the notes already written on the order can no longer be edited. You can still add new ones (see [Add a note to an order](/en/orders/add-order-note/)).
 
 Cancelling does not refund the customer. Thelia does not ship with a cancellation email: tell the customer yourself.
+
+## Let the shop send reminders and cancel
+
+The shop can remind the customer of an unpaid order, then cancel it if you wish. Cancelling puts the stock back on sale, as it does by hand. Nothing is sent while the schedule of steps is empty.
+
+The reminder arrives by email. Its link takes the customer to the payment of their order when the theme of the shop allows it, otherwise to their account.
+
+The schedule is counted in hours from the order. It is set in the `unpaid_order_followup_schedule` parameter (see [Edit a configuration parameter](/en/settings/system-variables/)). Ask your developer to fill it in and to schedule the task that sends the reminders.
+
+Before turning it on, have the payments that arrive later, such as check or bank transfer, left out. Also ask for a dry run: old unpaid orders get their last step at once, cancellation included.
 
 ## Cancelling by mistake
 
