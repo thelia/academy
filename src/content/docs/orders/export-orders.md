@@ -96,7 +96,7 @@ Les exports de commandes sont dans la carte **Commandes**. Trois d'entre eux ser
 1. Repérez la ligne de l'export voulu.
 2. Cliquez sur **Exporter**, à droite de la ligne.
 
-Les noms des cartes, des exports et leurs descriptions s'affichent dans la langue par défaut de la boutique. Sur la capture, elle est en anglais : la carte s'appelle **Orders** et les exports **Full orders**, **Order lines**, **Returns**.
+Les noms des cartes, des exports et leurs descriptions s'affichent dans la langue de votre interface.
 
 Les autres lignes de la carte :
 

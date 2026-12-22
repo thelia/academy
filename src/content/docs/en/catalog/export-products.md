@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'd10c97a258fc'
+translatedFrom: '447e0ab8965c'
 title: Export your catalog
 description: Download the prices, search engine information or texts of your products in a file, to open in a spreadsheet.
 sidebar:
@@ -41,11 +41,12 @@ Exporting means saving information from the store in a file that you open on you
 
 ## What you can export
 
-Four exports concern products. Their names follow the store's default language. The screenshot below shows the English names.
+Five exports concern products. Their names follow the language of your interface.
 
 ![The product exports](../../../../assets/captures/en/catalog/export-products/list.png)
 
 - **Prices excluding taxes**: one row per product combination (a combination is a variant, for example a color). Columns: `id`, `product_id`, `product_title`, `attributes`, `ean`, `mpn`, `price`, `promo_price`, `currency`, `promo`. Prices are before tax. `ean` and `mpn` are product identification codes (barcode and manufacturer reference). `promo` tells whether the combination is on promotion. Note: in this export, each combination is repeated once for each language the product is translated into, with its title in that language. It is also repeated once per currency and once per characteristic (for example color and size) if it has several.
+- **Supplier references and prices**: one row per combination and supplier, with the supplier's reference, the purchase price, the pack and the lead time. It is reserved for administrators who can see purchase prices. See [Create your suppliers](/en/purchasing/create-suppliers/).
 - **Product prices including taxes**: one row per combination, with prices including all taxes. The columns are the same, except that `product_title` is called `title` here, and there are two more columns, `tax_id` and `tax_title`, which give the product's tax rule.
 - **Product SEO information**: one row per product page address, all languages together, old addresses included. A product translated into French and English, whose address has never changed, therefore takes two rows, which differ only by the `url` column. Columns: `id`, `ref`, `product_title`, `visible`, `url`, `page_title`, `meta_description`, `meta_keywords`. SEO is what lets search engines find your pages: page title, description shown in the results and page address.
 - **Product I18n information**: one row per product, with `ref`, `product_title`, `product_chapo`, `product_description` and `product_postscriptum`. Texts are given without formatting. The chapo is the short introduction text of the page, the postscriptum is the text placed after the description.
@@ -79,7 +80,7 @@ Under the title of the prices excluding taxes, **Import this file back:** opens 
 
 4. In **Archive Format**, choose the format of the archive, for example **Tar (.tar)**. Only the formats available on your server are offered.
 
-The boxes to attach images and documents to the archive appear only for exports that contain some. The four product exports have none.
+The boxes to attach images and documents to the archive appear only for exports that contain some. The product exports have none.
 
 ## Step 4: run the export
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '559887fa47bd'
+translatedFrom: 'cea957680b94'
 title: Export your orders
 description: Download your orders, their order lines or your returns for a period, in a file you can open in a spreadsheet.
 sidebar:

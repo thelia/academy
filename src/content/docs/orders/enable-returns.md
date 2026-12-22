@@ -44,7 +44,11 @@ Un retour est la demande d'un client qui renvoie un produit déjà acheté, par 
 1. Dans le menu de gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Tunnel de commande**, cliquez sur la carte **Retours**.
 
+![Carte Retours dans le groupe Tunnel de commande de la configuration](../../../assets/captures/fr/orders/enable-returns/configuration-card.png)
+
 La page **Réglages des retours** s'ouvre. Elle a deux blocs : **Qui peut demander un retour** et **Suite donnée à un retour**.
+
+![Page Réglages des retours et ses deux blocs](../../../assets/captures/fr/orders/enable-returns/settings.png)
 
 ## Étape 2 : activer les retours
 

@@ -45,11 +45,12 @@ Exporter, c'est enregistrer des informations de la boutique dans un fichier que 
 
 ## Ce que vous pouvez exporter
 
-Quatre exports concernent les produits. Leur nom suit la langue par défaut de la boutique : sur la capture ci-dessous elle est en anglais, d'où les noms anglais. Avec le français par défaut, ils s'appellent **Prix hors taxes**, **Prix des produits TTC**, **Informations SEO des produits** et **Informations I18n des produits**.
+Cinq exports concernent les produits. Leur nom suit la langue de votre interface.
 
 ![Les exports de produits](../../../assets/captures/fr/catalog/export-products/list.png)
 
 - **Prix hors taxes** : une ligne par combinaison de produit (une combinaison est une variante, par exemple une couleur). Colonnes : `id`, `product_id`, `product_title`, `attributes`, `ean`, `mpn`, `price`, `promo_price`, `currency`, `promo`. Les prix sont hors taxes. `ean` et `mpn` sont les codes d'identification du produit (code-barres et référence du fabricant). `promo` indique si la combinaison est en promotion. Attention : dans cet export, chaque combinaison est répétée une fois par langue dans laquelle le produit est traduit, avec son titre dans cette langue. Elle est aussi répétée une fois par devise et une fois par caractéristique (par exemple couleur et taille) si elle en a plusieurs.
+- **Références et prix fournisseurs** : une ligne par déclinaison et par fournisseur, avec la référence chez le fournisseur, le prix d'achat, le conditionnement et le délai. Il est réservé aux administrateurs qui voient les prix d'achat. Voir [Créer ses fournisseurs](/purchasing/create-suppliers/).
 - **Prix des produits TTC** : une ligne par combinaison, avec les prix toutes taxes comprises. Les colonnes sont les mêmes, sauf `product_title` qui s'appelle ici `title`, et deux colonnes en plus, `tax_id` et `tax_title`, qui donnent la règle de taxe du produit.
 - **Informations SEO des produits** : une ligne par adresse de page de produit, toutes langues confondues, anciennes adresses comprises. Un produit traduit en français et en anglais, dont l'adresse n'a jamais changé, occupe donc deux lignes, qui ne diffèrent que par la colonne `url`. Colonnes : `id`, `ref`, `product_title`, `visible`, `url`, `page_title`, `meta_description`, `meta_keywords`. Le SEO est ce qui permet aux moteurs de recherche de trouver vos pages : titre de la page, description affichée dans les résultats et adresse de la page.
 - **Informations I18n des produits** : une ligne par produit, avec `ref`, `product_title`, `product_chapo`, `product_description` et `product_postscriptum`. Les textes sont donnés sans mise en forme. Le chapo est le court texte d'introduction de la fiche, le postscriptum le texte placé après la description.
@@ -63,11 +64,11 @@ Pour les clients, les commandes ou les contenus, ouvrez les autres catégories d
 
 ![Le menu Outils déplié, lien Exporter](../../../assets/captures/fr/catalog/export-products/menu.png)
 
-La page **Exports disponibles** s'ouvre. Les exports sont rangés par catégorie. Les produits sont dans la catégorie **Products** (**Produits** quand la langue par défaut est le français).
+La page **Exports disponibles** s'ouvre. Les exports sont rangés par catégorie. Les produits sont dans la catégorie **Produits**.
 
 ## Étape 2 : choisir l'export
 
-Cliquez sur **Exporter**, à droite de la ligne voulue, par exemple **Prices excluding taxes**. Un clic sur le titre ouvre la même page.
+Cliquez sur **Exporter**, à droite de la ligne voulue, par exemple **Prix hors taxes**. Un clic sur le titre ouvre la même page.
 
 Sous le titre des prix hors taxes, **Réimporter ce fichier :** ouvre l'import qui relit ce fichier. Ce lien demande le droit d'importer. Avant de renvoyer des prix, lisez [Mettre à jour les prix par fichier](/catalog/import-prices/).
 
@@ -83,7 +84,7 @@ Sous le titre des prix hors taxes, **Réimporter ce fichier :** ouvre l'import q
 
 4. Dans **Format d'archive**, choisissez le format de l'archive, par exemple **Tar (.tar)**. Seuls les formats disponibles sur votre serveur sont proposés.
 
-Les cases pour joindre les images et les documents à l'archive n'apparaissent que pour les exports qui en contiennent. Les quatre exports de produits n'en ont pas.
+Les cases pour joindre les images et les documents à l'archive n'apparaissent que pour les exports qui en contiennent. Les exports de produits n'en ont pas.
 
 ## Étape 4 : lancer l'export
 

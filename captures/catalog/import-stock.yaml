@@ -7,8 +7,8 @@ shots:
   - name: export-list
     url: /admin/export
     waitFor: '[data-testid="export-page"]'
-    clip: '.card:has(tr:has-text("excluding taxes"))'
-    highlight: 'tr:has-text("excluding taxes")'
+    clip: '.card:has(a[href$="/admin/export/3"])'
+    highlight: 'a[href$="/admin/export/3"]'
   - name: export-form
     url: /admin/export/3
     waitFor: '[data-testid="export-form"]'
@@ -16,13 +16,13 @@ shots:
     highlight: '[data-testid="export-form"] button[type="submit"]'
   - name: tools
     url: /admin/tools
-    waitFor: '[data-testid="tools-link-import.list"]'
-    highlight: '[data-testid="tools-link-import.list"]'
+    waitFor: '[data-testid="tools-section"] a[href$="/admin/import"]'
+    highlight: '[data-testid="tools-section"] a[href$="/admin/import"]'
   - name: list
     url: /admin/import
     waitFor: '[data-testid="import-page"]'
-    clip: '.card:has(tr:has-text("Import your stock"))'
-    highlight: 'tr:has-text("Import your stock")'
+    clip: '.card:has(a[href$="/admin/import/1"])'
+    highlight: 'a[href$="/admin/import/1"]'
   - name: form
     url: /admin/import/1
     waitFor: '[data-testid="import-form"]'

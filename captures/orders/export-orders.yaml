@@ -8,14 +8,14 @@ shots:
     waitFor: '[data-testid="export-page"] table'
     highlight: 'a[href$="/admin/export"]'
     clip: '[data-testid="bo-nav-tools"]'
-  # The orders exports are numbers 7, 8 and 9 of a fresh install: the number depends on the install.
+  # The orders exports are numbers 8, 9 and 10 of a fresh install: the number depends on the install.
   - name: list
     url: '/admin/export'
     waitFor: '[data-testid="export-page"] table'
-    highlight: 'tr:has(a[href$="/admin/export/7"]), tr:has(a[href$="/admin/export/8"]), tr:has(a[href$="/admin/export/9"])'
-    clip: '[data-testid="export-page"] .col-md-6:has(a[href$="/admin/export/7"])'
+    highlight: 'tr:has(a[href$="/admin/export/8"]), tr:has(a[href$="/admin/export/9"]), tr:has(a[href$="/admin/export/10"])'
+    clip: '[data-testid="export-page"] .col-md-6:has(a[href$="/admin/export/8"])'
   - name: form
-    url: '/admin/export/7'
+    url: '/admin/export/8'
     waitFor: '[data-testid="export-form"]'
     actions:
       - select: { selector: 'select[name="range_date_start[year]"]', value: '2026' }

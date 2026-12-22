@@ -6,7 +6,7 @@ done:
   url: '/admin/configuration/background-jobs'
   selector: '[data-testid^="background-jobs-import-"]:has-text("prix-mise-a-jour.csv"):has-text("Terminé")'
 steps:
-  - url: '/admin/import/3'
+  - url: '/admin/import/4'
     actions:
       - upload: { selector: '#bo-import-file', file: 'prix-mise-a-jour.csv' }
       - click: '[data-testid="import-form"] button[type="submit"]'

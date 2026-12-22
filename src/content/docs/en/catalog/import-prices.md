@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'e27bc72dcd1b'
+translatedFrom: 'ff452e8ccd04'
 title: Update prices from a file
 description: Upload a spreadsheet file to change the prices excluding taxes, and optionally the promo prices, of several items at once.
 sidebar:
