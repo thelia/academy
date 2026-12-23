@@ -51,6 +51,13 @@ shots:
       - fill: { selector: '#option-percentage', value: '10' }
     highlight: '[data-option-percentage]'
     clip: '#option-behaviour'
+  - name: files
+    url:
+      fr: '/admin/products/update?product_id=24&edit_language_id=1'
+      en: '/admin/products/update?product_id=24&edit_language_id=2'
+    actions:
+      - goto: '/admin/module/Option'
+    clip: '.option-configuration > .card:has(#option-file-extensions)'
   - name: attach
     url:
       fr: '/admin/products/update?product_id=24&current_tab=product_option_tab&edit_language_id=1'
