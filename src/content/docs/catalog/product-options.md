@@ -128,6 +128,8 @@ Par défaut, la boutique accepte les fichiers PDF, JPG, JPEG et PNG, de 5 Mo au 
 3. Au besoin, changez **Fichiers sans commande, en Mo au total** (500 par défaut) ou **Fichiers d'une même adresse par jour, en Mo** (50 par défaut). Ces deux limites ne peuvent pas être plus basses que la taille maximale d'un fichier.
 4. Cliquez sur **Enregistrer**.
 
+![Bloc Fichiers joints avec les extensions, la taille maximale et les deux totaux](../../../assets/captures/fr/catalog/product-options/files.png)
+
 Les fichiers sont privés. Vous les téléchargez depuis la commande, si votre compte a le droit de voir les commandes. Un client ne peut télécharger que les fichiers de son panier ou de ses commandes.
 
 Les limites à connaître :

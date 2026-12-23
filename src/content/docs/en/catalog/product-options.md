@@ -1,5 +1,5 @@
 ---
-translatedFrom: '91c72ef2dd9d'
+translatedFrom: '9f1f3f32f9e9'
 title: Sell paid options with a product
 description: Sell an engraving, a message, a date or a file to print with a product, and choose the surcharge the customer pays.
 sidebar:
@@ -128,6 +128,8 @@ By default, the store accepts PDF, JPG, JPEG and PNG files, 5 MB at most. To cha
 2. Change **Accepted extensions, separated by commas** or **Largest file, in MB** (100 at most).
 3. If needed, change **Files without an order, in MB together** (500 by default) or **Files of one address in a day, in MB** (50 by default). Neither limit can be lower than the largest file size.
 4. Click **Save**.
+
+![Attached files block with the extensions, the largest size and the two totals](../../../../assets/captures/en/catalog/product-options/files.png)
 
 The files are private. You download them from the order, if your account has the right to view orders. A customer can only download the files of their own cart or orders.
 

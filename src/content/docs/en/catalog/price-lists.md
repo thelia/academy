@@ -1,5 +1,5 @@
 ---
-translatedFrom: '4c28aa2295a8'
+translatedFrom: 'a4fccd934040'
 title: Create price lists and assortments
 description: Give a customer group or a customer their own prices, reserve part of the catalog for them and choose who sees the prices.
 sidebar:
