@@ -1,13 +1,14 @@
 ---
-translatedFrom: '1fa0ecdd6276'
+translatedFrom: '9ad290e4aef3'
 title: Discover the back office
 description: Log in to the store administration and read the dashboard.
 sidebar:
   order: 1
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-26
 sources:
   - capture:getting-started/back-office-tour
+  - thelia-templates/default-twig:src/Service/Order/UnpaidFollowupThreshold.php:35
 ---
 
 The back office is your store's administration area. This is where you manage products, orders and customers. This tutorial shows you how to get in and how to read the first page.
@@ -35,7 +36,7 @@ From top to bottom:
 
 - **The counters**: number of customers, categories, products (online and offline) and orders.
 - **The period**: the **Today**, **7 days**, **30 days**, **90 days**, **This month** and **This year** buttons change the period of the figures below.
-- **The alerts**: for example orders unpaid for more than 48 hours, or awaiting shipment. Click an alert to open the list of the orders concerned. An alert only shows up when there is something to handle.
+- **The alerts**: for example unpaid orders to chase, or orders awaiting shipment. An unpaid order shows up from the first step of the [follow-up](/en/orders/cancel-order/), or after 48 hours with no steps set or with a payment method left out. Click an alert to open the list of the orders concerned. An alert only shows up when there is something to handle.
 - **The indicators**: revenue, orders, average order and new customers, plus the **Monthly recurring revenue** if your store offers subscriptions and your profile can see them. The percentage compares the selected period with the previous period of the same length.
 - **The charts**: daily revenue trend and the split of orders by status.
 

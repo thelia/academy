@@ -4,7 +4,7 @@ description: Lire les trois rapports Stock (valorisation, rotation, stock dorman
 sidebar:
   order: 600
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-26
 sources:
   - capture:purchasing/value-your-stock
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:394
@@ -33,13 +33,14 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/ExportHandler.php:210
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:418
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/SupplierOrder/SupplierOrderReceiver.php:502
+  - thelia-templates/default-twig:src/Service/Report/StockReportProvider.php:209
 ---
 
 Les trois rapports **Stock** disent ce que votre stock vaut, à quelle vitesse il tourne et ce qui ne se vend plus. Vous décidez où commander moins et quoi écouler.
 
 Par exemple, une boutique qui garde 50 exemplaires d'une référence sans en vendre aucun depuis six mois la retrouve dans **Stock dormant**, avec l'argent qu'elle immobilise.
 
-**Avant de commencer :** pour valoriser au coût d'achat, il faut un coût connu et le droit de voir les prix d'achat et les marges. Voir l'étape 5. Sans coût, le rapport reste utilisable : il valorise au prix de vente.
+**Avant de commencer :** pour valoriser au coût d'achat, il faut un coût connu et le droit de voir les prix d'achat et les marges. Voir l'étape 5. Sans coût, le rapport reste utilisable : il donne la valeur au prix de vente.
 
 ## Étape 1 : ouvrir les rapports
 
@@ -51,24 +52,27 @@ Quatre onglets se partagent l'écran : **Valorisation**, **Rotation**, **Stock d
 
 ![Onglet Valorisation : valeur totale du stock et valeur de chaque déclinaison](../../../assets/captures/fr/purchasing/value-your-stock/valuation.png)
 
-L'onglet **Valorisation** donne la **Valeur totale du stock**, puis la liste des déclinaisons en stock, la plus grosse valeur en tête. Une déclinaison à zéro n'y est pas.
+L'onglet **Valorisation** donne la **Valeur totale du stock** au coût, le **Total au prix de vente hors taxes**, puis la liste des déclinaisons en stock, la plus grosse valeur au coût en tête. Une déclinaison à zéro n'y est pas.
 
 Les colonnes :
 
 - **Stock** : la quantité disponible.
-- **Valeur unitaire** : le coût de la déclinaison, ou à défaut son prix de vente hors taxes. Dessous, **Coût** ou **Prix de vente HT** dit lequel a servi.
-- **Valeur** : la quantité multipliée par la valeur unitaire.
+- **Valeur unitaire** : le coût de la déclinaison.
+- **Valeur au coût** : la quantité multipliée par le coût.
+- **Valeur au prix de vente hors taxes** : la quantité multipliée par le prix de vente.
 
 Deux boutons choisissent la méthode :
 
-- **Coût, sinon prix de vente** : c'est la méthode de départ.
-- **Prix de vente HT** : le coût est ignoré.
+- **Coût** : c'est la méthode de départ.
+- **Prix de vente HT** : le coût est ignoré, il reste une seule valeur.
 
-Le coût d'une déclinaison est son prix d'achat. À défaut, c'est le prix de son fournisseur principal. Si aucun n'est connu, la boutique n'invente rien : elle prend le prix de vente, et une déclinaison sans coût ni prix n'a pas de valeur affichée, jamais zéro.
+Le coût d'une déclinaison est son prix d'achat. À défaut, c'est le prix de son fournisseur principal. Si aucun n'est connu, la valeur au coût affiche « - » et la déclinaison ne compte pas dans le total au coût. Elle se range en fin de liste.
 
-Dans la capture, la déclinaison PROD024-3 vaut 45 pièces à 845,53 € de coût, soit 38 048,85 €. Les trois lignes du dessus n'ont pas de coût : elles sont au prix de vente.
+Le lien **24 articles sans coût**, au-dessus des totaux, n'affiche que ces déclinaisons pour les compléter. **Afficher tous les articles** revient à la liste entière.
 
-Un total qui mélange coûts et prix de vente n'est pas une valeur comptable : l'écran le dit. La valeur utilise aussi le coût d'aujourd'hui, pas celui d'il y a un an.
+Dans la capture, la déclinaison PROD024-3 vaut 45 pièces à 845,53 € de coût, soit 38 048,85 €. Au prix de vente hors taxes, la même ligne vaut 80 955,00 €.
+
+La valeur utilise le coût d'aujourd'hui, pas celui d'il y a un an. Ce n'est pas une valeur comptable.
 
 ## Étape 3 : mesurer la rotation
 
@@ -96,7 +100,7 @@ L'onglet liste les déclinaisons sans aucune vente depuis ce nombre de jours, le
 
 Dans la capture, PROD006-4 compte 50 pièces à 357,28 € de coût, soit 17 864,00 € immobilisés.
 
-Les mêmes boutons **Coût, sinon prix de vente** et **Prix de vente HT** valorisent le stock qui reste. Les ventes se comptent comme pour la rotation : commandes payées, en traitement ou expédiées.
+Les boutons **Coût, sinon prix de vente** et **Prix de vente HT** valorisent le stock qui reste. Les ventes se comptent comme pour la rotation : commandes payées, en traitement ou expédiées.
 
 ## Étape 5 : saisir le prix d'achat d'une déclinaison
 
@@ -115,7 +119,7 @@ Il est aussi recalculé à la réception d'une commande fournisseur. Dans le blo
 
 1. Cliquez sur **Exporter**, en haut à droite de l'onglet.
 
-Vous recevez un fichier CSV avec les lignes de l'onglet affiché : pour la rotation, la période choisie ; pour le stock dormant, le nombre de jours saisi. Les fichiers de valorisation et de stock dormant donnent deux valeurs : au coût sinon au prix de vente, et au prix de vente.
+Vous recevez un fichier CSV avec les lignes de l'onglet affiché : pour la rotation, la période choisie ; pour le stock dormant, le nombre de jours saisi. Le fichier de valorisation donne la valeur au coût, vide sans coût, et la valeur au prix de vente. Celui du stock dormant donne la valeur au coût sinon au prix de vente, et la valeur au prix de vente.
 
 Pour recevoir un rapport chaque semaine, créez un rapport programmé : dans **Statistiques**, **Rapports programmés**, **Nouveau rapport**, puis choisissez **Valorisation du stock**, **Rotation du stock** ou **Stock dormant** dans **Export**. Voir [Programmer l'envoi de rapports par e-mail](/orders/schedule-email-reports/).
 

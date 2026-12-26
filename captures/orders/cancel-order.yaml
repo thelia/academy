@@ -2,6 +2,7 @@
 # No order of the shared demo is cancelled: the modal is opened and left, the result is shown on an order cancelled in the demo data.
 page: orders/cancel-order
 login: admin
+prepare: [unpaid-followup]
 shots:
   - name: button
     url: /admin/order/update/3
@@ -21,3 +22,7 @@ shots:
     waitFor: '[data-testid="order-status-badge"]'
     clip: '[data-testid="order-detail-page"] > div:first-child'
     highlight: '[data-testid="order-status-badge"]'
+  - name: followup
+    url: /admin/configuration/unpaid-followup
+    waitFor: '[data-testid="unpaid-followup-next-run"]'
+    clip: '[data-testid="unpaid-followup-page"]'

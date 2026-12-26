@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c54a916838b7'
+translatedFrom: '156f7514cb19'
 title: Cancel an order
 description: Cancel an order from its page, and learn what cancelling changes and what it does not.
 sidebar:
   order: 42
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-26
 sources:
   - capture:orders/cancel-order
   - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidOrderFollowup.php:137
@@ -29,6 +29,8 @@ sources:
   - thelia/thelia:setup/insert.sql:2315
   - thelia/thelia:core/lib/Thelia/Domain/Order/EventListener/RecordOrderHistoryListener.php:85
   - thelia/thelia:core/lib/Thelia/Domain/Payment/EventListener/VoidAuthorizationOnCancelListener.php:66
+  - thelia-templates/default-twig:configuration/unpaid-followup/index.html.twig:52
+  - thelia-templates/default-twig:src/Service/Order/UnpaidFollowupThreshold.php:35
 ---
 
 Cancelling an order puts it in the **Canceled** status: it no longer needs to be handled. You do it, for example, when a customer changes their mind before shipping, or when a payment never arrives.
@@ -74,13 +76,30 @@ Cancelling does not refund the customer. Thelia does not ship with a cancellatio
 
 ## Let the shop send reminders and cancel
 
-The shop can remind the customer of an unpaid order, then cancel it if you wish. Cancelling puts the stock back on sale, as it does by hand. Nothing is sent while the schedule of steps is empty.
+The shop can email a reminder to the customer of an unpaid order, then cancel the order if you wish. Cancelling gives back the stock and the promo codes. Nothing is sent until you set at least one step.
+
+In the menu, click **Configuration**, then **Follow-up of unpaid orders**. This screen needs the right on the shop configuration.
+
+![Follow-up of unpaid orders screen with two reminders, a cancellation after 7 days and cheque left out](../../../../assets/captures/en/orders/cancel-order/followup.png)
+
+1. Under **Remind the customer by e-mail**, click **Add a reminder**. Choose the email and the delay, in days or hours after the order. Add as many reminders as you need. The bin removes one.
+2. To cancel as well, tick **Cancel the order if it stays unpaid** and type its delay. Cancelling is optional.
+3. Under **Never follow up these means of payment**, tick those whose money arrives days later, such as a cheque or a bank transfer.
+4. Click **Save**.
+
+At the top of the screen, a timeline shows the steps in order and a badge says whether the follow-up is running, switched off or stopped. Lower down, the shop announces the next run, for example **1 customer reminded and 2 orders cancelled**.
+
+Settings that cannot be applied are not saved, and the screen names the line at fault. This happens with two reminders at the same delay, a cancellation placed before the last reminder, or a delay over 365 days.
 
 The reminder arrives by email. Its link takes the customer to the payment of their order when the theme of the shop allows it, otherwise to their account.
 
-The schedule is counted in hours from the order. It is set in the `unpaid_order_followup_schedule` parameter (see [Edit a configuration parameter](/en/settings/system-variables/)). Ask your developer to fill it in and to schedule the task that sends the reminders.
+:::caution
+Orders that are already unpaid count too. At the next run, each one gets the last step it has gone past, cancellation included. Read the announcement before you let it run.
+:::
 
-Before turning it on, have the payments that arrive later, such as check or bank transfer, left out. Also ask for a dry run: old unpaid orders get their last step at once, cancellation included.
+Reminders and cancellations are sent by a scheduled task on your server. Ask your developer to check that it runs.
+
+To turn the follow-up off, remove the reminders, untick the cancellation and save.
 
 ## Cancelling by mistake
 

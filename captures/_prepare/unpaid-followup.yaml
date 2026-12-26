@@ -1,0 +1,22 @@
+# For the page orders/cancel-order: two reminders (1 and 3 days), a cancellation after 7 days, cheque left out.
+# Nothing is sent or cancelled: no scheduled task runs on the capture instance.
+done:
+  url: '/admin/configuration/unpaid-followup'
+  selector: '[data-testid="unpaid-followup-state"][data-state="active"]'
+steps:
+  - url: '/admin/configuration/unpaid-followup'
+    actions:
+      - click: '[data-testid="unpaid-followup-add"]'
+      - select: { selector: '#thelia_unpaid_followup_settings_reminders_0_message', value: 'order_unpaid_reminder' }
+      - fill: { selector: '#thelia_unpaid_followup_settings_reminders_0_delay', value: '1' }
+      - select: { selector: '#thelia_unpaid_followup_settings_reminders_0_unit', value: 'days' }
+      - click: '[data-testid="unpaid-followup-add"]'
+      - select: { selector: '#thelia_unpaid_followup_settings_reminders_1_message', value: 'order_unpaid_reminder' }
+      - fill: { selector: '#thelia_unpaid_followup_settings_reminders_1_delay', value: '3' }
+      - select: { selector: '#thelia_unpaid_followup_settings_reminders_1_unit', value: 'days' }
+      - check: '#thelia_unpaid_followup_settings_cancel_enabled'
+      - fill: { selector: '#thelia_unpaid_followup_settings_cancel_delay', value: '7' }
+      - select: { selector: '#thelia_unpaid_followup_settings_cancel_unit', value: 'days' }
+      - check: 'input[name="thelia_unpaid_followup_settings[excluded_modules][]"][value="Cheque"]'
+      - click: '[data-testid="unpaid-followup-save"]'
+      - waitFor: '[data-testid="unpaid-followup-state"][data-state="active"]'

@@ -3,8 +3,8 @@ title: Découvrir le back-office
 description: Se connecter à l'administration de la boutique et lire le tableau de bord.
 sidebar:
   order: 1
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-26
 sources:
   - capture:getting-started/back-office-tour
   - thelia-templates/default-twig:login.html.twig
@@ -22,6 +22,7 @@ sources:
   - thelia-templates/default-twig:src/Repository/ProductRepository.php:155
   - thelia-templates/default-twig:components/Dashboard/Dashboard.html.twig:176
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/StockSettings.php:39
+  - thelia-templates/default-twig:src/Service/Order/UnpaidFollowupThreshold.php:35
 ---
 
 Le back-office est l'espace d'administration de votre boutique. C'est là que vous gérez les produits, les commandes et les clients. Ce tutoriel vous montre comment y entrer et comment lire la première page.
@@ -49,7 +50,7 @@ De haut en bas :
 
 - **Les compteurs** : nombre de clients, de rubriques, de produits (en ligne et hors ligne) et de commandes.
 - **La période** : les boutons **Aujourd'hui**, **7 jours**, **30 jours**, **90 jours**, **Ce mois-ci** et **Cette année** changent la période des chiffres en dessous.
-- **Les alertes** : par exemple les commandes impayées depuis plus de 48 heures ou en attente d'envoi. Cliquez sur une alerte pour ouvrir la liste des commandes concernées. Une alerte n'apparaît que s'il y a quelque chose à traiter.
+- **Les alertes** : par exemple les commandes impayées à relancer ou en attente d'envoi. Une commande impayée est signalée à partir de la première étape de la [relance](/orders/cancel-order/), ou après 48 heures sans calendrier ou avec un moyen de paiement exclu. Cliquez sur une alerte pour ouvrir la liste des commandes concernées. Une alerte n'apparaît que s'il y a quelque chose à traiter.
 - **Les indicateurs** : chiffre d'affaires, commandes, panier moyen et nouveaux clients, plus le **Revenu mensuel récurrent** si votre boutique propose des abonnements et que votre profil peut les voir. Le pourcentage compare la période choisie à la période précédente de même durée.
 - **Les graphiques** : l'évolution du chiffre d'affaires jour par jour et la répartition des commandes par statut.
 

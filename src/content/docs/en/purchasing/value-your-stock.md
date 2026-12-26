@@ -1,11 +1,11 @@
 ---
-translatedFrom: '0ae975fa2340'
+translatedFrom: 'e30b6205752e'
 title: Value your stock and measure its rotation
 description: Read the three Stock reports (valuation, rotation, dormant stock), enter the purchase price that feeds them, export the figures or receive them by e-mail.
 sidebar:
   order: 600
 thelia: '3.5.0'
-verified: 2026-12-12
+verified: 2026-12-26
 sources:
   - capture:purchasing/value-your-stock
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:394
@@ -32,13 +32,14 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Purchasing/Cost/ReferenceCostProvider.php:98
   - thelia/thelia:core/lib/Thelia/Domain/Reporting/Mailing/ReportMailer.php:95
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/ExportHandler.php:210
+  - thelia-templates/default-twig:src/Service/Report/StockReportProvider.php:209
 ---
 
 The three **Stock report** tabs tell you what your stock is worth, how fast it turns over and what no longer sells. You decide where to order less and what to clear.
 
 For example, a shop that keeps 50 units of an item and has sold none for six months finds it under **Dormant stock**, with the money it ties up.
 
-**Before you start:** to value the stock at purchase cost, a cost must be known and you need the right to see purchase prices and margins. See step 5. Without a cost the report still works: it values at the selling price.
+**Before you start:** to value the stock at purchase cost, a cost must be known and you need the right to see purchase prices and margins. See step 5. Without a cost the report still works: it gives the value at the selling price.
 
 ## Step 1: open the reports
 
@@ -50,24 +51,27 @@ Four tabs share the screen: **Stock value**, **Stock rotation**, **Dormant stock
 
 ![Stock value tab: total stock value and value of each combination](../../../../assets/captures/en/purchasing/value-your-stock/valuation.png)
 
-The **Stock value** tab shows the **Total stock value**, then the list of combinations in stock, biggest value first. A combination at zero is not listed.
+The **Stock value** tab shows the **Total stock value** at cost, the **Total at the selling price excl. tax**, then the list of combinations in stock, biggest value at cost first. A combination at zero is not listed.
 
 The columns:
 
 - **Stock**: the quantity available.
-- **Unit value**: the cost of the combination or, failing that, its selling price excl. tax. Below it, **Cost** or **Selling price excl. tax** says which one was used.
-- **Value**: the quantity times the unit value.
+- **Unit value**: the cost of the combination.
+- **Value at cost**: the quantity times the cost.
+- **Value at the selling price excl. tax**: the quantity times the selling price.
 
 Two buttons choose the method:
 
-- **Cost, else selling price**: the starting method.
-- **Selling price excl. tax**: the cost is ignored.
+- **Cost**: the starting method.
+- **Selling price excl. tax**: the cost is ignored, and one value is left.
 
-The cost of a combination is its purchase price. Failing that, it is the price of its main supplier. If neither is known, the shop does not make one up: it takes the selling price, and a combination with no cost and no price shows no value, never zero.
+The cost of a combination is its purchase price. Failing that, it is the price of its main supplier. If neither is known, the value at cost shows "-" and the combination is left out of the total at cost. It goes to the end of the list.
 
-In the capture, combination PROD024-3 is worth 45 units at a cost of €845.53, that is €38,048.85. The three lines above it have no cost: they are at the selling price.
+The **24 articles without cost** link, above the totals, lists only these combinations so that you can complete them. **Show all articles** brings the whole list back.
 
-A total that mixes costs and selling prices is not an accounting value: the screen says so. The value also uses today's cost, not the cost of a year ago.
+In the capture, combination PROD024-3 is worth 45 units at a cost of €845.53, that is €38,048.85. At the selling price excl. tax, the same line is worth €80,955.00.
+
+The value uses today's cost, not the cost of a year ago. It is not an accounting value.
 
 ## Step 3: measure the rotation
 
@@ -95,7 +99,7 @@ The tab lists the combinations with no sale at all for that number of days, the 
 
 In the capture, PROD006-4 has 50 units at a cost of €357.28, that is €17,864.00 tied up.
 
-The same **Cost, else selling price** and **Selling price excl. tax** buttons value the stock that is left. Sales are counted as for the rotation: orders paid, in processing or sent.
+The **Cost, else selling price** and **Selling price excl. tax** buttons value the stock that is left. Sales are counted as for the rotation: orders paid, in processing or sent.
 
 ## Step 5: enter the purchase price of a combination
 
@@ -114,7 +118,7 @@ It is also recalculated when a supplier order is received. In the **Reception** 
 
 1. Click **Export**, at the top right of the tab.
 
-You receive a CSV file with the lines of the tab on display: for the rotation, the period chosen; for the dormant stock, the number of days entered. The valuation and dormant stock files give two values: at cost else selling price, and at selling price.
+You receive a CSV file with the lines of the tab on display: for the rotation, the period chosen; for the dormant stock, the number of days entered. The valuation file gives the value at cost, empty without a cost, and the value at the selling price. The dormant stock file gives the value at cost else selling price, and the value at the selling price.
 
 To receive a report every week, create a scheduled report: in **Statistics**, **Scheduled reports**, **New report**, then choose **Stock valuation**, **Stock rotation** or **Dormant stock** in **Export**. See [Schedule reports by e-mail](/orders/schedule-email-reports/).
 
