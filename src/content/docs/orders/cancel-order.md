@@ -4,7 +4,7 @@ description: Annuler une commande depuis sa fiche, savoir ce que l'annulation ch
 sidebar:
   order: 42
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-26
 sources:
   - capture:orders/cancel-order
   - thelia/thelia:core/lib/Thelia/Domain/Order/UnpaidFollowup/UnpaidOrderFollowup.php:137
@@ -28,6 +28,8 @@ sources:
   - thelia/thelia:setup/insert.sql:2315
   - thelia/thelia:core/lib/Thelia/Domain/Order/EventListener/RecordOrderHistoryListener.php:85
   - thelia/thelia:core/lib/Thelia/Domain/Payment/EventListener/VoidAuthorizationOnCancelListener.php:66
+  - thelia-templates/default-twig:configuration/unpaid-followup/index.html.twig:52
+  - thelia-templates/default-twig:src/Service/Order/UnpaidFollowupThreshold.php:35
 ---
 
 Annuler une commande, c'est la ranger dans le statut **Annulée** : elle n'est plus à traiter. Vous le faites par exemple quand un client change d'avis avant l'envoi, ou quand un paiement n'arrive jamais.
@@ -73,13 +75,30 @@ L'annulation ne rembourse pas le client. Aucun e-mail d'annulation n'est livré 
 
 ## Laisser la boutique relancer et annuler
 
-La boutique peut relancer le client d'une commande impayée, puis l'annuler si vous le voulez. L'annulation remet le stock en vente, comme à la main. Rien ne part tant que le calendrier des étapes est vide.
+La boutique peut relancer par e-mail le client d'une commande impayée, puis annuler la commande si vous le voulez. L'annulation rend le stock et les codes promo. Rien ne part tant que vous n'avez défini aucune étape.
+
+Dans le menu, cliquez sur **Configuration**, puis sur **Relance des commandes impayées**. Cet écran demande le droit sur la configuration de la boutique.
+
+![Écran Relance des commandes impayées avec deux relances, une annulation à 7 jours et le chèque exclu](../../../assets/captures/fr/orders/cancel-order/followup.png)
+
+1. Sous **Relancer le client par e-mail**, cliquez sur **Ajouter une relance**. Choisissez l'e-mail et le délai, en jours ou en heures après la commande. Ajoutez autant de relances que nécessaire. La corbeille en retire une.
+2. Pour annuler aussi, cochez **Annuler la commande si elle reste impayée** et saisissez son délai. L'annulation reste facultative.
+3. Sous **Ne jamais relancer ces moyens de paiement**, cochez ceux dont l'argent arrive plusieurs jours après, comme le chèque ou le virement.
+4. Cliquez sur **Enregistrer**.
+
+En haut de l'écran, une frise montre les étapes dans l'ordre et un badge dit si la relance est **Active**, **Éteinte** ou **Arrêtée**. Plus bas, la boutique annonce le prochain passage, par exemple **1 client relancé et 2 commandes annulées**.
+
+Un réglage impossible n'est pas enregistré et l'écran désigne la ligne en cause. C'est le cas de deux relances au même délai, d'une annulation placée avant la dernière relance ou d'un délai de plus de 365 jours.
 
 Le rappel arrive par e-mail. Son lien mène le client au paiement de sa commande quand le thème de la boutique le permet, sinon à son compte.
 
-Le calendrier se compte en heures depuis la commande. Il se règle dans le paramètre `unpaid_order_followup_schedule` (voir [Modifier un paramètre de configuration](/settings/system-variables/)). Demandez à votre développeur de le remplir et de planifier la tâche qui envoie les rappels.
+:::caution
+Les commandes déjà impayées comptent aussi. Au prochain passage, chacune reçoit la dernière étape dépassée, annulation comprise. Lisez l'annonce avant de laisser faire.
+:::
 
-Avant de l'activer, faites exclure les paiements qui arrivent plus tard, comme le chèque ou le virement. Faites aussi un essai à blanc : les anciennes commandes impayées reçoivent tout de suite leur dernière étape, annulation comprise.
+Les envois et les annulations partent d'une tâche planifiée sur votre serveur. Demandez à votre développeur de vérifier qu'elle tourne.
+
+Pour éteindre la relance, retirez les relances, décochez l'annulation et enregistrez.
 
 ## Annuler par erreur
 

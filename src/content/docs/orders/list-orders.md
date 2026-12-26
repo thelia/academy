@@ -4,7 +4,7 @@ description: Retrouver les commandes reçues, repérer celles qui attendent un p
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-26
 sources:
   - capture:orders/list-orders
   - thelia-templates/default-twig:src/Controller/Order/OrderController.php:73
@@ -38,6 +38,7 @@ sources:
   - thelia-templates/default-twig:components/DataTable/cells/actions.html.twig:49
   - thelia/thelia:setup/insert.sql:2184
   - thelia/thelia:setup/insert.sql:15686
+  - thelia-templates/default-twig:src/Service/Order/UnpaidFollowupThreshold.php:35
 ---
 
 Une commande arrive dès qu'un client valide son panier sur votre boutique. La liste des commandes vous dit lesquelles attendent un paiement, lesquelles sont à traiter et lesquelles sont parties.
@@ -59,7 +60,7 @@ Le compteur d'une ligne donne le nombre de commandes qui portent ce statut. Un s
 
 Chaque commande porte un statut, affiché dans la colonne **État** et sous forme de pastille colorée. Voici ceux que vous voyez avec une boutique neuve :
 
-- **Non payée** : la commande est enregistrée, le paiement n'est pas encore reçu. Une commande passée il y a plus de 48 heures et toujours non payée porte un triangle rouge devant sa référence.
+- **Non payée** : la commande est enregistrée, le paiement n'est pas encore reçu. Une commande toujours non payée porte un triangle rouge devant sa référence à partir de la première étape de la [relance](/orders/cancel-order/). Sans calendrier, ou avec un moyen de paiement exclu, c'est après 48 heures.
 - **Payée** : le paiement est enregistré. La date de facture est posée à ce moment-là.
 - **Traitement** : la commande est payée et en cours de traitement. Thelia la compte comme payée.
 - **Envoyée** : le colis est parti. Thelia la compte aussi comme payée.

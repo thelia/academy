@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'e541daab0c36'
+translatedFrom: 'd9f98be63de2'
 title: Track your orders
 description: Find the orders you have received, spot the ones waiting for payment or shipment, and filter the list.
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-10-30
+verified: 2026-12-26
 sources:
   - capture:orders/list-orders
   - thelia-templates/default-twig:src/Controller/Order/OrderController.php:73
@@ -39,6 +39,7 @@ sources:
   - thelia-templates/default-twig:components/DataTable/cells/actions.html.twig:49
   - thelia/thelia:setup/insert.sql:2184
   - thelia/thelia:setup/insert.sql:15686
+  - thelia-templates/default-twig:src/Service/Order/UnpaidFollowupThreshold.php:35
 ---
 
 An order arrives as soon as a customer confirms their cart on your store. The order list tells you which orders are waiting for payment, which ones are to be processed and which ones have shipped.
@@ -60,7 +61,7 @@ A line's counter gives the number of orders with that status. A status is the st
 
 Each order has a status, shown in the **Status** column as a colored badge. These are the ones you see with a new store:
 
-- **Not paid**: the order is recorded, but payment has not been received yet. An order placed more than 48 hours ago and still unpaid has a red triangle in front of its reference.
+- **Not paid**: the order is recorded, but payment has not been received yet. An order that is still unpaid has a red triangle in front of its reference from the first step of the [follow-up](/en/orders/cancel-order/). With no steps set, or with a payment method left out, this happens after 48 hours.
 - **Paid**: payment is recorded. The invoice date is set at that moment.
 - **Processing**: the order is paid and being processed. Thelia counts it as paid.
 - **Sent**: the parcel has left. Thelia also counts it as paid.
