@@ -1,0 +1,48 @@
+# Screens of src/content/docs/payment-delivery/local-pickup.md, replayed by "npm run capture".
+page: payment-delivery/local-pickup
+prepare: [pay-local-pickup, pay-wire-transfer, store-address-france, store-guest-checkout-on]
+shots:
+  - name: module-gear
+    url: /admin/modules
+    login: admin
+    waitFor: '[data-testid="modules-list"]'
+    actions:
+      - click: 'label[for="modules-type-delivery"]'
+      - waitFor: '[data-testid="module-row-LocalPickup"]'
+    highlight: '[data-testid="module-row-LocalPickup"] .bo-module-row__actions'
+    clip: '[data-testid="modules-list"]'
+  - name: config
+    url: /admin/module/LocalPickup
+    login: admin
+    actions:
+      - fill: { selector: '#config-localpickup_description', value: { fr: 'Retrait à l''atelier du mardi au samedi, de 10 h à 18 h.', en: 'Pick up at the workshop from Tuesday to Saturday, 10 am to 6 pm.' } }
+      - fill: { selector: '#config-localpickup_email', value: { fr: 'Votre colis vous attend à l''atelier. Pensez à apporter la référence de votre commande.', en: 'Your parcel is waiting at the workshop. Please bring your order reference.' } }
+    waitFor: '#config-localpickup_price'
+    clip: '[data-testid="module-configure-page"]'
+  - name: zones
+    url: /admin/configuration/shipping_zones
+    login: admin
+    waitFor: '[data-testid="shipping-zones-page"]'
+    highlight: 'tr:has-text("LocalPickup")'
+    clip: '[data-testid="shipping-zones-page"]'
+  - name: delivery-step
+    url: { fr: '/stacy-1.html?lang=fr_FR', en: '/stacy-1.html?lang=en_US' }
+    actions:
+      - click: 'button.button--large[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden)'
+      - goto: { fr: '/checkout/identify', en: '/checkout/identify' }
+      - waitFor: '#flexybundle_form_guest_checkout_firstname'
+      - fill: { selector: '#flexybundle_form_guest_checkout_firstname', value: 'Léa' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_lastname', value: 'Martin' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_email', value: 'lea.martin@example.com' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_address1', value: '12 rue des Lilas' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_zipcode', value: '63000' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_city', value: 'Clermont-Ferrand' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_cellphone', value: '0600000000' }
+      - click: 'label:has(#flexybundle_form_guest_checkout_accept_privacy_policy)'
+      - click: 'button:has-text("Continuer sans compte"), button:has-text("Continue without an account")'
+      - waitForUrl: 'checkout/delivery'
+      - click: '.DeliveryMode.StoreDelivery label'
+      - waitFor: 'a[href$="/checkout/payment"]'
+    highlight: '.DeliveryMode.StoreDelivery'
+    clip: 'main'

@@ -1,0 +1,13 @@
+# Bank details of an imaginary account (a sample IBAN, a made-up BIC).
+done:
+  url: '/admin/module/WireTransfer'
+  selector: '#wiretransfer_bic[value="TESTFRPP"]'
+steps:
+  - url: '/admin/module/WireTransfer'
+    actions:
+      - fill: { selector: '#wiretransfer_name', value: 'Atelier du Bois' }
+      - fill: { selector: '#wiretransfer_iban', value: 'FR1420041010050500013M02606' }
+      - fill: { selector: '#wiretransfer_bic', value: 'TESTFRPP' }
+      - fill: { selector: '#wiretransfer_message', value: 'Indiquez la référence de votre commande dans le libellé du virement.' }
+      - click: 'button:has-text("Enregistrer")'
+      - waitFor: '#wiretransfer_name'

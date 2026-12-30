@@ -1,0 +1,23 @@
+# Screens of src/content/docs/payment-delivery/paypal-payment.md, replayed by "npm run capture".
+page: payment-delivery/paypal-payment
+shots:
+  - name: module-gear
+    url: /admin/modules
+    login: admin
+    waitFor: '[data-testid="modules-list"]'
+    actions:
+      - click: 'label[for="modules-type-payment"]'
+      - waitFor: '[data-testid="module-row-PayPal"]'
+    highlight: '[data-testid="module-row-PayPal"] .bo-module-row__actions'
+    clip: '[data-testid="modules-list"]'
+  - name: config
+    url: /admin/module/PayPal
+    login: admin
+    actions:
+      - check: '#paypal_form_configure_sandbox'
+      - fill: { selector: '#paypal_form_configure_sandbox_login', value: 'CLIENT-ID-FACTICE' }
+      - fill: { selector: '#paypal_form_configure_sandbox_password', value: 'SECRET-FACTICE' }
+      - fill: { selector: '#paypal_form_configure_allowed_ip_list', value: '203.0.113.10' }
+      - check: '#paypal_form_configure_method_paypal'
+    waitFor: '#paypal_form_configure_sandbox'
+    clip: '[data-testid="module-configure-page"]'

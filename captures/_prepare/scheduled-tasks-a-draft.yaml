@@ -1,0 +1,33 @@
+# A content "Summer opening hours" / "Horaires d'été" in the folder "Information" (id 1), written in both languages and left
+# as a draft, so the publication block offers to schedule it.
+done:
+  url: '/admin/folders?folder_id=1'
+  selector: '[data-testid="datatable-folder-contents-row"]:has-text("Summer opening hours"), [data-testid="datatable-folder-contents-row"]:has-text("Horaires d''été")'
+steps:
+  # Opening any product sheet in English makes English the edit language of the session.
+  - url: '/admin/products/update?product_id=1&edit_language_id=2'
+  - url: '/admin/folders?folder_id=1'
+    actions:
+      - click: '[data-testid="content-create-button"]'
+      - waitFor: '#content-create-modal.show [data-testid="content-create-submit"]'
+      - fill: { selector: '#content-create-modal input[name$="[title]"]', value: 'Summer opening hours' }
+      - click: '[data-testid="content-create-submit"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'Our opening hours in July and August.' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(3) .ProseMirror', value: 'The shop is open from Monday to Friday, from 9 am to 1 pm.' }
+      - click: '[data-testid="content-edit-save-stay"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - click: '[data-testid="bo-language-switcher-toggle"]'
+      - click: '[data-testid="bo-language-switcher-fr"]'
+      - waitForUrl: 'edit_language_id=1'
+      - waitFor: '[data-testid="content-edit-form"]'
+      - fill: { selector: '[data-testid="content-edit-form"] input[name$="[title]"]', value: 'Horaires d''été' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(2) .ProseMirror', value: 'Nos horaires d''ouverture en juillet et en août.' }
+      - fill: { selector: '[data-testid="content-edit-form"] .col-md-8 > .mb-3:nth-child(3) .ProseMirror', value: 'La boutique est ouverte du lundi au vendredi, de 9 h à 13 h.' }
+      - click: '[data-testid="content-edit-save-stay"]'
+      - waitFor: '[data-testid="content-edit-form"]'
+vars:
+  draft_content_id:
+    selector: '[data-testid="datatable-folder-contents-row"]:has-text("Summer opening hours") a[href*="/content/update/"], [data-testid="datatable-folder-contents-row"]:has-text("Horaires d''été") a[href*="/content/update/"]'
+    attribute: href
+    pattern: 'update/(\d+)'

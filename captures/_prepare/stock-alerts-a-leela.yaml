@@ -1,0 +1,12 @@
+# The demo product "Leela" (PROD028, no combination) is out of stock, so its page offers the alert. No other manifest shows it.
+done:
+  url: '/admin/products/update?product_id=28&edit_language_id=1&current_tab=pse'
+  waitFor: '[data-testid="combinations-table"]'
+  selector: '#combination-94-quantity[value="0"]'
+steps:
+  - url: '/admin/products/update?product_id=28&edit_language_id=1&current_tab=pse'
+    actions:
+      - waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+      - fill: { selector: '#combination-94-quantity', value: '0' }
+      - click: '[data-testid="combinations-submit"]'
+      - waitFor: '#combination-94-quantity[value="0"]'

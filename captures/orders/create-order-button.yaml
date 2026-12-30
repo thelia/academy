@@ -1,0 +1,9 @@
+# The button of src/content/docs/orders/create-order.md, on a list filtered to one order so that the screen stays short.
+page: orders/create-order
+login: admin
+shots:
+  - name: button
+    url: /admin/orders?q=ORD000000000006
+    waitFor: '#btn-create-order'
+    highlight: '#btn-create-order'
+    clip: 'main'

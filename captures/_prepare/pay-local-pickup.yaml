@@ -1,0 +1,18 @@
+# Local pickup: free, with the checkout text in French and in English. The module writes these texts in the language of the back office itself.
+done:
+  url: '/admin/module/LocalPickup'
+  selector: '#config-localpickup_description:has-text("Tuesday"), #config-localpickup_description:has-text("mardi")'
+steps:
+  - url: '/admin/module/LocalPickup?lang=fr'
+    actions:
+      - fill: { selector: '#config-localpickup_price', value: '0' }
+      - fill: { selector: '#config-localpickup_description', value: 'Retrait à l''atelier du mardi au samedi, de 10 h à 18 h.' }
+      - fill: { selector: '#config-localpickup_email', value: 'Votre colis vous attend à l''atelier. Pensez à apporter la référence de votre commande.' }
+      - click: 'button:has-text("Enregistrer les modifications")'
+      - waitFor: '#config-localpickup_price'
+  - url: '/admin/module/LocalPickup?lang=en'
+    actions:
+      - fill: { selector: '#config-localpickup_description', value: 'Pick up at the workshop from Tuesday to Saturday, 10 am to 6 pm.' }
+      - fill: { selector: '#config-localpickup_email', value: 'Your parcel is waiting at the workshop. Please bring your order reference.' }
+      - click: 'form:has(#config-localpickup_price) button[type="submit"]'
+      - waitFor: '#config-localpickup_price'

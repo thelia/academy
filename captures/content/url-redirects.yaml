@@ -1,0 +1,15 @@
+# Screens of src/content/docs/content/url-redirects.md, replayed by "npm run capture".
+page: content/url-redirects
+login: admin
+prepare: [url-redirects-a-nibbler]
+shots:
+  - name: product-tab
+    url:
+      fr: '/admin/products/update?product_id=29&edit_language_id=1&current_tab=seo'
+      en: '/admin/products/update?product_id=29&edit_language_id=2&current_tab=seo'
+    waitFor: '#tab-seo.show #module-RewriteUrl-product'
+    clip: '#module-RewriteUrl-product'
+  - name: errors
+    url: /admin/module/RewriteUrl/manageErrorUrl
+    waitFor: 'h1'
+    clip: '.card >> nth=0'

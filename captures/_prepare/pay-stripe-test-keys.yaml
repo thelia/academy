@@ -1,0 +1,14 @@
+# Stripe switched on with made-up test keys: nothing is ever sent to Stripe, the screens stop before the payment.
+done:
+  url: '/admin/module/StripePayment'
+  selector: '#stripepayment_config_form_secure_url[value="a1b2c3d4exemple"]'
+steps:
+  - url: '/admin/module/StripePayment'
+    actions:
+      - check: '#stripepayment_config_form_enabled'
+      - fill: { selector: '#stripepayment_config_form_secret_key', value: 'sk_test_CLE_FACTICE' }
+      - fill: { selector: '#stripepayment_config_form_publishable_key', value: 'pk_test_CLE_FACTICE' }
+      - fill: { selector: '#stripepayment_config_form_webhooks_key', value: 'whsec_CLE_FACTICE' }
+      - fill: { selector: '#stripepayment_config_form_secure_url', value: 'a1b2c3d4exemple' }
+      - click: '[data-testid="stripepayment-config-save"]'
+      - waitFor: '#stripepayment_config_form_secret_key'

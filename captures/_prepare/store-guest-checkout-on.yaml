@@ -1,0 +1,12 @@
+# Guest checkout switched on for any cart. The store form needs a postal code and a country, see store-address-france.
+done:
+  url: '/admin/configuration/store'
+  waitFor: '[data-testid="config-store-form"]'
+  selector: '[data-testid="config-store-guest-checkout-mode"] option[value="enabled"]:checked'
+steps:
+  - url: '/admin/configuration/store'
+    actions:
+      - waitFor: '[data-testid="config-store-form"]'
+      - select: { selector: '[data-testid="config-store-guest-checkout-mode"]', value: 'enabled' }
+      - click: '[data-testid="config-store-save-stay"]'
+      - waitFor: '[data-testid="config-store-form"]'
