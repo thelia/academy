@@ -53,7 +53,7 @@ Rien n'est enregistré tant que vous n'avez pas cliqué sur **Enregistrer les mo
 2. Dans **PU (HT)**, saisissez le nouveau prix d'une unité, sans la TVA.
 3. Pour enlever un article, cochez **Retirer** sur sa ligne.
 
-Une commande doit garder au moins une ligne. Une ligne déjà expédiée ou retournée, une ligne de pack ou une ligne de service, comme un emballage cadeau, ne se modifient pas. Une ligne dont vous changez le prix porte ensuite la pastille **En promotion** avec l'ancien prix barré, même si vous l'avez augmenté.
+Une commande doit garder au moins une ligne. Une ligne déjà expédiée ou retournée, une ligne de pack ou une ligne de service, comme un emballage cadeau, ne se modifient pas. Une ligne dont vous baissez le prix porte ensuite la pastille **En promotion**, avec l'ancien prix barré.
 
 ## Étape 3 : ajouter un article
 

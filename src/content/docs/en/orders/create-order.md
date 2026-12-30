@@ -1,5 +1,5 @@
 ---
-translatedFrom: '5008abf7f69a'
+translatedFrom: '60c3bed877bf'
 title: Create an order for a customer
 description: Enter from the back office the order of a customer on the phone or at the counter, with its products, addresses and payment.
 sidebar:
@@ -59,7 +59,7 @@ The trash button removes the line.
 ![Delivery, discount and total](../../../../assets/captures/en/orders/create-order/totals.png)
 
 1. In **Delivery module :**, check the delivery method.
-2. In **Payment module :**, choose how the customer pays, for example **Cheque**. The first option, selected by default, is **There's nothing to pay for this order**.
+2. In **Payment module :**, choose how the customer pays, for example **Cheque**. None is selected beforehand, and the order is not created until you choose one.
 3. Under **Shipping**, enter the **Price without tax :** or the **Price with tax :** and choose the **Tax rule :**. Shipping costs are not computed for you.
 4. Under **Global reduction**, **Value :** is a discount percentage on the whole order, shipping included, for example `10`.
 5. Check **Total without tax :**, **Total tax :** and **Total with tax :** under **Order Informations :**.
@@ -72,7 +72,9 @@ The trash button removes the line.
 
 No payment is taken from this screen, and the store sends no order confirmation. When you choose **Paid**, the invoice gets its number, the stock is taken out, and the payment module may send its payment e-mail, as the check module does. If a product does not have enough stock, a **Paid** order is not created.
 
-If a red message appears, the customer (**Please select a customer**), an address or a product (**Please select a product**) is missing.
+If a red message appears, the customer (**Please select a customer**), a complete address, the payment module or a product (**Please select a product**) is missing.
+
+The order is saved in the language of the customer, and so are its documents and e-mails.
 
 ## The result
 

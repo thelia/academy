@@ -58,9 +58,9 @@ Le bouton en forme de corbeille retire la ligne.
 ![Livraison, remise et total](../../../assets/captures/fr/orders/create-order/totals.png)
 
 1. Dans **Module de livraison :**, vérifiez le mode de livraison.
-2. Dans **Module de paiement :**, choisissez le moyen de paiement du client, par exemple **Chèque**. La première option, sélectionnée d'office, est **Vous n'avez rien à payer pour cette commande**.
+2. Dans **Module de paiement :**, choisissez le moyen de paiement du client, par exemple **Chèque**. Aucun n'est choisi d'avance, et la commande n'est pas créée tant que vous n'en choisissez pas un.
 3. Sous **Frais de livraison**, saisissez le **Prix HT :** ou le **Prix TTC :** et choisissez la **Règle de taxe :**. Les frais de port ne se calculent pas tout seuls.
-4. Sous **Réduction global**, la **Value :** est un pourcentage de remise sur toute la commande, frais de port compris, par exemple `10`.
+4. Sous **Réduction globale**, la **Valeur :** est un pourcentage de remise sur toute la commande, frais de port compris, par exemple `10`.
 5. Relisez **Total HT :**, **Total taxe :** et **Total TTC :** dans **Informations de la commande**.
 
 ## Étape 5 : choisir le statut et créer
@@ -71,7 +71,9 @@ Le bouton en forme de corbeille retire la ligne.
 
 Aucun paiement n'est prélevé depuis cet écran, et la boutique n'envoie pas de confirmation de commande. En choisissant **Payée**, la facture est numérotée, le stock sort, et le module de paiement peut envoyer son e-mail de paiement, comme le fait le chèque. Si le stock d'un produit ne suffit pas, une commande **Payée** n'est pas créée.
 
-Si un message rouge apparaît en anglais, il manque le client (**Please select a customer**), une adresse ou un produit (**Please select a product**).
+Si un message rouge apparaît, il manque le client (**Veuillez choisir un client**), une adresse complète, le module de paiement ou un produit (**Veuillez choisir un produit**).
+
+La commande est enregistrée dans la langue du client, donc ses documents et ses e-mails aussi.
 
 ## Le résultat
 

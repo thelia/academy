@@ -1,5 +1,5 @@
 ---
-translatedFrom: '28ae523fcc27'
+translatedFrom: '035b40d2776f'
 title: Change the products of an order
 description: Add, remove or change an item, a price, a discount or the shipping of an order already placed.
 sidebar:
@@ -54,7 +54,7 @@ Nothing is saved until you click **Save the changes**.
 2. In **Unit price (excl. tax)**, enter the new price of one unit, without VAT.
 3. To take an item out, tick **Remove** on its line.
 
-An order must keep at least one line. A line already shipped or returned, a bundle line or a service line, such as gift wrapping, cannot be edited. A line whose price you changed then carries the **Promo** badge with the old price struck through, even if you raised it.
+An order must keep at least one line. A line already shipped or returned, a bundle line or a service line, such as gift wrapping, cannot be edited. A line whose price you lowered then carries the **Promo** badge, with the old price struck through.
 
 ## Step 3: add an item
 
