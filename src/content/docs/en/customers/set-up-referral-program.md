@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'e114a7b032b0'
+translatedFrom: 'b8a6a6e3fa55'
 title: Set up your customers referral program
 description: Set the sponsor and friend rewards, follow the referrals in the back office, cancel a reward, and see what customers find in their account.
 sidebar:
@@ -8,7 +8,7 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.5.0'
-verified: 2026-12-02
+verified: 2026-12-30
 sources:
   - thelia-modules/Referral:Config/module.xml:16
   - thelia-modules/Referral:Config/module.xml:24
@@ -31,20 +31,18 @@ sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:387
 ---
 
-A referral program rewards a customer (the sponsor) who brings a friend. The sponsor shares a personal code; the friend signs up with it, then places a first order; you give each of them a discount coupon. For example, 10 off for each.
+A referral program rewards a customer (the sponsor) who brings a friend (the referee). The sponsor shares a personal code, the friend signs up with it then places a first order, and you give each of them a discount coupon. For example, €10 off for each.
 
-**Before you start:** the **Referral** module is installed and active (it is not shipped with a standard installation), on Thelia 3.4 or later with the Flexy theme 1.4 or later: the sign-up form, the referral link and the account tab are Flexy pages. Changing the settings needs the update right on the module, reading the list needs the view right.
+**Before you start:** the **Referral** module is installed and active, because it is not shipped with a standard installation. It needs Thelia 3.4 or later and the Flexy theme 1.4 or later, which provides the sign-up form, the referral link and the account tab. Changing the settings needs the update right on the module, reading the list needs the view right.
 
 ## Step 1: open the settings
 
-1. In the left menu, click **Modules**.
+1. In the left menu, click **Modules**, then **Modules**.
 2. Find **Referral**, then click **Configure**.
 
 The **Referral program settings** card opens. A **Referrals** button leads to the list of referrals.
 
 <!-- capture: settings (referral settings card on the module page) -->
-
-The labels of the module are shown in English in version 1.0.1 whatever the language of the back office. This page keeps the words of the screen.
 
 ## Step 2: set the rewards
 
@@ -57,7 +55,7 @@ The friend gets a coupon at sign-up. The sponsor gets theirs when the friend's f
 5. In **Order status that triggers the rewards**, choose **Paid (paid, processing or sent)** (the starting setting) or **Sent**.
 6. In **Rewards per sponsor and per month (0 = unlimited)**, enter the monthly cap (5 at first).
 
-A value must be above 0 and a percentage cannot exceed 100. The friend's coupon is issued at sign-up, before any order: the minimum cart is your protection against accounts created for nothing, so set it above 0.
+A value must be above 0 and a percentage cannot exceed 100. The friend's coupon is issued at sign-up, before any order. The minimum cart protects you against accounts created for nothing, so set it above 0.
 
 ## Step 3: set the cancellations
 
@@ -75,7 +73,7 @@ The screen counts the **Referrals**, the **Rewards issued** and the **Rewards ca
 
 <!-- capture: referrals (list of referrals with a rewarded friend) -->
 
-The statuses are **Waiting for the first order**, **Rewarded**, **Capped** (the sponsor reached their monthly cap) and **Cancelled**, with the reason spelled out. A capped or cancelled referral is final. Filter by status with the **Status** list then **Filter**; the list shows 20 lines per page.
+The statuses are **Waiting for the first order**, **Rewarded**, **Capped** (the sponsor reached their monthly cap) and **Cancelled**, with the reason spelled out. A capped or cancelled referral is final. Filter by status with the **Status** list then **Filter**. The list shows 20 lines per page.
 
 ## Step 5: cancel a reward by hand
 

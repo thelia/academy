@@ -6,8 +6,8 @@ sidebar:
   badge:
     text: Module
     variant: note
-thelia: '3.5'
-verified: 2026-12-04
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:customers/set-up-pay-on-account
   - thelia-modules/PayOnAccount:Config/module.xml:5
@@ -61,16 +61,16 @@ sources:
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:833
 ---
 
-Le paiement sur compte laisse un client professionnel commander maintenant et vous régler plus tard, par exemple 30 jours après la facture. Vous fixez pour chaque client une limite de crédit : au-delà, le paiement sur compte ne lui est plus proposé.
+Le paiement sur compte laisse un client professionnel commander maintenant et vous régler plus tard, par exemple 30 jours après la facture. Vous fixez pour chaque client une limite de crédit. Au-delà, le paiement sur compte ne lui est plus proposé.
 
-**Avant de commencer :** le module **Paiement sur compte** est installé sur la boutique (il est livré désactivé). Il faut aussi le droit sur les comptes de crédit des clients (`admin.customer.credit`) : sans lui, les écrans de ce tutoriel n'apparaissent pas. Côté boutique, ce tutoriel décrit le thème Flexy.
+**Avant de commencer :** le module **Paiement sur compte** est installé sur la boutique, mais il est livré désactivé. Il faut aussi le droit sur les comptes de crédit des clients (`admin.customer.credit`), sans lequel les écrans de ce tutoriel n'apparaissent pas. Côté boutique, ce tutoriel décrit le thème Flexy.
 
 ## Étape 1 : activer le module
 
 1. Dans le menu de gauche, ouvrez **Modules**, puis **Modules**.
 2. Repérez **Paiement sur compte** et cliquez sur son interrupteur.
 
-Les gestes sont ceux d'un moyen de paiement ordinaire : voir [Activer un moyen de paiement](/payment-delivery/enable-payment/). Activé seul, le module ne propose rien à personne : il attend que vous donniez à un client le droit de payer sur compte (étapes 2 à 4).
+Les gestes sont ceux d'un moyen de paiement ordinaire, voir [Activer un moyen de paiement](/payment-delivery/enable-payment/). Activé seul, le module ne propose rien à personne, car il attend que vous donniez à un client le droit de payer sur compte (étapes 2 à 4).
 
 ## Étape 2 : créer des conditions commerciales
 
@@ -86,7 +86,7 @@ Un jeu de conditions commerciales décrit ce qu'un client ou un groupe de client
 
 ![Fenêtre Créer des conditions commerciales](../../../assets/captures/fr/customers/set-up-pay-on-account/terms-create.png)
 
-Le code accepte des lettres, des chiffres, des points, des tirets et des tirets bas. La fiche s'ouvre : le délai et la limite se règlent dessus. Sans aucun jeu de conditions, les moyens de paiement et de livraison proposés à chaque client sont inchangés.
+Le code accepte des lettres, des chiffres, des points, des tirets et des tirets bas. La fiche s'ouvre, et le délai et la limite se règlent dessus. Sans aucun jeu de conditions, les moyens de paiement et de livraison proposés à chaque client sont inchangés.
 
 ## Étape 3 : régler le délai et la limite de crédit
 
@@ -108,12 +108,12 @@ Les autres champs sont facultatifs :
 - **Escompte pour règlement anticipé (%)** : affiché au client, jamais appliqué par la boutique.
 - **Actif** : un jeu désactivé ne s'applique à personne et garde ses affectations.
 
-Au bas de la fiche, **Modules de paiement** et **Modules de livraison** donnent une règle par module : **Aucune règle**, **Autoriser** ou **Interdire**. **Interdire** ferme toujours le module aux clients de ces conditions. Dès qu'un jeu en **Autorise** un d'un type, seuls les modules de ce type qu'il autorise restent ouverts : autoriser **Paiement sur compte** retire donc les autres moyens de paiement à ces clients.
+Au bas de la fiche, **Modules de paiement** et **Modules de livraison** donnent une règle par module : **Aucune règle**, **Autoriser** ou **Interdire**. **Interdire** ferme toujours le module aux clients de ces conditions. Dès qu'un jeu autorise un module d'un type, seuls les modules de ce type qu'il autorise restent ouverts. Autoriser **Paiement sur compte** retire donc les autres moyens de paiement à ces clients.
 
 ## Étape 4 : affecter les conditions à des clients
 
 1. Ouvrez l'onglet **Affectations** de la fiche.
-2. Pour un groupe de clients : dans **Groupes auxquels les conditions sont affectées**, sélectionnez-le, puis cliquez sur **Enregistrer les groupes**. Ctrl ou Cmd et clic pour en choisir plusieurs.
+2. Pour un groupe de clients : dans **Groupes auxquels les conditions sont affectées**, sélectionnez-le, puis cliquez sur **Enregistrer les groupes**. Tenez la touche Ctrl (Cmd sur Mac) en cliquant pour en choisir plusieurs.
 3. Pour un client : dans **Affecter à un client**, saisissez au moins 3 caractères de son nom, de son e-mail ou de sa référence, cliquez sur **Recherche**, puis sur **Affecter** en face du bon client.
 4. Pour une société : même geste dans **Affecter à une société**, avec son nom ou son SIRET.
 
@@ -125,7 +125,9 @@ Le tableau **Affecté à** liste les affectations. Le bouton **Retirer** en reti
 
 Au moment de payer, un client qui a le droit voit la carte **Paiement sur compte** avec le délai de ses conditions, par exemple « Paiement à 30 jours à compter de la date de facture ». La boutique ne lui montre jamais ni sa limite, ni son encours, ni un montant.
 
-Le paiement sur compte lui est retiré dans deux cas : son compte est bloqué (étape 6), ou la commande dépasse ce qu'il lui reste de crédit. La page de paiement dit alors : « Le paiement sur compte n'est pas disponible pour cette commande : choisissez un autre moyen de paiement. » La commande n'encaisse rien : elle reste non payée et compte dans l'encours du client.
+Le paiement sur compte lui est retiré dans deux cas : son compte est bloqué (étape 6), ou la commande dépasse ce qu'il lui reste de crédit. La page de paiement dit alors : « Le paiement sur compte n'est pas disponible pour cette commande : choisissez un autre moyen de paiement. »
+
+Une commande passée sur compte n'encaisse rien à ce moment. Elle reste non payée et compte dans l'encours du client.
 
 Sur la page de confirmation, il lit « Paiement dû le » suivi de la date d'échéance, ou « Paiement dû 30 jours après la date de facture » tant que la facture n'est pas établie. Un client sans conditions ni limite ne voit rien de tout cela.
 
@@ -147,7 +149,7 @@ L'écran **Compte** donne l'essentiel en haut :
 
 Dessous, **Conditions commerciales applicables** dit quel jeu s'applique et d'où il vient (**En provenance de** : le client, sa société ou son groupe). **Ancienneté des sommes dues** range ce qui est dû par retard : **Non échu**, **1 à 30 jours de retard**, **31 à 60 jours de retard**, **61 à 90 jours de retard**, **Plus de 90 jours de retard**.
 
-**Commandes composant l'encours** liste les commandes à régler, avec leur **Échéance**, leur **Solde** et les **Jours de retard**. L'échéance se remplit quand la commande est facturée : jusqu'alors, la commande compte comme non échue. Par défaut, les commandes pas encore expédiées comptent déjà dans l'encours.
+**Commandes composant l'encours** liste les commandes à régler, avec leur **Échéance**, leur **Solde** et les **Jours de retard**. L'échéance se remplit quand la commande est facturée. Jusqu'alors, la commande compte comme non échue. Par défaut, les commandes pas encore expédiées comptent déjà dans l'encours.
 
 ## Étape 6 : bloquer un client ou accepter un dépassement
 
@@ -155,7 +157,7 @@ La carte **Décisions de la boutique** donne deux leviers.
 
 ![Carte Décisions de la boutique](../../../assets/captures/fr/customers/set-up-pay-on-account/decisions.png)
 
-1. Pour retirer le paiement sur compte à un client en retard, cliquez sur le bouton rouge. Il s'appelle **Bloc** à l'écran en français (c'est un défaut de traduction du logiciel, il bloque bien le compte). Le client porte alors le badge **Bloqué**, et le bouton devient **Débloquer**.
+1. Pour retirer le paiement sur compte à un client en retard, cliquez sur le bouton rouge **Bloquer**. Le client porte alors le badge **Bloqué**, et le bouton devient **Débloquer**.
 2. Pour accepter une commande qui dépasse la limite une fois, saisissez une date dans **Autoriser un dépassement ponctuel jusqu'au**, puis cliquez sur **Autoriser**. Le badge **Dépassement ponctuel** apparaît. **Révoquer le dépassement** l'annule.
 
 Un client bloqué ne peut pas payer sur compte, même avec un dépassement autorisé et même s'il lui reste du crédit. La date du dépassement ne peut pas être dans le passé.
@@ -166,7 +168,7 @@ Quand le client vous paie (virement, chèque), notez-le sur la commande.
 
 1. Ouvrez la commande, puis l'onglet **Facturation et livraison**.
 2. Dans la carte **Règlements**, cliquez sur **Saisir un règlement**.
-3. Vérifiez le **Montant** : il propose le solde entier. Saisissez moins pour un règlement partiel.
+3. Vérifiez le **Montant**, qui propose le solde entier. Saisissez moins pour un règlement partiel.
 4. Choisissez la date dans **Payé le**, puis renseignez la **Méthode** (par exemple Virement). La **Référence** et la **Note** sont facultatives.
 5. Cliquez sur **Enregistrer le règlement**.
 
@@ -177,7 +179,7 @@ Le même formulaire existe sur chaque ligne de **Commandes composant l'encours**
 - Un montant supérieur au solde est refusé.
 - Le règlement qui ramène le solde à zéro passe la commande de non payée à payée.
 - Un règlement ne se supprime jamais : **Modifier** demande un **Motif de la modification**, **Annuler** un **Motif de l'annulation**. Le règlement annulé reste dans la liste, barré, avec le badge **Annulée**, qui l'a annulé et pourquoi.
-- Annuler un règlement ne remet pas une commande payée en non payée : à vous de décider.
+- Annuler un règlement ne remet pas une commande payée en non payée. Cette décision vous revient.
 
 ## Étape 8 : lister les échéances
 
@@ -189,7 +191,7 @@ Le même formulaire existe sur chaque ligne de **Commandes composant l'encours**
 
 L'écran liste les commandes payées sur compte et pas encore soldées, de l'échéance la plus ancienne à la plus récente. Une commande sans échéance n'est pas encore facturée et compte comme non échue. Au-dessus du tableau, le total à régler s'affiche, par exemple **3 commande(s) à régler, 2 680,80 €**.
 
-Pour garder la liste, cliquez sur **Exporter** : l'écran d'export s'ouvre avec les mêmes filtres.
+Pour garder la liste, cliquez sur **Exporter**. L'écran d'export s'ouvre avec les mêmes filtres.
 
 ![Écran d'export de l'échéancier](../../../assets/captures/fr/customers/set-up-pay-on-account/export.png)
 
@@ -197,4 +199,4 @@ Choisissez le **Format de fichier**, puis cliquez sur **Exporter**. Les gestes d
 
 ## Le résultat
 
-Un client à qui vous avez affecté des conditions avec une limite voit **Paiement sur compte** au moment de payer, tant que son compte n'est pas bloqué et que sa commande tient dans son crédit. Son écran **Compte** montre ce qu'il vous doit, et l'**Échéancier** classe les commandes à encaisser par date. Chaque règlement saisi fait baisser l'encours.
+Un client à qui vous avez affecté des conditions avec une limite voit **Paiement sur compte** au moment de payer, tant que son compte n'est pas bloqué et que sa commande tient dans son crédit. Son écran **Compte** montre ce qu'il vous doit, et l'écran **Échéances de paiement** classe les commandes à encaisser par date. Chaque règlement saisi fait baisser l'encours.

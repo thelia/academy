@@ -1,11 +1,11 @@
 ---
-translatedFrom: '3d3a3d553315'
+translatedFrom: '8c242fb21f57'
 title: Act on behalf of a customer
-description: Open the shop as a customer of your portfolio to help them or prepare their cart, set what can be paid, and read the log of these actions.
+description: Open the shop as a customer of your portfolio to help them or order in their place, set what can be paid, and read the log of these actions.
 sidebar:
   order: 36
 thelia: '3.5.0'
-verified: 2026-12-18
+verified: 2026-12-30
 sources:
   - capture:customers/act-on-behalf-of-a-customer
   - thelia/thelia:CHANGELOG.md:116
@@ -28,9 +28,9 @@ sources:
   - thelia-templates/pdf:invoice.html.twig
 ---
 
-Acting on behalf of a customer means opening the shop signed in as them, without knowing their password. For example, a representative checks what their customer sees, or prepares their cart during a call.
+Acting on behalf of a customer means opening the shop signed in as them, without knowing their password. For example, a representative checks during a call what their customer sees, or orders in their place when the shop allows it.
 
-**Before you start:** you need an administrator whose profile gives the right **Acting on behalf of a customer**, and a customer of their portfolio (see [Set up a sales representative](/en/customers/set-up-sales-representatives/)). The update grants this right to no profile: tick it yourself in **Configuration**, **Administration profiles**, **Resources** tab. An administrator without a profile already has it and reaches every customer.
+**Before you start:** you need an administrator whose profile gives the right **Acting on behalf of a customer**, and a customer of their portfolio (see [Set up a sales representative](/en/customers/set-up-sales-representatives/)). The update grants this right to no profile, so tick it yourself in **Configuration**, **Administration profiles**, **Resources** tab. An administrator without a profile already has it and reaches every customer.
 
 ## Step 1: open the shop as the customer
 
@@ -43,7 +43,9 @@ Acting on behalf of a customer means opening the shop signed in as them, without
 
 ![The confirmation window](../../../../assets/captures/en/customers/act-on-behalf-of-a-customer/confirm.png)
 
-The shop opens with the customer's account, their empty cart, their prices and their range. You stay signed in to the back office in the same browser. The link used is valid for two minutes and only once.
+The shop opens with the customer's account, their prices, their range and an empty cart. You stay signed in to the back office in the same browser. The link used is valid for two minutes and only once.
+
+The button is not offered for a customer without an account, or for one whose account is waiting for the confirmation of their e-mail address. You only act for one customer at a time.
 
 ## Step 2: work under the banner
 
@@ -51,20 +53,36 @@ A banner stays displayed at the top of every page of the shop: **You are using t
 
 ![The shop opened on behalf of a customer, with its banner](../../../../assets/captures/en/customers/act-on-behalf-of-a-customer/banner.png)
 
-You can browse the catalog and fill their cart. Refused meanwhile: changing their password, their e-mail address or their identity, downloading their personal data, inviting someone to their company or accepting an invitation, and signing in to another account. On the account page, these forms are replaced by a message.
+You can browse the catalog and fill a cart. That cart stays in your visit, and the customer does not find it in their account.
+
+These actions are refused meanwhile:
+
+- changing their password, their e-mail address or their identity;
+- downloading their personal data;
+- editing their company or its buyers, inviting someone or accepting an invitation;
+- answering an approval request;
+- pausing, resuming or cancelling a subscription, or changing its payment method;
+- signing in to another account.
+
+On the account page, these forms are replaced by a message.
+
+Other changes go through and are written to the administration log, under your name.
 
 If you sign the customer out from the shop, the action ends, as with the button of the banner.
 
 ## Step 3: set what can be paid
 
-By default, no payment is possible: the representative prepares the cart, the customer pays it. To change this:
+By default, no payment is possible, so no order can be placed. The shop shows **Payment is not allowed while you act on behalf of a customer. The customer places their order from their own account.** To change this:
 
 1. Click **Configuration**, then, in the **Technical** group, **Configuration parameters**.
-2. Open the `impersonation_payment_mode` parameter and enter a value: `forbidden` (no payment), `deferred` (deferred payments only) or `allowed` (every payment method of the customer). Any other value counts as `forbidden`.
+2. Open the `impersonation_payment_mode` parameter and enter one of these values. Any other value counts as `forbidden`.
+   - `forbidden`: no payment;
+   - `deferred`: deferred payments only;
+   - `allowed`: every payment method of the customer.
 
-With `deferred`, only payment on account is offered for now: cheque and wire transfer are not yet classed as deferred payments.
+With `deferred`, only payment on account is offered for now, because cheque and wire transfer are not yet classed as deferred payments.
 
-The `impersonation_notify_customer` parameter is 1 by default: the customer receives an e-mail when an order is placed on their behalf. Set it to 0 not to send it.
+The `impersonation_notify_customer` parameter is 1 by default, so the customer receives an e-mail when an order is placed on their behalf. Set it to 0 not to send it.
 
 ## Step 4: take your identity back
 
@@ -74,7 +92,7 @@ You land on the customer's sheet in the back office, without signing in again. T
 
 ## Step 5: find what was done
 
-An order placed during the action keeps the administrator's name: **Placed by:** on the order sheet, and **Placed by** on the invoice. The customer receives the e-mail that tells them.
+An order placed during the action keeps the administrator's name, under **Placed by:** on the order sheet and **Placed by** on the invoice. The customer receives the e-mail that tells them.
 
 Each action is also written to the log:
 
@@ -88,4 +106,4 @@ To read the log, the profile needs the right **Log of the actions on behalf of c
 
 ## The result
 
-The customer finds their account intact, with no trace of your visit other than the log and the orders you placed. You stayed signed in to the back office throughout.
+The customer finds their account again, with the orders you placed and the changes you made to it, all written to the log. You stayed signed in to the back office throughout.

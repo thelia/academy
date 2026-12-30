@@ -4,8 +4,10 @@ description: Ajouter, modifier, choisir l'adresse par défaut ou supprimer une a
 sidebar:
   order: 14
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
+  - thelia-templates/default-twig:src/Controller/Customer/AddressVatVerificationController.php
+  - thelia-modules/SiretManagement:Service/VatNumberVerifier.php
   - capture:customers/customer-addresses
   - thelia-templates/default-twig:customer/edit.html.twig:277
   - thelia-templates/default-twig:customer/edit.html.twig:284
@@ -33,7 +35,7 @@ Un client peut avoir plusieurs adresses enregistrées, par exemple son domicile 
 
 ## Étape 1 : repérer les adresses du client
 
-1. Dans le menu à gauche, cliquez sur **Clients**.
+1. Dans le menu à gauche, cliquez sur **Clients**, puis sur **Clients**.
 2. Cliquez sur le client pour ouvrir sa fiche.
 3. Faites défiler la fiche jusqu'à la section **Adresses**. Le chiffre à côté du titre est le nombre d'adresses du client.
 
@@ -41,7 +43,7 @@ Un client peut avoir plusieurs adresses enregistrées, par exemple son domicile 
 
 Le tableau a trois colonnes : **Libellé** (le nom que vous donnez à l'adresse, comme « Bureau »), **Nom** (la personne à qui l'adresse est destinée) et **Adresse**. Un badge **Défaut** marque l'adresse par défaut, c'est-à-dire l'adresse principale du client. Il n'y en a qu'une par client.
 
-À droite de chaque ligne, trois boutons : le crayon pour modifier, l'étoile pour définir l'adresse par défaut, la corbeille pour supprimer. L'adresse par défaut n'a pas d'étoile, elle l'est déjà.
+À droite de chaque ligne se trouvent trois boutons. Le crayon modifie l'adresse, l'étoile en fait l'adresse par défaut et la corbeille la supprime. L'adresse par défaut n'a que le crayon.
 
 ## Étape 2 : ajouter une adresse
 
@@ -51,14 +53,14 @@ Le tableau a trois colonnes : **Libellé** (le nom que vous donnez à l'adresse,
 4. Dans **Prénom** et **Nom**, tapez le nom de la personne qui recevra les colis, par exemple `Camille` et `Martin`.
 5. Dans **Adresse**, tapez le numéro et la rue, par exemple `12 rue des Lilas`.
 6. Dans **Code postal**, tapez `69003`. Dans **Ville**, tapez `Lyon`.
-7. Dans **Pays**, choisissez le pays dans la liste, par exemple `France metropolitan`. Les noms de pays y sont dans la langue par défaut de la boutique, en anglais sur la boutique de démonstration.
+7. Dans **Pays**, choisissez le pays dans la liste, par exemple `France métropolitaine`. Les noms de pays sont dans la langue de votre back-office.
 8. Cliquez sur **Ajouter une adresse**.
 
 ![Fenêtre d'ajout d'une adresse, remplie](../../../assets/captures/fr/customers/customer-addresses/create.png)
 
 Les champs suivis d'une étoile (*) sont obligatoires : **Libellé de l'adresse**, **Titre**, **Prénom**, **Nom**, **Adresse**, **Code postal**, **Ville** et **Pays**. Les autres sont facultatifs :
 
-- **Société** : pour une adresse professionnelle. Dès que vous la remplissez, la fenêtre indique que le **Numéro d'immatriculation de l'entreprise** (en France, le SIRET, 14 chiffres) et le **Numéro de TVA** (le code du pays suivi du numéro national) deviennent obligatoires.
+- **Société** : pour une adresse professionnelle, avec le **Numéro d'immatriculation de l'entreprise** (en France, le SIRET, 14 chiffres) et le **Numéro de TVA** (le code du pays suivi du numéro national). Ces deux numéros peuvent rester vides. Quand vous les saisissez, leur écriture est contrôlée.
 - **Complément d'adresse** et **Complément d'adresse (suite)** : bâtiment, étage, digicode.
 - **État/région**, **Téléphone** et **Numéro de portable**.
 
@@ -67,17 +69,27 @@ Si le client n'avait aucune adresse, la première que vous ajoutez devient son a
 ## Étape 3 : modifier une adresse
 
 1. Dans la section **Adresses**, cliquez sur le crayon de la ligne à corriger. La page **Modifier l'adresse** s'ouvre.
-2. Changez les champs voulus. Ce sont les mêmes que dans la fenêtre d'ajout, mais les noms de pays y sont toujours en anglais.
+2. Changez les champs voulus. Ce sont les mêmes que dans la fenêtre d'ajout.
 3. Cliquez sur **Enregistrer**. Pour renoncer, cliquez sur **Annuler**.
 
 ![Page de modification d'une adresse](../../../assets/captures/fr/customers/customer-addresses/edit.png)
 
 Vous revenez ensuite sur la fiche du client.
 
+### Vérifier le numéro de TVA
+
+La boutique contrôle seulement l'écriture du numéro. Pour savoir s'il existe, il faut un module de vérification, comme SiretManagement, qui interroge le service européen VIES. Quand ce module est activé, la page **Modifier l'adresse** d'une adresse qui porte un numéro de TVA affiche le bouton **Revérifier le numéro de TVA**.
+
+Cliquez dessus. La boutique répond que le numéro est confirmé, qu'il est refusé, ou que le service n'a pas pu répondre. Dans ce dernier cas, rien ne change.
+
+La page indique la date de la dernière vérification, valable 90 jours par défaut.
+
+Une vérification réussie ne retire la TVA d'une commande que si le réglage **Exonération de TVA intracommunautaire** des [informations de la boutique](/getting-started/store-info/) l'autorise, pour une facturation dans un autre État de l'Union européenne. Avec ce réglage, la vérification se fait aussi toute seule quand l'adresse est enregistrée ou choisie comme adresse de facturation.
+
 ## Étape 4 : choisir l'adresse par défaut
 
 1. Dans la section **Adresses**, cliquez sur l'étoile de l'adresse à mettre en avant.
-2. Dans la fenêtre qui s'ouvre, cliquez sur **Définir par défaut**. Son titre et sa question s'affichent en anglais (**Set as default address**, **Set this address as the default address for this customer?**) : la traduction française manque.
+2. La fenêtre **Définir comme adresse par défaut** demande **Définir cette adresse comme adresse par défaut de ce client ?** Cliquez sur **Définir par défaut**.
 
 ![Fenêtre de confirmation du changement d'adresse par défaut](../../../assets/captures/fr/customers/customer-addresses/set-default.png)
 
@@ -86,11 +98,11 @@ Le badge **Défaut** passe sur cette adresse et disparaît de l'ancienne.
 ## Étape 5 : supprimer une adresse
 
 1. Dans la section **Adresses**, cliquez sur la corbeille de l'adresse à retirer.
-2. Dans la fenêtre qui s'ouvre, cliquez sur **Supprimer**. Elle demande **Supprimer cette adresse ?** ; son titre, **Delete address**, est resté en anglais.
+2. La fenêtre **Supprimer l'adresse** demande **Supprimer cette adresse ?** Cliquez sur **Supprimer**.
 
 ![Fenêtre de confirmation de suppression d'une adresse](../../../assets/captures/fr/customers/customer-addresses/delete.png)
 
-L'adresse par défaut ne peut pas être supprimée : la corbeille s'affiche sur sa ligne, mais un clic n'efface rien et aucun message n'explique pourquoi. Pour supprimer cette adresse, choisissez d'abord une autre adresse par défaut (étape 4).
+L'adresse par défaut n'a pas de corbeille. Pour la supprimer, choisissez d'abord une autre adresse par défaut (étape 4).
 
 ## Le résultat
 

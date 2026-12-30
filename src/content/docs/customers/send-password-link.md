@@ -4,7 +4,7 @@ description: Envoyer à un client qui a oublié son mot de passe un e-mail conte
 sidebar:
   order: 16
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/send-password-link
   - thelia-templates/default-twig:customer/edit.html.twig:31
@@ -31,7 +31,7 @@ Un client a oublié son mot de passe et vous écrit ou vous appelle. Depuis sa f
 
 ## Étape 1 : ouvrir la fiche du client
 
-1. Dans le menu à gauche, cliquez sur **Clients**.
+1. Dans le menu à gauche, cliquez sur **Clients**, puis sur **Clients**.
 2. Retrouvez le client dans la liste (voir [Retrouver un client](/customers/find-customer/)).
 3. Cliquez sur son nom ou sur sa référence pour ouvrir sa fiche.
 
@@ -45,18 +45,20 @@ Un message de confirmation s'affiche : **Un lien de réinitialisation du mot de 
 
 Le bouton n'apparaît pas dans quatre cas :
 
-- le client a commandé sans créer de compte (la fiche porte alors le badge **Commande passée sans création de compte**) : il n'a pas de mot de passe à réinitialiser ;
+- le client a commandé sans créer de compte (la fiche porte alors le badge **Commande passée sans création de compte**), puisqu'il n'a pas de mot de passe à réinitialiser ;
 - le client n'a pas d'adresse e-mail ;
-- le client a été anonymisé : il n'y a plus personne à qui écrire ;
+- le client a été anonymisé, et il n'y a plus personne à qui écrire ;
 - votre profil d'administrateur n'a pas le droit de modifier les clients.
 
 ## Ce que reçoit le client
 
 Le client reçoit un e-mail intitulé **Réinitialisez votre mot de passe sur** suivi du nom de votre boutique. Il contient un lien à cliquer ou à copier dans la barre d'adresse du navigateur.
 
-Ce lien ne sert qu'une seule fois. Il cesse de fonctionner 60 minutes après l'envoi, sauf si la durée a été changée dans la boutique ; l'e-mail indique toujours la durée réelle.
+Ce lien ne sert qu'une seule fois. Il cesse de fonctionner 60 minutes après l'envoi, sauf si la durée a été changée dans la boutique. L'e-mail indique toujours la durée réelle.
 
-Le lien ouvre une page de votre boutique où le client tape son nouveau mot de passe, deux fois. Si le lien est périmé ou déjà utilisé, la page affiche **Ce lien n'est plus utilisable** et un bouton **Demander un nouveau lien**. Vous pouvez aussi lui renvoyer un lien depuis sa fiche.
+Le lien ouvre une page de votre boutique où le client tape son nouveau mot de passe, deux fois. Ce mot de passe doit compter au moins 12 caractères (nombre par défaut), avec une minuscule, une majuscule, un chiffre et un caractère spécial.
+
+Si le lien est périmé ou déjà utilisé, la page affiche **Ce lien n'est plus utilisable** et un bouton **Demander un nouveau lien**. Vous pouvez aussi lui renvoyer un lien depuis sa fiche.
 
 ## Si l'envoi est refusé
 
@@ -64,11 +66,11 @@ Un message d'erreur s'affiche :
 
 - **Un lien de réinitialisation a déjà été envoyé plusieurs fois à ce client dans la dernière heure.** Chaque client peut recevoir 3 liens par heure. Attendez, puis recommencez.
 - **Le lien de réinitialisation n'a pas pu être envoyé : vérifiez la configuration des courriels de la boutique.** L'e-mail n'est pas parti. Le réglage de l'envoi des e-mails de la boutique est à contrôler.
-- **Le formulaire a expiré. Rechargez la page et réessayez.** La page est restée ouverte trop longtemps : rechargez-la, puis cliquez de nouveau sur le bouton.
+- **Le formulaire a expiré. Rechargez la page et réessayez.** La page est restée ouverte trop longtemps. Rechargez-la, puis cliquez de nouveau sur le bouton.
 
 ## Choisir soi-même le mot de passe
 
-Plus bas dans la fiche, la carte **Réinitialiser le mot de passe** contient les champs **Mot de passe** et **Confirmer le mot de passe**. En les remplissant puis en cliquant sur **Enregistrer**, c'est vous qui choisissez le mot de passe du client. Pour un client qui a oublié le sien, le lien évite d'avoir à le choisir à sa place.
+Plus bas dans la fiche, la carte **Réinitialiser le mot de passe** contient les champs **Mot de passe** et **Confirmer le mot de passe**. En les remplissant puis en cliquant sur **Enregistrer**, c'est vous qui choisissez le mot de passe du client, avec les mêmes exigences. Pour un client qui a oublié le sien, le lien évite d'avoir à le choisir à sa place.
 
 ![Champs pour choisir soi-même le mot de passe d'un client](../../../assets/captures/fr/customers/send-password-link/password-fields.png)
 

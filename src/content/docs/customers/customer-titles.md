@@ -4,7 +4,7 @@ description: Ajouter, modifier, traduire ou supprimer les civilités proposées 
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/customer-titles
   - thelia-templates/default-twig:src/Controller/Configuration/CustomerTitleController.php:41
@@ -73,13 +73,13 @@ Les titres des colonnes **ID**, **Court**, **Long** et **Position** se cliquent 
 
 1. Cliquez sur **Ajouter une civilité**.
 2. Dans **Forme abrégée**, saisissez le texte court, par exemple `Dr`. Il fait 10 caractères au maximum.
-3. Dans **Formulaire long**, saisissez le texte complet, par exemple `Docteur`. Il fait 45 caractères au maximum.
+3. Dans **Forme longue**, saisissez le texte complet, par exemple `Docteur`. Il fait 45 caractères au maximum.
 4. Si cette civilité doit devenir la civilité par défaut, cochez **Définir comme civilité par défaut**.
 5. Cliquez sur **Créer**.
 
 ![Fenêtre Nouvelle civilité remplie](../../../assets/captures/fr/customers/customer-titles/create.png)
 
-Les deux champs sont obligatoires. La civilité est enregistrée pour la langue du back-office que vous utilisez, celle affichée en haut à droite (par exemple **Français**). Pour les autres langues, suivez l'étape 3.
+Les deux champs sont obligatoires. La civilité est enregistrée dans la langue du back-office que vous utilisez, celle affichée en haut à droite (par exemple **Français**). Pour les autres langues, suivez l'étape 3.
 
 ## Étape 3 : modifier ou traduire une civilité
 
@@ -87,7 +87,7 @@ Chaque civilité a un texte par langue. Pour corriger un texte ou ajouter une la
 
 1. Dans la ligne de la civilité, cliquez sur le crayon.
 2. Sous le titre, cliquez sur le sélecteur de langue (par exemple **FR**) et choisissez la langue à modifier.
-3. Modifiez **Forme abrégée** et **Formulaire long**.
+3. Modifiez **Forme abrégée** et **Forme longue**.
 4. Cliquez sur **Enregistrer**.
 
 ![Modification de la civilité Madame](../../../assets/captures/fr/customers/customer-titles/edit.png)
@@ -116,7 +116,7 @@ Quand vous créez un client ou une adresse dans le back-office, le champ **Titre
 2. Cochez **Définir comme civilité par défaut**.
 3. Cliquez sur **Enregistrer**.
 
-L'ancienne civilité par défaut perd son badge : la liste n'en montre qu'un.
+L'ancienne civilité par défaut perd son badge, car la liste n'en montre qu'un.
 
 ## Étape 5 : supprimer une civilité
 

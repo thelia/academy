@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'e91743e78c6e'
+translatedFrom: '47b93fdc2bff'
 title: Read your customer loyalty
 description: Open the Customer loyalty report, read the cohorts, the lifetime value and the customer segments, set the dormancy threshold and export what is shown.
 sidebar:
   order: 20
 thelia: '3.5.0'
-verified: 2026-11-23
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:358
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
@@ -30,8 +30,7 @@ sources:
   - thelia-templates/default-twig:src/Service/Report/CustomerReportProvider.php:148
   - thelia-templates/default-twig:src/Service/Report/CustomerReportProvider.php:305
   - thelia-templates/default-twig:src/Service/Report/ReportScreen.php:74
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3981
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3988
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Domain/Report/Customer/CustomerDormancy.php:29
   - thelia/thelia:core/lib/Thelia/Domain/Report/Customer/CustomerLifetimeCalculator.php:62
   - thelia/thelia:core/lib/Thelia/Domain/Report/Customer/CustomerLifetimeCalculator.php:180
@@ -41,9 +40,9 @@ sources:
   - thelia/thelia:setup/update/sql/3.5.0.sql:12
 ---
 
-The Customer loyalty report shows whether your customers come back: how many order again, how much they spend over time, and which ones you have lost. It helps you judge the effect of a promotion or of a growing audience.
+The Customer loyalty report shows whether your customers come back. It tells you how many order again, how much they spend over time and how many you have lost. For example, it helps you judge the effect of a promotion.
 
-**Before you start:** the shop has orders. The menu entry and the three tabs need the customer permission (`admin.customer`): without it, the entry is not shown. The **Export** button needs the export permission, and the link to the dormancy threshold needs the configuration permission.
+**Before you start:** the shop has orders. The menu entry and the three tabs need the customer permission (`admin.customer`), without which the entry is not shown. The **Export** button needs the export permission, and the link to the dormancy threshold needs the configuration permission.
 
 ## Step 1: open the report
 
@@ -68,17 +67,17 @@ A sentence next to the buttons recalls what is counted. The amounts are revenue 
 A cohort gathers the customers whose first order fell in the same month. For example, the 2026-03 cohort is made of the customers who ordered for the first time in March 2026.
 
 1. On the **Cohorts** tab, choose **12 months**, **24 months** (the default) or **36 months** of first orders.
-2. If the shop has few orders, click **By quarter**: a cohort is then a quarter. **By month** goes back to the default.
+2. If the shop has few orders, click **By quarter**, and a cohort is then a quarter. **By month** goes back to the default.
 
-Each line is a cohort, with its number of **Customers**. Each column counts the time elapsed since the first order: **M0** is the month of the first order, **M3** the third month after it. By quarter, the columns are named **Q0**, **Q1**, and so on.
+Each line is a cohort, with its number of **Customers**. Each column counts the time elapsed since the first order. **M0** is the month of the first order, **M3** the third month after it. By quarter, the columns are named **Q0**, **Q1**, and so on.
 
 Each cell gives the share of the cohort that ordered in that month, and the number of customers below it. **M0** is always 100%. The higher the share, the darker the cell. A month that has not come yet stays empty.
 
 Three rules to know:
 
-- a customer is in the cohort of their first order, not of their sign-up: an account that never ordered is in no cohort;
-- the first order is looked for in the whole history: a customer who ordered before the first cohort of the table is in none of its cohorts;
-- a customer anonymized by the data purge keeps their cohort and their amounts.
+- a customer is in the cohort of their first order, not of their sign-up, so an account that never ordered is in no cohort;
+- the first order is looked for in the whole history, so a customer who ordered before the first cohort of the table is in none of its cohorts;
+- an anonymized customer keeps their cohort and their amounts.
 
 ## Step 4: read the lifetime value
 
@@ -113,7 +112,7 @@ The table has four lines:
 | **Lapsing customers** | no order in the period, last order more recent than the threshold |
 | **Dormant customers** | last order older than the threshold at the end of the period |
 
-A dormant customer is dormant even if they ordered early in the period: if their last order is more than 180 days old at the end of the period, they are dormant. Each customer who ordered up to the end of the period is in one segment only.
+A customer whose last order is more than 180 days old at the end of the period is dormant, even if they ordered early in it. Each customer who ordered up to the end of the period is in one segment only.
 
 Each line gives the **Customers**, the **Revenue of the period incl. tax** and its **Share**, then the **Revenue since the first order incl. tax** and its **Share**. Both shares add up to 100%.
 
@@ -137,7 +136,7 @@ The sales report opens on its **By customer** tab, for the same days as the scre
 
 1. Click **Export**.
 
-The browser downloads a CSV file of the tab on screen, in the same unit and on the same orders as the screen. A spreadsheet opens it: a month that has not come yet is an empty cell. Each report also has its place in the **Reports** category of the export screen, and can be sent by e-mail on a fixed date: see [Schedule reports by e-mail](/en/orders/schedule-email-reports/).
+The browser downloads a CSV file of the tab on screen, in the same unit and on the same orders as the screen. A spreadsheet opens it, and a month that has not come yet is an empty cell. Each report also has its place in the **Reports** category of the export screen, and can be sent by e-mail on a fixed date, see [Schedule reports by e-mail](/en/orders/schedule-email-reports/).
 
 ## The result
 

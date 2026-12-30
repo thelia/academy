@@ -4,7 +4,7 @@ description: Créer une société, y rattacher ou inviter des acheteurs, régler
 sidebar:
   order: 30
 thelia: '3.5.0'
-verified: 2026-11-26
+verified: 2026-12-30
 sources:
   - thelia/thelia:CHANGELOG.md
   - thelia/thelia:CHANGELOG.md:50
@@ -27,9 +27,7 @@ sources:
   - thelia-templates/default-twig:customer/edit.html.twig:314
   - thelia-templates/default-twig:customer/list.html.twig:337
   - thelia-templates/default-twig:order/_company_card.html.twig:2
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:4006
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:4045
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:4120
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php
   - thelia-templates/flexy:src/AccountMenu/CompanyAccountMenuItemProvider.php:32
   - thelia-templates/flexy:account-company.html.twig:28
   - thelia-templates/flexy:account-company-buyers.html.twig:22
@@ -41,9 +39,9 @@ sources:
   - thelia-templates/email:I18n/fr_FR.php
 ---
 
-Une société regroupe plusieurs acheteurs d'une même entreprise : chacun se connecte avec son propre compte, a un rôle et, si vous le voulez, un plafond de dépense. Les commandes appartiennent à la société, quel que soit l'acheteur. Par exemple, une entreprise de bureautique dont trois collègues commandent chez vous.
+Une société regroupe plusieurs acheteurs d'une même entreprise. Chacun se connecte avec son propre compte, a un rôle et, si vous le voulez, un plafond de dépense. Les commandes appartiennent à la société, quel que soit l'acheteur. Par exemple, une entreprise de bureautique dont trois collègues commandent chez vous.
 
-**Avant de commencer :** les écrans **Sociétés** et **Rôles des acheteurs** demandent le droit sur les sociétés (`admin.company`) : sans lui, ils n'apparaissent pas. Côté boutique, ce tutoriel décrit le thème Flexy. Une boutique sans société fonctionne comme avant.
+**Avant de commencer :** les écrans **Sociétés** et **Rôles des acheteurs** demandent le droit sur les sociétés (`admin.company`), sans lequel ils n'apparaissent pas. Côté boutique, ce tutoriel décrit le thème Flexy. Une boutique sans société fonctionne comme avant.
 
 ## Étape 1 : créer la société
 
@@ -56,13 +54,13 @@ La fiche de la société s'ouvre avec quatre onglets : **Détails**, **Acheteurs
 
 ## Étape 2 : donner un premier acheteur à la société
 
-Un acheteur est un compte client ordinaire, rattaché à une seule société. Deux façons de le rattacher.
+Un acheteur est un compte client ordinaire, rattaché à une seule société. Il y a deux façons de le rattacher.
 
 1. Ouvrez l'onglet **Acheteurs**.
 2. Pour un client qui a déjà un compte : dans **Rattacher un compte existant**, saisissez son adresse e-mail exacte ou sa référence, choisissez le **Rôle**, puis cliquez sur **Rattacher**. Un bout de nom ou d'adresse ne trouve rien.
 3. Pour une personne sans compte : dans **Créer un acheteur**, saisissez le **Prénom**, le **Nom** et l'**Adresse e-mail**, choisissez le **Rôle**, puis cliquez sur **Créer l'acheteur**. Il choisira son mot de passe avec le lien de mot de passe perdu.
 
-Choisissez **Administrateur de la société** pour le premier : c'est lui qui invitera ses collègues depuis son compte (étape 7). Un compte invité, sans mot de passe, ne peut pas rejoindre une société. Un client qui appartient déjà à une société est refusé.
+Choisissez **Administrateur de la société** pour le premier, car c'est lui qui invitera ses collègues depuis son compte (étape 7). Un client qui a commandé sans créer de compte ne peut pas rejoindre une société. Un client qui appartient déjà à une société est refusé.
 
 ## Étape 3 : comprendre les rôles
 
@@ -70,9 +68,9 @@ Le rôle dit ce qu'un acheteur peut faire. Trois rôles sont fournis et ne se mo
 
 | Rôle | Ce qu'il permet |
 |------|-----------------|
-| **Administrateur de la société** | passer des commandes, voir ses commandes et celles de la société, gérer les adresses partagées, les acheteurs et la fiche de la société |
-| **Acheteur** | passer des commandes et voir ses propres commandes |
-| **Valideur** | voir ses commandes et celles de la société, et valider celles qui attendent un accord, sans en passer |
+| **Administrateur de la société** | passer des commandes, demander des devis, voir ses commandes et celles de la société, gérer les adresses partagées, les acheteurs et la fiche de la société |
+| **Acheteur** | passer des commandes, demander des devis et voir ses propres commandes |
+| **Valideur** | voir ses commandes et celles de la société, et valider celles qui attendent un accord, sans en passer ni demander de devis |
 
 La permission **Valider des commandes** donne accès aux demandes de validation de la société, voir [Faire valider une commande par un valideur avant le paiement](/orders/approve-company-orders/). Une société garde toujours au moins un administrateur.
 
@@ -90,6 +88,10 @@ Les montants sont TTC, livraison comprise, dans la devise par défaut. Laissez u
 
 Avec ces plafonds et 1800 déjà commandés ce mois-ci, une commande de 600 attend une validation (plafond par commande), une de 300 aussi (plafond du mois), une de 150 passe. L'acheteur voit la demande de validation au moment de payer. Deux commandes passées au même instant ne peuvent pas dépasser le plafond ensemble.
 
+Un seuil peut aussi valoir pour toute la société. Sur l'onglet **Détails**, le **Seuil de validation** fait attendre un valideur à toute commande au-dessus de ce montant, taxes et livraison comprises, dans la devise par défaut. S'il est vide, il n'y a pas de seuil, et `0` envoie en validation toute commande d'un montant non nul.
+
+Sur l'onglet **Acheteurs**, la case **Toujours faire valider** fait attendre toutes les commandes d'un acheteur, quel que soit leur montant.
+
 ## Étape 5 : composer ses propres rôles
 
 Si les trois rôles ne suffisent pas, créez le vôtre.
@@ -97,24 +99,26 @@ Si les trois rôles ne suffisent pas, créez le vôtre.
 1. Dans le menu **Configuration**, ouvrez **Rôles des acheteurs**.
 2. Cliquez sur **Ajouter un rôle**.
 3. Saisissez un **Code** en minuscules, chiffres, points, tirets ou soulignés (il ne change plus ensuite), puis un **Titre**.
-4. Cochez dans la colonne **Accordée** les permissions voulues : **Passer des commandes**, **Voir ses propres commandes**, **Voir les commandes de la société**, **Valider des commandes**, **Gérer les adresses partagées**, **Gérer les acheteurs de la société**, **Modifier la société**.
+4. Cochez dans la colonne **Accordée** les permissions voulues : **Passer des commandes**, **Voir ses propres commandes**, **Voir les commandes de la société**, **Valider des commandes**, **Gérer les adresses partagées**, **Gérer les acheteurs de la société**, **Modifier la société**, **Demander des devis**.
 5. Cliquez sur **Enregistrer le rôle**.
 
-Un changement de permissions s'applique tout de suite aux acheteurs qui ont ce rôle. Un rôle encore donné à un acheteur ne se supprime pas : donnez-lui d'abord un autre rôle. Pour un rôle réservé à une seule société, utilisez le bloc **Rôles de cette société** de son onglet **Acheteurs**.
+Un changement de permissions s'applique tout de suite aux acheteurs qui ont ce rôle. Un rôle encore donné à un acheteur ne se supprime pas. Donnez d'abord un autre rôle à l'acheteur. Pour un rôle réservé à une seule société, utilisez le bloc **Rôles de cette société** de son onglet **Acheteurs**.
 
 ## Étape 6 : partager des adresses et fixer l'adresse de facturation
 
-Une adresse partagée est visible par tous les acheteurs de la société, qui peuvent la choisir à la commande. C'est l'acheteur qui la partage depuis son compte (voir [ce que voit l'acheteur](#ce-que-voit-lacheteur)). Vous les retrouvez sur l'onglet **Adresses** de la société.
+Une adresse partagée est visible par tous les acheteurs de la société, qui peuvent la choisir à la commande. L'acheteur la partage depuis son compte (voir [ce que voit l'acheteur](#ce-que-voit-lacheteur)), et vous pouvez aussi le faire depuis le back-office, avec le droit de modifier les sociétés et de voir les clients.
 
-L'adresse de facturation de la société remplace celle que l'acheteur a choisie : les factures sont établies à cette adresse, avec le nom, le SIRET et le numéro de TVA de la société.
+Créez d'abord l'adresse sur la fiche client d'un acheteur, puis, sur l'onglet **Adresses** de la société, choisissez-la dans **Adresse d’un acheteur** et cliquez sur **Partager avec la société**.
 
-1. Attendez qu'un acheteur ait partagé l'adresse de facturation.
+L'adresse de facturation de la société remplace celle que l'acheteur a choisie, et les factures sont établies à cette adresse, avec le nom, le SIRET et le numéro de TVA de la société.
+
+1. Partagez l'adresse de facturation, ou demandez à un acheteur de le faire.
 2. Ouvrez l'onglet **Détails** de la société.
-3. Dans **Adresse de facturation**, choisissez cette adresse. La liste ne propose que des adresses partagées.
+3. Dans **Adresse de facturation**, choisissez cette adresse. La liste ne propose que des adresses partagées. S'il n'y en a aucune, le lien **Partager l’adresse d’un acheteur** vous mène à l'onglet **Adresses**.
 4. Complétez si besoin la **Société mère** (un simple repère), l'**Adresse e-mail de notification**, qui reçoit une copie des e-mails de commande, et la **Note interne**, que la société ne voit jamais.
 5. Cliquez sur **Enregistrer**.
 
-Tant que la société n'a pas d'adresse de facturation, ses acheteurs ne peuvent pas commander : l'étape de commande leur dit pourquoi.
+Tant que la société n'a pas d'adresse de facturation, ses acheteurs ne peuvent pas commander, et l'étape de commande leur dit pourquoi.
 
 ## Étape 7 : laisser l'administrateur inviter ses collègues
 
@@ -125,7 +129,7 @@ Vous pouvez tout faire depuis le back-office, mais l'administrateur de la socié
 
 L'invité reçoit un e-mail avec un lien réservé à son adresse, valable sept jours et utilisable une fois. Sur la page **Rejoindre** suivie du nom de la société, il clique sur **Créer mon compte et rejoindre la société**, ou sur **Accepter l'invitation** s'il est déjà connecté avec ce compte. S'il a déjà un compte, un bouton **Se connecter** s'affiche d'abord.
 
-L'administrateur ne peut pas donner un rôle ou des plafonds supérieurs aux siens. Sans plafond saisi, l'invité démarre avec les plafonds de l'administrateur. Au-delà de 20 invitations par heure pour une société, ou 10 par heure pour un même administrateur, l'envoi est refusé.
+L'administrateur ne peut pas donner un rôle ou des plafonds supérieurs aux siens. Sans plafond saisi, l'invité démarre avec les plafonds de l'administrateur. Au-delà de 20 invitations par heure pour une société, ou 10 par heure depuis une même adresse IP (le numéro d'une connexion Internet), l'envoi est refusé.
 
 ## Ce que voit l'acheteur
 
@@ -140,12 +144,12 @@ Si vous suspendez la société, ses acheteurs restent connectés, un bandeau les
 
 ## Étape 8 : suivre la société au back-office
 
-1. Sur la fiche d'une société, l'onglet **Commandes** liste ses commandes, avec la colonne **Passée par**. La fiche d'une commande porte un encart **Entreprise**.
-2. Sur la fiche d'un client, la section **Entreprise** donne sa société, son rôle et ses plafonds.
+1. Sur la fiche d'une société, l'onglet **Commandes** liste ses commandes, avec la colonne **Passée par**. La fiche d'une commande porte un encart **Société**.
+2. Sur la fiche d'un client, la section **Société** donne sa société, son rôle et ses plafonds.
 3. Dans la liste des **Clients**, filtrez par **Appartenance à une société** pour garder les clients rattachés ou non, et par société en cherchant son nom ou son SIRET.
-4. Pour interrompre les commandes d'une société, ouvrez sa fiche et cliquez sur **Suspendre** ; **Réactiver** les rouvre. Ses acheteurs et son historique sont gardés.
+4. Pour interrompre les commandes d'une société, ouvrez sa fiche et cliquez sur **Suspendre**. **Réactiver** les rouvre. Ses acheteurs et son historique sont gardés.
 
-Une société qui a des commandes ne se supprime pas : suspendez-la. Pour retirer un acheteur, cliquez sur **Détacher** sur l'onglet **Acheteurs** : il redevient un client ordinaire, et ses commandes restent à la société.
+Une société qui a des commandes ne se supprime pas, mais vous pouvez la suspendre. Pour retirer un acheteur, cliquez sur **Détacher** sur l'onglet **Acheteurs**. Il redevient un client ordinaire, mais ses commandes restent à la société.
 
 ## Le résultat
 

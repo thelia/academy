@@ -1,11 +1,11 @@
 ---
-translatedFrom: '257829013130'
+translatedFrom: '6f17db3f7d3a'
 title: Send a password reset link
 description: Send a customer who forgot their password an e-mail with a link to choose a new one.
 sidebar:
   order: 16
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/send-password-link
   - thelia-templates/default-twig:customer/edit.html.twig:31
@@ -32,7 +32,7 @@ A customer has forgotten their password and writes or calls you. From their page
 
 ## Step 1: open the customer's page
 
-1. In the left menu, click **Customers**.
+1. In the left menu, click **Customers**, then **Customers**.
 2. Find the customer in the list (see [Find a customer](/en/customers/find-customer/)).
 3. Click their name or reference to open their page.
 
@@ -46,9 +46,9 @@ A confirmation message appears: **A password reset link was sent to** followed b
 
 The button does not appear in four cases:
 
-- the customer ordered without creating an account (the page then shows the **Ordered without creating an account** badge): there is no password to reset;
+- the customer ordered without creating an account (the page then shows the **Ordered without creating an account** badge), since there is no password to reset;
 - the customer has no e-mail address;
-- the customer has been anonymized: there is nobody left to write to;
+- the customer has been anonymized, so there is nobody left to write to;
 - your administrator profile does not have the right to edit customers.
 
 ## What the customer receives
@@ -57,7 +57,9 @@ The customer receives an e-mail titled **Reset your password on** followed by yo
 
 The link works only once. It stops working 60 minutes after it was sent, unless the duration was changed in the store. The e-mail always states the actual duration.
 
-The link opens a page of your store where the customer types their new password. If the link has expired or was already used, the page shows **This link cannot be used any more** and a button **Ask for a new link**. You can also send them a new link from their page.
+The link opens a page of your store where the customer types their new password, twice. It must be at least 12 characters long (default value), with a lowercase letter, an uppercase letter, a digit and a special character.
+
+If the link has expired or was already used, the page shows **This link cannot be used any more** and a button **Ask for a new link**. You can also send them a new link from their page.
 
 ## If sending is refused
 
@@ -65,11 +67,11 @@ An error message appears:
 
 - **A password reset link was already sent to this customer several times in the last hour.** Each customer can receive 3 links per hour. Wait, then try again.
 - **The password reset link could not be sent: check the mail settings of the shop.** The e-mail did not go out. The store's e-mail sending settings need checking.
-- **The form has expired. Reload the page and try again.** The page stayed open too long: reload it, then click the button again.
+- **The form has expired. Reload the page and try again.** The page stayed open too long. Reload it, then click the button again.
 
 ## Choose the password yourself
 
-Further down the page, the **Reset password** card contains the **Password** and **Confirm password** fields. If you fill them in and click **Save**, you choose the customer's password. For a customer who forgot theirs, the link saves you from choosing it for them.
+Further down the page, the **Reset password** card contains the **Password** and **Confirm password** fields. If you fill them in and click **Save**, you choose the customer's password, under the same requirements. For a customer who forgot theirs, the link saves you from choosing it for them.
 
 ![Fields to choose a customer's password yourself](../../../../assets/captures/en/customers/send-password-link/password-fields.png)
 
