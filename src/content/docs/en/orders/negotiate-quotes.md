@@ -1,11 +1,11 @@
 ---
-translatedFrom: '7b8552988986'
+translatedFrom: '98d168853e5a'
 title: Negotiate a quote with a business buyer
 description: Turn quotes on, receive a buyer's request, price the quote line by line, send it, answer a counter-proposal, remind the buyer or extend a quote.
 sidebar:
   order: 130
 thelia: '3.5.0'
-verified: 2026-12-07
+verified: 2026-12-30
 sources:
   - capture:orders/negotiate-quotes
   - thelia/thelia:CHANGELOG.md:87
@@ -62,9 +62,10 @@ sources:
   - thelia-templates/flexy:src/Service/QuoteOffer.php:87
   - thelia-templates/flexy:src/Service/QuoteReply.php:73
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:896
+  - thelia/thelia:core/lib/Thelia/Domain/Quote/Acceptance/QuoteOrderCancellationListener.php:193
 ---
 
-A negotiated quote lets a buyer ask for a price on their cart, and lets you answer line by line before they order. For example, a hotel that wants ten armchairs and asks you for a rate.
+A negotiated quote lets a buyer ask for a price on their cart, and lets you answer line by line before they order. For example, a hotel wants ten armchairs and asks you for a rate.
 
 **Before you start:** you need the access right on quotes, without which the **Quotes** entry of the **Orders** menu does not appear. On the shop side, this tutorial describes the Flexy theme. Quotes stay off until you turn them on.
 
@@ -94,7 +95,7 @@ This step happens in the shop, on the buyer's side. It shows you what you are go
 
 ![The Request a quote button in the cart](../../../../assets/captures/en/orders/negotiate-quotes/cart.png)
 
-A visitor who is not signed in also sees the button and signs in on the way: the request is always made in the name of a customer account. With the **Quote only** mode, the direct order of an ordinary cart is refused.
+A visitor who is not signed in also sees the button and signs in on the way, because the request is always made in the name of a customer account. With the **Quote only** mode, the direct order of an ordinary cart is refused.
 
 3. They can write a **Comment for the shop**, for example "We order every month: what is your price for ten pieces?".
 4. They can enter the day they need the goods, and choose the **Delivery address** and the **Billing address**.
@@ -102,13 +103,15 @@ A visitor who is not signed in also sees the button and signs in on the way: the
 
 ![The quote request form](../../../../assets/captures/en/orders/negotiate-quotes/request-form.png)
 
-Their cart stays as it is. A promo code in the cart is not carried into the quote: the page says so before the request is sent, because you set the prices.
+Their cart stays as it is. A promo code in the cart is not carried into the quote, because you set the prices. The page says so before the request is sent. A cart that holds a bundle or a subscription cannot be turned into a quote.
+
+The shop receives an e-mail for each request, then for each answer of the buyer.
 
 ## Step 3: find the request
 
 1. In the left menu, open **Orders**, then click **Quotes**.
-2. Find the row whose state is **Requested**. The **Total with taxes** column then carries the mention **Requested amount**: it is the total of the buyer's cart.
-3. For a shorter list, use **Reference or customer**, the state, the **Total with taxes** or **Valid until**, then click **Filter**.
+2. Find the row whose **Status** is **Requested**. The **Total with taxes** column then carries the mention **Requested amount**, meaning the total of the buyer's cart.
+3. For a shorter list, use **Reference or customer**, **Status**, **Total with taxes** or **Valid until**, then click **Filter**.
 
 ![The list of quotes](../../../../assets/captures/en/orders/negotiate-quotes/list.png)
 
@@ -132,10 +135,10 @@ You answer by writing a new version of the quote, called a revision. It starts f
 
 The **Catalogue price** stays displayed for comparison. The totals are worked out as you type.
 
-6. In the next block, type the **Discount with taxes** (for example 100): sending is refused if the discount is above the total with taxes of the lines.
+6. In the next block, type the **Discount with taxes** (for example 100). Sending is refused if the discount is above the total with taxes of the lines.
 7. Type the **Postage without taxes** (for example 40) and choose the **Delivery module**.
 8. Choose **Valid until**. Left empty, this field takes today's date plus the validity of the setting.
-9. Write a **Note of the shop**: the buyer reads it with the quote. It is plain text, tags are removed.
+9. Write a **Note of the shop**: the buyer reads it with the quote. It is plain text, so tags are removed.
 
 ![The discount, postage, validity and note of the shop](../../../../assets/captures/en/orders/negotiate-quotes/terms.png)
 
@@ -145,7 +148,7 @@ The postage and the carrier you choose are imposed on the buyer when they pay.
 
 ![The totals of the quote](../../../../assets/captures/en/orders/negotiate-quotes/totals.png)
 
-**Discount granted on the lines** compares your prices with the catalogue. To keep your work without sending it, click **Save the draft**: the revision stays a **Draft**.
+**Discount granted on the lines** compares your prices with the catalogue. To keep your work without sending it, click **Save the draft** and the revision stays a **Draft**.
 
 ## Step 5: send the quote
 
@@ -154,7 +157,9 @@ The postage and the carrier you choose are imposed on the buyer when they pay.
 
 ![The sending confirmation](../../../../assets/captures/en/orders/negotiate-quotes/send.png)
 
-The draft is saved as it is on the screen, then the buyer is told by e-mail. A revision that was sent cannot be changed any more: to change a price, you write a new revision. The quote moves to the **Quoted** state.
+The draft is saved as it is on the screen, then the buyer is told by e-mail. The quote moves to the **Quoted** state and its revision cannot be changed any more. You can write a new one once the buyer has made a counter-proposal, or once the quote has expired.
+
+Check your prices before you send the quote, because the buyer can accept it as it is. If you made a mistake, **Duplicate** creates another quote to correct, but the first one stays valid until its date.
 
 ![A quote that was sent](../../../../assets/captures/en/orders/negotiate-quotes/sent.png)
 
@@ -183,22 +188,22 @@ You follow the state of the quote in the list: **Accepted** then **Ordered** onc
 
 ![The buyer's requests next to your prices](../../../../assets/captures/en/orders/negotiate-quotes/countered.png)
 
-You do not have to follow the request. Each sending creates one more revision. Open the **History** tab to read them: each row says who wrote it (**Shop** or **Buyer**), its date, its state and its total.
+You do not have to follow the request. Each sending creates one more revision. Open the **History** tab to read them. Each row says who wrote it (**Shop** or **Buyer**), its date, its state and its total.
 
 ![The history of the revisions](../../../../assets/captures/en/orders/negotiate-quotes/history.png)
 
-On a revision that was sent, **Open** reads it as it left. **Use as the base of a new revision** starts again from its lines.
+On a revision that was sent, **Open** reads it as it left. **Use as the base of a new revision** starts again from its lines, when the quote is in the **Counter-proposal** or **Expired** state.
 
 ## Step 8: remind, extend or write a quote yourself
 
-A quote that was sent is valid only until its date, which still counts. The next day it moves to **Expired** and the buyer can no longer accept it. They then see **Ask the shop for an extension**.
+A quote that was sent stays valid until its date, that day included. The next day, the [scheduled tasks](/en/settings/scheduled-tasks/) of the shop move it to **Expired** and the buyer can no longer accept it. They then see **Ask the shop for an extension**.
 
 1. Open the quote.
-2. To extend it, choose a later date in **Extend the validity until**, then click **Extend**. This works on a **Quoted** or **Expired** quote; an expired quote goes back to the buyer.
+2. To extend it, choose a later date in **Extend the validity until**, then click **Extend**. This works on a **Quoted** or **Expired** quote, and an expired quote goes back to the buyer.
 
 ![Extending the validity](../../../../assets/captures/en/orders/negotiate-quotes/extend.png)
 
-3. To nudge the buyer about a **Quoted** quote, click **Remind the buyer**: the e-mail of the quote is sent again and the date appears in **Last reminder**. A reminder never leaves by itself.
+3. To nudge the buyer about a **Quoted** quote, click **Remind the buyer**. The e-mail of the quote is sent again and the date appears in **Last reminder**. A reminder never leaves by itself.
 4. To start from an existing quote, click **Duplicate**.
 
 You can also write a quote for a customer who did not ask for one.
@@ -208,8 +213,8 @@ You can also write a quote for a customer who did not ask for one.
 
 ![The Create a quote button on a customer sheet](../../../../assets/captures/en/orders/negotiate-quotes/customer-quote.png)
 
-A guest customer, with no account, has no quote. For a customer attached to a company, the role must give the permission to ask for quotes: the **Company administrator** and **Buyer** roles have it.
+A guest customer, with no account, has no quote. For a customer attached to a company, the role must give the permission to ask for quotes. The **Company administrator** and **Buyer** roles have it.
 
 ## The result
 
-Each quote appears in **Orders**, **Quotes** with its state, its total and its validity date. When the buyer accepts and pays, a single order is created at the prices of the last revision sent, and the sheet of the quote links to it.
+Each quote appears in **Orders**, **Quotes** with its state, its total and its validity date. When the buyer accepts and pays, a single order is created at the prices of the last revision sent, and the sheet of the quote links to it. If that order is cancelled, the quote becomes **Accepted** again and the buyer can place it again.

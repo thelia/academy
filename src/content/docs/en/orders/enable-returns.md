@@ -1,11 +1,11 @@
 ---
-translatedFrom: '6e54a37dccf2'
+translatedFrom: '327a79ece0f4'
 title: Turn on product returns
 description: Let your customers request a product return, and set the period, the restocking and the expiry of unanswered requests.
 sidebar:
   order: 150
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/enable-returns
   - thelia/thelia:setup/insert.sql:95
@@ -36,7 +36,7 @@ sources:
   - thelia-templates/default-twig:src/Form/Configuration/OrderReturnSettingsType.php:50
 ---
 
-A return is a request from a customer who sends back a product they already bought, for example shoes that are too small. This feature is off after installation. This tutorial turns it on and sets its conditions: your customers get a request button and you get the screens to handle those requests.
+A return is a request from a customer who sends back a product they already bought, for example shoes that are too small. This feature is off after installation, and this tutorial shows you how to turn it on and set its conditions. Your customers then get a request button, and you get the screens to handle those requests.
 
 **Before you start:** you need an administrator account that can view and change return reasons. This right also opens the settings screen.
 
@@ -62,10 +62,10 @@ In the **Who can ask for a return** block:
 
 1. In **Return period (days)**, enter the number of days, for example `30`. It is 14 at the start. The days are counted from the last time the order went to **Sent**, or from its creation if it was never sent.
 2. In **Order statuses that can be returned**, tick the statuses you want. With no box ticked, any paid status will do.
-3. Leave **Units already returned can't be asked back** ticked. Untick it if you settle an exchange with a new shipment: the same units can then be asked back again.
+3. Leave **Units already returned can't be asked back** ticked. Untick it if you settle an exchange with a new shipment, so that the same units can be asked back again.
 4. Click **Save**.
 
-Whatever the setting, a **Virtual product** (one with no physical shipping) cannot be returned.
+Whatever the setting, a **Virtual product**, meaning one with no physical shipping, cannot be returned.
 
 ## Step 4: say what happens next
 
@@ -75,18 +75,18 @@ In the **What happens to a return** block:
    - **Every item received goes back in stock**;
    - **Only the items marked resellable on reception go back in stock** (the starting choice);
    - **Nothing goes back in stock**.
-2. In **Days before an unanswered request expires**, enter a number of days. It is 30 at the start. With `0`, a request never expires.
+2. In **Days before an unanswered request expires**, enter a number of days. It is 30 on a shop installed with 3.5 and `0` on an updated shop. With `0`, a request never expires.
 3. Click **Save**.
 
 ## Unanswered requests
 
-A request left at **Requested** ends up expiring by itself. The days are counted from its last change: an answer from the customer to one of your questions therefore starts the period again.
+When a delay is set, a request left at **Requested** ends up expiring by itself. The days are counted from its last change. A request in **Information awaited** does not expire, and the days start again when you put it back in the queue.
 
 The shop checks the requests once a day. The customer receives an e-mail and the items can be asked back again, if the return period allows it.
 
-This daily check needs the scheduled tasks of your shop. Ask your host or your developer to make sure they run.
+This daily check needs the [scheduled tasks](/en/settings/scheduled-tasks/) of your shop. Ask your host or your developer to make sure they run.
 
-On an updated shop, old requests may be waiting. They all expire at the first check, with one e-mail each. Handle them before, or set the number of days to `0` while you do.
+On an updated shop, old requests may be waiting. If you set a delay, those already past it expire at the next check, with one e-mail each. Handle them first.
 
 ## What your customers see
 
@@ -100,4 +100,4 @@ On an updated shop, old requests may be waiting. They all expire at the first ch
 
 ## The result
 
-The **Returns** entry appears in your menu, and your customers see **Request a return** on their eligible orders. To turn the feature off, untick **Let customers ask for a return** and save: the returns screens are then no longer accessible, the settings still are.
+The **Returns** entry appears in your menu, and your customers see **Request a return** on their eligible orders. To turn the feature off, untick **Let customers ask for a return** and save. The returns screens are then no longer accessible, but the settings screen still is.

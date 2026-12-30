@@ -4,7 +4,7 @@ description: Activer les devis, recevoir la demande d'un acheteur, chiffrer le d
 sidebar:
   order: 130
 thelia: '3.5.0'
-verified: 2026-12-07
+verified: 2026-12-30
 sources:
   - capture:orders/negotiate-quotes
   - thelia/thelia:CHANGELOG.md:87
@@ -61,9 +61,11 @@ sources:
   - thelia-templates/flexy:src/Service/QuoteOffer.php:87
   - thelia-templates/flexy:src/Service/QuoteReply.php:73
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:896
+  - thelia/thelia:core/lib/Thelia/Scheduler/TheliaSchedule.php
+  - thelia/thelia:core/lib/Thelia/Domain/Quote/Acceptance/QuoteOrderCancellationListener.php:193
 ---
 
-Un devis négocié permet à un acheteur de demander un prix sur son panier, et à vous de répondre ligne à ligne avant qu'il commande. Par exemple, un hôtel qui veut dix fauteuils et vous demande un tarif.
+Un devis négocié permet à un acheteur de demander un prix sur son panier, et à vous de répondre ligne à ligne avant qu'il commande. Par exemple, un hôtel veut dix fauteuils et vous demande un tarif.
 
 **Avant de commencer :** il vous faut le droit d'accès aux devis, sans lequel l'entrée **Devis** du menu **Commandes** n'apparaît pas. Côté boutique, ce tutoriel décrit le thème Flexy. Les devis sont désactivés tant que vous ne les activez pas.
 
@@ -93,7 +95,7 @@ Cette étape se passe dans la boutique, chez l'acheteur. Elle vous montre ce que
 
 ![Le bouton Demander un devis dans le panier](../../../assets/captures/fr/orders/negotiate-quotes/cart.png)
 
-Un visiteur qui n'est pas connecté voit aussi le bouton et se connecte en chemin : la demande est toujours au nom d'un compte client. Avec le mode **Devis seul**, la commande directe d'un panier ordinaire est refusée.
+Un visiteur qui n'est pas connecté voit aussi le bouton et se connecte en chemin, car la demande est toujours au nom d'un compte client. Avec le mode **Devis seul**, la commande directe d'un panier ordinaire est refusée.
 
 3. Il peut écrire un **Commentaire pour la boutique**, par exemple « Nous commandons chaque mois : quel tarif pour dix pièces ? ».
 4. Il peut indiquer la date à laquelle il a besoin des produits, et choisir l'**Adresse de livraison** et l'**Adresse de facturation**.
@@ -101,17 +103,17 @@ Un visiteur qui n'est pas connecté voit aussi le bouton et se connecte en chemi
 
 ![Le formulaire de demande de devis](../../../assets/captures/fr/orders/negotiate-quotes/request-form.png)
 
-Son panier reste inchangé. Un code promo du panier n'est pas repris dans le devis : la page le dit avant l'envoi, car c'est vous qui fixez les prix.
+Son panier reste inchangé. Un code promo du panier n'est pas repris dans le devis, car c'est vous qui fixez les prix. La page le dit avant l'envoi. Un panier qui contient un pack ou un abonnement ne peut pas faire l'objet d'un devis.
+
+La boutique reçoit un e-mail à chaque demande, puis à chaque réponse de l'acheteur.
 
 ## Étape 3 : retrouver la demande
 
 1. Dans le menu de gauche, ouvrez **Commandes**, puis cliquez sur **Devis**.
-2. Repérez la ligne dont l'état est **Demandé**. La colonne **Total TTC** porte alors la mention **Montant demandé** : c'est le total du panier de l'acheteur.
-3. Pour une liste plus courte, utilisez **Référence ou client**, l'état, le **Total TTC** ou **Valable jusqu'au**, puis cliquez sur **Filtrer**.
+2. Repérez la ligne dont le **Statut** est **Demandé**. La colonne **Total TTC** porte alors la mention **Montant demandé**, c'est-à-dire le total du panier de l'acheteur.
+3. Pour une liste plus courte, utilisez **Référence ou client**, **Statut**, **Total TTC** ou **Valable jusqu'au**, puis cliquez sur **Filtrer**.
 
 ![La liste des devis](../../../assets/captures/fr/orders/negotiate-quotes/list.png)
-
-Le libellé de la colonne et du filtre, **État/région**, est celui de l'écran : il désigne ici l'état du devis.
 
 4. Cliquez sur la référence du devis pour l'ouvrir.
 
@@ -133,10 +135,10 @@ Vous répondez en écrivant une nouvelle version du devis, appelée révision. E
 
 Le **Prix du catalogue** reste affiché pour comparer. Les totaux se recalculent pendant la saisie.
 
-6. Dans le bloc suivant, saisissez la **Remise TTC** (par exemple 100) : l'envoi est refusé si la remise dépasse le total TTC des lignes.
+6. Dans le bloc suivant, saisissez la **Remise TTC** (par exemple 100). L'envoi est refusé si la remise dépasse le total TTC des lignes.
 7. Saisissez le **Port hors taxes** (par exemple 40) et choisissez le **Module de livraison**.
 8. Choisissez **Valable jusqu'au**. Laissé vide, ce champ prend la date du jour plus la validité du réglage.
-9. Écrivez un **Mot de la boutique** : l'acheteur le lit avec le devis. C'est du texte brut, les balises sont retirées.
+9. Écrivez un **Mot de la boutique** : l'acheteur le lit avec le devis. C'est du texte brut, donc les balises sont retirées.
 
 ![La remise, le port, la validité et le mot de la boutique](../../../assets/captures/fr/orders/negotiate-quotes/terms.png)
 
@@ -146,7 +148,7 @@ Le port et le transporteur que vous choisissez seront imposés à l'acheteur au 
 
 ![Les totaux du devis](../../../assets/captures/fr/orders/negotiate-quotes/totals.png)
 
-**Remise consentie sur les lignes** compare vos prix au catalogue. Pour garder votre travail sans l'envoyer, cliquez sur **Enregistrer le brouillon** : la révision reste un **Brouillon**.
+**Remise consentie sur les lignes** compare vos prix au catalogue. Pour garder votre travail sans l'envoyer, cliquez sur **Enregistrer le brouillon** et la révision reste un **Brouillon**.
 
 ## Étape 5 : envoyer le devis
 
@@ -155,7 +157,9 @@ Le port et le transporteur que vous choisissez seront imposés à l'acheteur au 
 
 ![La confirmation d'envoi](../../../assets/captures/fr/orders/negotiate-quotes/send.png)
 
-Le brouillon est enregistré tel qu'il est à l'écran, puis l'acheteur est prévenu par e-mail. Une révision envoyée ne peut plus être modifiée : pour changer un prix, vous écrirez une nouvelle révision. Le devis passe à l'état **Envoyé**.
+Le brouillon est enregistré tel qu'il est à l'écran, puis l'acheteur est prévenu par e-mail. Le devis passe à l'état **Envoyé** et sa révision ne peut plus être modifiée. Vous pourrez en écrire une nouvelle quand l'acheteur aura fait une contre-proposition, ou quand le devis aura expiré.
+
+Vérifiez donc vos prix avant l'envoi, car l'acheteur peut accepter le devis tel quel. Si vous avez fait une erreur, **Dupliquer** crée un autre devis à corriger, mais le premier reste valable jusqu'à sa date.
 
 ![Un devis envoyé](../../../assets/captures/fr/orders/negotiate-quotes/sent.png)
 
@@ -184,22 +188,22 @@ Vous suivez l'état du devis dans la liste : **Accepté** puis **Commandé** qua
 
 ![Les demandes de l'acheteur à côté de vos prix](../../../assets/captures/fr/orders/negotiate-quotes/countered.png)
 
-Vous n'êtes pas obligé de suivre la demande. Chaque envoi crée une révision de plus. Ouvrez l'onglet **Historique** pour les lire : chaque ligne dit qui l'a écrite (**Boutique** ou **Acheteur**), sa date, son état et son total.
+Vous n'êtes pas obligé de suivre la demande. Chaque envoi crée une révision de plus. Ouvrez l'onglet **Historique** pour les lire. Chaque ligne dit qui l'a écrite (**Boutique** ou **Acheteur**), sa date, son état et son total.
 
 ![L'historique des révisions](../../../assets/captures/fr/orders/negotiate-quotes/history.png)
 
-Sur une révision envoyée, **Ouvrir** la lit telle qu'elle est partie. **Reprendre comme base d'une nouvelle révision** repart de ses lignes.
+Sur une révision envoyée, **Ouvrir** la lit telle qu'elle est partie. **Reprendre comme base d'une nouvelle révision** repart de ses lignes, quand le devis est à l'état **Contre-proposition** ou **Expiré**.
 
 ## Étape 8 : relancer, prolonger ou écrire un devis soi-même
 
-Un devis envoyé n'est valable que jusqu'à sa date, qui compte encore. Le lendemain, il passe à **Expiré** et l'acheteur ne peut plus l'accepter. Il voit alors **Demander une prolongation à la boutique**.
+Un devis envoyé reste valable jusqu'à sa date incluse. Le lendemain, les [tâches planifiées](/settings/scheduled-tasks/) de la boutique le passent à **Expiré** et l'acheteur ne peut plus l'accepter. Il voit alors **Demander une prolongation à la boutique**.
 
 1. Ouvrez le devis.
-2. Pour prolonger, choisissez une date postérieure dans **Prolonger la validité jusqu'au**, puis cliquez sur **Prolonger**. Cela marche sur un devis **Envoyé** ou **Expiré** ; un devis expiré repart chez l'acheteur.
+2. Pour prolonger, choisissez une date postérieure dans **Prolonger la validité jusqu'au**, puis cliquez sur **Prolonger**. Cela marche sur un devis **Envoyé** ou **Expiré**, et un devis expiré repart chez l'acheteur.
 
 ![La prolongation de la validité](../../../assets/captures/fr/orders/negotiate-quotes/extend.png)
 
-3. Pour rappeler un devis **Envoyé** à l'acheteur, cliquez sur **Relancer l'acheteur** : l'e-mail du devis lui est renvoyé et la date apparaît dans **Dernière relance**. La relance ne part jamais seule.
+3. Pour rappeler un devis **Envoyé** à l'acheteur, cliquez sur **Relancer l'acheteur**. L'e-mail du devis lui est renvoyé et la date apparaît dans **Dernière relance**. La relance ne part jamais seule.
 4. Pour repartir d'un devis existant, cliquez sur **Dupliquer**.
 
 Vous pouvez aussi écrire un devis pour un client sans demande de sa part.
@@ -209,8 +213,8 @@ Vous pouvez aussi écrire un devis pour un client sans demande de sa part.
 
 ![Le bouton Créer un devis sur la fiche d'un client](../../../assets/captures/fr/orders/negotiate-quotes/customer-quote.png)
 
-Un client invité, sans compte, n'a pas de devis. Pour un client rattaché à une société, le rôle doit donner la permission de demander des devis : les rôles **Administrateur de la société** et **Acheteur** l'ont.
+Un client invité, sans compte, n'a pas de devis. Pour un client rattaché à une société, le rôle doit donner la permission de demander des devis. Les rôles **Administrateur de la société** et **Acheteur** l'ont.
 
 ## Le résultat
 
-Chaque devis apparaît dans **Commandes**, **Devis** avec son état, son total et sa date de validité. Quand l'acheteur accepte et paie, une seule commande est créée aux prix de la dernière révision envoyée, et la fiche du devis renvoie vers elle.
+Chaque devis apparaît dans **Commandes**, **Devis** avec son état, son total et sa date de validité. Quand l'acheteur accepte et paie, une seule commande est créée aux prix de la dernière révision envoyée, et la fiche du devis renvoie vers elle. Si cette commande est annulée, le devis redevient **Accepté** et l'acheteur peut la repasser.

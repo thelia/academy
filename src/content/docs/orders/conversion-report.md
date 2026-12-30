@@ -4,7 +4,7 @@ description: Ouvrir le rapport de conversion, choisir une période, lire le taux
 sidebar:
   order: 105
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/conversion-report
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:343
@@ -63,7 +63,7 @@ sources:
   - thelia-templates/default-twig:src/DTO/Dashboard/DateRange.php:64
 ---
 
-Le rapport de conversion compte combien de paniers aboutissent à une commande payée. Il montre à quelle étape vos clients s'arrêtent : sur 10 paniers qui contiennent un article, combien sont finalement payés.
+Le rapport de conversion compte les paniers qui aboutissent à une commande payée et montre à quelle étape vos clients s'arrêtent. Par exemple, sur 10 paniers qui contiennent un article, il dit combien sont finalement payés.
 
 Le **taux de conversion** est ce pourcentage. Si 8 paniers sur 10 deviennent des commandes payées, il est de 80 %.
 
@@ -84,7 +84,7 @@ Le rapport s'ouvre sur les 30 derniers jours.
 
 Cliquez sur **Aujourd'hui**, **7 jours**, **30 jours**, **90 jours**, **Ce mois-ci** ou **Cette année**. Le bouton choisi est en couleur. Ce rapport n'a pas de champ pour saisir des dates précises.
 
-À droite des boutons, les deux dates affichées sont celles que le rapport a vraiment utilisées. Elles peuvent être plus proches d'aujourd'hui que la période choisie : voir l'encadré bleu à l'étape suivante.
+À droite des boutons, les deux dates affichées sont celles que le rapport a vraiment utilisées. Elles peuvent être plus proches d'aujourd'hui que la période choisie, comme l'explique l'encadré bleu de l'étape suivante.
 
 ## Étape 3 : lire le taux et l'encadré sur les paniers supprimés
 
@@ -94,16 +94,16 @@ Un encadré bleu peut s'afficher au-dessus du taux : **La commande de maintenanc
 
 Il signifie ceci :
 
-- Ici, « commande de maintenance » ne désigne pas une commande de client : c'est une tâche d'entretien lancée sur le serveur de la boutique.
+- Ici, « commande de maintenance » ne désigne pas une commande de client, mais une tâche d'entretien lancée sur le serveur de la boutique.
 - Cette tâche supprime les paniers qui n'ont pas donné de commande, une fois le délai passé. Par défaut, ce délai est de 30 jours pour les paniers des visiteurs non connectés et de 60 jours pour les autres. Le rapport retient le plus court des deux.
-- Les commandes, elles, restent. Comparer des commandes à des paniers qui n'existent plus fausserait le résultat.
+- Les commandes restent, mais les comparer à des paniers qui n'existent plus fausserait le résultat.
 - Le rapport commence donc à la date limite. L'encadré donne les dates utilisées, par exemple **du 11 nov. 2026 au 11 déc. 2026**.
 
 Avec les délais par défaut, l'encadré n'apparaît pas sur **Aujourd'hui**, **7 jours** et **30 jours**.
 
 Sous l'encadré, le **Taux de conversion** est écrit en gros, avec son calcul : **Commandes payées ÷ paniers avec au moins une ligne**. Dans la capture, 8 commandes payées pour 10 paniers avec un article donnent 80,0 %.
 
-Une commande compte comme payée quand son statut est **Payée**, **Traitement** ou **Envoyée**. Un tiret à la place du taux signifie qu'il n'y a aucun panier avec un article sur la période : le calcul est impossible.
+Une commande compte comme payée quand son statut est **Payée**, **Traitement**, **Envoyée**, **Partiellement expédiée** ou un statut que vous avez rattaché à l'un d'eux. Un tiret à la place du taux signifie qu'il n'y a aucun panier avec un article sur la période, donc le calcul est impossible.
 
 ## Étape 4 : lire le tunnel de commande
 
@@ -114,7 +114,7 @@ Le tunnel de commande est le chemin d'un client, du panier à la commande payée
 Les trois colonnes :
 
 - **Nombre** : combien de paniers ou de commandes sont arrivés à cette étape.
-- **vs étape préc.** : le pourcentage par rapport à la ligne du dessus. Exemple : 10 paniers avec un article sur 75 paniers créés donnent 13,3 %.
+- **vs étape préc.** : le pourcentage par rapport à la ligne du dessus. Exemple : 10 paniers avec un article sur 76 paniers créés donnent 13,2 %.
 - **vs paniers avec une ligne** : le pourcentage par rapport à la ligne **Paniers avec au moins une ligne**, avec une barre pour le voir d'un coup d'œil.
 
 Un tiret s'affiche à la place du pourcentage quand le calcul est impossible, par exemple quand la ligne du dessus est à 0.
@@ -129,12 +129,12 @@ Le tableau a deux blocs. Le bloc **Paniers** suit les paniers :
 Le bloc **Commandes** suit les commandes :
 
 - **Commandes passées** : les commandes créées sur la période, d'où qu'elles viennent. Cette ligne n'a pas de pourcentage **vs étape préc.**
-- **Commandes payées** : parmi elles, celles qui sont payées (statuts vus à l'étape 3).
+- **Commandes payées** : parmi elles, celles qui ont un des statuts payés vus à l'étape 3.
 
 Deux lignes demandent de la prudence :
 
 - Sous **Mode de livraison choisi** et **Mode de paiement choisi**, la mention **Valeur minimale : effacé si l'acheteur revient au panier** prévient que ces deux choix sont effacés quand l'acheteur retourne sur la page du panier. Le vrai nombre peut donc être plus élevé.
-- **Commandes passées** peut dépasser **Paniers avec au moins une ligne** : sur la capture, 12 commandes pour 10 paniers, soit 120,0 %. Une commande passée sur la période peut venir d'un panier créé avant. Une phrase sous le tableau le rappelle quand les commandes dépassent les paniers qui portent un mode de paiement.
+- **Commandes passées** peut dépasser **Paniers avec au moins une ligne**, car une commande passée sur la période peut venir d'un panier créé avant. Sur la capture, il y a 12 commandes pour 10 paniers, soit 120,0 %. Une phrase sous le tableau le rappelle quand les commandes dépassent les paniers qui portent un mode de paiement.
 
 Ce tunnel ne compte pas les visites. Pour savoir combien de personnes ont vu une page, la phrase grise sous les boutons de période conseille un outil de mesure d'audience, par exemple avec le module GoogleTagManager.
 
@@ -143,15 +143,15 @@ Ce tunnel ne compte pas les visites. Pour savoir combien de personnes ont vu une
 Le détail par jour met les mêmes chiffres dans un fichier, un jour par ligne.
 
 1. En haut à droite, cliquez sur **Exporter le détail par jour**.
-2. Le formulaire de l'export s'ouvre. Il ne reprend pas la période du rapport : choisissez **Date de début** et **Date de fin**, puis cliquez sur **Exporter**. Les gestes sont ceux de [Exporter ses commandes](/orders/export-orders/).
+2. Le formulaire de l'export s'ouvre. Il ne reprend pas la période du rapport, donc choisissez **Date de début** et **Date de fin**, puis cliquez sur **Exporter**. Les gestes sont ceux de [Exporter ses commandes](/orders/export-orders/).
 
-Le fichier CSV se nomme `conversion_funnel.csv`. Il a une ligne par jour, y compris les jours sans panier, avec ces colonnes : `date`, `carts_created`, `carts_with_items`, `carts_with_delivery_module`, `carts_with_payment_module`, `orders_created`, `orders_paid`. Les six dernières colonnes reprennent les six lignes du tableau, dans l'ordre. Il n'y a pas de taux par jour : les commandes d'un jour viennent de paniers créés d'autres jours, un taux journalier serait trompeur.
+Le fichier CSV se nomme `conversion_funnel.csv`. Il a une ligne par jour, y compris les jours sans panier, avec ces colonnes : `date`, `carts_created`, `carts_with_items`, `carts_with_delivery_module`, `carts_with_payment_module`, `orders_created`, `orders_paid`. Les six dernières colonnes reprennent les six lignes du tableau, dans l'ordre. Il n'y a pas de taux par jour, car les commandes d'un jour peuvent venir de paniers créés d'autres jours et ce taux serait trompeur.
 
 Une date de début plus ancienne que la date limite de conservation des paniers, expliquée à l'étape 3, est ramenée à cette date limite.
 
 ## Pour aller plus loin
 
-Sous le titre, le lien **Recherches sans résultat** ouvre la liste des mots que vos visiteurs ont cherchés sans rien trouver : voir [Lire les recherches faites sur sa boutique](/orders/read-search-report/). Il n'apparaît que si votre profil a le droit de lire le journal de recherche. Pour les ventes par catégorie, par produit et par client, voir [Lire ses ventes par catégorie, produit et client](/orders/read-sales-reports/).
+Sous le titre, le lien **Recherches sans résultat** ouvre la liste des mots que vos visiteurs ont cherchés sans rien trouver, voir [Lire les recherches faites sur sa boutique](/orders/read-search-report/). Il n'apparaît que si votre profil a le droit de lire le journal de recherche. Pour les ventes par catégorie, par produit et par client, voir [Lire ses ventes par catégorie, produit et client](/orders/read-sales-reports/).
 
 ## Le résultat
 

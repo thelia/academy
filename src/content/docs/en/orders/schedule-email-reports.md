@@ -1,11 +1,11 @@
 ---
-translatedFrom: '720ea498d8cc'
+translatedFrom: '469136b41257'
 title: Schedule reports by e-mail
 description: Have an export sent by e-mail on the day and at the hour you choose, pick the recipients and set how the file is delivered.
 sidebar:
   order: 70
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/schedule-email-reports
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:367
@@ -63,6 +63,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Config/Resources/parameters/messenger.php:53
   - thelia/thelia:core/lib/Thelia/Command/ReportSendDueCommand.php:169
   - thelia/thelia:setup/update/sql/3.4.0.sql:858
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/MailableReportInterface.php
+  - thelia-templates/default-twig:assets/controllers/bo-report-period_controller.js
 ---
 
 A scheduled report is an export that the store runs and sends by e-mail on its own, for example on Monday morning. You receive the week's sales without opening the back office.
@@ -76,9 +78,9 @@ An export is a file of data from your store, such as the list of orders. The rep
 1. In the left menu, click **Statistics**.
 2. Click **Scheduled reports**.
 
-![Tools menu, with Scheduled reports under Export](../../../../assets/captures/en/orders/schedule-email-reports/menu.png)
+![Back office menu with the Scheduled reports entry](../../../../assets/captures/en/orders/schedule-email-reports/menu.png)
 
-The screen lists your reports. One line per report: its name, the export, the schedule and the number of recipients. The table scrolls to the right: the **Active**, **Last sent** and **Retries pending** columns are there too.
+The screen lists your reports, one per line, with the name, the export, the schedule and the number of recipients. Scroll the table to the right to see the **Active**, **Last sent** and **Retries pending** columns.
 
 ![List of scheduled reports, with the New report button outlined](../../../../assets/captures/en/orders/schedule-email-reports/list.png)
 
@@ -93,7 +95,7 @@ On a line, the switch in the **Active** column stops or restarts a report. The t
 
 ![New report form, filled in for a send on the 1st of every month at 08:00](../../../../assets/captures/en/orders/schedule-email-reports/form.png)
 
-The period is relative to the day of sending. Five choices:
+The period is relative to the day of sending. Five choices are offered:
 
 - **Yesterday**
 - **The last 7 days**
@@ -101,7 +103,7 @@ The period is relative to the day of sending. Five choices:
 - **The previous month**
 - **The month so far (up to yesterday)**
 
-Some exports have no date range: the screen lists them under the field, after **Without a date range**. They always send all their data, whatever the period.
+Some exports have no date range. The screen lists them under the field, after **Without a date range**. When you choose one of these exports, the **Period covered** field disappears, because the period does not apply to it.
 
 ## Step 3: choose the schedule
 
@@ -111,7 +113,7 @@ Some exports have no date range: the screen lists them under the field, after **
 4. In **Sent from**, choose the hour, for example 08:00. This is the server's time.
 5. In **Language of the e-mail and of the file**, choose the language, for example **English**.
 
-The report does not leave on the dot: it leaves at the first run of the schedule after this hour (see step 7). The store's schedule runs every 15 minutes by default.
+The report leaves at the first run of the schedule after this hour, so not exactly on the hour (see step 7). The store's schedule runs every 15 minutes by default.
 
 ## Step 4: choose the recipients
 
@@ -123,14 +125,14 @@ The report does not leave on the dot: it leaves at the first run of the schedule
 
 ![Recipients: an administrator ticked, another address entered and the confirmation ticked](../../../../assets/captures/en/orders/schedule-email-reports/recipients.png)
 
-A report carries the store's sales figures: only send it to people who may read them. At least one recipient is required. An address that is not written correctly is flagged before saving.
+A report carries the store's sales figures, so only send it to people who may read them. At least one recipient is required. An address that is not written correctly is flagged before saving.
 
 ## Step 5: send the report right now
 
 To check the content without waiting for the planned time:
 
 1. In the list, click the envelope-shaped button on the report's line.
-2. Read the **Send the report now** window: the report leaves over its usual period, to all its recipients.
+2. Read the **Send the report now** window. The report leaves over its usual period, to all its recipients.
 3. Click **Send now**.
 
 ![Send the report now window](../../../../assets/captures/en/orders/schedule-email-reports/send-now.png)
@@ -141,34 +143,34 @@ The screen then shows how many recipients received it, how many failed and how m
 
 The subject of the e-mail is the name of the report, followed by the dates of the period. The text recalls the period and the export. The CSV file follows, attached or as a link (next step).
 
-For two exports, the e-mail opens with key figures:
+For some exports, the e-mail opens with key figures. This is the case of the sales by category, by product and by customer, the sales journal, the tax summary, the overstock, the customer cohorts, lifetime value and segments, and these two exports:
 
 - **Full orders**: **Orders**, **Paid orders**, **Revenue incl. tax** and **Average order value**. The average order value is the revenue divided by the number of paid orders.
 - **Conversion funnel**: **Carts created**, **Orders created**, **Orders paid** and **Paid orders out of created orders**.
 
-The other exports have no key figures: the e-mail carries the file alone. When the period holds no data, the e-mail says so and attaches no file.
+For the other exports, the e-mail gives no key figure, only the file. When the period holds no data, the e-mail says so and attaches no file.
 
 ## Step 6: set how the file is delivered
 
-A file that is too big does not always go through as an attachment. The store then sends it as a download link.
+A file that is too big does not always go through as an attachment, so the store sends it as a download link.
 
 ![Delivery of the file card, with 5 MB and 3 days](../../../../assets/captures/en/orders/schedule-email-reports/delivery.png)
 
 1. In **Largest file sent as an attachment (MB)**, enter the size limit, for example 5. Above it, the file leaves as a link. With 0, every report leaves as a link. The maximum value is 100.
-2. In **Lifetime of a download link (days)**, enter the duration, for example 3. It runs from 1 to 14 days. After that time, the link no longer works: the e-mail gives the expiry date.
+2. In **Lifetime of a download link (days)**, enter the duration, for example 3. It runs from 1 to 14 days. After that time, the link no longer works. The e-mail gives the expiry date.
 3. Click **Save** under these two fields.
 
 The starting settings are 5 MB and 3 days. They apply to all reports.
 
 ## Step 7: make the reports leave automatically
 
-The reports do not leave on their own: the server must regularly look for the reports to send. The **How the reports get sent** card says what to set up. Pass it on to the person who runs your server.
+The reports do not leave on their own, because the server must regularly look for the reports to send. The **How the reports get sent** card says what to set up. Pass it on to the person who runs your server.
 
 ![How the reports get sent card, with the schedule and the crontab](../../../../assets/captures/en/orders/schedule-email-reports/scheduling.png)
 
-Two ways, your choice:
+There are two ways to do it:
 
-- **The store's schedule.** It looks for the reports to send according to the expression shown, `*/15 * * * *` at the start (every 15 minutes). It only runs while the store's worker runs: the command is shown on the card.
+- **The store's schedule.** It looks for the reports to send according to the expression shown, `*/15 * * * *` at the start (every 15 minutes). It only runs while the store's worker runs. The command is shown on the card.
 - **The server's crontab.** The card also shows **Crontab of the server** and the line to add to the crontab if the worker does not run.
 
 If the WebScheduler module is active, the card offers **WebScheduler task** instead. The **Prepare the WebScheduler task** button creates the task, and the card gives the address to call from the host's scheduled tasks.

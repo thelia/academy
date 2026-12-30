@@ -1,11 +1,11 @@
 ---
-translatedFrom: '8577b616d301'
+translatedFrom: 'f94ea78ae310'
 title: Read your sales by category, product and customer
 description: Open the sales report, choose a period, read the revenue by category, by product and by customer, and export what is shown.
 sidebar:
   order: 100
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/read-sales-reports
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:350
@@ -28,18 +28,19 @@ sources:
   - thelia-templates/default-twig:src/Service/Report/SalesReportProvider.php:61
   - thelia-templates/default-twig:src/Service/Report/SalesReportProvider.php:102
   - thelia-templates/default-twig:src/Service/Report/SalesReportProvider.php:381
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:149
+  - thelia-templates/default-twig:translations/messages.fr_FR.php:146
   - thelia/thelia:CHANGELOG.md:153
   - thelia/thelia:CHANGELOG.md:156
   - thelia/thelia:core/lib/Thelia/Domain/Report/Sales/StatusScope.php:22
   - thelia/thelia:core/lib/Thelia/Domain/Report/Sales/SalesReportCalculator.php:34
   - thelia/thelia:core/lib/Thelia/Domain/Report/Sales/SalesReportCalculator.php:416
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Job/RunExportJobHandler.php:123
+  - thelia-templates/default-twig:src/Service/Sales/PortfolioAccess.php
 ---
 
 The sales report shows what the shop sold over a period, ranked by category, by product or by customer, and compares it with the previous period. Use it to see what carries the revenue and what is falling.
 
-**Before you start:** the shop has orders. The **By category** and **By product** tabs need the right on orders (`admin.order`), the **By customer** tab the right on customers (`admin.customer`), the **Export** button the export right (`admin.export`). A tab your profile cannot read is not offered.
+**Before you start:** you need orders in the shop. The **By category** and **By product** tabs need the right on orders (`admin.order`), the **By customer** tab the right on customers (`admin.customer`) and the **Export** button the export right (`admin.export`). A tab your profile cannot read is not offered.
 
 ## Step 1: open the report
 
@@ -59,7 +60,7 @@ If your profile has the right on customers but not on orders, the **Statistics**
 
 Dates go up to today, over three years at most. Rejected dates bring you back to 30 days.
 
-At the top, the **Revenue incl. tax** and the number of **Orders** are compared with the **Previous period**: it ends the day before yours starts and lasts as many days. An increase shows in green with its percentage, a decrease in red.
+At the top, the **Revenue incl. tax** and the number of **Orders** are compared with the **Previous period**, which ends the day before yours starts and lasts as many days. An increase shows in green with its percentage, a decrease in red.
 
 ## Step 3: choose the orders counted
 
@@ -72,7 +73,7 @@ Two buttons set what is counted:
 
 ![Paid orders button framed](../../../../assets/captures/en/orders/read-sales-reports/scope.png)
 
-A sentence next to the buttons recalls what is counted. A status you created counts as paid when its equivalent code is paid, processing or sent. An administrator attached to some sale units sees the orders of those units only.
+A sentence next to the buttons recalls what is counted. A status you created counts as paid when its equivalent code is paid, processing or sent. An administrator attached to some sale units sees the orders of those units only, and a sales representative only those of their customers.
 
 ## Step 4: read the sales by category
 
@@ -80,7 +81,7 @@ A sentence next to the buttons recalls what is counted. A status you created cou
 
 ![Category tree framed](../../../../assets/captures/en/orders/read-sales-reports/category.png)
 
-Each line is a category, with its **Revenue incl. tax**, the **Previous period**, the **Change**, the **Quantity** sold, the number of **Orders** and its **Share** of the total. A category adds up its subcategories: **Living Room** includes **Sofas** and **Armchairs**. Click the arrow of a category to fold its subcategories.
+Each line is a category, with its **Revenue incl. tax**, the **Previous period**, the **Change**, the **Quantity** sold, the number of **Orders** and its **Share** of the total. A category adds up its subcategories, for example **Living Room** includes **Sofas** and **Armchairs**. Click the arrow of a category to fold its subcategories.
 
 Three rules to know:
 
@@ -98,7 +99,7 @@ Under the tree, the **Reconciliation with the revenue** table goes from the **To
 
 ![Product table framed](../../../../assets/captures/en/orders/read-sales-reports/product.png)
 
-Each product sold appears with its **Reference**, the **Quantity**, the **Revenue incl. tax**, the **Previous period**, the **Change** and its **Share**. Best sellers come first, 25 products per page. The amounts are those of the order lines, before discounts and shipping costs. A quantity sold by weight keeps its decimals: 0.4 kg shows as 0.4.
+Each product sold appears with its **Reference**, the **Quantity**, the **Revenue incl. tax**, the **Previous period**, the **Change** and its **Share**. Best sellers come first, 25 products per page. The amounts are those of the order lines, before discounts and shipping costs. A quantity sold by weight keeps its decimals, so 0.4 kg shows as 0.4.
 
 Click a product name to open its sheet, if your profile can see products.
 
@@ -116,8 +117,8 @@ Each customer who ordered in the period appears with the number of **Orders**, t
 
 ![Export button framed](../../../../assets/captures/en/orders/read-sales-reports/export.png)
 
-The browser downloads a CSV file of the tab on screen, for the same days and the same orders as the screen. A spreadsheet opens it. If the file takes time, a progress page shows first. A period without any sale has nothing to export. To receive them by e-mail on a fixed schedule, see [Schedule reports by e-mail](/en/orders/schedule-email-reports/).
+The browser downloads a CSV file of the tab on screen, for the same days and the same orders as the screen. This file opens in a spreadsheet. If the file takes time, a progress page shows first. A period without any sale has nothing to export. To receive this report by e-mail on a fixed schedule, see [Schedule reports by e-mail](/en/orders/schedule-email-reports/).
 
 ## The result
 
-You read the revenue of the period by category, by product and by customer, with the change since the previous period. Adding up a long period can take a few seconds: the screen keeps its figures for 15 minutes, shows **Computed at** the time of the calculation, and **Compute again** redoes them. An order placed, updated or deleted renews them by itself.
+You read the revenue of the period by category, by product and by customer, with the change since the previous period. Adding up a long period can take a few seconds, so the screen keeps its figures for 15 minutes. The **Computed at** mention gives the time of the calculation and **Compute again** runs it again. The figures also renew by themselves when an order is placed, updated or deleted.
