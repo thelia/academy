@@ -1,5 +1,5 @@
 ---
-translatedFrom: '19d0fd3dfa37'
+translatedFrom: 'd0c052d80e54'
 title: Set up pay on account
 description: Let business customers order now and pay later within a credit limit, then follow what they owe, enter their settlements and list the due payments.
 sidebar:
@@ -7,8 +7,8 @@ sidebar:
   badge:
     text: Module
     variant: note
-thelia: '3.5'
-verified: 2026-12-04
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:customers/set-up-pay-on-account
   - thelia-modules/PayOnAccount:Config/module.xml:5
@@ -62,16 +62,16 @@ sources:
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:833
 ---
 
-Pay on account lets a business customer order now and pay you later, for example 30 days after the invoice. You set a credit limit for each customer: beyond it, pay on account is no longer offered to them.
+Pay on account lets a business customer order now and pay you later, for example 30 days after the invoice. You set a credit limit for each customer. Beyond it, pay on account is no longer offered to them.
 
-**Before you start:** the **Pay on account** module is installed on the shop (it ships turned off). You also need the right on the customers' credit accounts (`admin.customer.credit`): without it, the screens of this tutorial do not appear. On the storefront side, this tutorial describes the Flexy theme.
+**Before you start:** the **Pay on account** module is installed on the shop, but it ships turned off. You also need the right on the customers' credit accounts (`admin.customer.credit`), without which the screens of this tutorial do not appear. On the storefront side, this tutorial describes the Flexy theme.
 
 ## Step 1: turn the module on
 
 1. In the left menu, open **Modules**, then **Modules**.
 2. Find **Pay on account** and click its switch.
 
-The steps are those of any payment method: see [Enable a payment method](/payment-delivery/enable-payment/). Turned on alone, the module offers nothing to anyone: it waits for you to give a customer the right to pay on account (steps 2 to 4).
+The steps are those of any payment method, see [Enable a payment method](/en/payment-delivery/enable-payment/). Turned on alone, the module offers nothing to anyone, because it waits for you to give a customer the right to pay on account (steps 2 to 4).
 
 ## Step 2: create trade terms
 
@@ -87,7 +87,7 @@ A set of trade terms describes what a customer or a group of customers gets from
 
 ![Create new trade terms window](../../../../assets/captures/en/customers/set-up-pay-on-account/terms-create.png)
 
-The code accepts letters, digits, dots, dashes and underscores. The sheet opens: the delay and the limit are set on it. With no trade terms at all, the payment and delivery methods offered to every customer are unchanged.
+The code accepts letters, digits, dots, dashes and underscores. The sheet opens, and the delay and the limit are set on it. With no trade terms at all, the payment and delivery methods offered to every customer are unchanged.
 
 ## Step 3: set the delay and the credit limit
 
@@ -109,14 +109,14 @@ The other fields are optional:
 - **Early payment discount (%)**: shown to the customer, never applied by the shop.
 - **Active**: a set turned off applies to nobody and keeps its assignments.
 
-At the bottom of the sheet, **Payment modules** and **Delivery modules** give one rule per module: **No rule**, **Allow** or **Deny**. **Deny** always closes the module to the customers of these terms. As soon as a set allows one module of a kind, only the modules of that kind it allows stay open: allowing **Pay on account** therefore removes the other payment methods for these customers.
+At the bottom of the sheet, **Payment modules** and **Delivery modules** give one rule per module: **No rule**, **Allow** or **Deny**. **Deny** always closes the module to the customers of these terms. As soon as a set allows one module of a kind, only the modules of that kind it allows stay open. Allowing **Pay on account** therefore removes the other payment methods for these customers.
 
 ## Step 4: assign the terms to customers
 
 1. Open the **Assignments** tab of the sheet.
-2. For a customer group: in **Groups the terms are assigned to**, select it, then click **Save the groups**. Ctrl or Cmd and click to pick several.
+2. For a customer group: in **Groups the terms are assigned to**, select it, then click **Save the groups**. Hold the Ctrl key (Cmd on a Mac) while clicking to pick several.
 3. For a customer: in **Assign to a customer**, enter at least 3 characters of their name, e-mail or reference, click **Search**, then click **Assign** next to the right customer.
-4. For a company: same gesture in **Assign to a company**, with its name or SIRET.
+4. For a company: do the same in **Assign to a company**, with its name or SIRET.
 
 ![Assignments tab, customer search outlined](../../../../assets/captures/en/customers/set-up-pay-on-account/assignments.png)
 
@@ -126,7 +126,9 @@ The **Assigned to** table lists the assignments. The **Remove** button removes o
 
 When paying, a customer who has the right sees the **Pay on account** card with the delay of their terms, for example "Payment due 30 days from the invoice date". The shop never shows them their limit, their outstanding or an amount.
 
-Pay on account is taken away from them in two cases: their account is blocked (step 6), or the total of the order is above what is left of their credit. The payment page then says: "Payment on account is not available for this order: choose another payment method." The order takes nothing: it stays unpaid and counts in the customer's outstanding.
+Pay on account is taken away from them in two cases: their account is blocked (step 6), or the total of the order is above what is left of their credit. The payment page then says: "Payment on account is not available for this order: choose another payment method."
+
+An order placed on account takes no money at that point. It stays unpaid and counts in the customer's outstanding.
 
 On the confirmation page, they read "Payment due on" followed by the due date, or "Payment due 30 days from the invoice date" while the invoice is not issued yet. A customer with no terms or no limit sees none of this.
 
@@ -148,7 +150,7 @@ The **Account** screen gives the essentials at the top:
 
 Below, **Applicable trade terms** says which set applies and where it comes from (**Coming from**: the customer, their company or their group). **Age of what is owed** sorts what is due by lateness: **Not due**, **1 to 30 days late**, **31 to 60 days late**, **61 to 90 days late**, **Over 90 days late**.
 
-**Orders making up the outstanding** lists the orders to settle, with their **Due date**, their **Balance** and the **Days late**. The due date is filled in when the order is invoiced: until then, the order counts as not due. By default, orders not shipped yet already count in the outstanding.
+**Orders making up the outstanding** lists the orders to settle, with their **Due date**, their **Balance** and the **Days late**. The due date is filled in when the order is invoiced. Until then, the order counts as not due. By default, orders not shipped yet already count in the outstanding.
 
 ## Step 6: block a customer or accept an overrun
 
@@ -167,7 +169,7 @@ When the customer pays you (transfer, cheque), note it on the order.
 
 1. Open the order, then the **Invoice and Delivery** tab.
 2. In the **Settlements** card, click **Enter a settlement**.
-3. Check the **Amount**: it proposes the whole balance. Enter less for a partial settlement.
+3. Check the **Amount**, which proposes the whole balance. Enter less for a partial settlement.
 4. Choose the date in **Paid on**, then fill in the **Method** (for example Bank transfer). The **Reference** and the **Note** are optional.
 5. Click **Enter the settlement**.
 
@@ -178,7 +180,7 @@ The same form exists on each line of **Orders making up the outstanding** on the
 - An amount above the balance is refused.
 - The settlement that brings the balance to zero moves the order from unpaid to paid.
 - A settlement is never deleted: **Edit** asks for a **Reason of the change**, **Cancel** for a **Reason of the cancellation**. A cancelled settlement stays in the list, struck through, with the **Cancelled** badge, who cancelled it and why.
-- Cancelling a settlement does not move a paid order back to unpaid: it is up to you to decide.
+- Cancelling a settlement does not move a paid order back to unpaid. That decision is yours.
 
 ## Step 8: list the due payments
 
@@ -190,11 +192,11 @@ The same form exists on each line of **Orders making up the outstanding** on the
 
 The screen lists the orders paid on account that are not settled yet, from the oldest due date to the newest. An order with no due date is not invoiced yet and counts as not due. Above the table, the total to settle is shown, for example **3 order(s) to settle, €2,680.80**.
 
-To keep the list, click **Export**: the export screen opens with the same filters.
+To keep the list, click **Export**. The export screen opens with the same filters.
 
 ![Export screen of the due payments](../../../../assets/captures/en/customers/set-up-pay-on-account/export.png)
 
-Choose the **File format**, then click **Export**. The gestures of the export screen are described in [Export your sales for accounting](/orders/export-accounting/). This export needs the export right on top of the right on the credit accounts.
+Choose the **File format**, then click **Export**. The steps of the export screen are described in [Export your sales for accounting](/en/orders/export-accounting/). This export needs the export right on top of the right on the credit accounts.
 
 ## The result
 

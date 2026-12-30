@@ -1,11 +1,11 @@
 ---
-translatedFrom: '97e939e04024'
+translatedFrom: 'f63db3a1bd57'
 title: Set up a sales representative and give them a customer portfolio
 description: Mark an administrator as a sales representative, assign them customers, a group or a company, and see what they get in the back office.
 sidebar:
   order: 35
 thelia: '3.5.0'
-verified: 2026-12-18
+verified: 2026-12-30
 sources:
   - capture:customers/set-up-sales-representatives
   - thelia/thelia:CHANGELOG.md:115
@@ -25,11 +25,11 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:5249
 ---
 
-A sales representative is an administrator who only sees their own customers. For example, Camille follows about ten business customers: she finds their orders and quotes, and has no access to the other customers of the shop.
+A sales representative is an administrator who only sees their own customers. For example, Camille follows about ten business customers and finds their orders and quotes, with no access to the other customers of the shop.
 
 **Before you start:** you need an administrator account that can edit administrators, and an administrator account already created for the representative (see [Create an administrator](/en/settings/admin-users/)). This tutorial uses Camille Martin, login `camille`.
 
-As long as no administrator is marked as a sales representative, nothing changes: every administrator sees every customer.
+As long as no administrator is marked as a sales representative, nothing changes and every administrator sees every customer.
 
 ## Step 1: open the administrator's portfolio
 
@@ -60,7 +60,7 @@ The portfolio follows its members: a customer who joins the group, or a buyer at
 ## Step 4: assign customers one by one
 
 1. In **Add customers**, type a name, an e-mail address or a reference (3 characters at least), then click **Search**.
-2. Tick the customers you want. The search shows 20 at most: refine it to reach the others.
+2. Tick the customers you want. The search shows 20 at most, so refine it to reach the others.
 3. Click **Add the selected customers**. The message **Select 100 customers at most at once.** stops you above 100.
 
 ![The Add customers card, with a search result](../../../../assets/captures/en/customers/set-up-sales-representatives/add-customers.png)
@@ -85,10 +85,12 @@ A customer the representative creates themselves enters their portfolio.
 
 A customer out of the portfolio does not exist for them: it is in no list, no search and no count, and the direct address of its sheet or its orders answers "not found". Quotes, carts, returns, subscriptions, reports, exports and the administration API follow the same rule.
 
-Two screens are hidden from them: the conversion funnel, which counts the carts of the whole shop, and the scheduled reports.
+Two screens are hidden from them: the conversion funnel, which counts the carts of the whole shop, and the scheduled reports. The VAT by country export is refused to them as well.
+
+The portfolio does not bound everything. With the right on companies, a representative reads and edits every company of the shop, and the portfolio only narrows their buyers. The newsletter screen is not bounded either, but no profile holds its right until an administrator gives it. Remove these rights from the profile of a representative who should not see everything.
 
 ## The result
 
-Camille signs in and only sees the customers, orders and quotes of her portfolio. Rights do not change: they stay carried by her profile, and the portfolio only bounds the customers they apply to.
+Camille signs in and only sees the customers, orders and quotes of her portfolio. Rights stay those of her profile, and the portfolio only bounds the customers they apply to.
 
 For her to open the shop in place of a customer, see [Act on behalf of a customer](/en/customers/act-on-behalf-of-a-customer/).

@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'e9d91785ce8f'
+translatedFrom: 'a63a6dd4ad57'
 title: Sort customers with tags
 description: Create tags such as VIP or Reseller, put them on customer pages and find the customers who carry one.
 sidebar:
   order: 80
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/tag-customers
   - thelia-templates/default-twig:configuration/index.html.twig:89
@@ -56,11 +56,11 @@ The **Customer tags** page lists your tags with their number (**ID**), their **C
 
 The **No colour** box is ticked at first. Leave it ticked if you do not need a colour.
 
-Two tags cannot have the same label, and capital letters and accents do not count as a difference: `vip` is refused if `VIP` exists. The store shows an error message. Extra spaces before, after or inside the label are removed.
+Two tags cannot have the same label, and capital letters and accents do not count as a difference. So `vip` is refused if `VIP` exists. The store shows an error message. Extra spaces before, after or inside the label are removed.
 
 ## Step 3: put a tag on a customer
 
-1. In the left menu, click **Customers**.
+1. In the left menu, click **Customers**, then **Customers**.
 2. Click the customer to open their page (see [Find a customer](/en/customers/find-customer/)).
 3. In the **Tags** card, click in the **Search or create a tag...** field.
 4. Click the tag you want in the list that appears, for example **VIP**. You can pick several.
@@ -70,7 +70,7 @@ Two tags cannot have the same label, and capital letters and accents do not coun
 
 ![List of tags offered in the Tags card](../../../../assets/captures/en/customers/tag-customers/customer-picker.png)
 
-To remove a tag from a customer, click the cross to the right of its name in the field, then click **Save**. To create a tag without going through the configuration page, type its name in the field, click the **Create "name"** entry that appears, then click **Save**: the tag is created when the customer is saved.
+To remove a tag from a customer, click the cross to the right of its name in the field, then click **Save**. To create a tag without going through the configuration page, type its name in the field, click the **Create "name"** entry that appears, then click **Save**, and the tag is created when the customer is saved.
 
 ## Step 4: find the customers of a tag
 
@@ -93,7 +93,7 @@ To combine two tags into one, for example because you created `VIP` and `Very go
 
 1. In **Absorb into**, choose the tag to keep.
 2. Click **Continue**.
-3. Read the confirmation page: it shows how many customers will carry the tag you kept.
+3. Read the confirmation page, which shows how many customers will carry the tag you kept.
 4. Click **Merge**. The original tag disappears and its customers carry the other one.
 
 To delete a tag, click the trash can on its row in the list, then confirm with **Delete**. The tag is removed from every customer who carries it, and this cannot be undone.

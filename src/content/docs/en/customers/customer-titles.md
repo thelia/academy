@@ -1,11 +1,11 @@
 ---
-translatedFrom: '64d1f8d91b1c'
+translatedFrom: '67885ce26bea'
 title: Manage customer titles
 description: Add, edit, translate or delete the titles offered for your customers, such as Mr., Mrs or Doctor.
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/customer-titles
   - thelia-templates/default-twig:src/Controller/Configuration/CustomerTitleController.php:41
@@ -117,7 +117,7 @@ When you create a customer or an address in the back office, the **Title** field
 2. Tick **Set as default customer title**.
 3. Click **Save**.
 
-The previous default title loses its badge: the list shows only one.
+The previous default title loses its badge, because the list shows only one.
 
 ## Step 5: delete a customer title
 

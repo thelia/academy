@@ -4,7 +4,7 @@ description: Ouvrir le rapport Fidélité clients, lire les cohortes, la valeur 
 sidebar:
   order: 20
 thelia: '3.5.0'
-verified: 2026-11-23
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:358
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
@@ -29,8 +29,7 @@ sources:
   - thelia-templates/default-twig:src/Service/Report/CustomerReportProvider.php:148
   - thelia-templates/default-twig:src/Service/Report/CustomerReportProvider.php:305
   - thelia-templates/default-twig:src/Service/Report/ReportScreen.php:74
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3981
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3988
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php
   - thelia/thelia:core/lib/Thelia/Domain/Report/Customer/CustomerDormancy.php:29
   - thelia/thelia:core/lib/Thelia/Domain/Report/Customer/CustomerLifetimeCalculator.php:62
   - thelia/thelia:core/lib/Thelia/Domain/Report/Customer/CustomerLifetimeCalculator.php:180
@@ -40,14 +39,14 @@ sources:
   - thelia/thelia:setup/update/sql/3.5.0.sql:12
 ---
 
-Le rapport Fidélité clients montre si vos clients reviennent : combien repassent commande, combien ils dépensent au fil du temps, et lesquels vous avez perdus. Il sert à juger l'effet d'une opération commerciale ou d'un site de plus en plus fréquenté.
+Le rapport Fidélité clients montre si vos clients reviennent. Vous y lisez combien repassent commande, combien ils dépensent au fil du temps et combien vous en avez perdu. Il aide par exemple à juger l'effet d'une opération commerciale.
 
-**Avant de commencer :** la boutique a des commandes. Le menu et les trois onglets demandent le droit sur les clients (`admin.customer`) : sans lui, l'entrée n'est pas proposée. Le bouton **Exporter** demande le droit d'export, le lien vers le seuil de dormance le droit sur la configuration.
+**Avant de commencer :** la boutique a des commandes. Le menu et les trois onglets demandent le droit sur les clients (`admin.customer`), sans lequel l'entrée n'est pas proposée. Le bouton **Exporter** demande le droit d'export, le lien vers le seuil de dormance le droit sur la configuration.
 
 ## Étape 1 : ouvrir le rapport
 
 1. Dans le menu de gauche, cliquez sur **Statistiques**.
-2. Cliquez sur **Fidélité**.
+2. Cliquez sur **Fidélité clients**.
 
 L'écran s'ouvre sur l'onglet **Cohortes**. Les onglets **Valeur vie** et **Segments** sont à côté, puis **Meilleurs clients**, qui renvoie au rapport des ventes.
 
@@ -60,24 +59,24 @@ Deux boutons règlent ce qui est compté :
 
 1. Cliquez sur **Commandes encaissées** pour ne garder que l'argent réellement perçu.
 
-Une phrase à côté des boutons rappelle ce qui est compté. Les montants sont du chiffre d'affaires TTC, pas de la marge. Un administrateur rattaché à certaines unités de vente ne voit que les commandes de ces unités.
+Une phrase à côté des boutons rappelle ce qui est compté. Les montants sont du chiffre d'affaires TTC, pas de la marge. Un administrateur rattaché à certains points de vente ne voit que les commandes de ces points de vente.
 
 ## Étape 3 : lire les cohortes
 
 Une cohorte regroupe les clients dont la première commande date du même mois. Par exemple, la cohorte de 2026-03 est faite des clients qui ont commandé pour la première fois en mars 2026.
 
 1. Sur l'onglet **Cohortes**, choisissez **12 mois**, **24 mois** (réglage de départ) ou **36 mois** de premières commandes.
-2. Si la boutique a peu de commandes, cliquez sur **Par trimestre** : une cohorte devient alors un trimestre. **Par mois** revient au réglage de départ.
+2. Si la boutique a peu de commandes, cliquez sur **Par trimestre**, et une cohorte devient un trimestre. **Par mois** revient au réglage de départ.
 
-Chaque ligne est une cohorte, avec son nombre de **Clients**. Chaque colonne compte le temps écoulé depuis la première commande : **M0** est le mois de la première commande, **M3** le troisième mois après. Par trimestre, les colonnes s'appellent **T0**, **T1**, et ainsi de suite.
+Chaque ligne est une cohorte, avec son nombre de **Clients**. Chaque colonne compte le temps écoulé depuis la première commande. **M0** est le mois de la première commande, **M3** le troisième mois après. Par trimestre, les colonnes s'appellent **T0**, **T1**, et ainsi de suite.
 
 Chaque case donne la part de la cohorte qui a commandé ce mois-là, et dessous le nombre de clients. **M0** vaut toujours 100 %. Plus la case est foncée, plus la part est forte. Un mois qui n'est pas encore arrivé reste vide.
 
 Trois règles à connaître :
 
-- un client est dans la cohorte de sa première commande, pas de son inscription : un compte qui n'a jamais commandé n'est dans aucune cohorte ;
-- la première commande est cherchée dans tout l'historique : un client qui a commandé avant la première cohorte du tableau n'est dans aucune de ses cohortes ;
-- un client anonymisé par la purge des données garde sa cohorte et ses montants.
+- un client est dans la cohorte de sa première commande, pas de son inscription, donc un compte qui n'a jamais commandé n'est dans aucune cohorte ;
+- la première commande est cherchée dans tout l'historique, donc un client qui a commandé avant la première cohorte du tableau n'est dans aucune de ses cohortes ;
+- un client anonymisé garde sa cohorte et ses montants.
 
 ## Étape 4 : lire la valeur vie
 
@@ -112,7 +111,7 @@ Le tableau a quatre lignes :
 | **Clients pas encore dormants** | aucune commande dans la période, dernière commande plus récente que le seuil |
 | **Clients dormants** | dernière commande plus ancienne que le seuil à la fin de la période |
 
-Un client dormant l'est même s'il a commandé au début de la période : si sa dernière commande date de plus de 180 jours à la fin de la période, il est dormant. Chaque client qui a commandé jusqu'à la fin de la période est dans un seul segment.
+Un client dont la dernière commande date de plus de 180 jours à la fin de la période est dormant, même s'il a commandé au début de celle-ci. Chaque client qui a commandé jusqu'à la fin de la période est dans un seul segment.
 
 Chaque ligne donne les **Clients**, le **CA de la période TTC** et sa **Part**, puis le **CA depuis la première commande TTC** et sa **Part**. Les deux parts totalisent 100 %.
 
@@ -136,7 +135,7 @@ Le rapport des ventes s'ouvre sur son onglet **Par client**, pour les mêmes jou
 
 1. Cliquez sur **Exporter**.
 
-Le navigateur télécharge un fichier CSV de l'onglet affiché, dans la même unité et sur les mêmes commandes que l'écran. Un tableur l'ouvre : un mois qui n'est pas encore arrivé est une case vide. Chaque rapport a aussi sa place dans la catégorie **Rapports** de l'écran d'export, et peut être envoyé par e-mail à date fixe : voir [Programmer l'envoi de rapports par e-mail](/orders/schedule-email-reports/).
+Le navigateur télécharge un fichier CSV de l'onglet affiché, dans la même unité et sur les mêmes commandes que l'écran. Un tableur l'ouvre, et un mois qui n'est pas encore arrivé y est une case vide. Chaque rapport a aussi sa place dans la catégorie **Rapports** de l'écran d'export, et peut être envoyé par e-mail à date fixe, voir [Programmer l'envoi de rapports par e-mail](/orders/schedule-email-reports/).
 
 ## Le résultat
 

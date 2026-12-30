@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'bc1b86fe02f3'
+translatedFrom: '4bb05947fe8c'
 title: Export your customers
 description: Download the list of your customers, or of your newsletter subscribers, in a file you open in a spreadsheet.
 sidebar:
   order: 120
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/export-customers
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:384
@@ -37,12 +37,12 @@ To export is to save information from the shop in a file that you open on your c
 
 ## What you can export
 
-The **Customers** category holds the **Customers** and **Mailing** exports, plus the **Impersonation log** for administrators who can see it (see [Act on behalf of a customer](/en/customers/act-on-behalf-of-a-customer/)). This page covers the first two. Statistics about your customers (sales per customer, cohorts, customer lifetime value, segments) are in another category, **Reports**.
+The **Customers** category holds the **Customers** and **Mailing** exports, plus the **Impersonation log** for administrators who can see it (see [Act on behalf of a customer](/en/customers/act-on-behalf-of-a-customer/)). This page covers the first two. Statistics about your customers, such as sales per customer, cohorts, customer lifetime value or segments, are in another category, **Reports**.
 
-- **Customers**: one row per customer. Columns: `ref` (the customer reference), `title` (their title), `first_name`, `last_name`, `email`, `discount`, `customer_group` and `customer_group_title` (their customer group), `is_registered_to_newsletter` (a number if their email is in the newsletter list, empty otherwise; a subscriber who unsubscribed keeps their number in this column), `sign_up_date` (their sign-up date), then their default address: `company`, `address1`, `address2`, `address3` (the address lines), `zipcode` (the postal code), `city`, `country`, `phone` and `cellphone` (the landline and mobile numbers). Only the default address is exported, not the customer's other addresses. The password is not exported.
+- **Customers**: one row per customer. Columns: `ref` (the customer reference), `title` (their title), `first_name`, `last_name`, `email`, `discount`, `customer_group` and `customer_group_title` (their customer group), `is_registered_to_newsletter` (`1` if they subscribe to the newsletter, `0` otherwise, including after unsubscribing), `sign_up_date` (their sign-up date), then their default address: `company`, `address1`, `address2`, `address3` (the address lines), `zipcode` (the postal code), `city`, `country`, `phone` and `cellphone` (the landline and mobile numbers). Only the default address is exported, not the customer's other addresses. The password is not exported. A sales representative only gets the customers of their portfolio (see [Set up a sales representative and give them a customer portfolio](/en/customers/set-up-sales-representatives/)).
 - **Mailing**: one row per newsletter subscriber who has not unsubscribed. Columns: `Identifier`, `Email`, `FirstName`, `LastName`, `Locale` (the subscriber's language).
 
-The **Customers** export includes every account in the shop, including those that were anonymized (see [Export or anonymize a customer's data](/en/customers/personal-data/)): their name is `anonymous` and their email ends in `anonymous.invalid`.
+The **Customers** export includes every account in the shop, including those that were [anonymized](/en/customers/personal-data/). Their name is `anonymous` and their email ends in `anonymous.invalid`.
 
 ## Step 1: open the list of exports
 
@@ -73,7 +73,7 @@ The names and descriptions of the exports follow the language of your interface.
 ## Step 4: run the export
 
 1. Click **Do this export**.
-2. Get the file. What happens depends on a technical setting of your shop, the queue: when it is in place, long tasks run in the background without blocking your screen. Without a queue, the download starts right away. With a queue, a tracking page opens, then offers a **Download** button followed by the file name. To follow exports in progress, see [Follow background jobs](/en/settings/background-jobs/).
+2. Get the file. What happens depends on a technical setting of your shop, the queue. When it is in place, long tasks run in the background without blocking your screen. Without a queue, the download starts right away. With a queue, a tracking page opens, then offers a **Download** button followed by the file name. To follow exports in progress, see [Follow background jobs](/en/settings/background-jobs/).
 
 ## The result
 
