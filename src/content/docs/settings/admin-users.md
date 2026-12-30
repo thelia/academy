@@ -55,7 +55,7 @@ Exemple :
 - **E-mail** : `camille@ma-boutique.fr`.
 - **Prénom** : `Camille`.
 - **Nom** : `Martin`.
-- **Mot de passe** : un mot de passe de départ. Thelia n'exige que 4 caractères, mais choisissez-en davantage.
+- **Mot de passe** : un mot de passe de départ. Thelia n'exige que 4 caractères au départ, mais choisissez-en davantage. Le paramètre `minimum_admin_password_length` relève ce minimum (voir [Modifier un paramètre de configuration](/settings/system-variables/)).
 - **Profil** : voir l'étape 3.
 
 Les champs marqués d'une étoile sont obligatoires, et **Profil** est facultatif. La **Connexion** et l'**E-mail** ne doivent pas déjà servir à un autre administrateur. Sinon, Thelia refuse la création.

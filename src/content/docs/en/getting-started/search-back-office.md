@@ -1,5 +1,5 @@
 ---
-translatedFrom: '83c7e3ded3d3'
+translatedFrom: 'd91fc4bdb4fc'
 title: Search the back office
 description: Find a product, a combination, a customer, an order or a promo code from the top bar, by reference, name, e-mail or barcode.
 sidebar:
@@ -93,7 +93,7 @@ Above 120 searches in one minute, the page answers **Too many searches in a row.
 
 A standard installation includes the TntSearch module, enabled. The results page is then its own, not the one of steps 2 and 3.
 
-The TntSearch page puts the results in tables for customers, orders, categories, products, folders, contents and brands, with 25 results at most per table. All seven tables always show, and one that found nothing says so, for example "No order found for "PROD001"". The titles are in English whatever the language of the back office.
+The TntSearch page puts the results in tables for customers, orders, categories, products, folders, contents and brands, with 25 results at most per table. All seven tables always show, and one that found nothing says so, for example "No order found for "PROD001"".
 
 TntSearch does not search combinations, sales, coupons, administrators or modules.
 
