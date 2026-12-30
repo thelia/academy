@@ -4,7 +4,7 @@ description: Regrouper les déclinaisons et les caractéristiques d'un type de p
 sidebar:
   order: 140
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-template
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -51,9 +51,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Action/Product.php:957
 ---
 
-Un gabarit de produit dit quelles déclinaisons (taille, couleur) et quelles caractéristiques (matière, poids) s'appliquent à un type de produit. Par exemple, le gabarit **Vêtement** contient la déclinaison **Taille** et la caractéristique **Matière**. Un produit n'a accès à ces réglages que si vous lui donnez un gabarit.
+Un gabarit de produit regroupe les déclinaisons et les caractéristiques qui s'appliquent à un type de produit. La taille et la couleur sont des déclinaisons, alors que la matière et le poids sont des caractéristiques. Par exemple, le gabarit **Vêtement** contient la déclinaison **Taille** et la caractéristique **Matière**. Un produit n'a accès à ces réglages que si vous lui donnez un gabarit.
 
-**Avant de commencer :** créez d'abord les déclinaisons ([Créer une déclinaison](/catalog/create-attribute/)) et les caractéristiques ([Créer une caractéristique produit](/catalog/create-feature/)) que le gabarit va regrouper.
+**Avant de commencer :** créez d'abord les déclinaisons (voir [Créer une déclinaison](/catalog/create-attribute/)) et les caractéristiques (voir [Créer une caractéristique produit](/catalog/create-feature/)) que le gabarit va regrouper.
 
 ## Étape 1 : ouvrir la liste des gabarits
 
@@ -109,13 +109,13 @@ Un produit créé avec la fenêtre **Créer un nouveau produit** n'a pas de gaba
 
 ![Onglet Déclinaisons & caractéristiques d'un produit, choix du gabarit](../../../assets/captures/fr/catalog/product-template/product-tab.png)
 
-Sous le choix du gabarit, les blocs **Déclinaisons produit** et **Caractéristiques produit** listent ce que le gabarit apporte. Cet onglet affiche les noms dans la langue par défaut de la boutique : sur la boutique de démonstration, c'est l'anglais, d'où **demo template**, **Colors** et **Material** sur la capture.
+Sous le choix du gabarit, les blocs **Déclinaisons produit** et **Caractéristiques produit** listent ce que le gabarit apporte. Cet onglet affiche les noms dans la langue par défaut de la boutique. Sur la boutique de démonstration, c'est l'anglais, d'où **demo template**, **Colors** et **Material** sur la capture.
 
 Changer le gabarit d'un produit a des effets, appliqués dès que vous cliquez sur **Appliquer** :
 
 - les valeurs de caractéristiques que le nouveau gabarit ne contient pas sont effacées du produit ;
 - les combinaisons qui utilisent une déclinaison absente du nouveau gabarit sont supprimées ;
-- **Ne pas utiliser de gabarit** efface donc les valeurs de toutes les caractéristiques du gabarit actuel et supprime les combinaisons qui utilisent une de ses déclinaisons. La dernière combinaison n'est jamais supprimée : elle perd ses déclinaisons et garde son prix et son stock, qui deviennent ceux du produit.
+- **Ne pas utiliser de gabarit** efface donc les valeurs de toutes les caractéristiques du gabarit actuel et supprime les combinaisons qui utilisent une de ses déclinaisons. La dernière combinaison n'est jamais supprimée. Elle perd ses déclinaisons et garde son prix et son stock, qui deviennent ceux du produit.
 
 Après un changement de gabarit, vérifiez les prix et les stocks de l'onglet **Combinaisons**.
 

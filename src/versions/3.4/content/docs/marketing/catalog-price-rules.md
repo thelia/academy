@@ -4,7 +4,7 @@ description: Baisser ou fixer le prix de toutes les chaises, d'une marque ou d'u
 sidebar:
   order: 60
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/catalog-price-rules
   - thelia-templates/default-twig:_side_nav.html.twig:276
@@ -60,7 +60,7 @@ Une règle de prix change le prix d'un groupe de produits que vous décrivez, pa
 1. Dans le menu à gauche, cliquez sur **Outils**.
 2. Cliquez sur **Règles de prix catalogue**.
 
-La liste montre les règles existantes : leur **Priorité**, leur **Effet** (par exemple −15 %), leurs dates, le nombre de **Produits couverts** et leur état.
+La liste montre les règles existantes, avec leur **Priorité**, leur **Effet** (par exemple −15 %), leurs dates, le nombre de **Produits couverts** et leur état.
 
 ![Liste des règles de prix catalogue, bouton Nouvelle règle encadré](../../../assets/captures/fr/marketing/catalog-price-rules/list.png)
 
@@ -70,11 +70,11 @@ La liste montre les règles existantes : leur **Priorité**, leur **Effet** (par
 
 ![Fenêtre Nouvelle règle](../../../assets/captures/fr/marketing/catalog-price-rules/create-modal.png)
 
-La règle est créée désactivée : aucun prix ne change dans la boutique tant que vous ne l'activez pas. L'écran de réglage s'ouvre. Le champ **Description** de l'encadré **Informations générales** est facultatif et ne sert qu'à vous : écrivez-y par exemple `Toutes les chaises, 15 % de moins pendant les soldes.`
+La règle est créée désactivée et aucun prix ne change dans la boutique tant que vous ne l'activez pas. L'écran de réglage s'ouvre. Le champ **Description** de l'encadré **Informations générales** est facultatif et ne sert qu'à vous. Vous pouvez y écrire par exemple `Toutes les chaises, 15 % de moins pendant les soldes.`
 
 ## Étape 2 : choisir les produits concernés
 
-L'encadré **Périmètre** décrit les produits touchés. Vous choisissez des critères ; un produit est concerné s'il les remplit tous.
+L'encadré **Périmètre** décrit les produits touchés. Vous choisissez des critères, et un produit est concerné s'il les remplit tous.
 
 ![Encadré Périmètre, catégorie Chaises sélectionnée](../../../assets/captures/fr/marketing/catalog-price-rules/scope.png)
 
@@ -83,8 +83,8 @@ L'encadré **Périmètre** décrit les produits touchés. Vous choisissez des cr
 
 Comment les critères se combinent :
 
-- Entre deux listes, c'est un « et ». Catégorie **Chaises** et marque **MAGIS** : seules les chaises de cette marque sont concernées.
-- Dans une même liste, c'est un « ou ». **Chaises** et **Fauteuils** : les produits de l'une ou de l'autre.
+- Entre deux listes, c'est un « et ». Avec la catégorie **Chaises** et la marque **MAGIS**, seules les chaises de cette marque sont concernées.
+- Dans une même liste, c'est un « ou ». Avec **Chaises** et **Fauteuils**, la règle prend les produits de l'une ou de l'autre.
 - Une liste où rien n'est sélectionné ne limite rien. Si toutes les listes sont vides, la règle couvre tout le catalogue.
 
 Quelques précisions sur les listes :
@@ -96,9 +96,9 @@ Quelques précisions sur les listes :
 
 ### Nommer des produits un par un
 
-La section **Produits nommés** sert à choisir des produits un par un. Elle se combine avec les autres listes par un « et » : la règle couvre alors seulement les produits cochés, et seulement s'ils remplissent aussi les autres critères. Pour une règle sur une liste de produits choisis un par un, laissez donc les autres listes vides.
+La section **Produits nommés** sert à choisir des produits un par un. Elle se combine avec les autres listes par un « et », donc la règle couvre seulement les produits cochés qui remplissent aussi les autres critères. Pour une règle sur une liste de produits choisis un par un, laissez les autres listes vides.
 
-Le texte d'aide de l'écran dit qu'un produit nommé est couvert « quoi qu'en disent les autres critères » : dans la version 3.5.0, c'est faux.
+Le texte d'aide de l'écran dit qu'un produit nommé est couvert « quoi qu'en disent les autres critères » : dans la version 3.4, c'est faux.
 
 1. Dans la liste de catégories de la section, cliquez sur une catégorie, par exemple **Fauteuils**.
 2. Cliquez sur **Charger les produits**.
@@ -121,7 +121,7 @@ L'encadré **Effet** dit ce que la règle fait au prix.
 
 Les montants et prix fixes s'entendent taxes comprises (TTC), le prix que paie le client. Un prix ne descend jamais sous zéro.
 
-Une règle neuve propose d'abord 10 % : pensez à changer le chiffre.
+Une règle neuve propose d'abord 10 %, donc pensez à changer le chiffre.
 
 ## Étape 4 : régler la période et l'ordre
 
@@ -133,15 +133,15 @@ L'encadré **Paramètres**, à droite, règle la vie de la règle.
 2. Dans **Date de fin**, saisissez la fin, par exemple `2027-02-02 23:59:59`. Sans date de fin, la règle court jusqu'à sa désactivation. Une fin antérieure au début est refusée.
 3. Laissez **Afficher le prix catalogue barré à côté du prix de la règle** coché pour montrer l'ancien prix à côté du nouveau, ou décochez-le.
 
-Les dates s'appliquent d'elles-mêmes, sans contrôle périodique : à la date de fin, le prix d'origine revient tout seul.
+Les dates s'appliquent d'elles-mêmes, sans contrôle périodique. À la date de fin, le prix d'origine revient tout seul.
 
 ### Plusieurs règles sur un même produit
 
-Un produit peut être couvert par plusieurs règles. La **Priorité** décide de l'ordre : on applique d'abord la plus petite, puis la suivante, chacune partant du prix que la précédente a laissé. Une règle neuve a la priorité 100.
+Un produit peut être couvert par plusieurs règles. La **Priorité** décide de l'ordre. On applique d'abord la plus petite, puis la suivante, chacune partant du prix que la précédente a laissé. Une règle neuve a la priorité 100.
 
-Exemple : la règle A (priorité 10) retire 15 %, la règle B (priorité 20) retire 5 %. Un produit à 100 € passe à 85 € avec A, puis à 80,75 € avec B. À priorité égale, la règle créée en premier passe d'abord.
+Prenons une règle A (priorité 10) qui retire 15 % et une règle B (priorité 20) qui retire 5 %. Un produit à 100 € passe à 85 € avec A, puis à 80,75 € avec B. À priorité égale, la règle créée en premier passe d'abord.
 
-Avec **Ne plus examiner les autres règles une fois celle-ci appliquée**, la règle est la dernière : celles qui suivent sont ignorées pour ce produit. Utile pour un prix fixe qui ne doit pas se cumuler avec une autre remise.
+Avec **Ne plus examiner les autres règles une fois celle-ci appliquée**, la règle est la dernière et celles qui suivent sont ignorées pour ce produit. C'est utile pour un prix fixe qui ne doit pas se cumuler avec une autre remise.
 
 Cette priorité ne concerne que les règles de prix. Celle des codes promo se règle à part (voir [Choisir l'ordre et le cumul des promotions](/marketing/promotion-priority/)).
 
@@ -152,10 +152,10 @@ L'encadré **Cible** dit à qui s'adresse le prix.
 ![Encadré Cible : Tout le monde, Clients nommés uniquement, Groupes de clients uniquement](../../../assets/captures/fr/marketing/catalog-price-rules/audience.png)
 
 - **Tout le monde** : le prix vaut pour tous les visiteurs. C'est le choix par défaut.
-- **Clients nommés uniquement** : une liste apparaît ; sélectionnez au moins un client.
-- **Groupes de clients uniquement** : une liste apparaît ; sélectionnez au moins un groupe (voir [Créer des groupes de clients](/customers/customer-groups/)).
+- **Clients nommés uniquement** : une liste apparaît. Sélectionnez au moins un client.
+- **Groupes de clients uniquement** : une liste apparaît. Sélectionnez au moins un groupe (voir [Créer des groupes de clients](/customers/customer-groups/)).
 
-Un prix réservé n'est pas enregistré à l'avance : il est calculé pour chaque client au moment où il consulte la boutique. Sans le droit de consulter les clients, un compte administrateur ne peut pas changer cette cible : un avertissement s'affiche à la place et la cible actuelle est conservée à l'enregistrement.
+Un prix réservé n'est pas enregistré à l'avance. Il est calculé pour chaque client au moment où il consulte la boutique. Sans le droit de consulter les clients, un compte administrateur ne peut pas changer cette cible. Un avertissement s'affiche à la place et la cible actuelle est conservée à l'enregistrement.
 
 ## Étape 6 : prévisualiser les prix
 
@@ -165,9 +165,9 @@ Avant d'activer, vérifiez ce que la règle donnerait.
 
 ![Prévisualisation : prix avant et après la règle](../../../assets/captures/fr/marketing/catalog-price-rules/preview.png)
 
-La phrase au-dessus du tableau indique combien de produits et de déclinaisons la règle couvre : ici **14 produit(s), 39 déclinaison(s)**. Le tableau montre, pour un échantillon, la **Référence**, le prix **Avant (TTC)** et le prix **Après (TTC)**. Un prix grisé est un prix que cette règle ne change pas.
+La phrase au-dessus du tableau indique combien de produits et de déclinaisons la règle couvre, ici **14 produit(s), 39 déclinaison(s)**. Le tableau montre, pour un échantillon, la **Référence**, le prix **Avant (TTC)** et le prix **Après (TTC)**. Un prix grisé est un prix que cette règle ne change pas.
 
-La prévisualisation part du formulaire tel qu'il est à l'écran : elle fonctionne avant l'enregistrement et ne modifie rien.
+La prévisualisation part du formulaire tel qu'il est à l'écran, donc elle fonctionne avant l'enregistrement et ne modifie rien.
 
 ## Étape 7 : activer la règle
 
@@ -178,15 +178,15 @@ Dans la liste, la colonne **État/région** donne l'état de chaque règle : **I
 
 Pour couper une règle plus tard, décochez la case et enregistrez, ou cliquez sur son état dans la colonne **État/région** de la liste. Un clic sur **Inactif** l'active.
 
-Les prix se recalculent à l'enregistrement. Si la règle touche plus de 5 000 déclinaisons (réglage de la boutique), le calcul est reporté : la liste affiche alors **Prix en attente** à côté de la règle.
+Les prix se recalculent à l'enregistrement. Si la règle touche plus de 5 000 déclinaisons (réglage de la boutique), le calcul est reporté et la liste affiche alors **Prix en attente** à côté de la règle.
 
 Le bouton **Recalculer les prix en attente**, au-dessus de la liste, termine ce travail tout de suite. Il sert aussi après un changement de taux de TVA ou de devise, qui remet les règles actives en attente.
 
 ## Supprimer une règle
 
-Dans la colonne **Actions** de la liste, le bouton rouge supprime la règle après confirmation. Les produits qu'elle couvrait retrouvent aussitôt leur prix catalogue.
+Dans la colonne **Actions** de la liste, le bouton rouge supprime la règle après confirmation. Les produits qu'elle couvrait reviennent aussitôt au prix qu'ils ont sans elle, soit leur prix catalogue si aucune autre règle ni promotion ne les concerne.
 
-Depuis la liste des promotions, l'action **Convertir en règle de prix catalogue** (menu à trois points) crée des règles désactivées équivalentes à une promotion et laisse la promotion intacte : vous coupez l'une et activez l'autre vous-même.
+Depuis la liste des promotions, l'action **Convertir en règle de prix catalogue** (menu à trois points) crée des règles désactivées équivalentes à une promotion et laisse la promotion intacte. Vous coupez l'une et activez l'autre vous-même.
 
 ## Le résultat
 

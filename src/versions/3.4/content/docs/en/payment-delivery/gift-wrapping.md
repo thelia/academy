@@ -1,5 +1,5 @@
 ---
-translatedFrom: '990339d56a9b'
+translatedFrom: '6a27df9208bd'
 title: Offer gift wrapping
 description: Create a gift wrapping, set its price and activate it so the customer can add it to their order.
 sidebar:
@@ -30,12 +30,12 @@ sources:
   - thelia-templates/pdf:invoice.html.twig:245
   - thelia-templates/email:order_confirmation.html.twig:72
   - thelia-templates/flexy:components/Organisms/GiftWrapping/Base.html.twig
-  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:131
+  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:120
 ---
 
 A gift wrapping is a service the customer adds to their order so that it arrives wrapped, for example "Kraft paper and ribbon". You offer it for free or at a price, and the customer can add a short message for the person who will receive the parcel.
 
-**Before you start:** you need an administrator account with access to the configuration. As long as no wrapping is active, the buying path stays as it was before: nothing is shown to the customer.
+**Before you start:** you need an administrator account with access to the configuration. As long as no wrapping is active, the buying path stays as it was before and nothing is shown to the customer.
 
 ## Step 1: open the list of wrappings
 

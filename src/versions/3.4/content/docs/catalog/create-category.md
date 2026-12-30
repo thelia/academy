@@ -4,7 +4,7 @@ description: Ajouter une catégorie, ou une sous-catégorie, pour ranger vos pro
 sidebar:
   order: 10
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/create-category
   - thelia-templates/default-twig:_side_nav.html.twig:142
@@ -48,8 +48,8 @@ Une fenêtre **Créer une nouvelle catégorie** s'ouvre.
 
 ![Fenêtre Créer une nouvelle catégorie](../../../assets/captures/fr/catalog/create-category/modal.png)
 
-1. Dans **Titre de la catégorie**, saisissez le nom que verront vos clients, par exemple `Chaussures`. Ce champ est obligatoire (il porte une étoile).
-2. Laissez **Cette catégorie est en ligne** cochée (elle l'est par défaut) si les clients doivent la voir tout de suite. Décochée, la catégorie est créée hors ligne : les clients ne peuvent pas ouvrir sa page.
+1. Dans **Titre de la catégorie**, saisissez le nom que verront vos clients, par exemple `Chaussures`. Ce champ est obligatoire, comme l'indique son étoile.
+2. Laissez **Cette catégorie est en ligne** cochée (elle l'est par défaut) si les clients doivent la voir tout de suite. Décochée, la catégorie est créée hors ligne et les clients ne peuvent pas ouvrir sa page.
 3. Cliquez sur **Créer**.
 
 Pour fermer la fenêtre sans rien créer, cliquez sur **Annuler**.
@@ -60,7 +60,7 @@ Depuis la liste de premier niveau, la catégorie créée est de premier niveau. 
 
 Après le clic sur **Créer**, la fiche de la catégorie s'ouvre. Elle est montrée ici avec la catégorie **Salon** de la démo.
 
-Le drapeau surligné à côté de **Modifier en** indique la langue de la fiche. Elle n'est pas toujours celle de l'interface. Le titre que vous venez de saisir est enregistré dans cette langue. Pour le saisir dans une autre, cliquez sur le drapeau de cette langue, par exemple **FR**.
+Le bouton avec un drapeau, à droite des onglets, indique la langue de la fiche, qui n'est pas toujours celle de l'interface. Le titre que vous venez de saisir est enregistré dans cette langue. Pour le saisir dans une autre, cliquez sur ce bouton, puis choisissez la langue sous **Modifier en**.
 
 ![Fiche d'une catégorie](../../../assets/captures/fr/catalog/create-category/result.png)
 

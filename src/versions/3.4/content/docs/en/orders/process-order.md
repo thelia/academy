@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'e5516c5d7dba'
+translatedFrom: '4f731026dc2f'
 title: Move an order forward (change its status)
 description: Change an order's status, for example from Paid to Sent, and know what that change triggers.
 sidebar:
   order: 30
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/process-order
   - thelia-templates/default-twig:order/detail.html.twig:38-58
@@ -37,7 +37,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/OrderShipmentManager.php:230
 ---
 
-An order's status tells you where it stands: to be paid, paid, being prepared, shipped. You change it by hand as you process the order, so that you and your customer know where the order stands.
+An order's status tells you where it stands, for example to be paid, paid, being prepared or shipped. You change it by hand as you process the order, so that you and your customer know where the order stands.
 
 **Before you start:** you need at least one order in the store. To find it, see [Track your orders](/en/orders/list-orders/).
 
@@ -58,7 +58,7 @@ The status is changed at the top of the page, under the order reference.
 2. Open the dropdown list. It first shows the current status (here **Paid**), then the statuses you can choose.
 3. Click the status you want, for example **Processing** to say you are preparing the parcel.
 
-The statuses shipped with Thelia are **Not paid**, **Paid**, **Processing**, **Sent**, **Canceled**, **Refunded**, **Partially shipped** and **Awaiting capture**. The last one is used when the payment provider has authorized the payment without taking the money yet: a payment module puts the order there.
+The statuses shipped with Thelia are **Not paid**, **Paid**, **Processing**, **Sent**, **Canceled**, **Refunded**, **Partially shipped** and **Awaiting capture**. The last one is used when the payment provider has authorized the payment without taking the money yet. A payment module puts the order there.
 
 ## Step 3: save the change
 
@@ -70,13 +70,21 @@ If the parcel is leaving, the tutorial [Ship an order and enter the tracking num
 
 ## Step 4: check the history
 
-Further down the page, the history block keeps one line per event on the order, including each status change. In the first screenshot, it is empty: **Nothing has been recorded on this order yet.**
+Further down the page, the history block keeps one line per event on the order, including each status change. In the first screenshot, it is empty and shows **Nothing has been recorded on this order yet.**
 
 ![Order history](../../../../assets/captures/en/orders/process-order/history.png)
 
-The second screenshot shows another order, ORD000000000005, shipped for this example: the status change appears on the line **Status changed from Processing to Sent**, with the author and the date.
+The second screenshot shows another order, ORD000000000005, shipped for this example. The status change appears on the line **Status changed from Processing to Sent**, with the author and the date.
 
 ![History of a shipped order](../../../../assets/captures/en/orders/process-order/history-shipped.png)
+
+## Change the status of several orders
+
+1. In the order list, tick the orders you want. A bar appears above the list.
+2. In the **Move the selected orders to** list, choose the status.
+3. Click **Apply**, in that bar.
+
+An order whose current status does not allow this move is skipped, and a message gives its reference.
 
 ## Which statuses are offered
 
@@ -85,9 +93,9 @@ Depending on the store's configuration, the list does not always offer every sta
 - As long as no transition is set from the current status, the order can go to any status.
 - As soon as at least one transition is set from that status, only the allowed statuses are listed. A line under the list says so: **Only the statuses allowed from the current status are listed.**
 - If no transition is allowed, the list and the button are grayed out and the line reads: **No transition is allowed from the current status.**
-- **Canceled** is not offered when the payment is authorized but not yet taken and your profile does not have the right to capture payments: cancelling would release the authorization at the provider. It is not offered either when the provider accepts a single capture and that capture is still waiting for its answer.
+- **Canceled** is not offered when the payment is authorized but not yet taken and your profile does not have the right to capture payments, because cancelling would release the authorization at the provider. It is not offered either when the provider accepts a single capture and that capture is still waiting for its answer.
 
-This setting is not described here: if a status you need is missing, ask the person who administers the store.
+These moves are set status by status, see [Customize order statuses](/en/orders/order-statuses/). If you have no access to the configuration, ask the person who administers the store.
 
 ## What the change triggers
 

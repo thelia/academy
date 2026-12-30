@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'b22bbb6671fc'
+translatedFrom: 'd1530d0be3de'
 title: Create a folder of contents
 description: Create a folder to hold your text pages (terms of sale, about us, advice), then publish it.
 sidebar:
@@ -36,7 +36,7 @@ sources:
   - thelia-templates/flexy:folder.html.twig:16
 ---
 
-A folder holds the text pages of your store, called contents. For example, a folder **Information** for your terms and conditions and your "about us" page, or a folder **Buying guides** for your advice. You create a folder before the contents it will hold.
+A folder holds the text pages of your store, called contents. You can have a folder **Information** for your terms and conditions and your "about us" page, or a folder **Buying guides** for your advice. You create a folder before the contents it will hold.
 
 **Before you start:** you need an administrator account (see [Discover the back office](/en/getting-started/back-office-tour/)).
 
@@ -47,7 +47,7 @@ A folder holds the text pages of your store, called contents. For example, a fol
 
 ![Left menu with the Folders entry under CMS](../../../../assets/captures/en/content/create-folder/menu.png)
 
-Without the CMS module, **Folders** is an entry of its own in the left menu.
+Without the TheliaCMS module, which is not part of a standard installation, **Folders** is an entry of its own in the left menu.
 
 The **Folders** page lists the top-level folders:
 
@@ -72,7 +72,7 @@ The list shows the title in the store's default language. In the screenshot, tha
 
 The numeric field is the number of the folder that will hold the new one. It contains 0 when you are on the main list: the folder is then placed at the first level, like **Information** or **Blog**. If you opened a folder before clicking **Add a new folder**, the field contains that folder's number and the new folder becomes a subfolder.
 
-The folder is created as a draft. Customers cannot see a draft until you publish it. After creation, you land on the folder's sheet.
+The folder is created as a draft, and customers cannot see it until you publish it. After creation, you land on the folder's sheet.
 
 The title entered here is saved in the store's default language. For other languages, see step 3.
 
@@ -119,7 +119,7 @@ In the list of folders, the **Online** column publishes or removes the folder im
 
 The folder appears in the list, with its state in the **Publication** column: **Draft** until you publish it, **Published** afterwards.
 
-While the folder is a draft or waits for its publication date, the contents for which it is the default folder do not appear on the store. A folder removed from the store after being published does not hide its contents: they stay reachable by their address.
+While the folder is a draft or waits for its publication date, the contents for which it is the default folder do not appear on the store. A folder removed from the store after being published does not hide its contents, which stay reachable by their address.
 
 ![The new folder in the list, as a draft](../../../../assets/captures/en/content/create-folder/result.png)
 

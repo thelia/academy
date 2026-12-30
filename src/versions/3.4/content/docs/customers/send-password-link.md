@@ -22,7 +22,7 @@ sources:
   - thelia-templates/email:I18n/fr_FR.php:58
   - thelia-templates/flexy:reset-password.html.twig:16
   - thelia-templates/flexy:reset-password.html.twig:25
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:518
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:516
 ---
 
 Un client a oublié son mot de passe et vous écrit ou vous appelle. Depuis sa fiche, vous lui envoyez un e-mail avec un lien. Il l'ouvre et choisit lui-même un nouveau mot de passe, sans que vous ayez besoin de le connaître.
@@ -45,16 +45,16 @@ Un message de confirmation s'affiche : **Un lien de réinitialisation du mot de 
 
 Le bouton n'apparaît pas dans quatre cas :
 
-- le client a commandé sans créer de compte (la fiche porte alors le badge **Commande passée sans création de compte**) : il n'a pas de mot de passe à réinitialiser ;
+- le client a commandé sans créer de compte (la fiche porte alors le badge **Commande passée sans création de compte**), puisqu'il n'a pas de mot de passe à réinitialiser ;
 - le client n'a pas d'adresse e-mail ;
-- le client a été anonymisé : il n'y a plus personne à qui écrire ;
+- le client a été anonymisé, et il n'y a plus personne à qui écrire ;
 - votre profil d'administrateur n'a pas le droit de modifier les clients.
 
 ## Ce que reçoit le client
 
 Le client reçoit un e-mail intitulé **Réinitialisez votre mot de passe sur** suivi du nom de votre boutique. Il contient un lien à cliquer ou à copier dans la barre d'adresse du navigateur.
 
-Ce lien ne sert qu'une seule fois. Il cesse de fonctionner 60 minutes après l'envoi, sauf si la durée a été changée dans la boutique ; l'e-mail indique toujours la durée réelle.
+Ce lien ne sert qu'une seule fois. Il cesse de fonctionner 60 minutes après l'envoi, sauf si la durée a été changée dans la boutique. L'e-mail indique toujours la durée réelle.
 
 Le lien ouvre une page de votre boutique où le client tape son nouveau mot de passe, deux fois. Si le lien est périmé ou déjà utilisé, la page affiche **Ce lien n'est plus utilisable** et un bouton **Demander un nouveau lien**. Vous pouvez aussi lui renvoyer un lien depuis sa fiche.
 
@@ -64,7 +64,7 @@ Un message d'erreur s'affiche :
 
 - **Un lien de réinitialisation a déjà été envoyé plusieurs fois à ce client dans la dernière heure.** Chaque client peut recevoir 3 liens par heure. Attendez, puis recommencez.
 - **Le lien de réinitialisation n'a pas pu être envoyé : vérifiez la configuration des courriels de la boutique.** L'e-mail n'est pas parti. Le réglage de l'envoi des e-mails de la boutique est à contrôler.
-- **Le formulaire a expiré. Rechargez la page et réessayez.** La page est restée ouverte trop longtemps : rechargez-la, puis cliquez de nouveau sur le bouton.
+- **Le formulaire a expiré. Rechargez la page et réessayez.** La page est restée ouverte trop longtemps. Rechargez-la, puis cliquez de nouveau sur le bouton.
 
 ## Choisir soi-même le mot de passe
 

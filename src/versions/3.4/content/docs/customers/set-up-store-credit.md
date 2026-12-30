@@ -7,7 +7,7 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.4'
-verified: 2026-12-02
+verified: 2026-12-30
 sources:
   - thelia-modules/CreditAccount:Config/module.xml:18
   - thelia-modules/CreditAccount:Config/module.xml:27
@@ -28,13 +28,13 @@ sources:
   - thelia-modules/Loyalty:Readme.md:3
 ---
 
-Le crédit client est une cagnotte : une somme que votre boutique met sur le compte d'un client, et qu'il dépense sur une commande suivante. Il se remplit seul quand le client commande (fidélité), ou à la main (voir [Créditer ou débiter un client](/customers/credit-a-customer/)). Par exemple, 5 % de chaque commande payée reviennent en crédit.
+Le crédit client est une cagnotte, c'est-à-dire une somme que votre boutique met sur le compte d'un client, et qu'il dépense sur une commande suivante. Il se remplit seul quand le client commande (fidélité), ou à la main (voir [Créditer ou débiter un client](/customers/credit-a-customer/)). Par exemple, 5 % de chaque commande payée reviennent en crédit.
 
-**Avant de commencer :** le module **CreditAccount** (version 4.0 ou plus) est installé et activé (il n'est pas livré avec une installation standard), sur Thelia 3.3 ou plus. Changer la configuration demande le droit de modification du module. Si l'ancien module **Loyalty** est actif, désactivez-le d'abord : tant qu'il l'est, il crédite lui-même les commandes, et le gain de CreditAccount reste en pause pour qu'une commande ne rapporte jamais deux fois.
+**Avant de commencer :** le module **CreditAccount** (version 4.0 ou plus) est installé et activé, car il n'est pas livré avec une installation standard. Il demande Thelia 3.3 ou plus. Changer la configuration demande le droit de modification du module. Si l'ancien module **Loyalty** est actif, désactivez-le d'abord. Tant qu'il est actif, il crédite lui-même les commandes, et le gain de CreditAccount reste en pause pour qu'une commande ne rapporte jamais deux fois.
 
 ## Étape 1 : ouvrir la configuration
 
-1. Dans le menu de gauche, cliquez sur **Modules**.
+1. Dans le menu de gauche, cliquez sur **Modules**, puis sur **Modules**.
 2. Dans la liste, cherchez **CreditAccount**, puis cliquez sur **Configurer**.
 
 La page **Configurer : CreditAccount - Compte crédit client** s'ouvre. Elle a quatre blocs : **Expiration**, **Loyalty**, **Retention** et **Exclusions**.
@@ -74,7 +74,7 @@ Avec **From a grid of tiers**, un tableau apparaît. Chaque ligne dit : à parti
 3. Dans **Credit earned**, saisissez le crédit gagné, par exemple 2.50.
 4. Cliquez sur **Add a tier** pour ajouter une ligne.
 
-Une commande de 50,00 € gagne le crédit du palier qui commence à 50 ; une commande de 100,00 € passe au palier suivant, car le maximum est exclu. Les paliers ne doivent pas se chevaucher et seul le dernier peut ne pas avoir de maximum. Un palier unique sans maximum est une grille d'une ligne.
+Une commande de 50,00 € gagne le crédit du palier qui commence à 50, mais une commande de 100,00 € passe au palier suivant, car le maximum est exclu. Les paliers ne doivent pas se chevaucher et seul le dernier peut ne pas avoir de maximum. Un palier unique sans maximum est une grille d'une ligne.
 
 <!-- capture: loyalty-grid (bloc Loyalty, mode paliers, deux lignes de palier remplies) -->
 
@@ -93,7 +93,7 @@ Un produit est exclu soit seul, soit par sa catégorie ou une catégorie parente
 
 Le message **The configuration is saved.** s'affiche. Le bloc **Retention** règle au bout de combien d'années les mouvements d'un client anonymisé sont supprimés (10 au départ, 0 pour ne jamais les supprimer) : un mouvement d'un client existant n'est jamais supprimé.
 
-L'expiration ne part pas toute seule : une commande à lancer chaque jour fait expirer les crédits arrivés à échéance et envoie l'e-mail d'avertissement. Demandez à votre hébergeur ou à votre développeur de planifier la commande `php Thelia credit-account:expire` une fois par jour. Sans elle, aucun crédit n'expire.
+L'expiration ne part pas toute seule. Une commande à lancer chaque jour fait expirer les crédits arrivés à échéance et envoie l'e-mail d'avertissement. Demandez à votre hébergeur ou à votre développeur de planifier la commande `php Thelia credit-account:expire` une fois par jour. Sans elle, aucun crédit n'expire.
 
 ## Ce que voit le client
 

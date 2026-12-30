@@ -1,5 +1,5 @@
 ---
-translatedFrom: '5c3c15aaac67'
+translatedFrom: '7ca3bcc58dba'
 title: Optimize the search ranking of a product
 description: Choose the address, title and description that search engines read on a product page.
 sidebar:
@@ -27,7 +27,7 @@ sources:
   - thelia-modules/SEOne:Service/MetaTemplate/MetaTemplateService.php:106
 ---
 
-Each product has a web address, a title and a description that search engines such as Google read to understand the page. You set them in the **SEO** tab of the product sheet. SEO stands for search engine optimization: the settings that help your products show up in search results.
+Each product has a web address, a title and a description that search engines such as Google read to understand the page. You set them in the **SEO** tab of the product sheet. SEO stands for search engine optimization, meaning the settings that help your products show up in search results.
 
 **Before you start:** you need an existing product. To create one, see [Create a product](/en/catalog/create-product/).
 
@@ -51,12 +51,12 @@ The language selector **EN**, to the right of the tabs, shows the language of th
 
 What each field does:
 
-- **Rewritten URL**: the readable address of the page, without the domain name (the first part of the address, for example `www.my-store.com`). For the bench, the page opens at `…/solid-pine-bench.html`. If you change this address, the old one redirects to the new one: links already published keep working.
+- **Rewritten URL**: the readable address of the page, without the domain name `www.my-store.com` that comes before it. For the bench, the page opens at `…/solid-pine-bench.html`. If you change this address, the old one redirects to the new one, so links already published keep working.
 - **Page title**: the title written in the page for search engines. The browser also shows it in the tab. If left empty, Thelia uses the template title if there is one, otherwise the product name.
 - **Meta description**: the page summary read by search engines. If left empty, Thelia uses the template description if there is one, otherwise the general description of the shop, which is the same for all products.
 - **Meta keywords**: this field is saved, but the shop does not write it into the page. You can leave it empty.
 
-An address already used by another page of the shop is refused: choose another one.
+An address already used by another page of the shop is refused. Choose another one.
 
 ## Step 3: save
 
@@ -66,7 +66,7 @@ Thelia takes you back to the **SEO** tab. This button saves the four fields abov
 
 ## The SEOne block under the form
 
-Under the button, the **SEOne** block appears if the SEOne module is installed and active (it is not shipped with a standard installation). It is a second form with its own **Save** button: saving one does not save the other.
+Under the button, the **SEOne** block appears if the SEOne module is installed and active. This module is not shipped with a standard installation. It is a second form with its own **Save** button, so saving one does not save the other.
 
 ![SEOne block of the SEO tab](../../../../assets/captures/en/content/product-seo/seone.png)
 
@@ -75,7 +75,7 @@ Under the button, the **SEOne** block appears if the SEOne module is installed a
 - The help text under these boxes warns you: before checking them, make sure the page does not bring in visitors, otherwise you risk losing search ranking. Leave the boxes unchecked unless you have a specific reason.
 - If templates are defined, a box at the top of the block shows the title and description the template would produce if the field were empty. To define them once for all products, see [Generate meta tags from templates](/en/content/seo-meta-templates/).
 
-The other fields of the block (canonical URL, H1 tag, structured data, mesh links) are for advanced settings that this tutorial does not cover.
+The other fields of the block, such as canonical URL, H1 tag, structured data or mesh links, are for advanced settings that this tutorial does not cover.
 
 ## The result
 

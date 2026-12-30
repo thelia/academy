@@ -4,7 +4,7 @@ description: Ajouter une langue, choisir si elle est proposée aux visiteurs et 
 sidebar:
   order: 90
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:settings/languages
   - thelia-templates/default-twig:configuration/index.html.twig:64
@@ -62,7 +62,7 @@ Le tableau liste les langues connues de la boutique. Trois colonnes décident de
 - **Actif** : la langue est utilisable.
 - **Défaut** : la langue de référence de la boutique. Une seule langue l'est.
 
-Dans la démo, le français, l'anglais, l'espagnol et l'italien sont actifs, et l'anglais est la langue par défaut. Les autres langues de la liste existent déjà mais restent éteintes : si la vôtre y figure (par exemple **Deutsch**), vous n'avez pas besoin de la créer, il suffit de l'activer à l'étape 3.
+Dans la démo, le français, l'anglais, l'espagnol et l'italien sont actifs, et l'anglais est la langue par défaut. Les autres langues de la liste existent déjà mais restent éteintes. Si la vôtre y figure, par exemple **Deutsch**, vous n'avez donc pas à la créer et vous passez directement à l'étape 3.
 
 ## Étape 2 : créer une langue absente de la liste
 
@@ -83,11 +83,11 @@ Exemple pour le portugais :
 - **Séparateur de milliers** : une espace (facultatif).
 - **Décimales** : `2`.
 
-Ces valeurs sont celles du français de la démo (jour/mois/année, puis heures:minutes:secondes). Pour une autre langue, adaptez l'ordre et les séparateurs : l'anglais de la démo utilise `m-d-Y` et un point décimal. Ils servent à afficher les dates et les nombres dans cette langue.
+Les formats et les séparateurs servent à afficher les dates et les nombres dans cette langue. Ceux de l'exemple sont ceux du français de la démo, avec le jour, le mois puis l'année. Adaptez-les à votre langue. L'anglais de la démo, par exemple, utilise `m-d-Y` et un point décimal.
 
 3. Cliquez sur **Créer cette langue**.
 
-Une langue créée est **éteinte** : ni **Actif** ni **Visible en front** ne sont cochés au départ.
+Une langue créée est éteinte, car ni **Actif** ni **Visible en front** ne sont cochés au départ.
 
 ## Étape 3 : activer la langue
 
@@ -102,13 +102,13 @@ Ce que chaque case change :
 - **Visible en front** : la langue est marquée comme publique. Elle compte pour la liste des versions de langue du plan de site, quand le module correspondant est actif, et pour le choix de la langue selon le domaine (carte de l'étape 5). Sur le thème Flexy de la démo, le sélecteur de langue du site liste les langues à la fois **Actif** et **Visible en front**, et seulement s'il y en a au moins deux.
 - **Défaut** : cliquer sur la pastille d'une autre langue en fait la langue par défaut, et la coche **Actif** et **Visible en front**. C'est la langue servie à un visiteur qui n'a rien choisi.
 
-Une erreur courante : la langue par défaut ne peut être ni désactivée, ni masquée, ni supprimée. Pour retirer l'anglais de la démo, choisissez d'abord une autre langue par défaut.
+La langue par défaut ne peut être ni désactivée, ni masquée, ni supprimée. Pour retirer l'anglais de la démo, choisissez donc d'abord une autre langue par défaut.
 
-À la création de la langue, puis quand vous cochez **Actif**, Thelia ajoute les traductions livrées avec lui pour ce paramètre régional, s'il en existe (par exemple les noms de pays, les statuts de commande et l'objet des e-mails).
+À la création de la langue, puis quand vous cochez **Actif**, Thelia ajoute les traductions livrées avec lui pour ce paramètre régional, s'il en existe. Ce sont par exemple les noms de pays, les statuts de commande et l'objet des e-mails.
 
 ## Étape 4 : traduire vos produits et vos contenus
 
-Activer une langue ne traduit rien : vos produits, rubriques et pages restent dans leur langue d'origine. Chaque fiche porte un sélecteur de langue d'édition : un bouton avec le drapeau et le code de la langue en cours, par exemple **FR**. Il ouvre un menu **Modifier en** qui liste les langues actives.
+Activer une langue ne traduit ni vos produits, ni vos rubriques, ni vos pages, qui restent dans leur langue d'origine. Vous les traduisez fiche par fiche, avec le bouton qui porte le drapeau et le code de la langue en cours, par exemple **FR**. Il ouvre un menu **Modifier en** qui liste les langues actives.
 
 ![Sélecteur de langue d'édition sur une fiche produit](../../../assets/captures/fr/settings/languages/edit-language.png)
 

@@ -4,7 +4,7 @@ description: Ouvrir la fiche d'un client pour voir ce qu'il a acheté, ses adres
 sidebar:
   order: 10
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/read-customer
   - thelia-templates/default-twig:customer/edit.html.twig:34
@@ -39,7 +39,7 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2493
 ---
 
-La fiche d'un client rassemble sur une seule page ce que la boutique sait de lui : ses coordonnées, ses commandes, ses adresses, son panier. Elle sert par exemple quand un client téléphone pour une commande : vous voyez tout de suite ce qu'il a acheté et à quelle adresse.
+La fiche d'un client rassemble sur une seule page ce que la boutique sait de lui : ses coordonnées, ses commandes, ses adresses, son panier. Elle sert par exemple quand un client téléphone pour une commande. Vous voyez tout de suite ce qu'il a acheté et à quelle adresse.
 
 **Avant de commencer :** il vous faut un compte administrateur qui a le droit de voir les clients. Sans le droit de voir les commandes, la fiche n'affiche ni les chiffres d'achat ni la liste des commandes.
 
@@ -78,7 +78,7 @@ Six tuiles résument le client. Passez la souris sur le petit **i** d'une tuile 
 | **Dernière commande** | La date de la dernière commande comptée. |
 | **Client depuis** | L'ancienneté du compte (jours, mois ou années), avec sa date de création en dessous. **Moins d'un jour** pour un compte créé aujourd'hui. |
 
-Seules les commandes payées, en cours de traitement et envoyées sont comptées. Les commandes annulées, remboursées ou impayées sont laissées de côté : c'est la même règle que sur le tableau de bord.
+Seules les commandes payées, en cours de traitement et envoyées sont comptées. Les commandes annulées, remboursées ou impayées sont laissées de côté, comme sur le tableau de bord.
 
 ## Étape 4 : lire les coordonnées
 
@@ -114,25 +114,24 @@ La section **Commandes** liste les commandes du client, de la plus récente à l
 
 ![Les commandes d'un client](../../../assets/captures/fr/customers/read-customer/orders.png)
 
-Les états de commande de cette liste (**Not paid**, **Paid**, **Sent**) s'affichent en anglais, même si le back-office est en français.
-
 ## Étape 7 : lire les paniers
 
-Un panier est la sélection de produits qu'un client a mise de côté avant de commander. La section **Paniers** est repliée : cliquez sur son titre pour l'ouvrir.
+Un panier est la sélection de produits qu'un client a mise de côté avant de commander. La section **Paniers** est repliée, donc cliquez sur son titre pour l'ouvrir.
 
 ![Les paniers d'un client](../../../assets/captures/fr/customers/read-customer/carts.png)
 
 - **Panier en cours** : le panier que le client a utilisé dans les dernières 24 heures, avec la date de sa dernière activité et le total hors taxes (**HT**, c'est-à-dire sans la TVA). Cliquez sur le nom d'un produit pour ouvrir sa fiche. Un produit offert ou en promotion porte le repère **Proposé** ou **Promo**.
 - **Paniers abandonnés** : les paniers que le client n'a pas transformés en commande et qu'il n'a plus touchés depuis plus de 24 heures.
 
-La boutique supprime les paniers sans commande au bout d'un certain nombre de jours (60 par défaut, c'est la durée affichée en bas de la section) : un panier plus ancien ne peut plus être affiché.
+La boutique supprime les paniers sans commande au bout d'un certain nombre de jours (60 par défaut, la durée affichée en bas de la section). Un panier plus ancien ne peut plus être affiché.
 
 ## Étape 8 : repérer les autres sections
 
-D'autres sections complètent la fiche, selon les droits de votre compte. **Moyens de paiement** et **Abonnements** se trouvent entre les adresses et les commandes ; **Données personnelles** est la dernière section de la fiche.
+D'autres sections complètent la fiche, selon les droits de votre compte. **Moyens de paiement** et **Abonnements** se trouvent entre les adresses et les commandes. La section **Retours**, présente quand les retours sont activés et que votre compte y a accès, vient après les commandes, et **Données personnelles** est la dernière section de la fiche.
 
 - **Moyens de paiement** : les moyens de paiement que le client a enregistrés sur votre boutique, par exemple une carte. Sur la démonstration, la section affiche **Ce client n'a enregistré aucun moyen de paiement.**
 - **Abonnements** : les abonnements du client.
+- **Retours** : les demandes de retour du client, chargées quand vous ouvrez la section.
 - **Données personnelles** : le téléchargement des données du client et son anonymisation, voir [Exporter ou anonymiser les données d'un client (RGPD)](/customers/personal-data/).
 
 ![Les moyens de paiement enregistrés](../../../assets/captures/fr/customers/read-customer/payment-methods.png)

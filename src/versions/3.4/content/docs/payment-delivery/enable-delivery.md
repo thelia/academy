@@ -4,7 +4,7 @@ description: Activer un mode de livraison puis lui indiquer les zones où il liv
 sidebar:
   order: 50
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/enable-delivery
   - thelia-templates/default-twig:module/list.html.twig:110
@@ -27,25 +27,26 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/ShippingFacade.php:420
   - thelia/thelia:core/lib/Thelia/Domain/Cart/Service/CartGuard.php:168
   - thelia-modules/VirtualProductDelivery:VirtualProductDelivery.php:70
+  - thelia/thelia-skeleton:composer.json
 ---
 
 Un mode de livraison est la façon dont le client reçoit sa commande, par exemple la livraison à domicile. Pour qu'il apparaisse au moment de la commande, il doit être activé et rattaché aux zones où il livre.
 
-**Avant de commencer :** il vous faut au moins une zone de livraison, c'est-à-dire un groupe de pays comme « France ». La boutique de démonstration en contient déjà ; pour créer les vôtres, suivez [Créer une zone de livraison](/payment-delivery/create-shipping-zone/).
+**Avant de commencer :** il vous faut au moins une zone de livraison, c'est-à-dire un groupe de pays comme « France ». La boutique de démonstration en contient déjà. Pour créer les vôtres, suivez [Créer une zone de livraison](/payment-delivery/create-shipping-zone/).
 
 ## Étape 1 : vérifier que le mode de livraison est activé
 
-Un mode de livraison est un module, un petit programme ajouté à la boutique. La boutique de démonstration en contient deux : **CustomDelivery** (livraison à tarifs que vous fixez) et **VirtualProductDelivery** (produits téléchargeables, sans configuration).
+Un mode de livraison est un module, un petit programme ajouté à la boutique. La boutique de démonstration en contient deux : **CustomDelivery** (livraison à tarifs que vous fixez) et **VirtualProductDelivery** (produits téléchargeables, sans configuration). Une installation standard apporte aussi **LocalPickup**, le retrait sur place.
 
 1. Dans le menu à gauche, cliquez sur **Modules**, puis sur **Modules**.
 2. Au-dessus de la liste, cliquez sur **Livraison**.
-3. Regardez l'interrupteur à droite de la ligne du module : vert, le module est activé.
+3. Regardez l'interrupteur à droite de la ligne du module. S'il est vert, le module est activé.
 
 ![Modules de livraison dans la liste des modules](../../../assets/captures/fr/payment-delivery/enable-delivery/modules.png)
 
-Si l'interrupteur est gris, cliquez dessus pour activer le module. Il n'apparaît pas dans la liste ? Le filtre **Actif** est choisi par défaut : cliquez sur **Tous**, à droite, pour voir aussi les modules désactivés.
+Si l'interrupteur est gris, cliquez dessus pour activer le module. Un module désactivé n'apparaît pas tout de suite dans la liste, car le filtre **Actif** est choisi par défaut. Cliquez sur **Tous**, à droite, pour le voir.
 
-Un module désactivé n'est jamais proposé au client : la boutique ne cherche les modes de livraison que parmi les modules activés.
+Un module désactivé n'est jamais proposé au client, car la boutique ne cherche les modes de livraison que parmi les modules activés.
 
 ## Étape 2 : ouvrir la configuration du transport
 
@@ -54,13 +55,13 @@ Un module désactivé n'est jamais proposé au client : la boutique ne cherche l
 
 ![Carte Configuration du transport dans la configuration](../../../assets/captures/fr/payment-delivery/enable-delivery/hub.png)
 
-Ne la confondez pas avec la carte voisine **Zones de livraison** : celle-ci sert à créer les zones et à choisir leurs pays.
+Ne la confondez pas avec la carte voisine **Zones de livraison**, qui sert à créer les zones et à choisir leurs pays.
 
 L'écran **Configuration du transport** liste chaque mode de livraison et, en face, les zones où il livre.
 
 ![Liste des modes de livraison et de leurs zones](../../../assets/captures/fr/payment-delivery/enable-delivery/zones-list.png)
 
-Un mode sans zone affiche « Ce module de transport n'est associé à aucune zone de livraison ». Sur la capture, un bandeau **Attention** apparaît au-dessus du tableau : il cite la zone **Suisse**, créée pour l'exemple, qui n'est rattachée à aucun mode de livraison. Il est expliqué à l'étape 4.
+Un mode sans zone affiche « Ce module de transport n'est associé à aucune zone de livraison ». Sur la capture, un bandeau **Attention** apparaît au-dessus du tableau et cite la zone **Suisse**, créée pour l'exemple, qui n'est rattachée à aucun mode de livraison. Il est expliqué à l'étape 4.
 
 ## Étape 3 : rattacher une zone au mode de livraison
 
@@ -82,13 +83,13 @@ Le bandeau apparaît quand au moins une zone n'est rattachée à aucun mode de l
 
 ![Bandeau Attention qui cite la zone Suisse](../../../assets/captures/fr/payment-delivery/enable-delivery/warning.png)
 
-La zone **Suisse** de la capture n'a aucun pays : le bandeau la cite quand même, car il ne regarde que le rattachement aux modes de livraison.
+La zone **Suisse** de la capture n'a aucun pays, mais le bandeau la cite quand même, car il ne regarde que le rattachement aux modes de livraison.
 
-Pour un client dont le pays n'appartient qu'à ces zones, aucun mode de livraison n'est proposé pour des produits physiques : la boutique ne propose un mode que si la zone du pays de livraison lui est rattachée. Pour corriger, rattachez la zone à un mode de livraison comme à l'étape 3. Le nom de la zone dans le bandeau ouvre l'écran de ses pays, pas celui du rattachement.
+Pour un client dont le pays n'appartient qu'à ces zones, aucun mode de livraison n'est proposé pour des produits physiques, car la boutique ne propose un mode que si la zone du pays de livraison lui est rattachée. Pour corriger, rattachez la zone à un mode de livraison comme à l'étape 3. Le nom de la zone dans le bandeau ouvre l'écran de ses pays, pas celui du rattachement.
 
-Le bandeau ne dit pas si le module est activé : une zone rattachée à un module désactivé ne le déclenche pas. Vérifiez donc aussi l'étape 1.
+Le bandeau ne dit pas si le module est activé, et une zone rattachée à un module désactivé ne le déclenche pas. Vérifiez donc aussi l'étape 1.
 
-Le module **VirtualProductDelivery** n'a pas besoin de zone : pour un panier qui ne contient que des produits téléchargeables, la boutique ne vérifie pas les zones.
+Le module **VirtualProductDelivery** n'a pas besoin de zone, car la boutique ne vérifie pas les zones pour un panier qui ne contient que des produits téléchargeables.
 
 ## Le résultat
 

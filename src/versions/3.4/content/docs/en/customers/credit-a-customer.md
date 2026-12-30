@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a9a4da6cc982'
+translatedFrom: '9ad1218ae3ec'
 title: Credit or debit a customer by hand
 description: Add or take back credit on a customer account with a reason, read their balance and journal, and see what the customer reads in their account.
 sidebar:
@@ -23,9 +23,9 @@ sources:
   - thelia-modules/CreditAccount:EventListener/OrderStatusListener.php:113
 ---
 
-A goodwill gesture becomes credit: you add an amount to the customer's account, and they spend it on their next order. Conversely, you can take back credit added by mistake. For example, 50 of goodwill after a late delivery.
+A goodwill gesture takes the form of credit. You add an amount to the customer's account, for example €50 after a late delivery, and they spend it on their next order. Conversely, you can take back credit added by mistake.
 
-**Before you start:** the **CreditAccount** module must be installed and active (it is not shipped with a standard installation). Reading a customer's balance and history needs the customers right. Writing a movement needs a separate right, `module.creditaccount.manual-credit`, which your administrator profile must have: without it, the form does not appear and the customer is read-only.
+**Before you start:** the **CreditAccount** module must be installed and active, because it is not shipped with a standard installation. Reading a customer's balance and history needs the customers right. Writing a movement needs a separate right, `module.creditaccount.manual-credit`, which your administrator profile must have. Without it, the form does not appear and you can only read the account.
 
 ## Step 1: open the customer sheet
 
@@ -43,30 +43,30 @@ The labels of this block are shown in English in version 4.0.0 of the module wha
 
 1. Under **Write a movement**, choose **Credit the account** to add credit, or **Debit the account** to take some back.
 2. In **Amount**, enter the sum, for example 50.
-3. In **Reason (required)**, enter the reason, for example "Goodwill after a late delivery". The reason is required, 255 characters at most.
+3. In **Reason (required)**, enter the reason, for example "Goodwill after a late delivery". It is required, 255 characters at most.
 4. Click **Write the movement**.
 
-The message **The movement is written.** appears. A debit larger than the balance is refused, with the balance spelled out: the balance never goes below zero.
+The message **The movement is written.** appears. A debit larger than the balance is refused, with the balance spelled out, because the balance never goes below zero.
 
 <!-- capture: customer-credit-form (filled form: a credit of 50 with its reason, before sending) -->
 
 ## Step 3: read the journal
 
-The balance is the sum of the movements of the **Journal**: a credit and a debit are lines, never a value written apart. Each line gives:
+The balance is the sum of the movements of the **Journal**, where each credit and each debit has its line. A line gives:
 
 - the **Date** and the kind of movement, in **Movement**;
 - the **Amount**, green for a credit and red for a debit;
-- the reason (**Reason**) and the author (**By**): the account that wrote the movement;
+- the reason (**Reason**) and the author (**By**), that is the account that wrote the movement;
 - the linked order (**Order**), clickable, when the movement comes from an order;
 - the end date (**Expires**) of the credit, if expiration is on.
 
-When the pot is fed by purchases, or spent at the payment step, the journal says so too: an earning on an order, the earning taken back if the order is canceled or refunded, the credit used, the credit given back. Past the first page, page numbers appear under the table.
+The journal also shows the earnings on orders, the earnings taken back when an order is canceled or refunded, the credit used at the payment step and the credit given back. Past the first page, page numbers appear under the table.
 
 <!-- capture: customer-credit-journal (journal with the goodwill gesture, an earning on an order and a credit used) -->
 
 ## Step 4: find the movement on the customer's side
 
-The customer sees their credit in their account, at the bottom of the **My profile** page, under **My credit account**: their **Balance**, then their **History** with the date, the kind, the reason and the amount. A movement you wrote is called **Adjustment by the shop**, with your reason. Customers read the reasons: write them for the customer.
+The customer sees their credit in their account, at the bottom of the **My profile** page, under **My credit account**: their **Balance**, then their **History** with the date, the kind, the reason and the amount. A movement you wrote is called **Adjustment by the shop**, with your reason. Customers read the reasons, so write them for the customer.
 
 ## The result
 

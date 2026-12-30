@@ -1,5 +1,5 @@
 ---
-translatedFrom: '1091b13c0e3d'
+translatedFrom: 'c433c1356c19'
 title: Discover the back office
 description: Log in to the store administration and read the dashboard.
 sidebar:
@@ -12,7 +12,7 @@ sources:
 
 The back office is your store's administration area. This is where you manage products, orders and customers. This tutorial shows you how to get in and how to read the first page.
 
-**Before you start:** you need your store's address and an administrator account (username and password).
+**Before you start:** you need your store's address and the username and password of an administrator account.
 
 ## Step 1: log in
 
@@ -23,7 +23,7 @@ The back office is your store's administration area. This is where you manage pr
 
 ![Back office login screen](../../../../assets/captures/en/getting-started/back-office-tour/login.png)
 
-Lost your password? Click **Forgot your password?** under the field.
+If you have lost your password, click **Forgot your password?** under the field.
 
 ## Step 2: read the dashboard
 
@@ -53,7 +53,7 @@ The top bar holds the tools available on every page:
 - the **Search...** field, to find a product, a category, a brand, a content, a customer or an order;
 - the installed Thelia version, to give when you ask for help;
 - the **interface language**: click the flag to switch the back office to another language;
-- the eye: **View site**, opens your store in a new tab;
+- the eye **View site** opens your store in a new tab;
 - the shield: **Account security**;
 - your username: **Edit profile**;
 - the red icon: **Logout**.

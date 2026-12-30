@@ -4,7 +4,7 @@ description: Ouvrir la fiche d'un produit pour la corriger, enregistrer sans rie
 sidebar:
   order: 70
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/edit-product
   - thelia-templates/default-twig:catalog/product/edit.html.twig:31
@@ -79,13 +79,13 @@ Dans **Général**, vous pouvez changer, entre autres :
 - **Titre du produit** : le nom affiché aux clients, par exemple « T-shirt coton bio » ;
 - **Résumé** : une ou deux phrases ;
 - **Description détaillée** : le texte complet ;
-- **Conclusion** : un texte libre en plus de la description. Le thème Flexy fourni (l'apparence de boutique installée avec Thelia) ne l'affiche pas sur la page d'un produit ;
+- **Conclusion** : un texte libre en plus de la description. Le thème Flexy, l'apparence de boutique installée avec Thelia, ne l'affiche pas sur la page d'un produit ;
 - **Ce produit est en ligne** : décochez pour cacher le produit aux clients (voir [Mettre un produit en ligne ou hors ligne](/catalog/publish-product/)) ;
-- **Catégorie par défaut**, **Gabarit du produit** et **Marque / Fournisseur** : choisissez une autre valeur dans la liste. Le gabarit est le modèle qui indique les déclinaisons et les caractéristiques utilisables sur la fiche.
+- **Catégorie par défaut** et **Marque / Fournisseur** : choisissez une autre valeur dans la liste.
 
-Le titre, le résumé, la description et la conclusion s'écrivent langue par langue. La langue en cours d'édition est celle du drapeau à droite des onglets (ici FR) : pour corriger le texte anglais, cliquez sur ce drapeau, choisissez EN, puis modifiez les textes. La référence est la même dans toutes les langues.
+Le titre, le résumé, la description et la conclusion s'écrivent langue par langue. La langue en cours d'édition est celle du drapeau à droite des onglets (ici FR) : pour corriger le texte anglais, cliquez sur ce drapeau, choisissez **English**, puis modifiez les textes. La référence est la même dans toutes les langues.
 
-Si vous changez le **Gabarit du produit**, un message **Attention** s'ouvre : certaines combinaisons du produit peuvent être supprimées et leurs prix sont à refaire. Lisez-le avant de continuer.
+Le gabarit est le modèle qui indique les déclinaisons et les caractéristiques utilisables sur la fiche. Changez-le dans l'onglet **Déclinaisons & caractéristiques** (voir [Créer un gabarit de produit](/catalog/product-template/)). Dans l'onglet **Général**, la liste **Gabarit du produit** ouvre un message **Attention**, mais votre choix n'y est pas enregistré dans cette version.
 
 ## Étape 4 : enregistrer
 

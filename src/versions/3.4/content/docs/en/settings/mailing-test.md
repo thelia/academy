@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2243a8d3ac9b'
+translatedFrom: '7af24f14978e'
 title: Check that the store sends emails
 description: Send a test email from the back office to find out whether the store's emails go out.
 sidebar:
@@ -30,7 +30,7 @@ sources:
 
 Your store sends emails to your customers, for example to confirm an order. This tutorial shows you how to send a test email to your own address, so you know sending works before a customer is waiting for one.
 
-**Before you start:** you need an administrator account and the store's email address entered in the store information. It is used as the sender of the test message.
+**Before you start:** you need an administrator account. The store's email address must be entered in the store information, because it is used as the sender of the test message.
 
 ## Step 1: open the page
 
@@ -39,11 +39,11 @@ Your store sends emails to your customers, for example to confirm an order. This
 
 ![Mailing system configuration page](../../../../assets/captures/en/settings/mailing-test/page.png)
 
-At the top of the page, a **Configuration mailing system** block lists the sending settings: host, port, username, password, encryption. You do not need to change anything there to run the test.
+At the top of the page, the **Configuration mailing system** block holds the sending settings, such as the host, the port, the username and the password. You do not need to change anything there to run the test.
 
-If the message **Your mailing system has been configured in .env file and cannot be changed here.** appears, the form is greyed out: these settings are handled by whoever hosts your site.
+If the message **Your mailing system has been configured in .env file and cannot be changed here.** appears, the form is greyed out, because these settings are handled by whoever hosts your site.
 
-Without that message, the form can be edited. The page still always shows the warning **Be careful, we do not advise to use this interface. It's safer to put your smtp informations in your environement variables.** Leave the form as it is and ask whoever hosts your site to set up sending.
+Without that message, the form can be edited, but the page always shows the warning **Be careful, we do not advise to use this interface. It's safer to put your smtp informations in your environement variables.** So leave the form as it is and ask whoever hosts your site to set up sending.
 
 ## Step 2: send the test email
 
@@ -53,7 +53,7 @@ Without that message, the form can be edited. The page still always shows the wa
 
 ![Test your configuration block with an address entered](../../../../assets/captures/en/settings/mailing-test/test-form.png)
 
-One click is enough: the message goes out right away, with no confirmation step. Each administrator can send at most ten tests in ten minutes. Beyond that, the page answers **Too many test mails in a short time: wait a few minutes before the next one.**
+The message goes out right away, with no confirmation step. Each administrator can send ten tests in ten minutes. Beyond that, the page answers **Too many test mails in a short time: wait a few minutes before the next one.**
 
 ## Step 3: read the answer
 
@@ -69,4 +69,4 @@ The green message only means that sending was not refused. Then open the inbox o
 
 ## The result
 
-You know whether your store can send emails. A green message and a received email confirm that sending works. Otherwise, you have an exact text to pass on to whoever hosts your site.
+A green message and a received email confirm that your store can send emails. Otherwise, you have an exact text to pass on to whoever hosts your site.

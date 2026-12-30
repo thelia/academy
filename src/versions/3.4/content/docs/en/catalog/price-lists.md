@@ -1,11 +1,11 @@
 ---
-translatedFrom: '2ebe8fa86cae'
+translatedFrom: '45b618d8f22d'
 title: Create price lists and assortments
 description: Give a customer group or a customer their own prices, reserve part of the catalog for them and choose who sees the prices.
 sidebar:
   order: 330
 thelia: '3.4'
-verified: 2026-11-13
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:_side_nav.html.twig:156
   - thelia-templates/default-twig:pricing/price-list/list.html.twig
@@ -30,11 +30,11 @@ sources:
   - thelia/thelia:CHANGELOG.md:118
 ---
 
-A price list gives a customer group, or a single customer, negotiated prices. An assortment reserves part of the catalog for the people who are entitled to it. This is useful for selling to businesses: each one sees their own catalog at their own prices.
+A price list gives a customer group, or a single customer, negotiated prices. An assortment reserves part of the catalog for the people who are entitled to it. This is useful for selling to businesses, since each one sees their own catalog at their own prices.
 
 Example: a "Resellers" list with product A at 50 and product B at 60, assigned to the resellers group.
 
-**Before you start:** the products and their combinations exist, with a reference (see [Create a product](/en/catalog/create-product/)). The customer groups exist (see [Create customer groups](/en/customers/customer-groups/)). A shop that is updated does not change until you create a list or an assortment rule, and as long as the price display stays on **Visible**.
+**Before you start:** the products and their combinations exist, with a reference (see [Create a product](/en/catalog/create-product/)). The customer groups exist (see [Create customer groups](/en/customers/customer-groups/)). A shop that is updated does not change until you create a list or an assortment rule, and as long as the price display stays on **Visible**. An administrator limited to some sale units can view price lists and assortment rules, but not change them.
 
 A combination is a variant of the product, for example a volume.
 
@@ -59,7 +59,7 @@ Example: a group list (priority 30) gives 50 for A and 60 for B. A customer list
 9. Leave **Active** ticked. A list that is turned off applies to nobody.
 10. Click **Create**.
 
-A list in another currency than the one the customer is browsing prices nothing.
+A list prices nothing when the customer is browsing in a currency other than the list's.
 
 ### Exclusive list
 
@@ -130,7 +130,7 @@ The price display is set for the whole shop, then overridden product by product.
 3. In the **Prices** card, choose **Display of the prices**:
    - **Visible**: every visitor sees the prices and may buy.
    - **Identified customers only**: a visitor sees no price and is asked to sign in.
-   - **On request**: nobody sees a price, a price request is offered instead.
+   - **On request**: nobody sees a price, and a price request is offered instead.
 4. Save.
 
 For a single product, open it, click the **Combinations** tab, find **Display of the prices**, choose an option in **Display for this product** and save. **Like the shop** follows the general setting.
@@ -153,7 +153,7 @@ The table gives, for each combination: the price kept (excluding taxes), its **S
 
 ## What this feature does not do
 
-- A list is not assigned to a company: only to a group or to a customer.
+- A list is not assigned to a company, only to a group or to a customer.
 - The quick order without a cart and the shopping lists pick the tier from the typed quantity alone.
 - A cart line keeps the trace of a deleted list until the cart is used or purged.
 

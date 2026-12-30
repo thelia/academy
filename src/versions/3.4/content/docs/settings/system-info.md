@@ -27,9 +27,9 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-copy-to-clipboard_controller.js
 ---
 
-La page **Informations système** résume dans quel environnement tourne votre boutique : version de Thelia, de PHP, de la base de données, dossiers du serveur. Quand vous demandez de l'aide à votre hébergeur ou à un développeur, un bouton copie ces informations pour que vous les lui transmettiez.
+La page **Informations système** donne la version de Thelia, de PHP et de la base de données, et l'état des dossiers du serveur. Quand vous demandez de l'aide à votre hébergeur ou à un développeur, un bouton copie ces informations pour que vous les lui transmettiez.
 
-**Avant de commencer :** il vous faut un compte administrateur. La page est en lecture seule : elle ne modifie rien.
+**Avant de commencer :** il vous faut un compte administrateur. La page est en lecture seule et ne modifie rien.
 
 ## Étape 1 : ouvrir la page
 
@@ -44,9 +44,9 @@ La page se compose de cartes. Chaque ligne est un nom à gauche et sa valeur à 
 
 ![Page Informations système](../../../assets/captures/fr/settings/system-info/page.png)
 
-- **Thelia** : la **Version** de Thelia, l'**Environnement** et le **Mode debug**, deux réglages destinés aux développeurs (sur la capture, une installation de test : `dev`, debug **Oui**), les modèles actifs du back-office et de la boutique (le thème d'affichage, par exemple `flexy`), et la **Racine du projet**, le dossier du serveur où est installée la boutique.
-- **PHP** : PHP est le langage dans lequel Thelia est écrit. La carte donne sa **Version** et des limites : **memory_limit** (mémoire accordée à un traitement), **post_max_size** (taille maximale de tout ce qu'un formulaire envoie en une fois) et **upload_max_filesize** (taille maximale d'un fichier envoyé, par exemple une image), **max_execution_time** (durée maximale d'un traitement, en secondes) et **date.timezone** (le fuseau horaire). La dernière ligne, **OPcache**, est un accélérateur de PHP : le badge est vert avec **Oui** s'il est actif, jaune s'il ne l'est pas.
-- **Extensions PHP** : la liste des modules de PHP dont Thelia a besoin. Une pastille verte indique une extension présente, une pastille rouge une extension manquante : dans ce cas, transmettez son nom à votre hébergeur.
+- **Thelia** : la **Version** de Thelia, les modèles actifs du back-office et de la boutique, c'est-à-dire leur thème d'affichage, par exemple `flexy`, et la **Racine du projet**, le dossier du serveur où est installée la boutique. L'**Environnement** et le **Mode debug** sont deux réglages destinés aux développeurs. Sur la capture, une installation de test, ils valent `dev` et **Oui**.
+- **PHP** : PHP est le langage dans lequel Thelia est écrit. La carte donne sa **Version** et des limites : **memory_limit** (mémoire accordée à un traitement), **post_max_size** (taille maximale de tout ce qu'un formulaire envoie en une fois) et **upload_max_filesize** (taille maximale d'un fichier envoyé, par exemple une image), **max_execution_time** (durée maximale d'un traitement, en secondes) et **date.timezone** (le fuseau horaire). La dernière ligne, **OPcache**, est un accélérateur de PHP. Son badge est vert avec **Oui** s'il est actif, jaune s'il ne l'est pas.
+- **Extensions PHP** : la liste des modules de PHP dont Thelia a besoin. Une pastille verte indique une extension présente. Une pastille rouge indique une extension manquante, dont vous transmettez le nom à votre hébergeur.
 - **Symfony** : Symfony est la base technique sur laquelle repose Thelia. La carte donne sa **Version**, la date de **Fin de maintenance** (fin des corrections) et de **Fin de vie** (fin du support), au format mois/année.
 
 ## Étape 3 : lire la base de données et le cache
@@ -59,20 +59,20 @@ La carte **Base de données** décrit l'endroit où sont enregistrés produits, 
 
 La carte **Cache et journaux** concerne deux dossiers du serveur :
 
-- le **Répertoire de cache** garde des copies de calculs déjà faits pour aller plus vite. La **Taille du cache** indique son poids ; si le dossier contient trop de fichiers pour être compté, la valeur est **Non calculé** ;
+- le **Répertoire de cache** garde des copies de calculs déjà faits pour aller plus vite. La **Taille du cache** indique son poids. Si le dossier contient trop de fichiers pour être compté, la valeur est **Non calculé** ;
 - le **Répertoire des journaux** contient les journaux de la boutique. Le **Niveau de journalisation Thelia** dit quel niveau de détail est enregistré.
 
-Chaque dossier porte un badge : **Accessible en écriture** (vert) ou **Non accessible en écriture** (rouge). Si un dossier est en rouge, signalez-le à votre hébergeur.
+Chaque dossier porte un badge vert, **Accessible en écriture**, ou rouge, **Non accessible en écriture**. Signalez un dossier en rouge à votre hébergeur.
 
 Le bouton **Configuration avancée** ouvre la page qui permet de vider le cache (voir [Vider le cache de la boutique](/settings/clear-cache/)).
 
 ## Étape 4 : copier le récapitulatif
 
 1. En haut à droite de la page, cliquez sur **Copier le récapitulatif**.
-2. Le bouton affiche **Copié** pendant 2 secondes : le texte est dans le presse-papiers.
+2. Le bouton affiche **Copié** pendant 2 secondes et le texte est dans le presse-papiers.
 3. Collez-le dans votre message au support, avec le raccourci Ctrl+V (Cmd+V sur Mac).
 
-Le texte copié reprend toutes les cartes, avec la date et l'heure. Il est écrit en anglais, quelle que soit la langue du back-office.
+Le texte copié reprend toutes les cartes, avec la date et l'heure. Il est toujours en anglais, quelle que soit la langue du back-office.
 
 ## Le résultat
 

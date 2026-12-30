@@ -43,9 +43,9 @@ sources:
   - thelia-modules/Cheque:Listener/SendPaymentConfirmationEmail.php:51
 ---
 
-Votre boutique envoie des e-mails automatiques : confirmation de commande, avis d'expédition, mot de passe oublié. Ce tutoriel montre comment changer leur objet et leur texte, pour qu'ils parlent comme votre boutique.
+Votre boutique envoie seule certains e-mails, comme la confirmation de commande, l'avis d'expédition ou le mot de passe oublié. Ce tutoriel montre comment changer leur objet et leur texte, pour qu'ils parlent comme votre boutique.
 
-**Avant de commencer :** il vous faut un compte administrateur. Pour recevoir un essai, l'envoi des e-mails doit fonctionner : voir [Vérifier l'envoi des e-mails de la boutique](/settings/mailing-test/).
+**Avant de commencer :** il vous faut un compte administrateur. Pour recevoir un essai, l'envoi des e-mails doit fonctionner. Voir [Vérifier l'envoi des e-mails de la boutique](/settings/mailing-test/).
 
 ## Étape 1 : choisir le message
 
@@ -71,7 +71,7 @@ Quelques messages utiles :
 
 ## Étape 2 : choisir la langue
 
-Un client reçoit l'e-mail dans sa propre langue. Chaque langue a donc son propre objet et son propre texte.
+Un client reçoit l'e-mail dans sa propre langue, donc chaque langue a son propre objet et son propre texte.
 
 1. Sur la fiche du message, ouvrez le sélecteur de langue, à droite des onglets.
 2. Choisissez la langue à modifier, par exemple **FR**.
@@ -85,7 +85,7 @@ L'objet est la ligne qui s'affiche dans la boîte de réception du client avant 
 ![Fiche d'un message e-mail](../../../assets/captures/fr/settings/email-templates/edit.png)
 
 1. Dans **Objet de l'e-mail**, modifiez le texte, par exemple `Merci pour votre commande {{ order_ref }}`.
-2. Ne modifiez pas **Code du message** : la boutique retrouve le message par ce code. Le champ **Titre** sert seulement à vous repérer dans la liste (c'est lui qui s'affiche dans la colonne **Objet**), le client ne le voit pas.
+2. Ne modifiez pas **Code du message**, car la boutique retrouve le message par ce code. Le champ **Titre** sert seulement à vous repérer, car c'est lui qui s'affiche dans la colonne **Objet** de la liste. Le client ne le voit pas.
 
 Si la zone de texte du message est vide, comme pour la confirmation de commande (voir l'étape 4), n'enregistrez pas après avoir changé seulement l'objet : l'enregistrement retire le fichier qui porte le texte du message, et le message ne part plus. Saisissez aussi le texte à l'étape 4 avant d'enregistrer.
 
@@ -94,11 +94,11 @@ Dans l'objet et dans le texte, les éléments entre doubles accolades sont rempl
 - `{{ order_ref }}` devient la référence de la commande, par exemple `ORD000000000005`.
 - `{{ config("store_name") }}` devient le nom de votre boutique.
 
-Recopiez-les tels quels, avec les accolades et les espaces. Les variables disponibles dépendent du message : reprenez celles que le message contient déjà dans son objet.
+Recopiez-les tels quels, avec les accolades et les espaces. Les variables disponibles dépendent du message, donc reprenez celles qu'il contient déjà dans son objet.
 
 ## Étape 4 : changer le texte du message
 
-Un message existe en deux versions : une version **HTML** (mise en forme, couleurs, logo) et une version **texte** simple, utilisée par les messageries qui n'affichent pas la mise en forme.
+Un message existe en deux versions. La version **HTML** a une mise en forme, des couleurs et un logo. La version **texte**, toute simple, sert aux messageries qui n'affichent pas la mise en forme.
 
 Pour chaque version, le texte vient de deux endroits possibles :
 

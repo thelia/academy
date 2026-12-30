@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fced64374183'
+translatedFrom: '2652876dedf2'
 title: View and export newsletter subscribers
 description: See the list of people signed up to your newsletter, download it as a file and stop new sign-ups.
 sidebar:
@@ -26,8 +26,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Action/Newsletter.php:67
   - thelia-templates/flexy:src/Form/CustomerInformationsForm.php:98
   - thelia/thelia:core/lib/Thelia/Domain/Marketing/Service/NewsletterSubscriber.php:44
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:299
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:325
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:298
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:324
   - thelia-templates/flexy:src/Controller/CustomerController.php:251
 ---
 
@@ -76,7 +76,7 @@ Note: the file also contains the people who have unsubscribed, although the list
 
 1. On the person's line, click the red button shaped like a trash can. Its name on hover is **Unsubscribe**.
 
-There is no confirmation question: the click is enough. The person disappears from the list, but Thelia keeps their record, marked as unsubscribed.
+The click is enough, with no confirmation question. The person disappears from the list, but Thelia keeps their record, marked as unsubscribed.
 
 ## Step 5: stop or resume sign-ups
 
@@ -86,9 +86,9 @@ At the top of the page, a sentence shows the state: **Newsletter sign-up is on**
 
 What the **Turn newsletter sign-up off** button changes:
 
-- the box "I agree to receive promotional offers by newsletter" disappears from the account creation form of the shop;
-- a new sign-up request is not saved;
-- the subscribers already signed up are kept.
+- The box "I agree to receive promotional offers by newsletter" disappears from the account creation form of the shop.
+- A new sign-up request is not saved.
+- The subscribers already signed up are kept.
 
 The page then shows the warning "The shop no longer offers newsletter sign-up. Existing subscribers are kept." The button becomes **Turn newsletter sign-up on** to go back.
 

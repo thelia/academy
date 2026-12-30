@@ -4,7 +4,7 @@ description: Remplir la fiche technique d'un produit (matière, composition) dep
 sidebar:
   order: 150
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-features
   - thelia-templates/default-twig:catalog/product/edit.html.twig:66
@@ -34,7 +34,7 @@ sources:
   - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:270
 ---
 
-Une caractéristique décrit un produit sans que le client ait à choisir : par exemple **Matière : Tissu**. Ces informations forment la fiche technique affichée sur la page du produit dans votre boutique.
+Une caractéristique décrit un produit sans que le client ait à choisir, par exemple **Matière : Tissu**. Ces informations forment la fiche technique affichée sur la page du produit dans votre boutique.
 
 **Avant de commencer :** les caractéristiques et leurs valeurs doivent exister (voir [Créer une caractéristique produit](/catalog/create-feature/)). Un gabarit de produit doit les regrouper (voir [Créer un gabarit de produit](/catalog/product-template/)). Un gabarit est une liste de caractéristiques et de déclinaisons que vous appliquez à un produit.
 
@@ -48,7 +48,7 @@ Une caractéristique décrit un produit sans que le client ait à choisir : par 
 
 ## Étape 2 : choisir le gabarit du produit
 
-Sans gabarit, l'onglet n'affiche aucune caractéristique : il demande d'abord d'en choisir un. Si le produit en a déjà un, passez à l'étape 3.
+Sans gabarit, l'onglet n'affiche aucune caractéristique et demande d'abord d'en choisir un. Si le produit en a déjà un, passez à l'étape 3.
 
 1. Dans **Gabarit de produit actuel**, choisissez le gabarit, par exemple `demo template`.
 2. Cliquez sur **Appliquer**.
@@ -67,7 +67,7 @@ Le bloc **Caractéristiques produit** liste les caractéristiques du gabarit, un
 
 ![Bloc Caractéristiques produit avec la matière du produit](../../../assets/captures/fr/catalog/product-features/features.png)
 
-Les noms s'affichent dans la langue par défaut de la boutique. Sur la capture, c'est l'anglais : **Material** pour la matière, **Tissue** pour le tissu.
+Les noms s'affichent dans la langue par défaut de la boutique. Sur la capture, c'est l'anglais, avec **Material** pour la matière et **Tissue** pour le tissu.
 
 Pour une caractéristique qui propose une liste de valeurs, comme **Material** :
 
@@ -93,6 +93,6 @@ Une caractéristique laissée sans valeur est retirée du produit.
 
 ## Le résultat
 
-Sur la page du produit dans la boutique, une rubrique **Caractéristiques** s'affiche sous la description. Elle est fermée : le client clique dessus pour l'ouvrir. Elle liste chaque valeur choisie, une par ligne : avec deux matières cochées, la ligne **Matière** apparaît deux fois, une par valeur. Un produit sans aucune valeur n'a pas cette rubrique.
+Sur la page du produit dans la boutique, une rubrique **Caractéristiques** s'affiche sous la description. Elle est fermée : le client clique dessus pour l'ouvrir. Elle liste chaque valeur choisie, une par ligne. Avec deux matières cochées, la ligne **Matière** apparaît deux fois, une par valeur. Un produit sans aucune valeur n'a pas cette rubrique.
 
 ![Rubrique Caractéristiques ouverte sur la page d'un produit de la boutique](../../../assets/captures/fr/catalog/product-features/shop.png)

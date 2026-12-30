@@ -1,11 +1,11 @@
 ---
-translatedFrom: '4374c2cb45cf'
+translatedFrom: 'df722a271d83'
 title: Set up cheque payment
 description: Say who your customers must make their cheque out to and add your own payment instructions.
 sidebar:
   order: 20
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/cheque-payment
   - thelia-modules/Cheque:templates/backOffice/default-twig/module_configuration.html.twig:12
@@ -39,7 +39,7 @@ sources:
   - thelia-modules/Cheque:Config/setup.sql:28
 ---
 
-With cheque payment, the customer places the order, then posts you a cheque. This tutorial sets what the customer reads on the confirmation page: who to make the cheque out to, and any instructions of your own.
+With cheque payment, the customer places the order, then posts you a cheque. This tutorial sets what the customer reads on the confirmation page, that is, who to make the cheque out to, and any instructions of your own.
 
 **Before you start:** the **Cheque** module must be active (see [Enable a payment method](/en/payment-delivery/enable-payment/)) and your store address filled in under [Fill in your store information](/en/getting-started/store-info/).
 
@@ -55,13 +55,13 @@ The **Configure : Cheque - Cheque** page opens, with the **Cheque instructions c
 
 ## Step 2: enter who the cheque is payable to
 
-This is the name written after "pay to the order of" on the cheque: your company or your own name, as your bank accepts it.
+This is the name written after "pay to the order of" on the cheque, either your company or your own name, as your bank accepts it.
 
 1. In **Cheque is payable to:**, enter this name, for example `Atelier du Bois`.
 
 ![The Cheque is payable to field filled in](../../../../assets/captures/en/payment-delivery/cheque-payment/config-filled.png)
 
-This field is required: the store refuses to save if it is empty.
+This field is required, so the store refuses to save if it is empty.
 
 ## Step 3: add your instructions
 
@@ -83,17 +83,17 @@ The instructions are saved in the back-office language, the one shown at the top
 After choosing cheque, the customer lands on the confirmation page of the order. The store shows, in this order:
 
 - the sentence "Please make your cheque payable to" followed by the name you entered, then "and send it to the following address :";
-- the store address: name, street, postal code and city, country. These lines come from [Fill in your store information](/en/getting-started/store-info/); an empty line is left out;
+- the store address: name, street, postal code and city, country. These lines come from [Fill in your store information](/en/getting-started/store-info/), and an empty line is left out;
 - the reminder "Be sure to sign your cheque !";
 - your instructions, if you entered any.
 
-This block only appears for an order paid by cheque. The theme is the look of your store: with Flexy, the theme supplied by default, the block appears as described here. Another theme may word it differently.
+This block only appears for an order paid by cheque. The theme is the look of your store. With Flexy, the theme supplied by default, the block appears as described here. Another theme may word it differently.
 
-Cheque is only offered when the amount to pay is above 0: see [Understand how 0 euro orders are paid](/en/payment-delivery/free-orders/).
+Cheque is only offered when the amount to pay is above 0. See [Understand how 0 euro orders are paid](/en/payment-delivery/free-orders/).
 
 ## When the cheque arrives
 
-The order stays awaiting payment until you set it to **Paid**. When the cheque arrives, change its status: see [Move an order forward (change its status)](/en/orders/process-order/). When the order becomes paid, the customer receives an e-mail confirming the payment. The order's payment journal then records a line (see [Follow an order's payments and capture an authorization](/en/orders/payment-journal/)).
+The order stays awaiting payment until you set it to **Paid**. When the cheque arrives, change its status. See [Move an order forward (change its status)](/en/orders/process-order/). When the order becomes paid, the customer receives an e-mail confirming the payment. The order's payment journal then records a line (see [Follow an order's payments and capture an authorization](/en/orders/payment-journal/)).
 
 ## The result
 

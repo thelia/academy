@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ea24a75b350b'
+translatedFrom: 'bbc6b71348ab'
 title: Set up customer store credit
 description: Set the credit expiration, how an order earns credit (percentage or tiers), the excluded products, and schedule the expiration.
 sidebar:
@@ -8,7 +8,7 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.4'
-verified: 2026-12-02
+verified: 2026-12-30
 sources:
   - thelia-modules/CreditAccount:Config/module.xml:18
   - thelia-modules/CreditAccount:Config/module.xml:27
@@ -31,11 +31,11 @@ sources:
 
 Store credit is a pot of money your shop puts on a customer's account, and that the customer spends on a later order. It fills by itself when the customer orders (loyalty), or by hand (see [Credit or debit a customer by hand](/en/customers/credit-a-customer/)). For example, 5% of every paid order comes back as credit.
 
-**Before you start:** the **CreditAccount** module (version 4.0 or later) is installed and active (it is not shipped with a standard installation), on Thelia 3.3 or later. Changing the configuration needs the update right on the module. If the old **Loyalty** module is active, deactivate it first: while it is, it credits the orders itself, and the earning of CreditAccount stays paused so that an order never earns twice.
+**Before you start:** the **CreditAccount** module (version 4.0 or later) is installed and active, because it is not shipped with a standard installation. It needs Thelia 3.3 or later. Changing the configuration needs the update right on the module. If the old **Loyalty** module is active, deactivate it first. As long as it is active, it credits the orders itself, and the earning of CreditAccount stays paused so that an order never earns twice.
 
 ## Step 1: open the configuration
 
-1. In the left menu, click **Modules**.
+1. In the left menu, click **Modules**, then **Modules**.
 2. In the list, find **CreditAccount**, then click **Configure**.
 
 The module configuration page opens. It has four blocks: **Expiration**, **Loyalty**, **Retention** and **Exclusions**.
@@ -68,20 +68,20 @@ An order earns once. If it is canceled or refunded afterwards, the earning is ta
 
 ## Step 4: define the tiers
 
-With **From a grid of tiers**, a table appears. Each line says: from which order amount, up to which amount, which credit is earned.
+With **From a grid of tiers**, a table appears. Each line gives a minimum order amount, a maximum and the credit earned between the two.
 
 1. In **From (included)**, enter the minimum amount, for example 50.
 2. In **Up to (excluded)**, enter the maximum amount, for example 100. Leave it empty for no limit.
 3. In **Credit earned**, enter the credit earned, for example 2.50.
 4. Click **Add a tier** to add a line.
 
-An order of 50.00 earns the credit of the tier that starts at 50; an order of 100.00 moves to the next tier, because the maximum is excluded. Tiers must not overlap and only the last one may have no maximum. A single tier with no maximum is a grid of one line.
+An order of €50.00 earns the credit of the tier that starts at 50, but an order of €100.00 moves to the next tier, because the maximum is excluded. Tiers must not overlap and only the last one may have no maximum. A single tier with no maximum is a grid of one line.
 
 <!-- capture: loyalty-grid (Loyalty block, grid mode, two tier lines filled) -->
 
 ## Step 5: exclude products
 
-What is excluded does not count in the amount an order earns on. The amount used is the lines including tax, less their share of discounts and of the credit already paid with the pot, without shipping. For example, with 100 of goods of which 30 are paid with credit, the earning is worked out on 70.
+What is excluded does not count in the amount an order earns on. The amount used is the lines including tax, less their share of discounts and of the credit already paid with the pot, without shipping. For example, with €100 of goods of which €30 are paid with credit, the earning is worked out on €70.
 
 1. In **Excluded categories**, select the categories to exclude (Ctrl or Cmd to pick several).
 2. In **Excluded products (one reference per line)**, enter one product reference per line.
@@ -92,9 +92,9 @@ A product is excluded on its own, or through its category or a parent category.
 
 1. Click **Save**.
 
-The message **The configuration is saved.** appears. The **Retention** block sets after how many years the movements of an anonymized customer are deleted (10 at first, 0 to never delete them): a movement of an existing customer is never deleted.
+The message **The configuration is saved.** appears. The **Retention** block sets after how many years the movements of an anonymized customer are deleted (10 at first, 0 to never delete them). A movement of an existing customer is never deleted.
 
-Expiration does not run by itself: a command to run every day expires the credits that reached their date and sends the warning email. Ask your host or your developer to schedule the command `php Thelia credit-account:expire` once a day. Without it, no credit expires.
+Expiration does not run by itself. A command to run every day expires the credits that reached their date and sends the warning email. Ask your host or your developer to schedule the command `php Thelia credit-account:expire` once a day. Without it, no credit expires.
 
 ## What the customer sees
 

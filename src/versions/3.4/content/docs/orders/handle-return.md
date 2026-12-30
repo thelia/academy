@@ -4,7 +4,7 @@ description: Lire une demande de retour, l'accepter ou la refuser, noter l'arriv
 sidebar:
   order: 160
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/handle-return
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:79
@@ -65,7 +65,7 @@ sources:
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:75
 ---
 
-Un retour est la demande d'un client qui renvoie un produit déjà reçu. Ce tutoriel suit une demande de bout en bout : vous la lisez, vous répondez oui ou non, vous notez l'arrivée du colis, puis vous clôturez le dossier.
+Un retour est la demande d'un client qui renvoie un produit déjà reçu. Ce tutoriel suit une demande de bout en bout. Vous la lisez, vous répondez oui ou non, vous notez l'arrivée du colis, puis vous clôturez le dossier.
 
 **Avant de commencer :** les retours doivent être activés, voir [Activer les retours produits](/orders/enable-returns/). Pour compléter les raisons proposées au client, voir [Définir les motifs de retour](/orders/return-reasons/). Une demande arrive quand un client clique sur **Demander un retour** sur la page de sa commande, ou quand vous l'ouvrez vous-même (étape 6).
 
@@ -78,8 +78,8 @@ Dans le menu de gauche, cliquez sur **Retours**.
 Chaque ligne est une demande :
 
 - **Commande** : la référence de la commande, puis la référence du retour (elle commence par `RET`) et la date de la demande.
-- **Client**, **Produits** et **Motif** : qui renvoie quoi, et pourquoi.
-- **Solution attendue** : ce que le client souhaite. Les trois choix possibles sont **Remboursement**, **Avoir** (un crédit à dépenser dans votre boutique) et **Échange**.
+- **Client**, **Produits** et **Motif** : qui renvoie quoi et pourquoi.
+- **Solution attendue** : ce que le client souhaite. Les trois choix possibles sont **Remboursement**, **Avoir**, c'est-à-dire un crédit à dépenser dans votre boutique, et **Échange**.
 - **État** : où en est la demande, voir le tableau plus bas.
 - **Remboursable** : la somme que le retour représente, taxes comprises.
 
@@ -87,7 +87,7 @@ Pour retrouver une demande, tapez une référence de retour ou de commande, un n
 
 ![Filtres avancés de la liste des retours](../../../assets/captures/fr/orders/handle-return/filters.png)
 
-**Filtres avancés** ajoute des critères : **État** (un ou plusieurs), **Créées entre** deux dates, **Client**, **Commande** et **Solution attendue**. **Client** et **Commande** n'acceptent qu'un nombre, le numéro interne de la fiche, par exemple `16` : une référence comme `ORD000000000016` se cherche dans **Recherche**.
+**Filtres avancés** ajoute des critères : **État** (un ou plusieurs), **Créées entre** deux dates, **Client**, **Commande** et **Solution attendue**. **Client** et **Commande** n'acceptent qu'un nombre, le numéro interne de la fiche, par exemple `16`. Une référence comme `ORD000000000016` se cherche dans **Recherche**.
 
 ### Les états d'un retour
 
@@ -99,7 +99,7 @@ Pour retrouver une demande, tapez une référence de retour ou de commande, un n
 | **Reçu** | Le colis est arrivé chez vous. | **Marquer comme soldé** |
 | **Refusé**, **Réglé**, **Expiré** | Le dossier est clos. | Rien : plus aucun bouton |
 
-Seuls ces passages existent : on ne peut pas sauter une étape, ni revenir en arrière après un état final.
+Seuls ces passages existent, donc on ne peut ni sauter une étape, ni revenir en arrière après un état final.
 
 ## Étape 2 : lire la demande
 
@@ -108,9 +108,9 @@ Cliquez sur l'icône en forme d'œil, à droite de la ligne.
 ![Fiche d'un retour à l'état Demandé](../../../assets/captures/fr/orders/handle-return/detail-requested.png)
 
 - **La suite** : les boutons de l'étape suivante. Ils changent selon l'état.
-- **Articles retournés** : chaque produit avec la quantité **Demandé**, la quantité **Reçu** (0 tant que le colis n'est pas arrivé), son **Prix unitaire** et le montant **Remboursable**.
+- **Articles retournés** : chaque produit avec la quantité **Demandé**, la quantité **Reçu**, qui reste à 0 tant que le colis n'est pas arrivé, son **Prix unitaire** et le montant **Remboursable**.
 - **La demande du client** : le **Motif** choisi, la solution **Attendu** et son **Commentaire**.
-- **Montant remboursable** : le total prévu. Il reprend les prix réellement payés, taxes comprises, avec la part de remise (un code promo, par exemple) qui revenait aux produits renvoyés. **Port inclus** indique si les frais de livraison sont remboursés aussi. **Sur les quantités reçues** reste à 0,00 € jusqu'à l'étape 4, puis le total enregistré sur le retour est recalculé d'après ce qui est vraiment arrivé.
+- **Montant remboursable** : le total prévu. Il reprend les prix réellement payés, taxes comprises, avec la part de remise, d'un code promo par exemple, qui revenait aux produits renvoyés. **Port inclus** indique si les frais de livraison sont remboursés aussi. **Sur les quantités reçues** reste à 0,00 € jusqu'à l'étape 4, puis le total enregistré sur le retour est recalculé d'après ce qui est vraiment arrivé.
 - **Client** : le nom et l'adresse e-mail. **Voir la commande** ouvre la commande d'origine.
 
 ## Étape 3 : répondre au client
@@ -134,9 +134,9 @@ Quand le colis du client arrive, ouvrez le retour accepté.
 ![Fiche d'un retour à l'état Accepté](../../../assets/captures/fr/orders/handle-return/detail-accepted.png)
 
 1. Cliquez sur **Enregistrer la réception**.
-2. Dans la colonne **Reçu**, vérifiez la quantité arrivée. Elle est préremplie avec la quantité demandée ; baissez-la si le client a renvoyé moins, elle ne peut pas dépasser la quantité demandée.
+2. Dans la colonne **Reçu**, vérifiez la quantité arrivée. Elle est préremplie avec la quantité demandée. Baissez-la si le client a renvoyé moins. Elle ne peut pas dépasser la quantité demandée.
 3. Dans la colonne **État**, choisissez **Bon état** ou **Abîmé**.
-4. Dans la colonne **Remettre en stock**, laissez la case cochée si le produit peut être revendu : il rejoint alors votre stock. Décochez-la sinon.
+4. Dans la colonne **Remettre en stock**, laissez la case cochée si le produit peut être revendu et doit rejoindre votre stock. Décochez-la sinon, car choisir **Abîmé** ne la décoche pas.
 5. Cliquez sur **Enregistrer la réception**.
 
 ![Page de réception d'un retour](../../../assets/captures/fr/orders/handle-return/reception.png)
@@ -167,7 +167,7 @@ Si un client vous prévient par téléphone qu'il renvoie un colis, vous pouvez 
 
 ![Fenêtre d'ouverture d'un retour](../../../assets/captures/fr/orders/handle-return/open-return.png)
 
-Le bouton n'apparaît que s'il reste un produit à retourner sur la commande. Le délai de retour du client ne vous est pas opposé : vous pouvez ouvrir un retour même s'il est dépassé. La fiche du retour porte alors la mention **Ouvert par le marchand**.
+Le bouton n'apparaît que s'il reste un produit à retourner sur la commande. Le délai de retour ne s'applique qu'au client, donc vous pouvez ouvrir un retour même s'il est dépassé. La fiche du retour porte la mention **Ouvert par le marchand**. Le retour part de l'état **Demandé**, donc il vous reste à l'accepter.
 
 ## Le résultat
 

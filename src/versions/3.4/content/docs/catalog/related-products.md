@@ -28,7 +28,7 @@ sources:
   - thelia-templates/flexy:components/Layouts/CrossSelling/Base.php:42
 ---
 
-Associer des produits, c'est dire à Thelia quels produits montrer sous la fiche d'un autre. Par exemple, sous un appareil photo, une housse et une carte mémoire : le client voit ainsi d'autres articles qu'il peut ajouter à son panier.
+Associer des produits, c'est dire à Thelia quels produits montrer sous la fiche d'un autre. Par exemple, sous un appareil photo, vous montrez une housse et une carte mémoire. Le client voit ainsi d'autres articles qu'il peut ajouter à son panier.
 
 **Avant de commencer :** les produits à associer existent déjà dans le catalogue (voir [Créer un produit](/catalog/create-product/)).
 
@@ -42,7 +42,7 @@ Dans une installation neuve, vous trouvez trois types :
 - **Produits complémentaires** : ce qui va bien avec lui (un mug pour une cafetière) ;
 - **Modèles supérieurs** : des produits de même nature, une gamme au-dessus.
 
-Vous pouvez changer ces noms et créer vos propres types : voir [Créer un type de relation entre produits](/catalog/relation-types/).
+Vous pouvez changer ces noms et créer vos propres types (voir [Créer un type de relation entre produits](/catalog/relation-types/)).
 
 ## Étape 1 : ouvrir l'onglet Associés
 
@@ -56,7 +56,7 @@ L'écran affiche d'abord **Contenu associé** (pour lier des contenus du site à
 
 ![Les blocs d'association du produit](../../../assets/captures/fr/catalog/related-products/blocks.png)
 
-Chaque tableau de bloc liste les produits déjà associés. Dans l'exemple, le produit « Horatio » a deux accessoires : « Travis » et « Stacy ». Une coche verte à côté d'un nom veut dire que le produit est en ligne. Une croix grise veut dire qu'il est hors ligne : il reste dans la liste, mais les visiteurs ne le voient pas sur la boutique.
+Chaque tableau de bloc liste les produits déjà associés. Dans l'exemple, le produit « Horatio » a deux accessoires : « Travis » et « Stacy ». Une coche verte à côté d'un nom veut dire que le produit est en ligne. Une croix grise veut dire qu'il est hors ligne. Il reste alors dans la liste, mais les visiteurs ne le voient pas sur la boutique.
 
 ## Étape 2 : chercher le produit à associer
 
@@ -66,7 +66,7 @@ Chaque tableau de bloc liste les produits déjà associés. Dans l'exemple, le p
 
 ![Recherche d'un produit dans le bloc Produits complémentaires](../../../assets/captures/fr/catalog/related-products/search.png)
 
-Une liste de produits apparaît sous le champ, avec la référence entre parenthèses. Elle montre 20 produits au plus : tapez davantage de lettres pour affiner. Le produit lui-même n'y figure pas, ni ceux qui sont déjà dans ce bloc. La recherche tient compte du titre dans toutes les langues de la boutique.
+Une liste de produits apparaît sous le champ, avec la référence entre parenthèses. Elle montre 20 produits au plus, donc tapez davantage de lettres si le vôtre n'y est pas. Le produit lui-même n'y figure pas, ni ceux qui sont déjà dans ce bloc. La recherche tient compte du titre dans toutes les langues de la boutique.
 
 ## Étape 3 : ajouter le produit
 
@@ -77,7 +77,7 @@ Une liste de produits apparaît sous le champ, avec la référence entre parenth
 
 Le bouton **+** reste grisé tant qu'aucun produit n'est choisi dans la liste. Un produit tapé à la main sans être choisi n'est pas ajouté.
 
-La page se recharge et le produit apparaît dans le tableau du bloc. Quand le type est réciproque, comme **Produits complémentaires** dans une installation neuve, l'ajout vaut dans les deux sens : le produit choisi reçoit à son tour le vôtre dans son propre bloc. Un type qui n'est pas réciproque ne fait l'ajout que dans un sens.
+La page se recharge et le produit apparaît dans le tableau du bloc. Quand le type est réciproque, comme **Produits complémentaires** dans une installation neuve, l'ajout vaut dans les deux sens. Le produit choisi reçoit à son tour le vôtre dans son propre bloc. Un type qui n'est pas réciproque ne fait l'ajout que dans un sens.
 
 ## Étape 4 : changer l'ordre
 

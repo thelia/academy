@@ -4,7 +4,7 @@ description: Modifier l'adresse de livraison ou de facturation d'une commande qu
 sidebar:
   order: 44
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/edit-order-address
   - thelia-templates/default-twig:order/detail.html.twig:126
@@ -37,7 +37,7 @@ Une commande garde sa propre copie de l'adresse de livraison et de l'adresse de 
 
 ![Carte Adresse de livraison avec son bouton Modifier](../../../assets/captures/fr/orders/edit-order-address/cards.png)
 
-La facturation est l'adresse qui figure sur la facture. La livraison est celle où le colis part.
+La facturation est l'adresse qui figure sur la facture. La livraison est celle où le colis est envoyé.
 
 ## Étape 2 : corriger les champs
 
@@ -53,7 +53,7 @@ La fenêtre **Editer l'adresse de commande** s'ouvre. Les champs sont déjà rem
 
 Ces champs sont obligatoires : **Prénom**, **Nom**, **Adresse**, **Code postal**, **Ville** et **Pays**. Le navigateur refuse l'envoi si l'un d'eux est vide.
 
-Les champs **Société**, **Numéro d'immatriculation de l'entreprise** et **Numéro de TVA** servent aux achats faits par une entreprise. Les deux numéros sont facultatifs. Quand **Société** est remplie, le format des numéros saisis est contrôlé (pour une adresse en France, le numéro d'immatriculation est le SIRET, 14 chiffres). Si la commande a été exonérée de TVA, ces trois champs ne sont pas modifiés par l'enregistrement.
+Les champs **Entreprise**, **Numéro d'immatriculation de l'entreprise** et **Numéro de TVA** servent aux achats faits par une entreprise. Les deux numéros sont facultatifs. Quand **Entreprise** est rempli, le format des numéros saisis est contrôlé (pour une adresse en France, le numéro d'immatriculation est le SIRET, 14 chiffres). Si la commande a été exonérée de TVA, ces trois champs ne sont pas modifiés par l'enregistrement.
 
 ## Étape 3 : valider
 
@@ -61,7 +61,7 @@ Les champs **Société**, **Numéro d'immatriculation de l'entreprise** et **Num
 
 ![Bouton Valider les modifications](../../../assets/captures/fr/orders/edit-order-address/confirm.png)
 
-La fiche se recharge avec l'adresse corrigée. Si l'enregistrement échoue, un message rouge indique : **L'adresse n'a pas pu être enregistrée. Consultez le journal système pour le détail.** Dans ce cas, demandez à la personne qui administre la boutique de lire ce journal.
+La fiche se recharge sur l'onglet **Produits commandés**. L'adresse corrigée se lit dans l'onglet **Facturation et livraison**. Si l'enregistrement échoue, un message rouge indique : **L'adresse n'a pas pu être enregistrée. Consultez le journal système pour le détail.** Dans ce cas, demandez à la personne qui administre la boutique de lire ce journal.
 
 **Annuler**, à gauche du bouton, ferme la fenêtre sans rien enregistrer.
 
@@ -72,7 +72,7 @@ La fiche se recharge avec l'adresse corrigée. Si l'enregistrement échoue, un m
 
 ## Retrouver la correction dans l'historique
 
-Chaque correction qui change au moins un champ ajoute une ligne au bloc **Historique**, plus bas sur la page : **Adresse de livraison modifiée** ou **Adresse de facturation modifiée**, avec l'identifiant de la personne qui l'a faite et la date. Valider sans rien changer n'ajoute rien.
+Chaque correction qui change au moins un champ ajoute une ligne au bloc **Historique**, plus bas sur la page. Cette ligne indique **Adresse de livraison modifiée** ou **Adresse de facturation modifiée**, avec l'identifiant de la personne qui l'a faite et la date. Valider sans rien changer n'ajoute rien.
 
 ![Ligne d'historique après la correction](../../../assets/captures/fr/orders/edit-order-address/history.png)
 

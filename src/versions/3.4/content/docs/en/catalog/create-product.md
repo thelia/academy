@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'ff7c91563991'
+translatedFrom: '9222f6517a6e'
 title: Create a product
 description: Add a product to the catalog with its reference, title, category and base price.
 sidebar:
   order: 20
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/create-product
   - thelia-templates/default-twig:catalog/product/list.html.twig:22
@@ -37,7 +37,7 @@ sources:
 
 A product is an item you sell, with its reference, title, price and category. This tutorial creates a product page with a first price. Photos, and the details of price and stock, are set later on their own pages.
 
-**Before you start:** you need at least one [category](/en/catalog/create-category/) and a tax rule (the store has one by default, see [Set up VAT](/en/settings/tax-rules/)).
+**Before you start:** you need at least one [category](/en/catalog/create-category/) and a tax rule. The store comes with a default tax rule, see [Set up VAT](/en/settings/tax-rules/).
 
 ## Step 1: open the form
 
@@ -46,7 +46,7 @@ A product is an item you sell, with its reference, title, price and category. Th
 
 ![Product list, Add a new product button](../../../../assets/captures/en/catalog/create-product/list.png)
 
-You can also click the title of a category under **Catalog**, **Categories**, then **Add a new product**: the category is then already chosen.
+You can also click the title of a category under **Catalog**, **Categories**, then **Add a new product**. The category is then already chosen.
 
 ## Step 2: fill in the window
 
@@ -58,7 +58,7 @@ Required fields:
 
 1. In **Product reference**, enter a code of your choice to find the product again, for example `ORGANIC-TSHIRT-01`.
 2. In **Product title**, enter the name shown to customers, for example `Organic cotton T-shirt`.
-3. In **Default product category**, choose the department of the product, for example `Clothing`. The list preselects the category you opened the window from or, from the product list, the first category created: change it if it is not the right one.
+3. In **Default product category**, choose the department of the product, for example `Clothing`. The list preselects the category you opened the window from or, from the product list, the first category created. Change it if it is not the right one.
 4. In **Base price (excluding taxes)**, enter the price before taxes, for example `25`. This is the price before VAT.
 5. In **Price currency**, keep the proposed currency.
 6. In **Tax rule**, choose the product's VAT. The rules are listed in the order they were created: the first one is the rule created at installation, which stays the default rule until you change it.
@@ -84,11 +84,11 @@ To close the window without creating anything, click **Cancel**.
 
 The new product's page opens on the **General** tab. It is shown here with the demo product **Horatio**.
 
-The highlighted flag next to **Edit in** shows the language in which you edit the page. It is not always the interface language: the page can open in another language. To write the title and texts in another language, click its flag, for example **EN**.
+The button with a flag, to the right of the tabs, shows the language in which you edit the page, which is not always the interface language. To write the title and texts in another language, click this button, then choose the language under **Edit in**.
 
 ![Product page, General tab](../../../../assets/captures/en/catalog/create-product/result.png)
 
-In this tab, you fill in the **Summary** (one or two sentences) and the **Detailed description** (the full text). Click **Save**, at the top or the bottom of the page, to keep your changes.
+In this tab, you fill in the **Summary**, in one or two sentences, and the **Detailed description**, which is the full text. Click **Save**, at the top or the bottom of the page, to keep your changes.
 
 The other tabs complete the page:
 

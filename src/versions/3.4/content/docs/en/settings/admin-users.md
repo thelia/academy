@@ -1,5 +1,5 @@
 ---
-translatedFrom: 56b6c68774b3
+translatedFrom: '8e1e82d08297'
 title: Add an administrator
 description: Give a colleague their own access to the back office, with an account in their name.
 sidebar:
@@ -31,7 +31,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Security/EventListener/AdminTwoFactorEnrolmentListener.php:83
 ---
 
-Everyone who works in the store should have their own administrator account: you know who did what, and you can remove one person's access without changing everyone else's password. This tutorial creates the account of Camille Martin, a colleague.
+Give everyone who works in the store their own administrator account. You will know who did what, and you will be able to remove one person's access without changing everyone else's password. This tutorial creates the account of Camille Martin, a colleague.
 
 **Before you start:** you have an administrator account allowed to manage administrators. Have the person's e-mail address at hand.
 
@@ -42,7 +42,7 @@ Everyone who works in the store should have their own administrator account: you
 
 ![List of administrators](../../../../assets/captures/en/settings/admin-users/list.png)
 
-The table shows each account: **Login** (the username), **Name**, **Email**, **Profile** and **Two-step verification**. This last column says whether the person has turned on two-factor authentication.
+For each account, the table shows the username in the **Login** column, then **Name**, **Email**, **Profile** and **Two-step verification**. This last column says whether the person has turned on two-factor authentication.
 
 ## Step 2: fill in the form
 
@@ -57,10 +57,10 @@ Example:
 - **Email**: `camille@ma-boutique.fr`.
 - **First name**: `Camille`.
 - **Last name**: `Martin`.
-- **Password**: a starting password. Thelia requires at least 4 characters, choose more.
+- **Password**: a starting password. Thelia only requires 4 characters, but choose more.
 - **Profile**: see step 3.
 
-All fields marked with a star are required; **Profile** is optional. The **Login** and the **Email** must not already belong to another administrator: otherwise, Thelia refuses the creation.
+The fields marked with a star are required, and **Profile** is optional. The **Login** and the **Email** must not already belong to another administrator. Otherwise, Thelia refuses the creation.
 
 ## Step 3: choose the profile
 
@@ -71,7 +71,7 @@ The **Profile** decides which parts of the back office the person can access.
 
 Only a superadministrator can give the **Superadministrator** profile.
 
-In the demo, no profile exists yet: the list only offers **Superadministrator**. A real store creates its profiles (for example one limited to orders) before adding its colleagues. Do not leave **Superadministrator** with someone who does not need it.
+In the demo, no profile exists yet, so the list only offers **Superadministrator**. In your store, do not leave this choice to someone who does not need every right. First create a suitable profile, for example one limited to orders (see [Limit access with an administrator profile](/en/settings/admin-profiles/)).
 
 ## Step 4: save and tell the person
 
@@ -80,7 +80,7 @@ In the demo, no profile exists yet: the list only offers **Superadministrator**.
 
 She logs in as described in [Discover the back office](/en/getting-started/back-office-tour/).
 
-If your store requires two-step verification, Camille is sent to the setup screen on her first visit to the back office, until she has turned it on. Guide her with [Turn on two-step verification for your account](/en/getting-started/two-factor/).
+If your store requires two-step verification, Camille lands on the setup screen from her first visit to the back office, and comes back to it until she has turned it on. Guide her with [Turn on two-step verification for your account](/en/getting-started/two-factor/).
 
 ## The result
 

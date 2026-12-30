@@ -1,5 +1,5 @@
 ---
-translatedFrom: '460323e1d20f'
+translatedFrom: 'b2cb09e447dd'
 title: Manage customer titles
 description: Add, edit, translate or delete the titles offered for your customers, such as Mr., Mrs or Doctor.
 sidebar:
@@ -122,7 +122,7 @@ When you create a customer or an address in the back office, the **Title** field
 2. Tick **Set as default customer title**.
 3. Click **Save**.
 
-The previous default title loses its badge: the list shows only one.
+The previous default title loses its badge, because the list shows only one.
 
 ## Step 5: delete a customer title
 

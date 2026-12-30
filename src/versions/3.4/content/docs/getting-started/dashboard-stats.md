@@ -128,11 +128,11 @@ Plus bas, le bloc **Statistiques de vente** ne suit pas les boutons de période.
 - **Commandes** : commandes payées créées pendant la période.
 - **Panier moyen** : **Ventes hors frais de port** divisées par **Commandes**.
 
-Les montants de ce bloc et la carte **Chiffre d'affaires** utilisent les mêmes statuts, mais pas la même date : création de la commande pour la carte, date de facture pour le bloc. Une commande passée le 31 octobre et payée le 1er novembre compte donc en octobre sur la carte et en novembre dans le bloc.
+Les montants de ce bloc et la carte **Chiffre d'affaires** utilisent les mêmes statuts, mais pas la même date. La carte prend la date de création de la commande, alors que le bloc prend la date de facture. Une commande passée le 31 octobre et payée le 1er novembre compte donc en octobre sur la carte et en novembre dans le bloc.
 
 ## Étape 6 : lire le graphique du mois
 
-Tout en bas, la carte **Tableau de bord** trace un mois à la fois, jour par jour. Choisissez le mois dans le champ à côté du calendrier : le graphique se met à jour. Les chiffres sont gardés 10 minutes. Le bouton d'actualisation ne les recalcule qu'au deuxième clic : le premier affiche encore les anciens chiffres.
+Tout en bas, la carte **Tableau de bord** trace un mois à la fois, jour par jour. Choisissez le mois dans le champ à côté du calendrier, et le graphique se met à jour. Les chiffres sont gardés 10 minutes. Le bouton d'actualisation ne les recalcule qu'au deuxième clic, car le premier affiche encore les anciens chiffres.
 
 Changer de mois remplace aussi les chiffres de l'onglet **Ce mois** du bloc **Statistiques de vente** par ceux du mois choisi.
 
@@ -142,10 +142,10 @@ Chaque bouton affiche ou masque sa courbe. Au chargement, seule **Ventes** est a
 
 - **Ventes** : le total des ventes du jour, calculé comme **Total des ventes** (commandes payées, date de facture).
 - **Nouveaux clients** : comptes créés ce jour-là.
-- **Commandes** : commandes dont la date de facture tombe ce jour-là, quel que soit leur statut actuel. Une commande jamais payée n'a pas de date de facture : elle n'est pas comptée.
+- **Commandes** : commandes dont la date de facture tombe ce jour-là, quel que soit leur statut actuel. Une commande jamais payée n'a pas de date de facture, elle n'est donc pas comptée.
 - **Premières commandes** : commandes passées ce jour-là par un client qui n'avait encore jamais commandé.
-- **Paniers abandonnés** : commandes dont le statut est le numéro 5 et dont la date de facture tombe ce jour-là. Dans une installation de base, c'est le statut **Annulée**. La courbe compte donc les commandes annulées après avoir été payées, pas les visiteurs qui n'ont pas commandé : une commande annulée sans avoir été payée n'y figure pas.
+- **Paniers abandonnés** : commandes dont le statut est le numéro 5 et dont la date de facture tombe ce jour-là. Dans une installation de base, c'est le statut **Annulée**. La courbe compte donc les commandes annulées après avoir été payées, pas les visiteurs qui n'ont pas commandé. Une commande annulée sans avoir été payée n'y figure pas.
 
 ## Le résultat
 
-Vous savez quelle commande entre dans quel chiffre : les montants de vente ne comptent que les commandes payées, alors que la carte **Commandes** et **Meilleures ventes** comptent aussi les autres. En cas d'écart entre deux blocs, comparez d'abord la période et la date utilisées.
+Vous savez quelle commande entre dans quel chiffre. Les montants de vente ne comptent que les commandes payées, alors que la carte **Commandes** et **Meilleures ventes** comptent aussi les autres. En cas d'écart entre deux blocs, comparez d'abord la période et la date utilisées.

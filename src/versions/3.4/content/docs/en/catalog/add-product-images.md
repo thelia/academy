@@ -1,11 +1,11 @@
 ---
-translatedFrom: '3491a6c092b5'
+translatedFrom: 'fdac7be531cc'
 title: Add images to a product
 description: Upload photos to a product page, choose their order and fill in their alternative text.
 sidebar:
   order: 40
 thelia: '3.3'
-verified: 2026-10-30
+verified: 2026-12-30
 sources:
   - capture:catalog/add-product-images
   - thelia-templates/default-twig:catalog/product/edit.html.twig:71
@@ -29,15 +29,15 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:194
   - thelia-templates/flexy:src/Service/ProductImageResolver.php:61
   - thelia-templates/flexy:components/Organisms/ProductCard/AbstractProductCard.php:43
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:550
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:577
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:730
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:975
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1025
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1161
   - thelia/thelia:core/lib/Thelia/Domain/Media/AltTextResolver.php:21
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:710
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1115
   - thelia-templates/default-twig:file/image-edit.html.twig:108
 ---
 
-Images are your product's photos: without them, the customer only sees text. This tutorial shows how to add them, sort them and describe each one.
+Images are your product's photos. Without them, the customer only sees text. This tutorial shows how to add them, sort them and describe each one.
 
 **Before you start:** you need an existing product (see [Create a product](/en/catalog/create-product/)) and an image file on your computer. To get into the back office, see [Discover the back office](/en/getting-started/back-office-tour/).
 
@@ -76,7 +76,7 @@ There is no "main image" setting. On the store, the product's thumbnail in lists
 
 ## Step 4: fill in the alternative text
 
-The alternative text describes the image in words. A screen reader (software that reads the page aloud for a visually impaired person) speaks it in place of the photo, on the product page. If it is empty, the store uses the image's **Title**, then the product name, except for an image ticked **Decorative image**: its text stays empty.
+The alternative text describes the image in words. A screen reader, software that reads the page aloud for a visually impaired person, speaks it in place of the photo, on the product page. If it is empty, the store uses the image's **Title**, then the product name, except for an image ticked **Decorative image**, whose text stays empty.
 
 Under an image with no description, the screen shows **No alternative text**.
 
@@ -88,14 +88,14 @@ Under an image with no description, the screen shows **No alternative text**.
 
 For an image that is only decoration, tick **Decorative image**: the **Alternative text** field turns gray and the note **Silenced for a decorative image** appears below it. On the product page, the screen reader then skips the image. Then click **Save**.
 
-Each card has its own **Save** button: it only saves the fields of that card.
+Each card has its own **Save** button, which only saves the fields of that card.
 
 ## Step 5: hide or delete an image
 
 At the bottom of each card, there are two icon buttons:
 
-- the eye hides the image without deleting it: it no longer appears on the store (hover over it to read **Hide**, or **Show** if the image is already hidden). A hidden image carries the **Hidden** badge;
-- the trash can deletes the image after a confirmation request (the browser message reads **Are you sure?**).
+- the eye hides the image without deleting it. It no longer appears on the store (hover over it to read **Hide**, or **Show** if the image is already hidden). A hidden image carries the **Hidden** badge;
+- the trash can deletes the image after you confirm the browser message, **Are you sure?**
 
 ## The result
 

@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'e541daab0c36'
+translatedFrom: '40bdf18f7e0d'
 title: Track your orders
 description: Find the orders you have received, spot the ones waiting for payment or shipment, and filter the list.
 sidebar:
   order: 10
-thelia: '3.3'
-verified: 2026-10-30
+thelia: '3.4'
+verified: 2026-12-30
 sources:
   - capture:orders/list-orders
   - thelia-templates/default-twig:src/Controller/Order/OrderController.php:73
@@ -69,9 +69,9 @@ Each order has a status, shown in the **Status** column as a colored badge. Thes
 - **Partially shipped**: some of the parcels have left, the rest are still to come. Thelia also counts it as paid.
 - **Awaiting capture**: the payment is authorized, but not collected yet. Thelia counts it as not paid.
 
-The last two statuses only appear in the menu when an order has them.
+In the demo store, no order has either of the last two statuses, so they do not appear in the menu.
 
-Your store may have other statuses that you added: they appear in the menu by themselves. To move an order from one status to another, see [Move an order forward](/en/orders/process-order/).
+The statuses you added appear in the menu too, as soon as an order has them. To move an order from one status to another, see [Move an order forward](/en/orders/process-order/).
 
 ## Step 3: read the list
 
@@ -84,7 +84,7 @@ Each row contains:
 - a tick box at the start of the row, if you can edit orders;
 - **Order**: the order reference, which opens its detail, and the date it was placed;
 - **Customer**: the customer's name, preceded by the flag of their delivery country, and their e-mail address. This column disappears on a narrow screen;
-- **Total**: the total amount of the order, with the number of items underneath. An item is a different product in the order: a product ordered in 3 copies counts as 1. Hover over the number of items to read the reference and title of each product. A **Preorder** badge is shown below it when the order contains a preorder product;
+- **Total**: the total amount of the order, with the number of items underneath. An item is one line of the order, so a product ordered in 3 copies counts as 1. Hover over the number of items to read the reference and title of each product. A **Preorder** badge is shown below it when the order contains a preorder product;
 - **Status**: the status;
 - **Payment / Delivery**: the payment method chosen, for example Cheque, the delivery method and, if there is one, the parcel tracking number. This column disappears on a medium screen;
 - at the end, the **More actions** button, which opens a menu: **View order**, **Download invoice PDF** (only once the order is paid), **Download delivery slip PDF** and **Cancel order**, which is missing when the order can no longer be canceled.
@@ -128,6 +128,7 @@ The available criteria:
 - **Total amount (TTC)**: a minimum and a maximum. TTC means taxes included. The amount includes shipping costs and discounts;
 - **Payment method** and **Delivery method**: tick the ones you want;
 - **Delivery country**: a country from the list;
+- **Sale unit**: tick the sale units you want, when the shop has some;
 - **Number of items**: a minimum and a maximum of different products;
 - **Coupon**: **All**, **With** or **Without** a promo code;
 - **Preorder**: **All**, **With** or **Without** a preorder product;

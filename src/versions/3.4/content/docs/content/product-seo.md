@@ -26,7 +26,7 @@ sources:
   - thelia-modules/SEOne:Service/MetaTemplate/MetaTemplateService.php:106
 ---
 
-Chaque produit a une adresse web, un titre et une description que les moteurs de recherche, comme Google, lisent pour comprendre la page. Vous les réglez dans l'onglet **SEO** de la fiche produit. SEO veut dire référencement : l'ensemble des réglages qui aident vos produits à être trouvés dans les moteurs de recherche.
+Chaque produit a une adresse web, un titre et une description que les moteurs de recherche, comme Google, lisent pour comprendre la page. Vous les réglez dans l'onglet **SEO** de la fiche produit. SEO veut dire référencement, c'est-à-dire l'ensemble des réglages qui aident vos produits à être trouvés dans les moteurs de recherche.
 
 **Avant de commencer :** il vous faut un produit existant. Pour en créer un, voir [Créer un produit](/catalog/create-product/).
 
@@ -50,12 +50,12 @@ Le sélecteur de langue **FR**, à droite des onglets, indique la langue des cha
 
 Ce que fait chaque champ :
 
-- **URL réécrite** : l'adresse lisible de la page, sans le nom de domaine (le début de l'adresse, par exemple `www.ma-boutique.fr`). Pour le banc, la page s'ouvre sur `…/banc-en-pin-massif.html`. Si vous changez cette adresse, l'ancienne redirige vers la nouvelle : les liens déjà publiés restent valables.
+- **URL réécrite** : l'adresse lisible de la page, sans le nom de domaine `www.ma-boutique.fr` qui la précède. Pour le banc, la page s'ouvre sur `…/banc-en-pin-massif.html`. Si vous changez cette adresse, l'ancienne redirige vers la nouvelle, donc les liens déjà publiés restent valables.
 - **Titre de la page** : le titre écrit dans la page pour les moteurs de recherche. Le navigateur l'affiche aussi dans l'onglet. Laissé vide, Thelia utilise le titre du gabarit s'il y en a un, sinon le nom du produit.
 - **Méta description** : le résumé de la page lu par les moteurs de recherche. Laissée vide, Thelia utilise la description du gabarit s'il y en a un, sinon la description générale de la boutique, la même pour tous les produits.
 - **Méta mots-clés** : ce champ s'enregistre, mais la boutique ne l'écrit pas dans la page. Vous pouvez le laisser vide.
 
-Une adresse déjà utilisée par une autre page de la boutique est refusée : choisissez-en une autre.
+Une adresse déjà utilisée par une autre page de la boutique est refusée. Choisissez-en alors une autre.
 
 ## Étape 3 : enregistrer
 
@@ -65,7 +65,7 @@ Thelia vous ramène sur l'onglet **SEO**. Ce bouton enregistre les quatre champs
 
 ## Le bloc SEOne sous le formulaire
 
-Sous le bouton, le bloc **SEOne** apparaît si le module SEOne est installé et actif (il n'est pas livré avec une installation standard). C'est un second formulaire, avec son propre bouton **Enregistrer** : enregistrer l'un n'enregistre pas l'autre.
+Sous le bouton, le bloc **SEOne** apparaît si le module SEOne est installé et actif. Ce module n'est pas livré avec une installation standard. C'est un second formulaire, avec son propre bouton **Enregistrer**, donc enregistrer l'un n'enregistre pas l'autre.
 
 ![Bloc SEOne de l'onglet SEO](../../../assets/captures/fr/content/product-seo/seone.png)
 
@@ -74,7 +74,7 @@ Sous le bouton, le bloc **SEOne** apparaît si le module SEOne est installé et 
 - L'aide sous ces cases prévient : vérifiez avant de cocher que la page n'attire pas de visiteurs, sinon vous risquez de perdre du référencement. Laissez les cases décochées tant que vous n'avez pas de raison précise.
 - Si des gabarits sont définis, un encadré en haut du bloc indique le titre et la description que le gabarit produirait si le champ était vide. Pour les définir une fois pour tous les produits, voir [Générer les balises meta par gabarit](/content/seo-meta-templates/).
 
-Les autres champs du bloc (URL canonique, balise H1, données structurées, liens maillés) servent à des réglages avancés que ce tutoriel ne couvre pas.
+Les autres champs du bloc, comme l'URL canonique, la balise H1, les données structurées ou les liens maillés, servent à des réglages avancés que ce tutoriel ne couvre pas.
 
 ## Le résultat
 

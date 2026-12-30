@@ -4,7 +4,7 @@ description: Ajouter un produit au catalogue avec sa référence, son titre, sa 
 sidebar:
   order: 20
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/create-product
   - thelia-templates/default-twig:catalog/product/list.html.twig:22
@@ -36,7 +36,7 @@ sources:
 
 Un produit est un article que vous vendez, avec sa référence, son titre, son prix et sa catégorie. Ce tutoriel crée la fiche d'un produit avec un premier prix. Les photos, et le détail du prix et du stock, se règlent ensuite dans leurs propres pages.
 
-**Avant de commencer :** il vous faut au moins une [catégorie](/catalog/create-category/) et une règle de taxe (la boutique en contient une par défaut, voir [Régler la TVA](/settings/tax-rules/)).
+**Avant de commencer :** il vous faut au moins une [catégorie](/catalog/create-category/) et une règle de taxe. La boutique contient une règle de taxe par défaut, voir [Régler la TVA](/settings/tax-rules/).
 
 ## Étape 1 : ouvrir le formulaire
 
@@ -45,7 +45,7 @@ Un produit est un article que vous vendez, avec sa référence, son titre, son p
 
 ![Liste des produits, bouton Ajouter un nouveau produit](../../../assets/captures/fr/catalog/create-product/list.png)
 
-Vous pouvez aussi cliquer sur le titre d'une catégorie dans **Catalogue**, **Catégories**, puis sur **Ajouter un nouveau produit** : la catégorie est alors déjà choisie.
+Vous pouvez aussi cliquer sur le titre d'une catégorie dans **Catalogue**, **Catégories**, puis sur **Ajouter un nouveau produit**. La catégorie est alors déjà choisie.
 
 ## Étape 2 : remplir la fenêtre
 
@@ -57,10 +57,10 @@ Champs obligatoires :
 
 1. Dans **Référence produit**, saisissez un code que vous choisissez pour retrouver le produit, par exemple `TSHIRT-BIO-01`.
 2. Dans **Titre du produit**, saisissez le nom affiché aux clients, par exemple `T-shirt coton bio`.
-3. Dans **Catégorie par défaut**, choisissez le rayon du produit, par exemple `Vêtements`. La liste présélectionne la catégorie d'où vous avez ouvert la fenêtre, ou, depuis la liste des produits, la première catégorie créée : changez-la si ce n'est pas la bonne.
-4. Dans **Prix de base HT**, saisissez le prix hors taxes, par exemple `25`. « HT » veut dire hors taxes : le prix avant la TVA.
+3. Dans **Catégorie par défaut**, choisissez le rayon du produit, par exemple `Vêtements`. La liste présélectionne la catégorie d'où vous avez ouvert la fenêtre, ou, depuis la liste des produits, la première catégorie créée. Changez-la si ce n'est pas la bonne.
+4. Dans **Prix de base HT**, saisissez le prix hors taxes, par exemple `25`. « HT » veut dire hors taxes, c'est le prix avant la TVA.
 5. Dans **Devise**, gardez la devise proposée.
-6. Dans **Règle de taxe**, choisissez la TVA du produit. Les règles sont listées dans l'ordre de leur création : la première est celle créée à l'installation, qui reste la règle par défaut tant que vous ne l'avez pas changée.
+6. Dans **Règle de taxe**, choisissez la TVA du produit. Les règles sont listées dans l'ordre de leur création. La première est celle créée à l'installation, qui reste la règle par défaut tant que vous ne l'avez pas changée.
 
 Champs facultatifs :
 
@@ -83,11 +83,11 @@ Pour fermer la fenêtre sans rien créer, cliquez sur **Annuler**.
 
 La fiche du nouveau produit s'ouvre sur l'onglet **Général**. Elle est montrée ici avec le produit de démo **Horatio**.
 
-Le drapeau surligné à côté de **Modifier en** indique la langue dans laquelle vous modifiez la fiche. Elle n'est pas toujours celle de l'interface : sur la démo, la fiche s'ouvre sur **EN**. Pour écrire le titre et les textes dans une autre langue, cliquez sur son drapeau.
+Le bouton avec un drapeau, à droite des onglets, indique la langue dans laquelle vous modifiez la fiche, qui n'est pas toujours celle de l'interface. Pour écrire le titre et les textes dans une autre langue, cliquez sur ce bouton, puis choisissez la langue sous **Modifier en**.
 
 ![Fiche d'un produit, onglet Général](../../../assets/captures/fr/catalog/create-product/result.png)
 
-Dans cet onglet, vous renseignez le **Résumé** (une ou deux phrases) et la **Description détaillée** (le texte complet). Cliquez sur **Enregistrer**, en haut ou en bas de la page, pour garder vos changements.
+Dans cet onglet, vous renseignez le **Résumé**, en une ou deux phrases, et la **Description détaillée**, qui est le texte complet. Cliquez sur **Enregistrer**, en haut ou en bas de la page, pour garder vos changements.
 
 Les autres onglets servent à compléter la fiche :
 

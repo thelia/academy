@@ -1,11 +1,11 @@
 ---
-translatedFrom: '303c41fd1327'
+translatedFrom: '759732dc5987'
 title: Create a coupon
 description: Create a code that customers type in their cart to get a discount, with its validity period and number of uses.
 sidebar:
   order: 10
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/create-coupon
   - thelia-templates/default-twig:coupon/edit.html.twig:48
@@ -36,14 +36,14 @@ sources:
 
 A coupon is a word, for example `PRINTEMPS15`, that your customer types in their cart to get a discount. Here you create the code, the discount it gives, how long it is valid and how many times it can be used.
 
-**Before you start:** you need an administrator account and an idea of the discount: a percentage (15% off the cart) or a fixed amount (5 € off).
+**Before you start:** you need an administrator account and an idea of the discount, either a percentage (15% off the cart) or a fixed amount (5 € off).
 
 ## Step 1: open the list of coupons
 
 1. In the menu on the left, click **Tools**.
 2. Click **Coupons**.
 
-The list shows the coupons already created, with their type and priority. The table is wider than the page: scroll it to the right to see the last columns (status, dates, days left, uses left).
+The list shows the coupons already created, with their type and priority. The table is wider than the page: scroll it to the right to see the last columns (status, dates, days left, uses left). On a narrow screen, some of the columns are folded away. Click the button at the start of a row to display them.
 
 ![List of coupons](../../../../assets/captures/en/marketing/create-coupon/list.png)
 
@@ -56,7 +56,7 @@ At the top of the form, **How is this promotion triggered?** offers two choices:
 ![The two trigger modes](../../../../assets/captures/en/marketing/create-coupon/mode.png)
 
 - **With a code**: the customer types the code in their cart. This tutorial uses this mode.
-- **Automatic**: the discount applies on its own when the cart meets the conditions, with no code. The conditions are set after saving (see [Restrict a coupon with conditions](/en/marketing/coupon-conditions/)).
+- **Automatic**: the discount applies on its own when the cart meets the conditions, with no code. The conditions are set after saving, as [Restrict a coupon with conditions](/en/marketing/coupon-conditions/) explains.
 
 1. Leave **With a code** selected.
 
@@ -81,8 +81,8 @@ The other types in the list limit the discount to specific products, categories 
 In the left column:
 
 1. Leave **Enabled** checked: an unchecked coupon is refused in the cart.
-2. **Valid on special offers**: unchecked, the discount ignores products already on sale or on promotion in the cart; checked, it counts them too.
-3. **Combination with other promotions**, **Priority** and **Incompatible promotions** set what happens when the customer has several promotions. Keep the default values for a first coupon; the details are in [Choose the order and stacking of promotions](/en/marketing/promotion-priority/).
+2. **Valid on special offers**: unchecked, the box makes the discount ignore products already on sale or on promotion in the cart. Checked, the discount counts them too.
+3. **Combination with other promotions**, **Priority** and **Incompatible promotions** set what happens when the customer has several promotions. Keep the default values for a first coupon. The details are in [Choose the order and stacking of promotions](/en/marketing/promotion-priority/).
 
 ## Step 5: set the dates and the usage limits
 
@@ -96,7 +96,7 @@ In the left column:
 6. To limit the number of uses, uncheck **Unlimited number of uses**.
 7. In **Maximum usage count**, type the cap, for example `100`.
 8. Choose how it is counted:
-   - **Per customer**: each customer can use the code 100 times;
+   - **Per customer**: each customer can use the code 100 times.
    - **Overall**: the code can be used 100 times in total, all customers together.
 
 A limited coupon is accepted only for a customer logged in to their account, because the account is what counts the uses.
@@ -112,7 +112,7 @@ This setting adds to the discount type: a coupon can take 15% off the cart and g
 ## Step 7: save
 
 1. Click **Save** to stay on the page, or **Save and close** to go back to the list.
-2. The fields marked with a star (**Coupon code**, **Coupon type**, **Title**, **Expiration date**) are required: the form is not sent while they are empty.
+2. The fields marked with a star (**Coupon code**, **Coupon type**, **Title**, **Expiration date**) are required and the form is not sent while they are empty.
 
 After **Save**, the page reopens in edit mode and shows the **Coupon conditions** block below. With no condition, the coupon is valid for all carts.
 

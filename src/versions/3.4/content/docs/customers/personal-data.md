@@ -4,8 +4,9 @@ description: Télécharger dans un fichier tout ce que la boutique sait d'un cli
 sidebar:
   order: 110
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
+  - thelia-templates/flexy:src/Controller/AccountController.php:201
   - capture:customers/personal-data
   - thelia-templates/default-twig:customer/edit.html.twig:570
   - thelia-templates/default-twig:customer/edit.html.twig:581
@@ -31,7 +32,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Order/Service/OrderHistoryActorResolver.php:98
 ---
 
-Une personne peut vous demander ce que vous savez d'elle, ou vous demander de l'oublier. Le RGPD, le règlement européen sur les données personnelles, prévoit ces demandes. Depuis la fiche d'un client, deux boutons y répondent : l'un télécharge ses données, l'autre efface son identité.
+Une personne peut vous demander ce que vous savez d'elle, ou vous demander de l'oublier. Le RGPD, le règlement européen sur les données personnelles, prévoit ces demandes. Depuis la fiche d'un client, deux boutons y répondent. L'un télécharge ses données, l'autre efface son identité.
 
 **Avant de commencer :** il vous faut un compte administrateur qui peut voir les clients. Le bouton d'anonymisation n'apparaît que si votre profil peut aussi supprimer des clients. Pour trouver le client, voir [Retrouver un client](/customers/find-customer/).
 
@@ -66,21 +67,25 @@ Il contient, en plusieurs blocs :
 
 Les modules installés qui gardent des données sur les clients peuvent ajouter leur propre bloc au fichier.
 
-L'historique d'une commande y comprend les notes que vous avez écrites pour l'usage interne de la boutique : relisez le fichier avant de l'envoyer à la personne.
+L'historique d'une commande contient aussi les notes que vous avez écrites pour l'usage interne de la boutique, donc relisez le fichier avant de l'envoyer à la personne.
+
+## Le client télécharge aussi ses données lui-même
+
+Sur la page de son compte, dans la boutique, le bloc **Mes données personnelles** contient le bouton **Télécharger mes données**. Il reçoit un fichier dont le nom commence par `my-personal-data-`, avec le même contenu que le vôtre, notes internes comprises. N'écrivez donc dans ces notes rien que le client ne doive pas lire.
 
 ## Étape 3 : anonymiser le client
 
 Anonymiser, c'est effacer ce qui permet de reconnaître le client, en gardant ses commandes. Vous gardez ainsi vos factures et vos chiffres, sans que le nom du client y figure. Le compte reste dans la liste sous le nom **anonymous**.
 
-1. Téléchargez d'abord ses données (étape précédente) si la personne les a demandées : après l'anonymisation, elles n'existent plus.
+1. Téléchargez d'abord ses données (étape précédente) si la personne les a demandées, car elles n'existent plus après l'anonymisation.
 2. Cliquez sur **Anonymiser ce client**.
-3. Une fenêtre **Anonymiser ce client** s'ouvre. Lisez-la : elle décrit ce qui va être effacé.
+3. Une fenêtre **Anonymiser ce client** s'ouvre. Lisez-la, elle décrit ce qui va être effacé.
 
 ![La fenêtre de confirmation de l'anonymisation](../../../assets/captures/fr/customers/personal-data/anonymize.png)
 
 4. Cliquez sur **Anonymiser** pour confirmer, ou sur **Annuler** pour renoncer.
 
-L'action est irréversible : il n'y a pas de bouton pour revenir en arrière.
+L'action est irréversible, et aucun bouton ne permet de revenir en arrière.
 
 Ce qui est effacé :
 
@@ -92,15 +97,19 @@ Ce qui est effacé :
 - l'inscription à la newsletter ;
 - les étiquettes posées sur le client (voir [Classer ses clients avec des étiquettes](/customers/tag-customers/)) ;
 - les moyens de paiement enregistrés ;
-- sur ses commandes, le nom, la société, l'adresse et le téléphone de facturation et de livraison (sauf l'adresse de facturation d'une commande passée pour une société, qui reste : elle donne l'identité de la société, pas celle de l'acheteur) ;
+- sur ses commandes, la civilité, le nom, la société, le SIRET, le numéro de TVA, l'adresse et le téléphone de facturation et de livraison ;
 - sa référence de client, inscrite comme auteur sur les lignes de l'historique de ses commandes ;
 - l'adresse IP (le numéro qui identifie une connexion Internet) depuis laquelle il a donné son accord lors de ses commandes ;
 - le texte écrit sur ses retours de produits : son commentaire, l'échange qu'il demandait et le motif d'un refus ;
-- le nom du client dans le journal d'activité de l'administration.
+- le texte des entrées du journal d'activité de l'administration qui portent sur sa fiche.
 
 Le compte passe aussi dans le groupe de clients par défaut, et il est désactivé. Ses abonnements en cours sont arrêtés.
 
 Ce qui est gardé : les commandes, leurs montants, leurs taxes, leurs numéros de facture, leurs statuts. Le pays de chaque adresse de commande est gardé aussi, parce qu'il justifie la taxe appliquée.
+
+La fiche du client garde sa référence, sa civilité, sa langue, sa remise, la case revendeur et sa date d'inscription.
+
+Deux textes échappent à l'anonymisation. Le message cadeau d'une commande reste sur la commande, et les entrées du journal d'activité inscrites depuis un autre écran, comme la modification d'une adresse, gardent leur texte.
 
 ## Le résultat
 

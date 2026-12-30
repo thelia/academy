@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'b3377c3a3253'
+translatedFrom: 'ccb607d629f0'
 title: Set shipping for a single product
 description: Make a product's shipping free, add a surcharge for a bulky item, or forbid a carrier for a product.
 sidebar:
@@ -30,7 +30,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:44
 ---
 
-By default, the shipping cost of an order depends on the delivery method the customer picks. For a single product, you can decide otherwise: ship it for free, charge a surcharge for a bulky item, or forbid a carrier.
+By default, the shipping cost of an order depends on the delivery method the customer picks. For a single product, you can decide otherwise, for example ship it for free, add a surcharge for a bulky item, or forbid a carrier.
 
 **Before you start:** you need an existing product (see [Create a product](/en/catalog/create-product/)) and at least one active delivery method (see [Enable a delivery method](/en/payment-delivery/enable-delivery/)).
 
@@ -53,13 +53,13 @@ The shipping settings are in the right-hand column, in the **Shipping** block. T
 
 ![Free shipping for this product ticked](../../../../assets/captures/en/catalog/product-shipping-options/free-shipping.png)
 
-The surcharge fields disappear as soon as the box is ticked: a free product has no surcharge. The amount you entered earlier is kept, but it is not applied.
+The surcharge fields disappear as soon as the box is ticked, since a product shipped for free has no surcharge. The amount you entered earlier is kept, but it is not applied.
 
 Here is what this changes for the customer:
 
 - If the order contains only free-shipping products, the shipping cost is 0.
 - If it also contains other products, the carrier calculates the price on those other products only.
-- On a virtual product (a file to download), this box has no effect, and neither does the surcharge.
+- On a virtual product, that is, a file to download, this box has no effect, and neither does the surcharge.
 
 ## Step 3: add a shipping surcharge
 
@@ -75,7 +75,7 @@ The surcharge is added to the shipping cost of the order. It suits heavy or frag
 The difference between the two choices shows with the quantity. With a surcharge of 12:
 
 - **Per unit**: a customer who orders 3 benches pays a surcharge of 36.
-- **Per cart line**: the customer pays 12, whatever the quantity. A cart line is one product with its combination (its variant, for example a colour), whatever the number of items.
+- **Per cart line**: the customer pays 12, whatever the quantity. A cart line is one product with its combination, that is, its variant, for example a color. The number of items does not change it.
 
 ## Step 4: forbid a carrier for this product
 
@@ -87,11 +87,11 @@ An excluded carrier is not offered for an order that contains the product, even 
 
 ![Excluded carriers block with a carrier in the list](../../../../assets/captures/en/catalog/product-shipping-options/excluded-carriers.png)
 
-This block saves by itself: there is no **Save** button. The page reloads after you add a carrier, so save your other changes first.
+This block saves by itself, so there is no **Save** button. The page reloads after you add a carrier. Save your other changes first.
 
 To allow a carrier again, click the bin icon on its row (**Allow again**), then **Confirm**.
 
-If you exclude every active carrier that has a delivery zone (a group of countries it serves), this message appears at the top of the product page. For a virtual product, it appears only if you exclude every active carrier:
+If you exclude every active carrier that has a delivery zone, that is, a group of countries it serves, this message appears at the top of the product page. For a virtual product, it appears only if you exclude every active carrier:
 
 ![Warning shown when no carrier can ship the product any more](../../../../assets/captures/en/catalog/product-shipping-options/no-carrier-warning.png)
 

@@ -1,11 +1,11 @@
 ---
-translatedFrom: '23824e2bde3e'
+translatedFrom: 'adaec244fcf9'
 title: Create the combinations of a product (sizes, colors)
 description: Offer the same product in several colors or sizes, each variant having its own stock, price and reference.
 sidebar:
   order: 160
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-combinations
   - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:36
@@ -47,7 +47,7 @@ A combination is a variant of a product that the customer can buy separately, fo
 2. Click the product to edit.
 3. Click the **Combinations** tab.
 
-A product without combinations shows a single row, **This product, without combination**. This row holds its price and its stock.
+A product without combinations shows the **Pricing**, **Stock** and **Promotion** blocks. They hold its price and its stock, with the **Save** button.
 
 ![Combinations tab of a product without combinations, with the Add a combination and Combination builder buttons](../../../../assets/captures/en/catalog/product-combinations/empty.png)
 
@@ -59,7 +59,7 @@ The builder creates one combination for each ticked value. It is the fastest way
 
 1. Click **Combination builder**.
 2. Tick the values to offer, for example `Blue`, `Red` and `Green` for **Colors**.
-3. In **Reference**, type the reference, for example `CHAISE-HETRE`. All the combinations created get this same reference: you can change it row by row in step 4. If left empty, the product's reference is used.
+3. In **Reference**, type the reference, for example `CHAISE-HETRE`. All the combinations created get this same reference, which you can change row by row in step 4. If left empty, the product's reference is used.
 4. In **Price (excl. taxes)**, type the price before tax, for example `79`.
 5. In **Stock**, type the quantity of each combination, for example `10`. The minimum is 1.
 6. Check the counter, here **3 combinations will be generated.**
@@ -67,13 +67,13 @@ The builder creates one combination for each ticked value. It is the fastest way
 
 ![Combination builder window with three colors ticked and the counter outlined](../../../../assets/captures/en/catalog/product-combinations/builder.png)
 
-The other fields are optional: **Sale price (excl. taxes)**, **Weight**, **GTIN** (the barcode, see [Enter the barcode of a combination](/en/catalog/product-gtin/)), **On sale** and **New product**. Whatever you type here applies to all the combinations created. The **Create combinations** button stays greyed out until a value is ticked.
+The other fields are optional: **Sale price (excl. taxes)**, **Weight**, **GTIN**, which is the barcode (see [Enter the barcode of a combination](/en/catalog/product-gtin/)), **On sale** and **New product**. Whatever you type here applies to all the combinations created. The **Create combinations** button stays greyed out until a value is ticked.
 
 With several attributes, the builder crosses all the ticked values: 3 colors and 2 sizes give 6 combinations.
 
 The first combination created is the default combination.
 
-If the product already has combinations, the window shows a warning: they are deleted, then recreated from the ticked values. Their current prices, stocks and references are lost.
+If the product already has combinations, the window shows a warning, because they are deleted, then recreated from the ticked values. Their current prices, stocks and references are therefore lost.
 
 ![Builder warning on a product that already has combinations](../../../../assets/captures/en/catalog/product-combinations/warning.png)
 
@@ -91,7 +91,7 @@ To add a variant without touching the others, for example a new color:
 
 What the button does depends on the product:
 
-- Product without combinations: the **This product, without combination** row becomes the chosen combination and keeps its price and stock.
+- Product without combinations: the chosen combination keeps the price and the stock of the product.
 - Product that already has combinations: a new row is added with a price of 0, a stock of 0 and the product's reference. Fill them in the grid (see step 4).
 
 ## Step 4: set each combination
@@ -100,7 +100,7 @@ The grid lists one row per combination, named after its values, for example **Co
 
 ![Combinations grid with the By default marker and the eye button outlined](../../../../assets/captures/en/catalog/product-combinations/grid.png)
 
-1. Edit **Ref.**, **Stock**, **Weight**, **Price excl. taxes** or **Price incl. taxes** on the row. The price including taxes is the price before tax plus VAT; VAT is set with **Tax rule** (see [Set a product's price, VAT and stock](/en/catalog/set-price-stock/)).
+1. Edit **Ref.**, **Stock**, **Weight**, **Price excl. taxes** or **Price incl. taxes** on the row. The price including taxes is the price before tax plus VAT. VAT is set with **Tax rule** (see [Set a product's price, VAT and stock](/en/catalog/set-price-stock/)).
 2. To remove a combination from the store without deleting it, click the eye button (**Visible in the shop**) on its row.
 3. Click **Save changes**, at the bottom of the tab. This button appears as soon as you change a field.
 
@@ -116,4 +116,4 @@ The same menu offers to associate images, documents, videos or a virtual documen
 
 ## The result
 
-The **Combinations** tab lists one row per variant, with its stock and price, and the **By default** marker on one of them. A product that keeps a single **This product, without combination** row has no variant.
+The **Combinations** tab lists one row per variant, with its stock and price, and the **By default** marker on one of them. A product without combinations has no variant.

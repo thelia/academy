@@ -4,7 +4,7 @@ description: Connecter un fournisseur d'IA, choisir ses modèles et débloquer l
 sidebar:
   order: 130
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:src/Controller/Configuration/Ai/AiSetupController.php:51
   - thelia-templates/default-twig:src/Controller/Configuration/Ai/AiSetupController.php:87
@@ -17,7 +17,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php
 ---
 
-Une fonction IA d'un module, par exemple un assistant qui répond à vos visiteurs, ne tourne que si trois choses sont en place. L'onglet **Mise en route** les réunit sur une seule page et vous dit, fonction par fonction, ce qui manque.
+Une fonction IA d'un module, par exemple un assistant qui répond à vos visiteurs, a besoin d'un fournisseur d'IA, d'un modèle et parfois d'un budget pour marcher. L'onglet **Mise en route** réunit ces réglages sur une seule page et vous dit, fonction par fonction, ce qui manque.
 
 **Avant de commencer :** il vous faut un compte administrateur, un compte chez un fournisseur d'IA et la clé qu'il vous a remise. Votre boutique paie ce fournisseur directement.
 
@@ -30,7 +30,7 @@ Une fonction IA d'un module, par exemple un assistant qui répond à vos visiteu
 5. Collez la clé dans **Clé d'API**.
 6. Cliquez sur **Enregistrer et tester**.
 
-La clé est enregistrée chiffrée et n'est plus jamais affichée. Un autre fournisseur (Scaleway, OVHcloud, votre propre serveur) se règle par le lien **Réglages avancés**.
+La clé est enregistrée chiffrée et n'est plus jamais affichée. Pour un autre fournisseur, comme Scaleway, OVHcloud ou votre propre serveur, passez par le lien **Réglages avancés**.
 
 Le test envoie une vraie demande au fournisseur. S'il réussit, un message le confirme et la connexion affiche **Réussi le** suivi de la date.
 
@@ -38,17 +38,17 @@ S'il échoue, la connexion est tout de même enregistrée. La page explique la r
 
 ## Étape 2 : choisir un modèle par gamme
 
-Un modèle est le programme d'IA qui répond. Une fonction ne demande jamais un modèle précis, elle demande une gamme : rapide et économique, standard ou avancée. Vous choisissez ici, une fois, le modèle de chaque gamme. Si vous le changez plus tard, toutes les fonctions suivent.
+Un modèle est le programme d'IA qui répond. Une fonction ne demande jamais un modèle précis, mais une gamme, qui peut être rapide et économique, standard ou avancée. Vous choisissez donc ici, une fois, le modèle de chaque gamme. Si vous le changez plus tard, toutes les fonctions suivent.
 
-1. Dans chaque ligne de gamme, regardez la liste **Utilisée par** : elle nomme les fonctions qui s'appuient sur cette gamme.
+1. Dans chaque ligne de gamme, regardez sous **Utilisée par** quelles fonctions s'appuient sur elle.
 2. Ouvrez la liste de la gamme et choisissez un modèle.
 3. Cliquez sur **Utiliser ces modèles**.
 
 Seules les gammes qu'une fonction utilise sont à remplir. Les autres sont rangées dans le bloc **Facultatif : les gammes qu'aucune fonction n'utilise encore**.
 
-Pour Mistral AI, Anthropic et OpenAI, la page présélectionne un modèle par gamme et l'indique par **Modèle suggéré pour cette gamme. Rien n'est enregistré tant que vous ne validez pas.** Rien n'est écrit avant votre clic sur **Utiliser ces modèles**.
+Pour Mistral AI, Anthropic et OpenAI, la page présélectionne un modèle par gamme et l'indique par **Modèle suggéré pour cette gamme. Rien n'est enregistré tant que vous ne validez pas.** Ce choix ne s'applique donc qu'après votre clic sur **Utiliser ces modèles**.
 
-Tant qu'aucun fournisseur n'est connecté, cette étape demande de le faire d'abord.
+Tant qu'aucun fournisseur n'est connecté, la page vous renvoie à l'étape 1.
 
 ## Étape 3 : débloquer les fonctions de vos modules
 
@@ -58,9 +58,9 @@ Chaque fonction affiche **Prête** ou **À terminer**. Quand elle est à termine
 - **Aucun modèle ne sert encore cette fonction** : choisissez un modèle pour sa gamme à l'étape 2. Le lien **Aller à l'étape 2** y mène.
 - **La connexion « … » a échoué à son dernier test** : corrigez la clé à l'étape 1. Le lien **Aller à l'étape 1** y mène.
 - **Vous avez coupé cette fonction** : le lien **Ouvrir la fonction pour la rallumer** ouvre son réglage. Elle ne compte pas comme bloquée.
-- **Un budget mensuel manque** : une fonction qui s'adresse à vos visiteurs ne démarre pas sans budget.
+- **Cette fonction s'adresse à vos visiteurs** : elle ne démarre pas sans budget mensuel. Saisissez-le comme décrit ci-dessous.
 
-Pour le budget, saisissez un montant en dollars US supérieur à zéro, par exemple 10, dans **Budget mensuel (dollars US)**, puis cliquez sur **Enregistrer**. Quand le mois a consommé ce montant, la fonction s'arrête jusqu'au mois suivant : vous ne payez rien de plus.
+Pour le budget, saisissez un montant en dollars US supérieur à zéro, par exemple 10, dans **Budget mensuel (dollars US)**, puis cliquez sur **Enregistrer**. Quand le mois a consommé ce montant, la fonction s'arrête jusqu'au mois suivant, et vous ne payez rien de plus.
 
 Si un module vous renvoie vers cette page depuis un bouton, la ligne de la fonction concernée est surlignée.
 

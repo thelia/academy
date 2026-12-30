@@ -1,11 +1,11 @@
 ---
-translatedFrom: '69641f373f3a'
+translatedFrom: '4b558fc0538f'
 title: Export your sales for accounting
 description: Set the chart of accounts, then export the sales journal (FEC or CSV file) and the tax summary of a period.
 sidebar:
   order: 80
 thelia: '3.4'
-verified: 2026-11-12
+verified: 2026-12-30
 sources:
   - capture:orders/export-accounting
   - thelia/docs:docs/features/accounting-exports.md:15
@@ -45,7 +45,7 @@ The chart of accounts says on which accounts each amount is written. You set it 
 
 ![The Accounting link on the Configuration page](../../../../assets/captures/en/orders/export-accounting/configuration.png)
 
-The **Chart of accounts** page opens. While accounts are missing, a banner says so: **Still to set: the customer account, the shipping account, the accounts of the tax rates.**
+The **Chart of accounts** page opens. While accounts are missing, a banner says so with **Still to set: the customer account, the shipping account, the accounts of the tax rates.**
 
 ## Step 2: enter the journal and the accounts
 
@@ -67,11 +67,11 @@ The **Tax rates** block has one row per VAT rate that appears on your invoices.
 ![One sales account and one tax account per rate](../../../../assets/captures/en/orders/export-accounting/rates.png)
 
 1. In **Rate (%)**, write the rate, for example `20`.
-2. In **Sales account**, the account of the sales at that rate, for example `706200`.
-3. In **Tax collected account**, the account of the matching VAT, for example `445720`.
+2. In **Sales account**, write the account of the sales at that rate, for example `706200`.
+3. In **Tax collected account**, write the account of the matching VAT, for example `445720`.
 4. Add one row per other rate, for example `5.5`.
 
-For a rate of 0, leave the tax collected account empty. A product taxed twice is filed under the sum of its rates: if you sell any, add a row for that sum.
+For a rate of 0, leave the tax collected account empty. A product taxed twice is filed under the sum of its rates. If you sell any, add a row for that sum.
 
 ## Step 4: credit notes, if you issue any
 
@@ -79,7 +79,7 @@ The last block, **Credit notes**, only matters with the CreditNote module. Credi
 
 ![Account of commercial credit notes](../../../../assets/captures/en/orders/export-accounting/credit-notes.png)
 
-A commercial credit note is a reduction granted after the invoice: a rebate, a discount, a refund of a difference. If you fill in **Account of commercial credit notes**, for example `709000`, it is debited to that account. Otherwise it is debited to the sales account of its rate.
+A commercial credit note is a reduction granted after the invoice, such as a rebate, a discount or the refund of a difference. If you fill in **Account of commercial credit notes**, for example `709000`, it is debited to that account. Otherwise it is debited to the sales account of its rate.
 
 Click **Save**. The message **The chart of accounts has been saved.** appears.
 
@@ -91,7 +91,7 @@ Click **Save**. The message **The chart of accounts has been saved.** appears.
 
 ![The exports of the Orders card](../../../../assets/captures/en/orders/export-accounting/list.png)
 
-The row just below, **Tax summary**, is covered in the last section of this page.
+The row just below, **Tax summary**, is explained further down this page.
 
 ## Step 6: choose the period and the format
 
@@ -106,7 +106,7 @@ Invoices are filed by invoice date: an order placed in January and invoiced in F
 
 Two formats are useful:
 
-- **FEC (tab separated accounting entries) (.txt)**: the French accounting entries file that your accountant's software loads. It is tab separated, with a decimal comma. Do not open it in a spreadsheet: it is made for accounting software.
+- **FEC (tab separated accounting entries) (.txt)**: the French accounting entries file that your accountant's software loads. It is tab separated, with a decimal comma. Do not open it in a spreadsheet, because it is made for accounting software.
 - **CSV (.csv)**: to read in a spreadsheet.
 
 If the chart of accounts is incomplete, the export does not start and a message says what is missing.
@@ -115,15 +115,15 @@ If the chart of accounts is incomplete, the export does not start and a message 
 
 On a shop set up as at installation, the file downloads as soon as you click **Do this export**. It is named `sales_journal.txt` in FEC, `sales_journal.csv` in CSV.
 
-If your shop runs exports in the background, a page **Export: Sales journal** opens instead. It offers **Download sales_journal.txt** and a **Report of the export** block: the number of pieces, the total debit and the total credit, which must be equal. The **To check before using the file** box lists what the journal could not write.
+If your shop runs exports in the background, a page **Export : Sales journal** opens instead. It offers **Download sales_journal.txt** and a **Report of the export** block: the number of pieces, the total debit and the total credit, which must be equal. The **To check before using the file** box lists what the journal could not write.
 
-Among these points are orders of the period that have an invoice date but no invoice number: they are not in the journal. Orders that are not invoiced are counted separately. An order that cannot be written, for example because its VAT rate has no row in the chart of accounts, is left out and named.
+For example, it lists the orders of the period that have an invoice date but no invoice number, which are therefore not in the journal. Orders that are not invoiced are counted separately. An order that cannot be written, for example because its VAT rate has no row in the chart of accounts, is left out and named.
 
-If you hand the file to your accountant or to the tax administration, keep a copy: the shop deletes the file when it is a day old.
+If you hand the file to your accountant or to the tax administration, keep a copy, because the shop deletes the file when it is a day old.
 
 ## Tax summary
 
-To check a VAT return, repeat step 5 with **Tax summary**. It gives one row per month and per rate: the amount taxed, the tax and the number of pieces. It is read from the same pieces as the sales journal, so its tax amounts add up to it exactly. The FEC format is not offered for it: choose CSV.
+To check a VAT return, repeat step 5 with **Tax summary**. It gives one row per month and per rate, with the amount taxed, the tax and the number of pieces. It is read from the same pieces as the sales journal, so its tax amounts add up to it exactly. The FEC format is not offered for it, so choose CSV.
 
 ## The result
 

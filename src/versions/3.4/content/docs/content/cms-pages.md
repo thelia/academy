@@ -25,7 +25,7 @@ sources:
   - thelia-modules/TheliaCMS:templates/backOffice/default-twig/assets/page-address.js:12
 ---
 
-Une page est un texte de votre site qui a sa propre adresse, par exemple « Notre histoire » ou « Livraison ». Vous la construisez en empilant des sections (un texte, une image, des colonnes), sans écrire de code, puis vous la publiez.
+Une page est un texte de votre site qui a sa propre adresse, par exemple « Notre histoire » ou « Livraison ». Vous la construisez sans écrire de code, en empilant des sections comme un texte, une image ou des colonnes, puis vous la publiez.
 
 **Avant de commencer :** le module TheliaCMS doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**, la partie du back-office qui gère les pages du site.
 
@@ -33,7 +33,7 @@ Une page est un texte de votre site qui a sa propre adresse, par exemple « Notr
 
 Une page a deux états de travail. Ce que vous écrivez reste un **brouillon** que vos visiteurs ne voient pas. Le bouton **Publier** met le brouillon en ligne. Vous pouvez ainsi modifier une page déjà en ligne sans que les visiteurs voient le travail en cours.
 
-La publication se fait langue par langue : une page peut être **Publiée** en français et **Brouillon** en anglais.
+La publication se fait langue par langue, donc une page peut être **Publiée** en français et **Brouillon** en anglais.
 
 ## Étape 1 : créer la page
 
@@ -80,10 +80,10 @@ Une section est un bloc de la page. Sur une page neuve, l'écran du contenu est 
 Les sections sont rangées par groupes :
 
 - **Texte et médias** : texte libre, titre, image, colonnes, mises en avant, vidéo, bandeau de titre ;
-- **Boutique** : rangée de produits, catégories principales, carte de catégorie ;
+- **Boutique** : rangée de produits, catégories principales, carte de catégorie, carte produit ;
 - **Avis et réassurance** : avis clients, et réassurance, c'est-à-dire de courtes lignes qui rassurent l'acheteur sur la livraison, les retours ou le paiement ;
 - **Contenu du site** : par exemple un formulaire, voir [Créer un formulaire de contact](/content/cms-forms/) ;
-- **Autres composants** : d'autres éléments du thème, dont les noms et descriptions s'affichent en anglais.
+- **Autres composants** : d'autres éléments de votre thème, quand il y en a. Leurs noms et leurs descriptions peuvent s'afficher en anglais.
 
 La section est ajoutée à la fin de la page avec un texte d'exemple, à remplacer par le vôtre.
 
@@ -98,7 +98,7 @@ La section est ajoutée à la fin de la page avec un texte d'exemple, à remplac
 
 ![La fenêtre d'édition d'une section de texte libre](../../../assets/captures/fr/content/cms-pages/edit-section.png)
 
-À droite de chaque section, deux icônes la dupliquent ou la retirent. Avec plusieurs sections, des flèches (ou la poignée de déplacement) changent leur ordre dans la page. Le bouton **Aperçu du brouillon** ouvre le brouillon dans un nouvel onglet, sans le mettre en ligne ; ce lien fonctionne 72 heures et peut être partagé.
+À droite de chaque section, deux icônes la dupliquent ou la retirent. Avec plusieurs sections, des flèches ou la poignée de déplacement changent leur ordre dans la page. Le bouton **Aperçu du brouillon** ouvre le brouillon dans un nouvel onglet, sans le mettre en ligne. Ce lien fonctionne 72 heures et peut être partagé.
 
 ## Étape 5 : publier la page
 

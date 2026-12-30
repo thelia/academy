@@ -1,12 +1,13 @@
 ---
-translatedFrom: 'c6dbaf1a5051'
+translatedFrom: '7a278fbecffb'
 title: Export or anonymize a customer's data (GDPR)
 description: Download everything the shop knows about a customer in a file, or erase their identity while keeping the orders for accounting.
 sidebar:
   order: 110
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
+  - thelia-templates/flexy:src/Controller/AccountController.php:201
   - capture:customers/personal-data
   - thelia-templates/default-twig:customer/edit.html.twig:570
   - thelia-templates/default-twig:customer/edit.html.twig:581
@@ -32,7 +33,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Order/Service/OrderHistoryActorResolver.php:98
 ---
 
-A person can ask what you know about them, or ask you to forget them. The GDPR, the European data protection regulation, covers these requests. On a customer's page, two buttons answer them: one downloads their data, the other erases their identity.
+A person can ask what you know about them, or ask you to forget them. The GDPR, the European data protection regulation, covers these requests. On a customer's page, two buttons answer them. One downloads their data and the other erases their identity.
 
 **Before you start:** you need an administrator account that can view customers. The anonymize button only appears if your profile can also delete customers. To find the customer, see [Find a customer](/en/customers/find-customer/).
 
@@ -69,19 +70,23 @@ Installed modules that keep data about customers can add their own block to the 
 
 The history of an order includes the notes you wrote for internal use in the shop. Read the file before you send it to the person.
 
+## The customer can also download their data
+
+On their account page in the store, the **My personal data** block has the **Download my data** button. They get a file whose name starts with `my-personal-data-`, with the same content as yours, internal notes included. So do not write anything in those notes that the customer should not read.
+
 ## Step 3: anonymize the customer
 
 To anonymize is to erase what identifies the customer while keeping their orders. You keep your invoices and your figures, without the customer's name on them. The account stays in the list under the name **anonymous**.
 
-1. First download their data (previous step) if the person asked for it. After anonymization, it no longer exists.
+1. First download their data (previous step) if the person asked for it, because it no longer exists after anonymization.
 2. Click **Anonymize this customer**.
-3. A window named **Anonymize this customer** opens. Read it: it describes what will be erased.
+3. A window named **Anonymize this customer** opens. Read it, because it describes what will be erased.
 
 ![The anonymization confirmation window](../../../../assets/captures/en/customers/personal-data/anonymize.png)
 
 4. Click **Anonymize** to confirm, or **Cancel** to back out.
 
-The action cannot be undone. There is no button to go back.
+The action cannot be undone, and there is no button to go back.
 
 What is erased:
 
@@ -93,15 +98,19 @@ What is erased:
 - the newsletter subscription;
 - the tags put on the customer (see [Sort customers with tags](/en/customers/tag-customers/));
 - the saved payment methods;
-- on their orders, the name, company, address and phone number for billing and delivery (except the billing address of an order placed for a company, which stays: it gives the identity of the company, not of the buyer);
+- on their orders, the title, name, company, SIRET, VAT number, address and phone number for billing and delivery;
 - their customer reference, recorded as the author on the history lines of their orders;
 - the IP address (the number that identifies an internet connection) from which they gave their consent when ordering;
 - the text written on their product returns: their comment, the exchange they asked for and the reason for a refusal;
-- the customer's name in the administration activity log.
+- the text of the administration activity log entries about their customer page.
 
 The account is also moved to the default customer group and deactivated. Its current subscriptions are stopped.
 
 What is kept: the orders, their amounts, their taxes, their invoice numbers and their statuses. The country of each order address is kept too, because it justifies the tax applied.
+
+The customer's page keeps their reference, their title, their language, their discount, the reseller box and their registration date.
+
+Anonymization leaves two texts in place. The gift message of an order stays on the order, and the activity log entries written from another screen, such as the edit of an address, keep their text.
 
 ## The result
 

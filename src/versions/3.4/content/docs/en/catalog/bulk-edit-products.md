@@ -1,11 +1,11 @@
 ---
-translatedFrom: '078f027f84b6'
+translatedFrom: '565e23b4ae18'
 title: Edit several products at once
 description: Tick several products in the list to change their category, brand or online status in one go.
 sidebar:
   order: 90
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/bulk-edit-products
   - thelia-templates/default-twig:catalog/product/list.html.twig:222
@@ -62,11 +62,11 @@ The page shows 25 products at most, and the header box only ticks the products o
 2. Choose one of the actions:
    - **Put online** and **Take offline** apply immediately, without asking for confirmation;
    - **Delete** asks you to confirm, and a deletion cannot be undone;
-   - **Edit** opens a window to change several things at once: this is the next step.
+   - **Edit** opens a window to change several things at once (see step 4).
 
 ## Step 4: fill in the window
 
-The **Edit the selected products** window lists the products concerned (their references). A field left on **Unchanged** keeps the current value of each product: fill in only what you want to change.
+The **Edit the selected products** window lists the products concerned (their references). A field left on **Unchanged** keeps the current value of each product, so fill in only what you want to change.
 
 ![Edit the selected products window](../../../../assets/captures/en/catalog/bulk-edit-products/modal.png)
 
@@ -83,7 +83,7 @@ Further down in the window, other lists add items to all the ticked products, or
 
 1. **Add additional categories** and **Remove additional categories**: put the products in other categories, or take them out.
 2. **Add associated contents** and **Remove associated contents**: attach information pages of the store to the products, for example **Maintenance of leather** or **Delivery**.
-3. **Relation type**: first choose the type of link between products, for example **Accessories**. This list changes nothing on its own: it sets which block of the product page receives the next two lists.
+3. **Relation type**: first choose the type of link between products, for example **Accessories**. This list changes nothing on its own. It sets which block of the product page receives the next two lists.
 4. **Add related products** and **Remove related products**: add or remove products offered together with the ticked products (see [Link products together](/en/catalog/related-products/)). A product is never linked to itself.
 
 ## Step 5: apply

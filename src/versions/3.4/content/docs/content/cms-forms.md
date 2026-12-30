@@ -30,7 +30,7 @@ sources:
 
 Un formulaire recueille ce que vos visiteurs vous écrivent : une demande de renseignements, un devis, une demande de rappel. Vous le construisez champ par champ, puis vous le placez sur une page de votre site.
 
-**Avant de commencer :** le module TheliaCMS doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**. Pour que le formulaire soit visible, vous avez besoin d'une page : voir [Composer ses pages à la souris](/content/cms-pages/).
+**Avant de commencer :** le module TheliaCMS doit être installé et activé, car il n'est pas livré avec une installation standard. Le menu de gauche affiche alors **CMS**. Pour que le formulaire soit visible, vous avez besoin d'une page : voir [Composer ses pages à la souris](/content/cms-pages/).
 
 ## Étape 1 : créer le formulaire
 
@@ -49,13 +49,13 @@ Un formulaire recueille ce que vos visiteurs vous écrivent : une demande de ren
 
 ![Le formulaire de création, avec le nom et le code saisis](../../../assets/captures/fr/content/cms-forms/new.png)
 
-Les autres réglages (mention légale, accusé de réception, durée de conservation) sont décrits à l'étape 3. Vous pouvez les laisser tels quels.
+La mention légale, l'accusé de réception et la durée de conservation sont décrits à l'étape 3. Vous pouvez les laisser tels quels.
 
 ## Étape 2 : ajouter les champs
 
-Un champ est une question posée au visiteur : son nom, son téléphone, son message. Un formulaire sans champ n'est pas affiché sur le site : l'écran vous le signale par un bandeau jaune.
+Un champ est une question posée au visiteur : son nom, son téléphone, son message. Un formulaire sans champ n'est pas affiché sur le site, et l'écran vous le signale par un bandeau jaune.
 
-L'écran du formulaire s'ouvre après la création. Les champs sont listés à gauche ; le panneau **Ajouter un champ** est à droite.
+L'écran du formulaire s'ouvre après la création. Les champs sont listés à gauche et le panneau **Ajouter un champ** est à droite.
 
 ![L'écran du formulaire, avec le panneau d'ajout d'un champ](../../../assets/captures/fr/content/cms-forms/edit.png)
 
@@ -68,9 +68,9 @@ L'écran du formulaire s'ouvre après la création. Les champs sont listés à g
    - **Date** et **Pays** ;
    - **Accord pour être recontacté** : une case que le visiteur coche lui-même, jamais cochée d'avance.
 2. Dans **Intitulé**, écrivez la question telle que le visiteur la lit. Exemple : `Votre numéro de téléphone`.
-3. Dans **Nom**, écrivez un nom court, sans espace ni accent, qui identifie cette réponse dans le formulaire. Le visiteur ne le voit pas, et les e-mails reçus comme le tableau des réponses (CSV) affichent l'intitulé, pas le nom. Exemple : `telephone`. Commencez par une lettre minuscule, puis des lettres minuscules, des chiffres ou des tirets bas (`_`).
+3. Dans **Nom**, écrivez un nom court, sans espace ni accent, qui identifie cette réponse dans le formulaire. Le visiteur ne le voit pas, et les e-mails reçus comme le tableau des réponses (CSV) affichent l'intitulé à la place du nom. Exemple : `telephone`. Commencez par une lettre minuscule, puis des lettres minuscules, des chiffres ou des tirets bas (`_`).
 4. Cochez **Ce champ doit être rempli** si le visiteur ne peut pas envoyer le formulaire sans répondre. Le champ s'affiche alors avec une étoile dans la liste.
-5. Facultatif : **Texte d'exemple** affiche un texte grisé dans le champ (exemple : `06 12 34 56 78`) et **Texte d'aide** affiche une phrase sous le champ. N'utilisez jamais le texte d'exemple à la place de l'intitulé.
+5. Facultatif : **Texte d'exemple** affiche un texte grisé dans le champ, par exemple `06 12 34 56 78`, et **Texte d'aide** affiche une phrase sous le champ. N'utilisez jamais le texte d'exemple à la place de l'intitulé.
 6. Pour une liste déroulante ou un choix parmi plusieurs, saisissez une réponse par ligne dans **Réponses proposées**. Pour plusieurs lignes de texte, **Hauteur en lignes** règle la taille du champ.
 7. Cliquez sur **Ajouter au formulaire**.
 

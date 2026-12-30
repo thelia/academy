@@ -1,11 +1,11 @@
 ---
-translatedFrom: '2350d34fa244'
+translatedFrom: '48a3ac914445'
 title: Run a promotion on products
-description: Lower the price of a selection of products by a percentage or an amount, for a given period, without touching the product pages.
+description: Prepare seasonal sales or a promotion by lowering the price of a selection of products for a given period, without touching the product pages.
 sidebar:
   order: 40
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/create-sale
   - thelia-templates/default-twig:_side_nav.html.twig:269
@@ -44,7 +44,7 @@ A promotion lowers the price of a selection of products for a period, for exampl
 1. In the left menu, click **Tools**.
 2. Click **Sales**.
 
-The list shows the promotions already created: their **Title**, their **Label**, the dates, the **Discount type**, the number of **Products** concerned and their **Status**. On a narrow screen, the **Label**, date, **Discount type** and **Products** columns are folded away. Click the button at the start of a row to show them. The **Status** column is always visible.
+The list shows the promotions already created, with their **Title**, their **Label**, the dates, the **Discount type**, the number of **Products** concerned and their **Status**. On a narrow screen, the **Label**, date, **Discount type** and **Products** columns are folded away. Click the button at the start of a row to show them. The **Status** column is always visible.
 
 ![List of promotions, New sale button highlighted](../../../../assets/captures/en/marketing/create-sale/list.png)
 
@@ -58,7 +58,7 @@ The list shows the promotions already created: their **Title**, their **Label**,
 2. In **Sale label**, enter the short text shown on the discounted products, for example `-20%`. This field is optional.
 3. Click **Create and configure**.
 
-The promotion now exists, but it is switched off and covers no product: nothing changes in the store yet. The settings form opens.
+The promotion now exists, but it is switched off and covers no product, so nothing changes in the store yet. The settings form opens.
 
 ## Step 3: describe the promotion
 
@@ -73,7 +73,7 @@ Each language of the store has its own texts. To translate the promotion, switch
 
 ## Step 4: choose the products
 
-The **Products covered by this sale** block works by category: you choose categories, Thelia lists their products, then you remove the ones you want to leave out.
+The **Products covered by this sale** block works by category. You choose categories, Thelia lists their products, then you remove the ones you want to leave out.
 
 ![Products block, products of the Chairs category loaded](../../../../assets/captures/en/marketing/create-sale/products.png)
 
@@ -94,16 +94,18 @@ An attribute value is a choice offered for a product, for example the color Red 
 
 ![Attribute values window of a product](../../../../assets/captures/en/marketing/create-sale/attributes.png)
 
-This choice is only sent with the form: it counts when you then click **Save** at the top of the page (step 7).
+This choice is only sent with the form. It counts when you then click **Save** at the top of the page (step 7).
 
 ## Step 5: set the discount
 
 ![Discount block: percentage, 20 in each currency](../../../../assets/captures/en/marketing/create-sale/discount.png)
 
 1. In **Discount type**, choose **Percentage** (20 takes 20% off the price) or **Constant amount** (20 takes 20 euros off).
-2. Under **Discount value per currency**, enter the discount for each currency of the store: one line per currency, here **EUR**, **USD** and **GBP**. For a percentage, enter the same number everywhere, for example `20`. For a constant amount, enter each amount in its own currency.
+2. Under **Discount value per currency**, enter the discount for each currency of the store, one line per currency, here **EUR**, **USD** and **GBP**. For a percentage, enter the same number everywhere, for example `20`. For a constant amount, enter each amount in its own currency.
 
 The discount is calculated on the price with tax included. A product at 50 euros with 20% off goes down to 40 euros. With a constant amount, the price never goes below zero.
+
+Two public promotions active on the same product do not add up, because each discount starts from the normal price of the product page. The last one activated or saved wins.
 
 ## Step 6: set the period
 
@@ -115,7 +117,7 @@ The discount is calculated on the price with tax included. A product at 50 euros
 
 Both dates are optional. A promotion with no date stays active until you switch it off yourself.
 
-**Display initial product prices on the front-office** is ticked by default. The front office is the store your customers see. With the Flexy theme, the store shows the old price struck through next to the new one, with a discount badge. In version 3.5.0, the Flexy theme ignores this box: the old price stays struck through even if you untick it.
+**Display initial product prices on the front-office** is ticked by default. The front office is the store your customers see. With the Flexy theme, the store shows the old price struck through next to the new one, with a discount badge. In version 3.4, the Flexy theme ignores this box: the old price stays struck through even if you untick it.
 
 ## Step 7: save and activate
 
@@ -124,19 +126,19 @@ Both dates are optional. A promotion with no date stays active until you switch 
 
 A promotion activated by hand applies its new prices as soon as you save, even if the start date is in the future.
 
-To make it follow its dates, fill in the start date and the end date, then leave **Activate this sale** unticked. A check then compares the dates with the current time: it activates the promotions whose period is running and deactivates those whose end has passed. It never activates a promotion that is missing one of the two dates.
+To make it follow its dates, fill in the start date and the end date, then leave **Activate this sale** unticked. A check then compares the dates with the current time. It activates the promotions whose period is running and deactivates those whose end has passed, but it never activates a promotion that is missing one of the two dates.
 
 There are two ways to run this check:
 
-- the **Check activation** button, above the list, runs it immediately;
-- a scheduled task of the store runs it every minute, but only if the program that runs your store's scheduled tasks is started. Ask the person who manages your hosting whether it is.
+- The **Check activation** button, above the list, runs it immediately.
+- A scheduled task of the store runs it every minute, but only if the program that runs your store's scheduled tasks is started. Ask the person who manages your hosting whether it is.
 
 Be careful: this check also reactivates a promotion you deactivated by hand if today's date falls within its period. To stop a running promotion, set its end date to a moment in the past.
 
 ## Manage the promotion afterwards
 
 - Click **Active** or **Inactive** in the **Status** column to switch the promotion from one to the other. The product prices follow immediately.
-- **Reset status**, above the list, deactivates all promotions at once and gives every concerned product its normal price back.
+- **Reset status**, above the list, deactivates all promotions at once and gives every concerned product its normal price back. It also removes the promotional prices you entered by hand on product pages.
 - In the **Actions** column, the three-dot menu offers **Convert to a catalog price rule** (see [Apply a price rule to part of the catalog](/en/marketing/catalog-price-rules/)).
 
 To reserve the promotion for certain customers or to show a countdown, see [Reserve a promotion for certain customers](/en/marketing/private-sale/). To offer a discount by code, see [Create a coupon](/en/marketing/create-coupon/).

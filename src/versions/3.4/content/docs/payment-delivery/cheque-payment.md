@@ -4,7 +4,7 @@ description: Indiquer à l'ordre de qui vos clients doivent libeller leur chèqu
 sidebar:
   order: 20
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/cheque-payment
   - thelia-modules/Cheque:templates/backOffice/default-twig/module_configuration.html.twig:12
@@ -38,7 +38,7 @@ sources:
   - thelia-modules/Cheque:Config/setup.sql:28
 ---
 
-Avec le paiement par chèque, le client commande, puis vous envoie un chèque par la poste. Ce tutoriel règle ce que le client lit sur la page de confirmation : à l'ordre de qui libeller le chèque, et vos consignes éventuelles.
+Avec le paiement par chèque, le client commande, puis vous envoie un chèque par la poste. Ce tutoriel règle ce que le client lit sur la page de confirmation, c'est-à-dire à l'ordre de qui libeller le chèque, et vos consignes éventuelles.
 
 **Avant de commencer :** le module **Cheque** doit être actif (voir [Activer un moyen de paiement](/payment-delivery/enable-payment/)) et l'adresse de la boutique saisie dans [Informations de la boutique](/getting-started/store-info/).
 
@@ -54,13 +54,13 @@ La page **Configurer : Cheque - Chèque** s'ouvre, avec le bloc **Instructions d
 
 ## Étape 2 : indiquer l'ordre du chèque
 
-L'ordre est le nom à écrire après « payez à l'ordre de » sur le chèque : celui de votre société ou de vous-même, tel que votre banque l'accepte.
+L'ordre est le nom à écrire après « payez à l'ordre de » sur le chèque, soit celui de votre société ou de vous-même, tel que votre banque l'accepte.
 
 1. Dans **Ordre du chèque**, saisissez ce nom, par exemple `Atelier du Bois`.
 
 ![Le champ Ordre du chèque rempli](../../../assets/captures/fr/payment-delivery/cheque-payment/config-filled.png)
 
-Ce champ est obligatoire : la boutique refuse d'enregistrer s'il est vide.
+Ce champ est obligatoire, donc la boutique refuse d'enregistrer s'il est vide.
 
 ## Étape 3 : ajouter vos consignes
 
@@ -82,17 +82,17 @@ Les instructions s'enregistrent dans la langue du back-office, celle affichée e
 Après avoir choisi le chèque, le client arrive sur la page de confirmation de sa commande. La boutique y affiche, dans cet ordre :
 
 - la phrase « Merci de libeller votre chèque à l'ordre de » suivie de votre ordre du chèque, puis « et de l'expédier à l'adresse suivante : » ;
-- l'adresse de la boutique : nom, rue, code postal et ville, pays. Ces lignes viennent de [Informations de la boutique](/getting-started/store-info/) ; une ligne vide est omise ;
+- l'adresse de la boutique : nom, rue, code postal et ville, pays. Ces lignes viennent de [Informations de la boutique](/getting-started/store-info/), et une ligne vide est omise ;
 - le rappel « N'oubliez pas de signer votre chèque ! » ;
 - vos instructions, si vous en avez saisi.
 
-Ce bloc n'apparaît que pour une commande payée par chèque. Le thème est l'habillage de votre boutique : avec Flexy, le thème livré par défaut, le bloc s'affiche tel que décrit ici. Un autre thème peut le formuler à sa façon.
+Ce bloc n'apparaît que pour une commande payée par chèque. Le thème est l'habillage de votre boutique. Avec Flexy, le thème livré par défaut, le bloc s'affiche tel que décrit ici. Un autre thème peut le formuler à sa façon.
 
-Le chèque n'est proposé que si le total à payer est supérieur à 0 : voir [Comprendre le paiement des commandes à 0 euro](/payment-delivery/free-orders/).
+Le chèque n'est proposé que si le total à payer est supérieur à 0. Voir [Comprendre le paiement des commandes à 0 euro](/payment-delivery/free-orders/).
 
 ## Quand le chèque arrive
 
-La commande reste en attente de paiement tant que vous ne la passez pas à **Payée**. À la réception du chèque, changez son statut : voir [Faire avancer une commande](/orders/process-order/). Quand la commande devient payée, le client reçoit un e-mail qui confirme le paiement de sa commande. Le journal de paiement de la commande enregistre alors une ligne (voir [Suivre les paiements d'une commande et capturer une autorisation](/orders/payment-journal/)).
+La commande reste en attente de paiement tant que vous ne la passez pas à **Payée**. À la réception du chèque, changez son statut. Voir [Faire avancer une commande](/orders/process-order/). Quand la commande devient payée, le client reçoit un e-mail qui confirme le paiement de sa commande. Le journal de paiement de la commande enregistre alors une ligne (voir [Suivre les paiements d'une commande et capturer une autorisation](/orders/payment-journal/)).
 
 ## Le résultat
 

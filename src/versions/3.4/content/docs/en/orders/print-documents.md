@@ -1,11 +1,11 @@
 ---
-translatedFrom: '2a31b5c9169b'
+translatedFrom: 'f1819ade5861'
 title: Print the invoice and the delivery slip
 description: Display, print or download as PDF an order's invoice and its delivery slip.
 sidebar:
   order: 50
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/print-documents
   - thelia-templates/default-twig:order/detail.html.twig:64
@@ -79,7 +79,7 @@ The **Delivery slip** group works the same way.
 2. Click the printer icon to print it.
 3. Click the download icon to save it. The file is named `delivery-` followed by the reference, for example `delivery-ORD000000000004.pdf`.
 
-The delivery slip shows the invoice date, the order number, the customer number and both addresses. It is always available, whether the order is paid or not.
+The delivery slip shows the order number, the customer number and both addresses, along with the invoice date if the order has already been paid. It is always available, whether the order is paid or not.
 
 The tooltips of these three buttons are **View delivery slip as PDF**, **Print delivery slip** and **Download delivery slip as PDF**.
 
@@ -92,15 +92,15 @@ The **Invoice** button does not appear on every order. It is shown in two cases:
 
 On a **Not paid** order, there is only the delivery slip.
 
-![Unpaid order: only the delivery slip is offered](../../../../assets/captures/en/orders/print-documents/unpaid.png)
+![Unpaid order, without the Invoice button](../../../../assets/captures/en/orders/print-documents/unpaid.png)
 
 The invoice date is set the first time the order moves to a paid status. A paid order therefore always has its invoice.
 
-The invoice number is assigned at that moment, in sequence: `2026-000001`, `2026-000002`, and so on. Each year starts a new series at `000001`. This numbering is active on a freshly installed store. It is inactive on a store migrated from Thelia 2.
+The invoice number is assigned at that moment, in sequence: `2026-000001`, `2026-000002`, and so on. Each year starts a new series at `000001`. This numbering is active on a freshly installed store, but inactive on a store migrated from Thelia 2.
 
-When a paid order has no recorded invoice number, the PDF builds one from the order number. This is the case for the demo orders: the invoice of ORD000000000004 carries the number `FA000000000004`.
+When a paid order has no recorded invoice number, the PDF builds one from the order number. This is the case for the demo orders, so the invoice of ORD000000000004 carries the number `FA000000000004`.
 
-To find the documents without opening the order, the order list offers the same PDFs in the menu of the **ACTIONS** column (the three-dot button): **Download invoice PDF** and **Download delivery slip PDF**. The invoice is listed only for an order that has an invoice, by the same rule as on the order sheet.
+To find the documents without opening the order, the order list offers the same PDFs in the menu of the **More actions** button, at the end of the row: **Download invoice PDF** and **Download delivery slip PDF**. The invoice is listed only for an order that has an invoice, by the same rule as on the order sheet.
 
 ## The result
 

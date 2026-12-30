@@ -27,9 +27,9 @@ sources:
   - thelia-templates/flexy:components/Organisms/CurrencySelect/Base.php:43
 ---
 
-Une devise est la monnaie dans laquelle vos prix s'affichent, par exemple l'euro ou le dollar. Pour afficher aussi vos prix en dollars, il suffit que la devise **Dollar Américain** soit **Visible** : vos clients peuvent alors choisir de voir les prix dans cette monnaie.
+Une devise est la monnaie dans laquelle vos prix s'affichent, par exemple l'euro ou le dollar. Pour afficher aussi vos prix en dollars, rendez **Visible** la devise **Dollar Américain**, et vos clients pourront choisir de voir les prix dans cette monnaie.
 
-**Avant de commencer :** il vous faut un compte administrateur. Vous saisissez vos prix dans une seule devise, la devise par défaut ; les autres sont calculées.
+**Avant de commencer :** il vous faut un compte administrateur. Vous saisissez vos prix dans une seule devise, la devise par défaut, et la boutique calcule les autres.
 
 ## Étape 1 : ouvrir la liste des devises
 
@@ -44,7 +44,7 @@ La page **Gestion des devises** liste toutes les devises connues de la boutique.
 
 Le taux de change dit combien vaut une unité de la devise par défaut dans cette devise. Avec l'euro par défaut et un taux de 1,26 pour le dollar, un produit à 10 euros s'affiche 12,60 dollars. La devise par défaut a un taux de 1, que **Mettre à jour les taux** remet à 1.
 
-Les prix des produits ne sont pas à ressaisir : chaque prix est calculé en multipliant le prix de la devise par défaut par le taux. Seule exception, un prix saisi à la main sur le produit pour cette devise : il est alors utilisé tel quel.
+Vous n'avez pas à ressaisir les prix des produits, car la boutique multiplie par le taux le prix de la devise par défaut. En revanche, si vous avez saisi à la main un prix pour cette devise sur le produit, elle l'utilise tel quel.
 
 Pour voir ou corriger un taux :
 
@@ -59,12 +59,14 @@ Cliquez sur **Annuler** pour fermer la fiche sans rien changer.
 
 ## Étape 3 : mettre les taux à jour
 
-Les taux ne se mettent pas à jour tout seuls. Le bouton **Mettre à jour les taux**, en haut de la liste, va chercher les taux du jour pour toutes les devises, sauf la devise par défaut. Les taux viennent du fichier quotidien de la Banque centrale européenne.
+Par défaut, les taux ne se mettent pas à jour tout seuls. Le bouton **Mettre à jour les taux**, en haut de la liste, va chercher les taux du jour pour toutes les devises, sauf la devise par défaut. Les taux viennent du fichier quotidien de la Banque centrale européenne.
 
 1. Cliquez sur **Mettre à jour les taux**.
-2. Si un message indique **Aucun taux de change n'a pu être récupéré pour :** suivi d'une liste de devises, par exemple « Lei (MDL) », ces devises n'ont pas de taux publié : leur taux n'a pas changé, corrigez-le à la main.
+2. Si un message indique **Aucun taux de change n'a pu être récupéré pour :** suivi d'une liste de devises, par exemple « Lei (MDL) », ces devises n'ont pas de taux publié. Leur taux n'a pas changé, donc corrigez-le à la main.
 
-Attention : cette mise à jour écrase chaque taux qu'elle récupère, y compris ceux que vous avez saisis à la main. Une mise à jour automatique existe, mais elle est désactivée par défaut ; elle se règle côté hébergement, auprès de la personne qui gère votre serveur.
+Attention : cette mise à jour écrase chaque taux qu'elle récupère, y compris ceux que vous avez saisis à la main.
+
+Une mise à jour automatique existe, mais elle est désactivée par défaut. Pour l'activer, adressez-vous à la personne qui gère votre serveur.
 
 ## Étape 4 : choisir ce que les clients voient
 

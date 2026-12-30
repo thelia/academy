@@ -4,7 +4,7 @@ description: Vendre plusieurs produits ensemble sous un seul produit, choisir so
 sidebar:
   order: 290
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/create-bundle
   - thelia-templates/default-twig:catalog/product/edit.html.twig:155
@@ -40,7 +40,7 @@ sources:
 
 Un pack vend plusieurs produits ensemble, comme un seul produit. Par exemple, un « Pack salon Nigel » réunit un canapé Nigel, deux fauteuils Victoria et, si l'acheteur le veut, un ou deux tabourets Nibbler, avec 10 % de remise.
 
-L'acheteur met le pack dans son panier en une fois. Vous ne gérez pas de stock à part : le pack se sert dans le stock de chaque produit qui le compose.
+L'acheteur met le pack dans son panier en une fois. Vous ne gérez pas de stock à part, car le pack se sert dans le stock de chaque produit qui le compose.
 
 **Avant de commencer :** les produits qui composent le pack existent déjà dans votre catalogue. Le pack de l'exemple n'existe pas dans les données de démonstration : il a été créé pour cette page.
 
@@ -52,7 +52,7 @@ Un pack est un produit comme un autre. Créez-le comme indiqué dans [Créer un 
 - **Titre du produit** : Pack salon Nigel
 - **Catégorie par défaut** : Salon
 
-Créez un produit neuf pour le pack. Un produit qui a déjà plusieurs combinaisons (par exemple plusieurs couleurs) ne peut pas devenir un pack : Thelia l'indique par le message **Le produit … a … combinaisons : un pack n'en a qu'une, il ne peut donc pas devenir un pack.**
+Créez un produit neuf pour le pack. Un produit qui a déjà plusieurs combinaisons, par exemple plusieurs couleurs, ne peut pas devenir un pack. Thelia l'indique par le message **Le produit … a … combinaisons : un pack n'en a qu'une, il ne peut donc pas devenir un pack.**
 
 ## Étape 2 : en faire un pack et choisir son prix
 
@@ -90,7 +90,7 @@ Une fois le produit enregistré comme pack, un onglet **Composition** apparaît 
 
 ![Bloc Ajouter un composant, avec la catégorie Canapés, le produit Nigel, la combinaison Couleur: Beige, la quantité et la case Obligatoire](../../../assets/captures/fr/catalog/create-bundle/add-component.png)
 
-Une combinaison déjà dans le pack n'est plus proposée : sur la capture, Nigel bleu est déjà un composant, la liste propose donc ses autres couleurs.
+Une combinaison déjà dans le pack n'est plus proposée : sur la capture, Nigel bleu est déjà un composant et la liste propose donc ses autres couleurs.
 
 Un composant est un produit qui entre dans le pack. Un pack ne peut pas contenir un autre pack.
 
@@ -110,7 +110,7 @@ La liste **Composants** montre ce que contient le pack. Le badge **Obligatoire**
 
 ![Liste Composants : Nigel 1 fois et Victoria 2 fois, obligatoires, Nibbler optionnel de 0 à 2](../../../assets/captures/fr/catalog/create-bundle/components.png)
 
-Pour changer une quantité, cliquez sur le crayon de la ligne, modifiez les champs, puis cliquez sur **Enregistrer**. La combinaison d'un composant ne se change pas : retirez le composant avec la corbeille, puis ajoutez l'autre combinaison.
+Pour changer une quantité, cliquez sur le crayon de la ligne, modifiez les champs, puis cliquez sur **Enregistrer**. La combinaison d'un composant ne se change pas. Retirez le composant avec la corbeille, puis ajoutez l'autre combinaison.
 
 ![Fenêtre Modifier ce composant pour le tabouret Nibbler](../../../assets/captures/fr/catalog/create-bundle/edit-component.png)
 
@@ -124,7 +124,7 @@ Avec l'exemple, le prix se calcule sur la composition par défaut, c'est-à-dire
 
 - **Somme des composants** : 638,00 € pour le canapé, plus 2 × 138,00 € pour les fauteuils, soit 914,00 € HT.
 - **Prix du pack** : 914,00 € moins 10 %, soit 822,60 € HT.
-- **Disponibilité** : 46 canapés bleus et 34 fauteuils noirs en stock. Chaque pack prend 1 canapé et 2 fauteuils : les canapés suffisent pour 46 packs, les fauteuils pour 17. Le plus petit des deux chiffres donne 17 packs commandables.
+- **Disponibilité** : 46 canapés bleus et 34 fauteuils noirs en stock. Chaque pack prend 1 canapé et 2 fauteuils, donc les canapés suffisent pour 46 packs et les fauteuils pour 17. Le plus petit des deux chiffres donne 17 packs commandables.
 
 Le stock que vous saisiriez pour le produit du pack lui-même n'est pas utilisé : l'onglet **Combinaisons** le rappelle.
 

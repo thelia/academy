@@ -26,8 +26,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/DestinationRestriction/DestinationRestrictionChecker.php:52
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/DestinationRestriction/DestinationRestrictionChecker.php:156
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/DestinationRestriction/DestinationRestrictionChecker.php:207
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.html.twig:100
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.html.twig:112
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.html.twig:92
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.html.twig:104
 ---
 
 Une restriction de destination sert à refuser un produit selon l'adresse du client. Par exemple, un meuble que vous ne livrez qu'en France, ou un produit que la loi interdit d'envoyer dans certains pays. Vous créez un groupe de pays, puis vous y rattachez les produits concernés.
@@ -96,7 +96,7 @@ Pour retirer une ligne, cliquez sur **Retirer**.
 
 ![Bloc Restrictions de destination d'une fiche produit, avec la liste Restriction de destination et le bouton Rattacher](../../../assets/captures/fr/catalog/product-destination-restrictions/product-card.png)
 
-Le rattachement s'enregistre tout seul : il n'y a pas de bouton **Enregistrer**. Le groupe s'affiche ensuite dans le bloc, avec son mode.
+Le rattachement s'enregistre tout seul, donc il n'y a pas de bouton **Enregistrer**. Le groupe s'affiche ensuite dans le bloc, avec son mode.
 
 ![Groupe rattaché à une fiche produit, avec le bouton Détacher](../../../assets/captures/fr/catalog/product-destination-restrictions/product-attached.png)
 
@@ -110,7 +110,7 @@ Sur la fiche du produit, la boutique indique les pays servis ou refusés, suivis
 
 Avec le mode **Destinations refusées**, la mention est « Ne peut pas être livré vers : » suivie des pays.
 
-Quand l'adresse du client est refusée, la fiche affiche en plus « Ce produit ne peut pas être livré à votre adresse. ». Le produit est refusé à trois moments : à l'ajout au panier, à l'étape de l'adresse et à la commande. La boutique juge l'adresse de livraison, sauf pour un produit virtuel (un fichier à télécharger), pour lequel elle juge l'adresse de facturation.
+Quand l'adresse du client est refusée, la fiche affiche en plus « Ce produit ne peut pas être livré à votre adresse. ». Le produit est refusé à trois moments : à l'ajout au panier, à l'étape de l'adresse et à la commande. La boutique juge l'adresse de livraison, sauf pour un produit virtuel, c'est-à-dire un fichier à télécharger, pour lequel elle juge l'adresse de facturation.
 
 ## Suspendre ou supprimer un groupe
 

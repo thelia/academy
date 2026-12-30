@@ -4,7 +4,7 @@ description: Cacher un produit à vos clients sans le supprimer, ou le rendre vi
 sidebar:
   order: 50
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/publish-product
   - thelia-templates/default-twig:catalog/product/list.html.twig:213
@@ -40,9 +40,9 @@ Un produit hors ligne reste dans votre catalogue, mais vos clients ne peuvent pl
 
 ![Colonne En ligne de la liste des produits](../../../assets/captures/fr/catalog/publish-product/list.png)
 
-Le changement est immédiat : il n'y a ni confirmation ni bouton **Enregistrer**. Pour revenir en arrière, cliquez à nouveau sur la pastille.
+Le changement est immédiat, sans confirmation ni bouton **Enregistrer**. Pour revenir en arrière, cliquez à nouveau sur la pastille.
 
-Sur cette capture, le produit **TAB-CHENE-01**, créé pour l'exemple, est hors ligne : sa pastille est un rond gris vide. La liste affiche les titres dans la langue du back-office.
+Sur cette capture, le produit **TAB-CHENE-01**, créé pour l'exemple, est hors ligne et sa pastille est un rond gris vide. La liste affiche les titres dans la langue du back-office.
 
 ![Un produit hors ligne dans la liste, avec son rond gris](../../../assets/captures/fr/catalog/publish-product/offline.png)
 
@@ -74,4 +74,4 @@ Quand un produit est hors ligne, il n'apparaît plus dans les pages de catégori
 
 ## Le résultat
 
-Dans **Catalogue**, **Produits**, la colonne **En ligne** affiche une pastille verte pour un produit visible et un rond gris pour un produit caché. Le produit n'a pas bougé du catalogue : sa fiche, son prix et son stock sont intacts.
+Dans **Catalogue**, **Produits**, la colonne **En ligne** affiche une pastille verte pour un produit visible et un rond gris pour un produit caché. Le produit caché reste dans le catalogue, avec sa fiche, son prix et son stock intacts.

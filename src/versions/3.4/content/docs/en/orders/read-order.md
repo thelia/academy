@@ -1,11 +1,11 @@
 ---
-translatedFrom: '7479d9a6585e'
+translatedFrom: '095a483a4c88'
 title: Read an order's details
 description: Find in an order what the customer bought, where to send it, what they paid and how the shipment is going.
 sidebar:
   order: 20
-thelia: '3.3'
-verified: 2026-10-30
+thelia: '3.4'
+verified: 2026-12-30
 sources:
   - capture:orders/read-order
   - thelia-templates/default-twig:src/Controller/Order/OrderController.php:129
@@ -43,7 +43,7 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3839
 ---
 
-An order gathers everything you need to prepare a parcel: the products bought, the addresses, the payment and the delivery. This tutorial walks you through the screen block by block, using the demo order ORD000000000004.
+An order gathers the products bought, the addresses, the payment and the delivery, so everything you need to prepare a parcel. This tutorial walks you through the screen block by block, using the demo order ORD000000000004.
 
 **Before you start:** you need an order in the store. To find it, see [Track your orders](/en/orders/list-orders/).
 
@@ -54,7 +54,7 @@ An order gathers everything you need to prepare a parcel: the products bought, t
 
 ![Order details](../../../../assets/captures/en/orders/read-order/detail.png)
 
-The page reads in two columns. On the left, three tabs and the history. On the right, the totals, the customer, the payment and the delivery.
+The page reads in two columns. The left one holds three tabs and the history. The right one gives the totals, the customer, the payment and the delivery.
 
 ## Step 2: read the header
 
@@ -64,7 +64,7 @@ From top to bottom:
 
 - the **Order** title and its reference;
 - a badge with the status (here **Paid**) and the date the customer ordered;
-- the **Order status** list and the **Update** button, used to move the order forward: see [Move an order forward](/en/orders/process-order/);
+- the **Order status** list and the **Update** button, used to move the order forward, see [Move an order forward](/en/orders/process-order/);
 - the two arrows, which open the previous or the next order;
 - the **Invoice** button, present on a paid order, even if it was canceled or refunded since, and the **Delivery slip** button: see [Print the invoice and the delivery slip](/en/orders/print-documents/);
 - the **Cancel order** button, which only appears if the order can still be canceled.
@@ -75,9 +75,9 @@ The **Ordered products** tab is open by default. It lists what the customer boug
 
 ![Ordered products tab](../../../../assets/captures/en/orders/read-order/products.png)
 
-Each line shows the product with its reference, for example **PROD010**. Click the name to open the product page. A **Preorder** badge marks a product ordered on preorder. A **Bundle** badge marks a bundle; its products are listed below it with the **Included in the bundle** badge and no price.
+Each line shows the product with its reference, for example **PROD010**. Click the name to open the product page. A product ordered on preorder has the **Preorder** badge. A bundle has the **Bundle** badge, and its products are listed below it without a price, with the **Included in the bundle** badge.
 
-Above the table, the **Edit order** button appears when the order can still be edited. Otherwise, a line gives the reason: **This order can no longer be edited: an invoice has been issued for it.** or **This order can no longer be edited: its status does not allow it.**
+Above the table, the **Edit order** button appears when the order can still be edited and your profile has that right. With that right, when the order can no longer be edited, a line gives the reason: **This order can no longer be edited: an invoice has been issued for it.** or **This order can no longer be edited: its status does not allow it.**
 
 The columns read as follows:
 
@@ -89,7 +89,7 @@ The columns read as follows:
 
 ![Right-hand columns of the products table](../../../../assets/captures/en/orders/read-order/products-end.png)
 
-Excl. tax means without taxes, incl. tax means taxes included. A tax here is VAT: see [Set up VAT](/en/settings/tax-rules/).
+Excl. tax means without taxes and incl. tax means taxes included. The tax here is VAT, see [Set up VAT](/en/settings/tax-rules/).
 
 Below the table, **Items subtotal (incl. tax)** gives the total of the lines, then the **Taxes detail** block lists the taxes on the items and on the delivery.
 
@@ -113,7 +113,7 @@ Each address shows the title (**Misses**), the name, the street address, the zip
 
 ![Shipments tab](../../../../assets/captures/en/orders/read-order/shipments.png)
 
-The **Shipments** block lists the parcels declared for this order, with their state. As long as no parcel is declared, it shows **Nothing has left yet.** The **New shipment** block is used to declare a parcel: see [Ship an order](/en/orders/ship-order/).
+The **Shipments** block lists the parcels declared for this order, with their state. As long as no parcel is declared, it shows **Nothing has left yet.** The **New shipment** block is used to declare a parcel, see [Ship an order](/en/orders/ship-order/).
 
 The next screenshot shows another order, ORD000000000005, shipped for this example. Each parcel has one line that gives:
 
@@ -144,7 +144,9 @@ The **Payment** block shows the method chosen, here **Cheque**, and whether the 
 
 ![Order payment](../../../../assets/captures/en/orders/read-order/payment.png)
 
-It also shows the **Transaction reference** when the payment has one (here **No transaction for this order**). Once the order is paid, it adds the **Invoice date**, and the **Invoice reference** when an invoice number has been assigned.
+It also shows the **Transaction reference** when the payment has one (here **No transaction for this order**). The mention **Paid, recorded by hand** flags a payment no provider confirmed, because an administrator set the order to paid or entered the outcome.
+
+Once the order is paid, the block adds the **Invoice date**, and the **Invoice reference** when an invoice number has been assigned. The **Payment journal**, in the same block, lists the money movements of the order, see [Follow an order's payments](/en/orders/payment-journal/).
 
 The **Delivery** block gives the delivery method chosen, here **Custom Delivery**. It adds the **Tracking reference** once entered.
 
@@ -160,4 +162,4 @@ On this order, the block is empty (counter at 0). On ORD000000000005, shipped fo
 
 ## The result
 
-You know where to find each piece of information: the products in the first tab, the addresses in the second, the parcels in the third, and the amounts and payment on the right.
+You know where to find each piece of information. The products are in the first tab, the addresses in the second and the parcels in the third. The amounts and the payment are on the right.

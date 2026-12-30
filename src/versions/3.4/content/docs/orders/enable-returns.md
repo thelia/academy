@@ -4,7 +4,7 @@ description: Autoriser vos clients à demander le retour d'un produit depuis leu
 sidebar:
   order: 150
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/enable-returns
   - thelia/thelia:setup/insert.sql:95
@@ -26,8 +26,8 @@ sources:
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.html.twig:15
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.php:74
   - thelia-templates/flexy:src/AccountMenu/OrderReturnsAccountMenuItemProvider.php:38
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:457
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:459
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:454
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:456
 ---
 
 Un retour est la demande d'un client qui renvoie un produit déjà acheté, par exemple des chaussures trop petites. Cette fonction est éteinte à l'installation. Ce tutoriel l'allume : vos clients obtiennent un bouton de demande et vous obtenez les écrans pour traiter ces demandes.

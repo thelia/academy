@@ -25,7 +25,7 @@ sources:
 
 Une catégorie est un rayon de la boutique qui regroupe des produits, par exemple **Chaises** ou **Tabourets**. Comme pour un produit, elle a une adresse web, un titre et une description que les moteurs de recherche, comme Google, lisent pour comprendre la page. Ces réglages se font dans l'onglet **SEO** de la catégorie.
 
-**Avant de commencer :** il vous faut une catégorie existante. Les réglages d'un produit sont décrits dans [Optimiser le référencement d'un produit](/content/product-seo/) : les champs sont les mêmes.
+**Avant de commencer :** il vous faut une catégorie existante. Les champs sont les mêmes que sur un produit et sont décrits dans [Optimiser le référencement d'un produit](/content/product-seo/).
 
 ## Étape 1 : ouvrir la catégorie
 
@@ -53,7 +53,7 @@ Le sélecteur de langue **FR**, à droite des onglets, indique la langue des cha
 
 Ce que fait chaque champ :
 
-- **URL réécrite** : l'adresse lisible de la page, sans le nom de domaine (le début de l'adresse, par exemple `www.ma-boutique.fr`). Si vous la changez, l'ancienne adresse redirige vers la nouvelle : les liens déjà publiés restent valables. Une adresse déjà prise par une autre page de la boutique est refusée.
+- **URL réécrite** : l'adresse lisible de la page, sans le nom de domaine `www.ma-boutique.fr` qui la précède. Si vous la changez, l'ancienne adresse redirige vers la nouvelle, donc les liens déjà publiés restent valables. Une adresse déjà prise par une autre page de la boutique est refusée.
 - **Titre de la page** : le titre lu par les moteurs de recherche, affiché aussi dans l'onglet du navigateur. Laissé vide, Thelia utilise le titre du gabarit s'il y en a un, sinon le nom de la catégorie.
 - **Méta description** : le résumé de la page lu par les moteurs de recherche. Laissée vide, Thelia utilise la description du gabarit s'il y en a un, sinon la description générale de la boutique, la même pour toutes les pages sans résumé.
 - **Méta mots-clés** : ce champ s'enregistre, mais la boutique ne l'écrit pas dans la page. Vous pouvez le laisser vide.
@@ -64,7 +64,7 @@ Ce que fait chaque champ :
 
 Thelia revient sur l'onglet **SEO**. Ce bouton enregistre les quatre champs pour la langue affichée.
 
-Sous ce bouton, le bloc **SEOne** (fourni par le module SEOne, absent d'une installation standard) propose les mêmes réglages avancés que sur un produit (cases **Ne pas indexer (noindex)** et **Ne pas suivre les liens (nofollow)**, **Balise H1**, **Surcharge de l'URL canonique**…). Il a son propre bouton **Enregistrer**. Les cases **noindex** et **nofollow** sont expliquées dans [Optimiser le référencement d'un produit](/content/product-seo/).
+Sous ce bouton, le bloc **SEOne** propose les mêmes réglages avancés que sur un produit, comme les cases **Ne pas indexer (noindex)** et **Ne pas suivre les liens (nofollow)**, la **Balise H1** ou la **Surcharge de l'URL canonique**. Ce bloc vient du module SEOne, absent d'une installation standard, et il a son propre bouton **Enregistrer**. Les cases **noindex** et **nofollow** sont expliquées dans [Optimiser le référencement d'un produit](/content/product-seo/).
 
 ## Le résultat
 

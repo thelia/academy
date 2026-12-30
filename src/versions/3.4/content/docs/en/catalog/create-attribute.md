@@ -1,11 +1,11 @@
 ---
-translatedFrom: '1f49662cb7da'
+translatedFrom: '2f6441f68c5b'
 title: Create an attribute (size, color)
 description: Define a choice offered to the customer, such as size or color, and the list of its values.
 sidebar:
   order: 120
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-attribute
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -62,7 +62,7 @@ The page is titled **Attributes management**. Its breadcrumb, the line of links 
 ![List of attributes, Add a new attribute button](../../../../assets/captures/en/catalog/create-attribute/list.png)
 
 2. In the **Create a new attribute** window, type the name of the choice in **Title**, for example `Size`. This field is required.
-3. The **Add to all product templates** checkbox has no effect for now: checked or not, the new attribute is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 5). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
+3. The **Add to all product templates** checkbox has no effect for now: whether it is checked or not, the new attribute is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 5). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
 4. Click **Create**.
 
 ![Create a new attribute window, title Size entered](../../../../assets/captures/en/catalog/create-attribute/modal.png)
@@ -86,13 +86,13 @@ The page reloads and the value appears in the table. Repeat for `M`, `L` and the
 
 In the table of values:
 
-- to correct a value, click in its field, change the text, then press Enter or click elsewhere: the change is saved right away. A value cannot be left empty;
+- to correct a value, click in its field, change the text, then press Enter or click elsewhere. The change is saved right away. A value cannot be left empty;
 - to change the order, drag the row by the handle on the left of the row (a tooltip says "Drag to reorder");
 - to remove a value, click the trash can on its row, then confirm the question **Delete this value?**.
 
 ## Step 4: rename the attribute
 
-The title, the **Summary**, the **Detailed description** and the **Conclusion** (these last three fields are optional) are edited in the **General** block.
+The title, the **Summary**, the **Detailed description** and the **Conclusion** are edited in the **General** block. The last three are optional.
 
 1. Change the text you want.
 2. Click **Save** to stay on the page, or **Save and close** to go back to the list. **Close** leaves the page without saving.

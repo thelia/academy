@@ -7,7 +7,7 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.4'
-verified: 2026-12-02
+verified: 2026-12-30
 sources:
   - thelia-modules/Referral:Config/module.xml:16
   - thelia-modules/Referral:Config/module.xml:24
@@ -30,13 +30,13 @@ sources:
   - thelia-templates/default-twig:_side_nav.html.twig:270
 ---
 
-Le parrainage récompense un client (le parrain) qui amène un ami (le filleul). Le parrain partage un code personnel ; son ami s'inscrit avec, puis passe une première commande ; vous leur offrez chacun un bon de réduction. Par exemple, 10 € de réduction pour chacun.
+Le parrainage récompense un client (le parrain) qui amène un ami (le filleul). Le parrain partage un code personnel, son ami s'inscrit avec puis passe une première commande, et vous leur offrez à chacun un bon de réduction. Par exemple, 10 € de réduction pour chacun.
 
-**Avant de commencer :** le module **Referral** est installé et activé (il n'est pas livré avec une installation standard), sur Thelia 3.4 ou plus avec le thème Flexy 1.4 ou plus : le formulaire d'inscription, le lien de parrainage et l'onglet du compte sont des pages de Flexy. Modifier les réglages demande le droit de modification du module, lire la liste le droit de lecture.
+**Avant de commencer :** le module **Referral** est installé et activé, car il n'est pas livré avec une installation standard. Il demande Thelia 3.4 ou plus et le thème Flexy 1.4 ou plus, qui fournit le formulaire d'inscription, le lien de parrainage et l'onglet du compte. Modifier les réglages demande le droit de modification du module, lire la liste le droit de lecture.
 
 ## Étape 1 : ouvrir les réglages
 
-1. Dans le menu de gauche, cliquez sur **Modules**.
+1. Dans le menu de gauche, cliquez sur **Modules**, puis sur **Modules**.
 2. Cherchez **Referral**, puis cliquez sur **Configurer**.
 
 La carte **Referral program settings** s'ouvre. Un bouton **Referrals** mène à la liste des parrainages.
@@ -56,7 +56,7 @@ Le filleul reçoit un bon à son inscription. Le parrain reçoit le sien quand l
 5. Dans **Order status that triggers the rewards**, choisissez **Paid (paid, processing or sent)** (réglage de départ) ou **Sent**.
 6. Dans **Rewards per sponsor and per month (0 = unlimited)**, saisissez le plafond mensuel (5 au départ).
 
-Une valeur doit être supérieure à 0 et un pourcentage ne dépasse pas 100. Le bon du filleul est émis dès son inscription, avant toute commande : le minimum de panier est votre protection contre les comptes créés pour rien, réglez-le au-dessus de 0.
+Une valeur doit être supérieure à 0 et un pourcentage ne dépasse pas 100. Le bon du filleul est émis dès son inscription, avant toute commande. Le minimum de panier vous protège contre les comptes créés pour rien, donc réglez-le au-dessus de 0.
 
 ## Étape 3 : régler les annulations
 

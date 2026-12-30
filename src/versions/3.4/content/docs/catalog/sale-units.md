@@ -4,7 +4,7 @@ description: Déclarer un point de vente (un site sur son propre domaine, un mag
 sidebar:
   order: 250
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/sale-units
   - thelia-templates/default-twig:configuration/index.html.twig:73
@@ -40,7 +40,7 @@ sources:
 
 Un point de vente est une boutique en ligne ou un magasin qui vend le même catalogue de produits, avec ses propres prix, son propre stock et ses propres commandes. Par exemple, votre site `www.ma-boutique.fr` et votre magasin de Lyon, qui vend les mêmes produits un peu plus cher et avec son propre stock.
 
-**Avant de commencer :** vos produits existent déjà (voir [Créer un produit](/catalog/create-product/)). Si vous vendez sur un seul site, vous n'avez rien à régler ici : sans point de vente, votre boutique fonctionne comme une boutique unique.
+**Avant de commencer :** vos produits existent déjà (voir [Créer un produit](/catalog/create-product/)). Si vous vendez sur un seul site, vous n'avez rien à régler ici, car sans point de vente votre boutique fonctionne comme une boutique unique.
 
 ## Étape 1 : ouvrir la liste des points de vente
 
@@ -56,7 +56,7 @@ La liste est vide tant que vous n'en avez pas créé. L'écran le rappelle : « 
 1. Cliquez sur **Ajouter un point de vente**.
 2. Dans **Code**, saisissez un nom court, sans espace ni accent, par exemple `boutique-lyon`. Seuls les lettres, les chiffres, le point, le tiret et le tiret bas sont acceptés, 64 caractères au plus. Chaque point de vente a son propre code.
 3. Dans **Titre**, saisissez le nom que vous lui donnez, par exemple `Boutique de Lyon`.
-4. Dans **Adresse du site**, saisissez le domaine de sa boutique en ligne (le nom de l'adresse du site, sans `https://`), par exemple `lyon.ma-boutique.fr`. Laissez le champ vide seulement si une application reliée à votre boutique choisit elle-même le point de vente : la boutique en ligne ne propose pas au visiteur de choisir un point de vente.
+4. Dans **Adresse du site**, saisissez le domaine de sa boutique en ligne, c'est-à-dire le nom de l'adresse du site sans `https://`, par exemple `lyon.ma-boutique.fr`. Laissez le champ vide seulement si une application reliée à votre boutique choisit elle-même le point de vente, car la boutique en ligne ne propose pas au visiteur de choisir un point de vente.
 5. Dans **Description**, saisissez un texte libre, par exemple `Magasin de la rue de la République`.
 6. Cochez ou décochez **Ce point de vente est actif**.
 7. Cliquez sur **Créer**.
@@ -65,11 +65,11 @@ La liste est vide tant que vous n'en avez pas créé. L'écran le rappelle : « 
 
 Trois points à connaître avant de cliquer sur **Créer** :
 
-- La case **Ce point de vente est actif** est cochée d'office. Un point de vente actif est servi dès l'enregistrement aux visiteurs qui arrivent par son adresse : décochez la case tant que vous n'avez pas réglé ses prix et ses stocks.
+- La case **Ce point de vente est actif** est cochée d'office. Un point de vente actif est servi dès l'enregistrement aux visiteurs qui arrivent par son adresse. Décochez la case tant que vous n'avez pas réglé ses prix et ses stocks.
 - Si vous collez une adresse complète (`https://lyon.ma-boutique.fr/accueil`), seul le domaine est gardé. Un domaine déjà pris par un autre point de vente est refusé, de même qu'un code déjà pris.
 - Le domaine doit déjà mener à votre boutique. Ce réglage se fait chez votre hébergeur, pas dans le back-office.
 
-Le **Code** sert aux outils qui doivent désigner le point de vente (par exemple une application reliée à votre boutique). Choisissez-le une fois et changez-le seulement en accord avec eux.
+Le **Code** sert aux outils qui doivent désigner le point de vente, par exemple une application reliée à votre boutique. Choisissez-le une fois et changez-le seulement en accord avec eux.
 
 ## Étape 3 : régler ou modifier un point de vente
 
@@ -115,7 +115,9 @@ Le bloc **Prix et stock par point de vente** n'apparaît que si vous avez créé
 
 Quand des points de vente existent, la fiche d'un administrateur montre une liste **Points de vente**. Cochez ceux sur lesquels il travaille. Sans case cochée, il a accès à tous.
 
-Un administrateur limité ne voit plus les commandes passées hors de tout point de vente. Un **Superadministrateur** n'est jamais limité, et la limite ne joue que si au moins un point de vente est actif. La création et la modification d'un compte sont décrites dans [Gérer les comptes administrateurs](/settings/admin-users/).
+Un administrateur limité ne voit plus les commandes passées hors de tout point de vente.
+
+Il ne peut pas non plus gérer les comptes administrateurs, lancer un import, ni modifier ce qui vaut pour tous les points de vente, comme les prix et le stock du catalogue. Un **Superadministrateur** n'est jamais limité, et la limite ne joue que si au moins un point de vente est actif. La création et la modification d'un compte sont décrites dans [Gérer les comptes administrateurs](/settings/admin-users/).
 
 ## Supprimer un point de vente
 

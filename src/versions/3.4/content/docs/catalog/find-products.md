@@ -4,7 +4,7 @@ description: Chercher un produit par son titre ou sa référence, filtrer la lis
 sidebar:
   order: 60
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/find-products
   - thelia-templates/default-twig:catalog/product/list.html.twig:28
@@ -44,13 +44,13 @@ La liste des produits peut compter des centaines de lignes. Ce tutoriel montre c
 
 ![Zone de recherche de la liste des produits](../../../assets/captures/fr/catalog/find-products/search.png)
 
-La liste garde les produits dont le titre ou la référence (le code interne du produit, par exemple `PROD010`) contient ce que vous avez tapé. Exemples sur la démo : `sig` trouve « Sigmund » ; `PROD01` trouve les produits dont la référence contient `PROD01`.
+La liste garde les produits dont le titre ou la référence contient ce que vous avez tapé. La référence est le code interne du produit, par exemple `PROD010`. Exemples sur la démo : `sig` trouve « Sigmund », et `PROD01` trouve les produits dont la référence contient `PROD01`.
 
 Le titre est cherché dans la langue de l'interface du back-office. Si l'interface est en français, un titre qui n'existe qu'en anglais n'est pas trouvé.
 
-Le champ cherche aussi parmi les combinaisons du produit (les variantes vendues : une taille, une couleur) :
+Le champ cherche aussi parmi les combinaisons du produit, c'est-à-dire les variantes vendues comme une taille ou une couleur :
 
-- par code-barres, appelé GTIN (le numéro imprimé sous le code-barres). Le numéro doit être entier ; les espaces et les tirets sont ignorés ;
+- par code-barres, appelé GTIN (le numéro imprimé sous le code-barres). Le numéro doit être entier. Les espaces et les tirets sont ignorés ;
 - par référence fabricant (la référence que le fabricant donne à son produit), à partir de son début.
 
 ## Étape 2 : choisir une catégorie
@@ -69,10 +69,10 @@ Seuls les produits classés dans cette catégorie restent affichés. Les produit
 
 ![Filtres avancés de la liste des produits](../../../assets/captures/fr/catalog/find-products/advanced.png)
 
-Les filtres se cumulent : un produit doit répondre à tous ceux que vous avez réglés.
+Les filtres se cumulent, donc un produit doit répondre à tous ceux que vous avez réglés.
 
 - **Marque / Fournisseur** : la marque du produit, par exemple **OFFUS** sur la démo.
-- **Gabarit du produit** : le gabarit appliqué au produit. Un gabarit est un modèle qui indique les attributs et les caractéristiques utilisables sur la fiche.
+- **Gabarit du produit** : le gabarit appliqué au produit. Un gabarit est un modèle qui indique les déclinaisons et les caractéristiques utilisables sur la fiche.
 - **En ligne** : **Oui** pour les produits visibles par les clients, **Non** pour les produits cachés. **Tous** ne filtre pas.
 - **En promotion** : **Oui** garde les produits dont au moins une combinaison est en promotion.
 - **Nouveau** : **Oui** garde les produits dont au moins une combinaison est marquée comme nouveauté.

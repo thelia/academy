@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a561bebdaadf'
+translatedFrom: '2aa05b47dfee'
 title: Build pages with the mouse
 description: Create a page on your site, add text and image sections, then publish it.
 thelia: '3.4'
@@ -26,15 +26,15 @@ sources:
   - thelia-modules/TheliaCMS:templates/backOffice/default-twig/assets/page-address.js:12
 ---
 
-A page is a piece of your site with its own address, for example "Our story" or "Delivery". You build it by stacking sections (a text, an image, columns) without writing any code, then you publish it.
+A page is a piece of your site with its own address, for example "Our story" or "Delivery". You build it without writing any code, by stacking sections such as a text, an image or columns, then you publish it.
 
-**Before you start:** the TheliaCMS module must be installed and activated (it is not shipped with a standard installation): the left menu then shows **CMS**, the part of the back office that manages the site's pages.
+**Before you start:** the TheliaCMS module must be installed and activated, because it is not shipped with a standard installation. The left menu then shows **CMS**, the part of the back office that manages the site's pages.
 
 ## How draft and publishing work
 
 A page has two working states. What you write stays a **draft** that your visitors cannot see. The **Publish** button puts the draft online. So you can edit a page that is already online without visitors seeing your work in progress.
 
-Publishing is done language by language: a page can be **Published** in French and **Draft** in English.
+Publishing is done language by language, so a page can be **Published** in French and **Draft** in English.
 
 ## Step 1: create the page
 
@@ -81,10 +81,10 @@ A section is a block of the page. On a new page, the content screen is empty.
 Sections are arranged in groups:
 
 - **Text and media**: free text, heading, image, columns, highlights, video, heading band;
-- **Shop**: row of products, main categories, category card;
+- **Shop**: row of products, main categories, category card, product card;
 - **Reviews and reassurance**: customer reviews, and reassurance, which means short lines that reassure the buyer about delivery, returns or payment;
 - **Content of the site**: for example a form, see [Create a contact form](/en/content/cms-forms/);
-- **Other components**: other elements of the theme.
+- **Other components**: other elements of your theme, when there are some.
 
 The section is added at the end of the page with a sample text, which you replace with your own.
 
@@ -99,7 +99,7 @@ The section is added at the end of the page with a sample text, which you replac
 
 ![The editing window of a free text section](../../../../assets/captures/en/content/cms-pages/edit-section.png)
 
-On the right of each section, two icons duplicate or remove it. With several sections, arrows (or the drag handle) change their order on the page. The **Preview the draft** button opens the draft in a new tab without putting it online. The link works for 72 hours and can be shared.
+On the right of each section, two icons duplicate or remove it. With several sections, arrows or the drag handle change their order on the page. The **Preview the draft** button opens the draft in a new tab without putting it online. The link works for 72 hours and can be shared.
 
 ## Step 5: publish the page
 

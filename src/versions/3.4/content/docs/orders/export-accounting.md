@@ -4,7 +4,7 @@ description: Renseigner le plan de comptes, puis exporter le journal des ventes 
 sidebar:
   order: 80
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/export-accounting
   - thelia/docs:docs/features/accounting-exports.md:15
@@ -44,7 +44,7 @@ Le plan de comptes dit sur quels comptes chaque montant est écrit. Il se rensei
 
 ![Le lien Comptabilité de la page Configuration](../../../assets/captures/fr/orders/export-accounting/configuration.png)
 
-La page **Plan de comptes** s'ouvre. Tant qu'il manque des comptes, un bandeau l'indique : **Reste à renseigner : le compte client, le compte de port, les comptes des taux de taxe.**
+La page **Plan de comptes** s'ouvre. Tant qu'il manque des comptes, un bandeau l'indique avec **Reste à renseigner : le compte client, le compte de port, les comptes des taux de taxe.**
 
 ## Étape 2 : saisir le journal et les comptes
 
@@ -66,11 +66,11 @@ Le bloc **Taux de taxe** a une ligne par taux de TVA présent sur vos factures.
 ![Un compte de ventes et un compte de TVA par taux](../../../assets/captures/fr/orders/export-accounting/rates.png)
 
 1. Dans **Taux (%)**, écrivez le taux, par exemple `20`.
-2. Dans **Compte de ventes**, le compte des ventes à ce taux, par exemple `706200`.
-3. Dans **Compte de TVA collectée**, le compte de la TVA correspondante, par exemple `445720`.
+2. Dans **Compte de ventes**, écrivez le compte des ventes à ce taux, par exemple `706200`.
+3. Dans **Compte de TVA collectée**, écrivez le compte de la TVA correspondante, par exemple `445720`.
 4. Ajoutez une ligne par autre taux, par exemple `5.5`.
 
-Pour un taux de 0, le compte de TVA collectée reste vide. Un produit soumis à deux taxes est rangé sous la somme de ses taux : si vous en vendez, ajoutez une ligne pour cette somme.
+Pour un taux de 0, le compte de TVA collectée reste vide. Un produit soumis à deux taxes est rangé sous la somme de ses taux. Si vous en vendez, ajoutez une ligne pour cette somme.
 
 ## Étape 4 : les avoirs, si vous en faites
 
@@ -78,7 +78,7 @@ Le dernier bloc, **Avoirs**, ne sert qu'avec le module CreditNote. Les avoirs y 
 
 ![Compte des avoirs commerciaux](../../../assets/captures/fr/orders/export-accounting/credit-notes.png)
 
-Un avoir commercial est une réduction accordée après la facture : rabais, remise, remboursement de différence. Si vous renseignez **Compte des avoirs commerciaux**, par exemple `709000`, il est débité sur ce compte. Sinon, il l'est sur le compte de ventes de son taux.
+Un avoir commercial est une réduction accordée après la facture, comme un rabais, une remise ou le remboursement d'une différence. Si vous renseignez **Compte des avoirs commerciaux**, par exemple `709000`, il est débité sur ce compte. Sinon, il l'est sur le compte de ventes de son taux.
 
 Cliquez sur **Enregistrer**. Le message **Le plan de comptes a été enregistré.** apparaît.
 
@@ -90,7 +90,7 @@ Cliquez sur **Enregistrer**. Le message **Le plan de comptes a été enregistré
 
 ![Les exports de la carte Commandes](../../../assets/captures/fr/orders/export-accounting/list.png)
 
-La ligne juste dessous, **Récapitulatif des taxes**, fait l'objet de la dernière section de cette page.
+La ligne juste dessous, **Récapitulatif des taxes**, est expliquée plus bas dans cette page.
 
 ## Étape 6 : choisir la période et le format
 
@@ -105,7 +105,7 @@ Les factures sont rangées par date de facture : une commande passée en janvier
 
 Deux formats sont utiles :
 
-- **FEC (tab separated accounting entries) (.txt)** : le fichier des écritures comptables que reçoit le logiciel du comptable (le libellé s'affiche en anglais). Il est séparé par des tabulations, avec une virgule décimale. Ne l'ouvrez pas dans un tableur, il est fait pour un logiciel de comptabilité.
+- **FEC (tab separated accounting entries) (.txt)** : le fichier des écritures comptables que reçoit le logiciel du comptable. Le libellé s'affiche en anglais. Il est séparé par des tabulations, avec une virgule décimale. Ne l'ouvrez pas dans un tableur, car il est fait pour un logiciel de comptabilité.
 - **CSV (.csv)** : à lire dans un tableur.
 
 Si le plan de comptes est incomplet, l'export ne part pas et un message dit ce qui manque.
@@ -114,15 +114,15 @@ Si le plan de comptes est incomplet, l'export ne part pas et un message dit ce q
 
 Sur une boutique réglée comme à l'installation, le fichier se télécharge dès que vous cliquez sur **Exporter**. Il se nomme `sales_journal.txt` en FEC, `sales_journal.csv` en CSV.
 
-Si votre boutique traite les exports en tâche de fond, une page **Exporter : Journal des ventes** s'ouvre à la place. Elle propose **Télécharger sales_journal.txt** et un bloc **Compte rendu de l'export** : le nombre de pièces, le total au débit et le total au crédit, qui doivent être égaux. Le cadre **À vérifier avant d'utiliser le fichier** liste ce que le journal n'a pas pu écrire.
+Si votre boutique traite les exports en tâche de fond, une page **Exporter : Journal des ventes** s'ouvre à la place. Elle propose **Télécharger sales_journal.txt** et un bloc **Compte rendu de l'export** avec le nombre de pièces, le total au débit et le total au crédit, qui doivent être égaux. Le cadre **À vérifier avant d'utiliser le fichier** liste ce que le journal n'a pas pu écrire.
 
-Parmi ces points, des commandes de la période qui ont une date de facture mais pas de numéro de facture : elles ne sont pas dans le journal. Les commandes qui ne sont pas facturées sont comptées à part. Une commande qui ne peut pas être écrite, par exemple parce que son taux de TVA n'a pas de ligne dans le plan de comptes, est écartée et nommée.
+On y trouve par exemple les commandes de la période qui ont une date de facture mais pas de numéro, et qui ne sont donc pas dans le journal. Les commandes qui ne sont pas facturées sont comptées à part. Une commande qui ne peut pas être écrite, par exemple parce que son taux de TVA n'a pas de ligne dans le plan de comptes, est écartée et nommée.
 
-Si vous remettez le fichier à votre comptable ou à l'administration, gardez-en une copie : la boutique supprime le fichier quand il a un jour.
+Si vous remettez le fichier à votre comptable ou à l'administration, gardez-en une copie, car la boutique supprime le fichier quand il a un jour.
 
 ## Récapitulatif des taxes
 
-Pour recouper une déclaration de TVA, refaites l'étape 5 avec **Récapitulatif des taxes**. Il donne une ligne par mois et par taux : la base taxée, la taxe et le nombre de pièces. Il est lu dans les mêmes pièces que le journal des ventes, ses montants de taxe en sont donc la somme exacte. Le format FEC ne lui est pas proposé : choisissez CSV.
+Pour recouper une déclaration de TVA, refaites l'étape 5 avec **Récapitulatif des taxes**. Il donne une ligne par mois et par taux, avec la base taxée, la taxe et le nombre de pièces. Il est lu dans les mêmes pièces que le journal des ventes, donc ses montants de taxe en sont la somme exacte. Le format FEC n'est pas proposé pour lui, donc choisissez CSV.
 
 ## Le résultat
 

@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c7f8c4d1facb'
+translatedFrom: 'b0421e61244c'
 title: Manage several sale units
 description: Declare a sale unit (a site on its own domain, a shop) and give it its own prices and stock.
 sidebar:
   order: 250
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/sale-units
   - thelia-templates/default-twig:configuration/index.html.twig:73
@@ -39,9 +39,9 @@ sources:
   - thelia/thelia:CHANGELOG.md:560
 ---
 
-A sale unit is an online store or a physical shop that sells the same product catalog with its own prices, its own stock and its own orders. For example, your website `www.my-store.com` and your shop in Lyon, which sells the same products a little higher and has its own stock.
+A sale unit is an online store or a physical shop that sells the same product catalog with its own prices, its own stock and its own orders. For example, your website `www.my-store.com` and your shop in Lyon, which sells the same products at slightly higher prices, with its own stock.
 
-**Before you start:** your products already exist (see [Create a product](/en/catalog/create-product/)). If you sell on a single site, you have nothing to set up here: with no sale unit, your store works as a single store.
+**Before you start:** your products already exist (see [Create a product](/en/catalog/create-product/)). If you sell on a single site, you have nothing to set up here, because with no sale unit your store works as a single store.
 
 ## Step 1: open the list of sale units
 
@@ -57,7 +57,7 @@ The list is empty until you create a sale unit. The screen reminds you: "While n
 1. Click **Add a sale unit**.
 2. In **Code**, enter a short name with no spaces or accents, for example `boutique-lyon`. Only letters, digits, dots, dashes and underscores are accepted, up to 64 characters. Each sale unit has its own code.
 3. In **Title**, enter the name you give it, for example `Lyon shop`.
-4. In **Site address**, enter the domain of its online store (the name of the site address, without `https://`), for example `lyon.my-store.com`. Leave the field empty only if an application connected to your store picks the sale unit itself: the online store does not let the visitor choose a sale unit.
+4. In **Site address**, enter the domain of its online store, that is, the name of the site address without `https://`, for example `lyon.my-store.com`. Leave the field empty only if an application connected to your store picks the sale unit itself, because the online store does not let the visitor choose a sale unit.
 5. In **Description**, enter free text, for example `Shop on République street`.
 6. Check or uncheck **This sale unit sells**.
 7. Click **Create**.
@@ -66,11 +66,11 @@ The list is empty until you create a sale unit. The screen reminds you: "While n
 
 Three things to know before you click **Create**:
 
-- The **This sale unit sells** box is checked by default. An active sale unit is served right after you save it to visitors who arrive through its address: uncheck the box until you have set its prices and stock.
+- The **This sale unit sells** box is checked by default. An active sale unit is served right after you save it to visitors who arrive through its address. Uncheck the box until you have set its prices and stock.
 - If you paste a full address (`https://lyon.my-store.com/home`), only the domain is kept. A domain already used by another sale unit is refused, and so is a code already used.
 - The domain must already lead to your store. This setting is made with your hosting provider, not in the back office.
 
-The **Code** is used by tools that need to name the sale unit (for example an application connected to your store). Choose it once and change it only in agreement with them.
+The **Code** is used by tools that need to name the sale unit, for example an application connected to your store. Choose it once and change it only in agreement with them.
 
 ## Step 3: adjust or edit a sale unit
 
@@ -116,7 +116,9 @@ The **Prices and stock per sale unit** block appears only if you have created at
 
 When sale units exist, an administrator's page shows a **Sale units** list. Check the ones this person works on. With no box checked, the administrator has access to all of them.
 
-A limited administrator no longer sees the orders placed outside any sale unit. A **Superadministrator** is never limited, and the limit applies only if at least one sale unit is active. Creating and editing an account is described in [Add an administrator](/en/settings/admin-users/).
+A limited administrator no longer sees the orders placed outside any sale unit.
+
+They also cannot manage administrator accounts, run an import, or change what applies to every sale unit, such as the prices and stock of the catalog. A **Superadministrator** is never limited, and the limit applies only if at least one sale unit is active. Creating and editing an account is described in [Add an administrator](/en/settings/admin-users/).
 
 ## Delete a sale unit
 

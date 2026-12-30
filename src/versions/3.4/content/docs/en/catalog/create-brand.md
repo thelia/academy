@@ -1,11 +1,11 @@
 ---
-translatedFrom: '2010e26ea987'
+translatedFrom: 'a825b0bf34e3'
 title: Create a brand
 description: Add a brand, give it a presentation and a logo, then attach products to it so that it has its own page in the store.
 sidebar:
   order: 110
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-brand
   - thelia-templates/default-twig:_side_nav.html.twig:263
@@ -57,7 +57,7 @@ A **Create a new brand** window opens.
 
 ![Create a new brand window](../../../../assets/captures/en/catalog/create-brand/modal.png)
 
-1. In **Brand name**, type the name of the maker, for example `Atelier Lumière`. This field is required: it has an asterisk.
+1. In **Brand name**, type the name of the maker, for example `Atelier Lumière`. This field is required, as its asterisk shows.
 2. Leave **This brand is online** ticked (it is by default) so that the brand is visible right away. If you untick it, the brand is created offline: the pages of its products show no link to it.
 3. Click **Create**.
 
@@ -74,10 +74,10 @@ In the **General** tab:
 1. **Summary** (optional): one sentence of presentation, shown under the brand name. Example: `Bold furniture that never goes unnoticed.`
 2. **Detailed description** (optional): a longer text. On the store page, it appears further down, and a **Read more** link under the summary leads to it.
 3. **Conclusion** (optional): a short text shown in small print after the description.
-4. **Select the brand logo**: choose the image that will serve as the logo. The list only offers images that are already uploaded: until there is one, the page shows **Upload images in the Images tab before choosing a logo.** Click **Go to Images tab**, upload your file, then come back to the **General** tab to choose it. The round crossed-out button next to the images removes the logo.
+4. **Select the brand logo**: choose the image that will serve as the logo. The list only offers images that are already uploaded. Until there is one, the page shows **Upload images in the Images tab before choosing a logo.** Click **Go to Images tab**, upload your file, then come back to the **General** tab to choose it. The round crossed-out button next to the images removes the logo.
 5. Click **Save** to keep your changes and stay on the page, or **Save and close** to go back to the list.
 
-The texts are saved for the language chosen at the top right of the page (the **EN** selector in the screenshot). For a store in several languages, switch language and type the texts of that language. The logo is the same in all languages.
+The texts are saved for the language chosen in the selector at the top right of the page, **EN** in the screenshot. For a store in several languages, switch language and type the texts of that language. The logo is the same in all languages.
 
 ## Step 4: set the address of the page
 
@@ -112,6 +112,6 @@ To attach the brand to many products at once, see [Edit several products at once
 
 ## The result
 
-The brand page shows its name, its summary, the number of online products attached to it and their list, with filters, then its description. At the top, it shows the online images of the brand's **Images** tab, not only the image chosen as the logo: keep a single online image, the one of the logo.
+The brand page shows its name, its summary, the number of online products attached to it and their list, with filters, then its description. At the top, it shows all the online images of the brand's **Images** tab, not only the image chosen as the logo. So keep a single online image, the one of the logo.
 
 The page of each attached product shows the brand name with a link to this page, when the brand is online. You find the brand under **Tools**, **Brands**.

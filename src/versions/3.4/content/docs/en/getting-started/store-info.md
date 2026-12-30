@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'e3ec8c08f708'
+translatedFrom: '085a00e05c8d'
 title: Fill in your store information
 description: Enter the store name, address, e-mail addresses and logo in the back office.
 sidebar:
@@ -38,7 +38,7 @@ sources:
   - thelia-modules/CustomDelivery:EventListeners/CustomDeliveryEvents.php:75
 ---
 
-This screen holds your store's identity: its name, address, e-mail addresses and logo. This information is used in the e-mails sent to your customers and on your documents: fill it in first.
+This screen holds your store's identity: its name, address, e-mail addresses and logo. This information is used in the e-mails sent to your customers and on your documents, so fill it in first.
 
 **Before you start:** you need an administrator account (see [Discover the back office](/en/getting-started/back-office-tour/)) and your store's postal address at hand.
 
@@ -67,10 +67,12 @@ This block is optional. The numbers identify your company, for example on sales 
 1. In **SIRET number**, enter the 14 digits of your number. Spaces and dots are accepted.
 2. In **Intra-community VAT number**, enter the country code followed by the number, without spaces, for example `FR12345678901`. VAT is the tax added to the selling price.
 3. In **APE / NAF code**, enter 4 digits and a letter, for example `4759A`.
-4. Tick **VAT exemption (article 293 B of the French tax code)** only if your company does not charge VAT. The box prints the exemption notice on invoices. Then leave **Intra-community VAT number** empty: the two together are rejected.
+4. Tick **VAT exemption (article 293 B of the French tax code)** only if your company does not charge VAT. The box prints the exemption notice on invoices. Then leave **Intra-community VAT number** empty, because the two together are rejected.
 5. In **Additional legal notice**, add a text if needed (500 characters at most). It is printed as is at the bottom of invoices and delivery notes.
 
-The exemption box does not remove VAT from prices: VAT comes from the tax rules (see [Set up VAT](/en/settings/tax-rules/)).
+The exemption box does not remove VAT from prices, because VAT comes from the tax rules. See [Set up VAT](/en/settings/tax-rules/).
+
+The printed notice refers to the French general tax code. From 1 January 2027, the exemption moves to article L. 223-3 of the code of taxes on goods and services. The former reference stays accepted on invoices until 30 June 2028.
 
 The other fields in the block (**EORI number**, **Exempt from trade register registration (RCS and RM)**, **Intra-community VAT exemption**) can stay as they are.
 
@@ -80,11 +82,11 @@ A number in the wrong format, or a SIRET with a wrong check digit, is rejected w
 
 ![E-mail addresses block](../../../../assets/captures/en/getting-started/store-info/emails.png)
 
-1. In **Store email address**, enter the store's contact address, for example `contact@oak-workshop.com`. It is also the sender address of all e-mails sent by the store: your customers see it as the sender. Messages from the store's contact form arrive at this address.
+1. In **Store email address**, enter the store's contact address, for example `contact@oak-workshop.com`. It is also the sender address of all e-mails sent by the store, so your customers see it as the sender. Messages from the store's contact form arrive at this address.
 2. In **Email addresses of notification recipients**, enter the addresses that receive the store's alerts, for example `orders@oak-workshop.com`. For several addresses, separate them with commas.
 3. Leave **Send the customer an email when their order is shipped** ticked if you want Thelia to tell your customers about the shipment. Untick it if you notify them another way. A delivery module can send its own e-mail, which this box does not control.
 
-The notification recipients receive the message announcing each new order. An empty field is rejected: enter at least one address.
+The notification recipients receive the message announcing each new order. An empty field is rejected, so enter at least one address.
 
 ## Step 5: add the logo
 

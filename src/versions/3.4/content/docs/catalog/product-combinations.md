@@ -4,7 +4,7 @@ description: Proposer un même produit en plusieurs couleurs ou tailles, chaque 
 sidebar:
   order: 160
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-combinations
   - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:36
@@ -46,7 +46,7 @@ Une combinaison est une variante d'un produit que le client peut acheter sépar�
 2. Cliquez sur le produit à modifier.
 3. Cliquez sur l'onglet **Combinaisons**.
 
-Un produit sans combinaison affiche une seule ligne, **Ce produit, sans combinaison**. Cette ligne porte son prix et son stock.
+Un produit sans combinaison affiche les blocs **Définition des prix**, **Stock** et **Promo**. Ils portent son prix et son stock, avec le bouton **Enregistrer**.
 
 ![Onglet Combinaisons d'un produit sans combinaison, avec les boutons Ajouter une combinaison et Générateur de combinaison](../../../assets/captures/fr/catalog/product-combinations/empty.png)
 
@@ -58,7 +58,7 @@ Le générateur crée une combinaison pour chaque valeur cochée. C'est le plus 
 
 1. Cliquez sur **Générateur de combinaison**.
 2. Cochez les valeurs à proposer, par exemple `Bleu`, `Rouge` et `Vert` pour **Couleur**.
-3. Dans **Référence**, saisissez la référence, par exemple `CHAISE-HETRE`. Toutes les combinaisons créées reçoivent cette même référence : vous pourrez la changer ligne par ligne à l'étape 4. Laissée vide, la référence du produit est reprise.
+3. Dans **Référence**, saisissez la référence, par exemple `CHAISE-HETRE`. Toutes les combinaisons créées reçoivent cette même référence, que vous pourrez changer ligne par ligne à l'étape 4. Laissée vide, la référence du produit est reprise.
 4. Dans **Prix (HT)**, saisissez le prix hors taxes, par exemple `79`.
 5. Dans **Stock**, saisissez la quantité de chaque combinaison, par exemple `10`. Le minimum est 1.
 6. Contrôlez le compteur, ici **3 combinaisons seront générées.**
@@ -72,7 +72,7 @@ Avec plusieurs déclinaisons, le générateur croise toutes les valeurs cochées
 
 La première combinaison créée est la combinaison par défaut.
 
-Si le produit a déjà des combinaisons, la fenêtre affiche un avertissement : elles sont supprimées, puis recréées d'après les valeurs cochées. Leurs prix, leurs stocks et leurs références actuels sont perdus.
+Si le produit a déjà des combinaisons, la fenêtre affiche un avertissement, car elles sont supprimées, puis recréées d'après les valeurs cochées. Leurs prix, leurs stocks et leurs références actuels sont donc perdus.
 
 ![Avertissement du générateur sur un produit qui a déjà des combinaisons](../../../assets/captures/fr/catalog/product-combinations/warning.png)
 
@@ -90,7 +90,7 @@ Pour ajouter une variante sans toucher aux autres, par exemple une nouvelle coul
 
 Ce que fait le bouton dépend du produit :
 
-- Produit sans combinaison : la ligne **Ce produit, sans combinaison** devient la combinaison choisie et garde son prix et son stock.
+- Produit sans combinaison : la combinaison choisie garde le prix et le stock du produit.
 - Produit qui a déjà des combinaisons : une nouvelle ligne est ajoutée avec un prix à 0, un stock à 0 et la référence du produit. Renseignez-les dans la grille (voir l'étape 4).
 
 ## Étape 4 : régler chaque combinaison
@@ -99,7 +99,7 @@ La grille liste une ligne par combinaison, nommée d'après ses valeurs, par exe
 
 ![Grille des combinaisons avec le repère Par défaut et le bouton en forme d'œil entourés](../../../assets/captures/fr/catalog/product-combinations/grid.png)
 
-1. Modifiez **Réf.**, **Stock**, **Poids**, **Prix HT** ou **Prix TTC** sur la ligne. Le prix TTC (toutes taxes comprises) est le prix hors taxes plus la TVA ; la TVA se règle avec **Règle de taxe** (voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/)).
+1. Modifiez **Réf.**, **Stock**, **Poids**, **Prix HT** ou **Prix TTC** sur la ligne. Le prix TTC, toutes taxes comprises, est le prix hors taxes plus la TVA. La TVA se règle avec **Règle de taxe** (voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/)).
 2. Pour retirer une combinaison de la boutique sans la supprimer, cliquez sur le bouton en forme d'œil (**Visible en boutique**) de sa ligne.
 3. Cliquez sur **Enregistrer les modifications**, en bas de l'onglet. Ce bouton apparaît dès que vous changez un champ.
 
@@ -115,4 +115,4 @@ Le même menu propose d'associer des images, des documents, des vidéos ou un do
 
 ## Le résultat
 
-L'onglet **Combinaisons** liste une ligne par variante, avec son stock et son prix, et le repère **Par défaut** sur l'une d'elles. Un produit qui garde une seule ligne **Ce produit, sans combinaison** n'a aucune variante.
+L'onglet **Combinaisons** liste une ligne par variante, avec son stock et son prix, et le repère **Par défaut** sur l'une d'elles. Un produit sans combinaison n'a aucune variante.

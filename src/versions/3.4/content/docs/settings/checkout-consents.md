@@ -26,11 +26,11 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Checkout/Service/ConsentGuard.php:47
   - thelia/thelia:core/lib/Thelia/Core/Content/Slot/NativeContentSlotResolver.php:139
   - thelia/thelia:core/lib/Thelia/Core/Content/Slot/NativeContentSlotResolver.php:169
-  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:136
-  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:155
-  - thelia-templates/flexy:components/Organisms/Payment/Base.php:386
+  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:125
+  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:144
+  - thelia-templates/flexy:components/Organisms/Payment/Base.php:376
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:93
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:94
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:95
 ---
 
 Un consentement est une case que le client doit cocher avant de payer, par exemple pour accepter vos conditions générales de vente (CGV). La boutique garde, commande par commande, la trace de ce que le client a accepté.
@@ -44,7 +44,7 @@ Un consentement est une case que le client doit cocher avant de payer, par exemp
 
 ![Carte Consentements du tunnel de commande dans la configuration](../../../assets/captures/fr/settings/checkout-consents/menu.png)
 
-La liste montre un consentement installé avec la boutique : celui des conditions générales de vente (code `terms_and_conditions`).
+Un premier consentement est installé avec la boutique, celui des conditions générales de vente. Son code est `terms_and_conditions`.
 
 ![Liste des consentements du tunnel de commande](../../../assets/captures/fr/settings/checkout-consents/list.png)
 
@@ -70,11 +70,11 @@ Ses colonnes :
    - **Ce consentement est actif** : la case est affichée.
 6. Cliquez sur **Enregistrer**.
 
-Le champ **Code** est grisé : il se fixe à la création du consentement et ne se modifie plus.
+Le champ **Code** est grisé, car il ne se modifie plus une fois le consentement créé.
 
 Pour écrire le texte dans une autre langue, ouvrez le sélecteur de langue sous le titre de la page, puis recommencez avec **Titre** et **Description**.
 
-Le consentement des conditions générales est requis par la boutique : il ne peut pas être supprimé. Vous pouvez en revanche le désactiver ou le rendre facultatif.
+La boutique a besoin du consentement des conditions générales, donc vous ne pouvez pas le supprimer. Vous pouvez en revanche le désactiver ou le rendre facultatif.
 
 ## Étape 3 : ajouter un consentement
 
@@ -90,7 +90,7 @@ Ajoutez un consentement pour une autre case à cocher, par exemple la confirmati
 
 ![Fenêtre Créer un nouveau consentement](../../../assets/captures/fr/settings/checkout-consents/create.png)
 
-Pour retirer une case que vous avez créée, désactivez-la dans la colonne **Actif**, ou supprimez-la avec le bouton de suppression de la liste, après une demande de confirmation. Dans les deux cas, les réponses déjà recueillies restent sur les commandes passées.
+Pour retirer une case que vous avez créée, désactivez-la dans la colonne **Actif**, ou cliquez sur le bouton de suppression de la liste et confirmez. Dans les deux cas, les réponses déjà recueillies restent sur les commandes passées.
 
 ## Ce que voit le client
 
@@ -102,4 +102,4 @@ Cette présentation est celle du thème Flexy. Si votre boutique utilise un autr
 
 ## Le résultat
 
-Les cases que vous avez activées apparaissent au paiement. Pour chaque commande, ouvrez la fiche de la commande : le bloc **Consentements** indique le texte accepté et la date de la réponse.
+Les cases que vous avez activées apparaissent au paiement. Pour savoir ce qu'un client a accepté, ouvrez la fiche de sa commande, où le bloc **Consentements** indique le texte et la date de la réponse.

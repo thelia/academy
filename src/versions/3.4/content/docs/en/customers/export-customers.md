@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ca70ef8e1b4b'
+translatedFrom: '73e1058a65b8'
 title: Export your customers
 description: Download the list of your customers, or of your newsletter subscribers, in a file you open in a spreadsheet.
 sidebar:
@@ -42,7 +42,7 @@ The **Customers** category holds two exports (it is called **Clients** if the sh
 - **Customers**: one row per customer. Columns: `ref` (the customer reference), `title` (their title), `first_name`, `last_name`, `email`, `discount`, `customer_group` and `customer_group_title` (their customer group), `is_registered_to_newsletter` (a number if their email is in the newsletter list, empty otherwise; a subscriber who unsubscribed keeps their number in this column), `sign_up_date` (their sign-up date), then their default address: `company`, `address1`, `address2`, `address3` (the address lines), `zipcode` (the postal code), `city`, `country`, `phone` and `cellphone` (the landline and mobile numbers). Only the default address is exported, not the customer's other addresses. The password is not exported.
 - **Mailing**: one row per newsletter subscriber who has not unsubscribed. Columns: `Identifier`, `Email`, `FirstName`, `LastName`, `Locale` (the subscriber's language).
 
-The **Customers** export includes every account in the shop, including those that were anonymized (see [Export or anonymize a customer's data](/en/customers/personal-data/)): their name is `anonymous` and their email ends in `anonymous.invalid`.
+The **Customers** export includes every account in the shop, including those that were [anonymized](/en/customers/personal-data/). Their name is `anonymous` and their email ends in `anonymous.invalid`.
 
 ## Step 1: open the list of exports
 
@@ -73,7 +73,7 @@ The number before the name is the number of the export. The names and descriptio
 ## Step 4: run the export
 
 1. Click **Do this export**.
-2. Get the file. What happens depends on a technical setting of your shop, the queue: when it is in place, long tasks run in the background without blocking your screen. Without a queue, the download starts right away. With a queue, a tracking page opens, then offers a **Download** button followed by the file name. To follow exports in progress, see [Follow background jobs](/en/settings/background-jobs/).
+2. Get the file. What happens depends on a technical setting of your shop, the queue. When it is in place, long tasks run in the background without blocking your screen. Without a queue, the download starts right away. With a queue, a tracking page opens, then offers a **Download** button followed by the file name. To follow exports in progress, see [Follow background jobs](/en/settings/background-jobs/).
 
 ## The result
 

@@ -84,7 +84,7 @@ Les titres des colonnes **ID**, **Court**, **Long** et **Position** se cliquent 
 
 ![Fenêtre Nouvelle civilité remplie](../../../assets/captures/fr/customers/customer-titles/create.png)
 
-Les deux champs sont obligatoires. La civilité est enregistrée pour la langue du back-office que vous utilisez, celle affichée en haut à droite (par exemple **Français**). Pour les autres langues, suivez l'étape 3.
+Les deux champs sont obligatoires. La civilité est enregistrée dans la langue du back-office que vous utilisez, celle affichée en haut à droite (par exemple **Français**). Pour les autres langues, suivez l'étape 3.
 
 ## Étape 3 : modifier ou traduire une civilité
 
@@ -121,7 +121,7 @@ Quand vous créez un client ou une adresse dans le back-office, le champ **Titre
 2. Cochez **Définir comme civilité par défaut**.
 3. Cliquez sur **Enregistrer**.
 
-L'ancienne civilité par défaut perd son badge : la liste n'en montre qu'un.
+L'ancienne civilité par défaut perd son badge, car la liste n'en montre qu'un.
 
 ## Étape 5 : supprimer une civilité
 

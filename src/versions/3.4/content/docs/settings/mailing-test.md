@@ -29,7 +29,7 @@ sources:
 
 Votre boutique envoie des e-mails à vos clients, par exemple pour confirmer une commande. Ce tutoriel vous montre comment envoyer un e-mail de test à votre propre adresse, pour savoir si l'envoi fonctionne avant qu'un client ne l'attende.
 
-**Avant de commencer :** il vous faut un compte administrateur et l'adresse e-mail de votre boutique renseignée dans les informations de la boutique. Elle sert d'expéditeur au message de test.
+**Avant de commencer :** il vous faut un compte administrateur. L'adresse e-mail de votre boutique doit être renseignée dans les informations de la boutique, car elle sert d'expéditeur au message de test.
 
 ## Étape 1 : ouvrir la page
 
@@ -38,11 +38,11 @@ Votre boutique envoie des e-mails à vos clients, par exemple pour confirmer une
 
 ![Page Configuration des envois de mails](../../../assets/captures/fr/settings/mailing-test/page.png)
 
-En haut de la page, un bloc **Configuration du système de mailing** liste les réglages d'envoi : hôte, port, identifiant, mot de passe, chiffrement. Vous n'avez rien à y modifier pour faire le test.
+En haut de la page, le bloc **Configuration du système de mailing** contient les réglages d'envoi, comme l'hôte, le port, l'identifiant et le mot de passe. Vous n'avez rien à y modifier pour faire le test.
 
-Si le message **Votre système d'envoi d'e-mails est configuré dans le fichier .env et ne peut pas être modifié ici.** s'affiche, le formulaire est grisé : ces réglages relèvent de la personne qui héberge votre site.
+Si le message **Votre système d'envoi d'e-mails est configuré dans le fichier .env et ne peut pas être modifié ici.** s'affiche, le formulaire est grisé, car ces réglages relèvent de la personne qui héberge votre site.
 
-Sans ce message, le formulaire est modifiable. La page affiche pourtant toujours l'avertissement **Attention, nous déconseillons d'utiliser cette interface.** Laissez le formulaire tel quel et demandez à la personne qui héberge votre site de régler l'envoi.
+Sans ce message, le formulaire est modifiable, mais la page affiche toujours l'avertissement **Attention, nous déconseillons d'utiliser cette interface.** Laissez donc le formulaire tel quel et demandez à la personne qui héberge votre site de régler l'envoi.
 
 ## Étape 2 : envoyer l'e-mail de test
 
@@ -52,7 +52,7 @@ Sans ce message, le formulaire est modifiable. La page affiche pourtant toujours
 
 ![Bloc Tester la configuration avec une adresse saisie](../../../assets/captures/fr/settings/mailing-test/test-form.png)
 
-Un seul clic suffit : le message part tout de suite, il n'y a pas d'étape de confirmation. Dix tests au plus sont acceptés en dix minutes par administrateur. Au-delà, la page répond **Trop de mails de test en peu de temps : attendez quelques minutes avant le suivant.**
+Le message part tout de suite, sans étape de confirmation. Chaque administrateur peut envoyer dix tests en dix minutes. Au-delà, la page répond **Trop de mails de test en peu de temps : attendez quelques minutes avant le suivant.**
 
 ## Étape 3 : lire la réponse
 
@@ -68,4 +68,4 @@ Le message vert veut seulement dire que l'envoi n'a pas été refusé. Ouvrez en
 
 ## Le résultat
 
-Vous savez si votre boutique peut envoyer des e-mails. Un message vert et un e-mail reçu confirment que l'envoi fonctionne. Sinon, vous avez un texte précis à transmettre à la personne qui héberge votre site.
+Un message vert et un e-mail reçu confirment que votre boutique peut envoyer des e-mails. Sinon, vous avez un texte précis à transmettre à la personne qui héberge votre site.

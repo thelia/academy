@@ -4,7 +4,7 @@ description: Envoyer un fichier de tableur pour changer en une fois les prix hor
 sidebar:
   order: 270
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/import-prices
   - capture:catalog/import-stock
@@ -32,13 +32,13 @@ sources:
   - thelia-templates/default-twig:src/Controller/ImportController.php:67
 ---
 
-Un fichier de tableur permet de changer le prix de dizaines d'articles en une seule opération. C'est utile pour une hausse de tarif du fournisseur ou pour des soldes : au lieu d'ouvrir chaque fiche produit, vous envoyez une liste « article, nouveau prix ».
+Un fichier de tableur permet de changer le prix de dizaines d'articles en une seule opération. C'est utile pour une hausse de tarif du fournisseur ou pour des soldes. Au lieu d'ouvrir chaque fiche produit, vous envoyez une liste « article, nouveau prix ».
 
-**Avant de commencer :** il vous faut un tableur capable d'enregistrer au format CSV (un tableau enregistré en texte simple), un compte autorisé à lancer des imports et les numéros des combinaisons à modifier. Ces numéros s'obtiennent par un export, décrit dans [Mettre à jour le stock par fichier](/catalog/import-stock/) (étape 1). Le fichier est envoyé de la même façon : les étapes d'envoi et de lecture du compte rendu y sont détaillées, cette page ne reprend que ce qui change pour les prix.
+**Avant de commencer :** il vous faut un tableur capable d'enregistrer au format CSV (un tableau enregistré en texte simple), un compte autorisé à lancer des imports et les numéros des combinaisons à modifier. Ces numéros s'obtiennent par un export, décrit dans [Mettre à jour le stock par fichier](/catalog/import-stock/) (étape 1). Ce tutoriel sur le stock détaille aussi l'envoi du fichier et la lecture du compte rendu, qui se font de la même façon. Vous ne trouverez donc ici que ce qui change pour les prix. Un administrateur limité à certains points de vente ne peut pas lancer d'import.
 
 ## Ce qu'il faut savoir avant
 
-- Un prix s'attache à une combinaison, c'est-à-dire une variante vendable d'un produit (le fauteuil en gris ou en noir). Chaque ligne du fichier désigne une combinaison par son numéro. Les messages d'erreur de l'import l'appellent « id de déclinaison de produit ».
+- Un prix s'attache à une combinaison, c'est-à-dire une variante vendable d'un produit, comme le fauteuil en gris ou en noir. Chaque ligne du fichier désigne une combinaison par son numéro. Les messages d'erreur de l'import l'appellent « id de déclinaison de produit ».
 - Le prix du fichier est un prix hors taxes, c'est-à-dire avant l'ajout de la TVA. Pour passer d'un prix TTC à un prix HT, voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/).
 - Le prix du fichier remplace le prix actuel.
 - Il n'y a pas de simulation et pas de retour en arrière. Gardez le fichier d'export d'avant la modification : il contient les anciens prix et permet de les renvoyer.
@@ -124,7 +124,7 @@ id,price
 - **L'id de déclinaison de produit 999999 n'existe pas** : le numéro ne correspond à aucune combinaison.
 - **La valeur « sur devis » de la colonne price n'est pas un nombre (id de déclinaison de produit 24)** : le prix doit être un nombre.
 
-Une ligne refusée n'empêche pas les autres : les lignes correctes sont écrites. Corrigez les lignes refusées et renvoyez-les seules. Si le fichier est inutilisable (une colonne manquante, par exemple), l'import échoue en entier et les prix restent comme avant.
+Une ligne refusée n'empêche pas les lignes correctes d'être écrites. Corrigez les lignes refusées et renvoyez-les seules. Si le fichier est inutilisable, par exemple s'il manque une colonne, l'import échoue en entier et les prix restent comme avant.
 
 ## Le résultat
 

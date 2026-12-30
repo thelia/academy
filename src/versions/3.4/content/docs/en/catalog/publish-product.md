@@ -1,11 +1,11 @@
 ---
-translatedFrom: '03b902c2dd2d'
+translatedFrom: 'bdbffa1109e6'
 title: Put a product online or offline
 description: Hide a product from your customers without deleting it, or make it visible again.
 sidebar:
   order: 50
 thelia: '3.3'
-verified: 2026-10-30
+verified: 2026-12-30
 sources:
   - capture:catalog/publish-product
   - thelia-templates/default-twig:catalog/product/list.html.twig:213
@@ -41,9 +41,9 @@ An offline product stays in your catalog, but your customers can no longer open 
 
 ![Online column of the product list](../../../../assets/captures/en/catalog/publish-product/list.png)
 
-The change is immediate: there is no confirmation and no **Save** button. To undo it, click the dot again.
+The change is immediate, with no confirmation and no **Save** button. To undo it, click the dot again.
 
-In this screenshot, the product **TAB-CHENE-01**, created for this example, is offline: its dot is an empty gray circle. The list shows titles in the back office language.
+In this screenshot, the product **TAB-CHENE-01**, created for this example, is offline and its dot is an empty gray circle. The list shows titles in the back office language.
 
 ![An offline product in the list, with its gray circle](../../../../assets/captures/en/catalog/publish-product/offline.png)
 
@@ -75,4 +75,4 @@ When a product is offline, it no longer appears in the store's category pages or
 
 ## The result
 
-Under **Catalog**, **Products**, the **Online** column shows a green dot for a visible product and a gray circle for a hidden one. The product has not left the catalog: its page, price and stock are untouched.
+Under **Catalog**, **Products**, the **Online** column shows a green dot for a visible product and a gray circle for a hidden one. The hidden product stays in the catalog, with its page, price and stock untouched.

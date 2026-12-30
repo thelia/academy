@@ -1,11 +1,11 @@
 ---
-translatedFrom: '04ac4e7f82d0'
+translatedFrom: '7b95bab366de'
 title: Add a language to the store
 description: Add a language, choose whether it is offered to visitors and know what to translate next.
 sidebar:
   order: 90
 thelia: '3.3'
-verified: 2026-10-30
+verified: 2026-12-30
 sources:
   - capture:settings/languages
   - thelia-templates/default-twig:configuration/index.html.twig:64
@@ -63,7 +63,7 @@ The table lists the languages the store knows. Three columns decide their role:
 - **Active**: the language can be used.
 - **Default**: the store's reference language. Only one language is the default.
 
-In the demo, French, English, Spanish and Italian are active, and English is the default language. The other languages in the list already exist but are switched off: if yours is there (for example **Deutsch**), you do not need to create it, just activate it in step 3.
+In the demo, French, English, Spanish and Italian are active, and English is the default language. The other languages in the list already exist but are switched off. If yours is there, for example **Deutsch**, you do not need to create it and can go straight to step 3.
 
 ## Step 2: create a language missing from the list
 
@@ -84,11 +84,11 @@ Example for Portuguese:
 - **Thousands separator**: a space (optional).
 - **Decimal places**: `2`.
 
-These values are those of the demo's French (day/month/year, then hours:minutes:seconds). For another language, adapt the order and the separators: the demo's English uses `m-d-Y` and a decimal point. They are used to display dates and numbers in that language.
+The formats and separators are used to display dates and numbers in that language. The ones in the example are those of the demo's French, with the day, the month and then the year. Adapt them to your language. The demo's English, for example, uses `m-d-Y` and a decimal point.
 
 3. Click **Create this language**.
 
-A newly created language is **switched off**: neither **Active** nor **Visible in front** is ticked at first.
+A newly created language is switched off, because neither **Active** nor **Visible in front** is ticked at first.
 
 ## Step 3: activate the language
 
@@ -103,13 +103,13 @@ What each box changes:
 - **Visible in front**: the language is marked as public. It counts for the list of language versions in the sitemap, when the matching module is active, and for choosing the language by domain (the card in step 5). On the demo's Flexy theme, the site's language selector lists the languages that are both **Active** and **Visible in front**, and only if there are at least two.
 - **Default**: clicking the dot of another language makes it the default language, and ticks **Active** and **Visible in front**. It is the language served to a visitor who has not chosen anything.
 
-A common error: the default language cannot be deactivated, hidden or deleted. To remove the demo's English, first choose another default language.
+The default language cannot be deactivated, hidden or deleted. So to remove the demo's English, first choose another default language.
 
-When the language is created, and again when you tick **Active**, Thelia adds the translations shipped with it for that locale, if any (for example country names, order statuses and e-mail subjects).
+When the language is created, and again when you tick **Active**, Thelia adds the translations shipped with it for that locale, if any. These are for example country names, order statuses and e-mail subjects.
 
 ## Step 4: translate your products and content
 
-Activating a language translates nothing: your products, categories and pages stay in their original language. Each form has an editing language selector: a button showing the flag and code of the current language, for example **FR**. It opens an **Edit in** menu that lists the active languages.
+Activating a language does not translate your products, categories or pages, which stay in their original language. You translate them one form at a time, with the button that shows the flag and code of the current language, for example **FR**. It opens an **Edit in** menu that lists the active languages.
 
 ![Editing language selector on a product form](../../../../assets/captures/en/settings/languages/edit-language.png)
 
@@ -128,7 +128,7 @@ Under the table, the **Parameters** card sets what happens with an untranslated 
 In **If a translation is missing or incomplete:**, there are two choices:
 
 - **Replace by the default language**: the text in the default language takes its place. This is the demo's setting.
-- **Use strictly the requested language**: nothing is replaced.
+- **Strictly use the requested language**: nothing is replaced.
 
 Click **Save** on this card to confirm the choice.
 

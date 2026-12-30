@@ -1,11 +1,11 @@
 ---
-translatedFrom: '95bb07b75aea'
+translatedFrom: 'e515f363757f'
 title: Read the conversion report
 description: Open the conversion report, choose a period, read the rate and the checkout funnel, and export the daily detail.
 sidebar:
   order: 105
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/conversion-report
   - thelia-templates/default-twig:_side_nav.html.twig:131
@@ -64,7 +64,7 @@ sources:
   - thelia-templates/default-twig:src/DTO/Dashboard/DateRange.php:64
 ---
 
-The conversion report counts how many carts end in a paid order. It shows the step where your customers stop: out of 10 carts that contain an item, how many are finally paid.
+The conversion report counts the carts that end in a paid order and shows the step where your customers stop. For example, out of 10 carts that contain an item, it says how many are finally paid.
 
 The **conversion rate** is that percentage. If 8 carts out of 10 become paid orders, it is 80%.
 
@@ -85,7 +85,7 @@ The report opens on the last 30 days.
 
 Click **Today**, **7 days**, **30 days**, **90 days**, **This month** or **This year**. The chosen button is colored. This report has no field to enter exact dates.
 
-To the right of the buttons, the two dates shown are the ones the report really used. They can be closer to today than the period you chose: see the blue box in the next step.
+To the right of the buttons, the two dates shown are the ones the report really used. They can be closer to today than the period you chose, as the blue box in the next step explains.
 
 ## Step 3: read the rate and the box about deleted carts
 
@@ -104,7 +104,7 @@ With the default delays, the box does not appear on **Today**, **7 days** and **
 
 Under the box, the **Conversion rate** is written in large figures, with its calculation: **Paid orders ÷ carts with at least one line**. In the capture, 10 paid orders for 14 carts with an item give 71.4%.
 
-An order counts as paid when its status is **Paid**, **Processing** or **Sent**. A dash in place of the rate means there is no cart with an item over the period: the calculation is impossible.
+An order counts as paid when its status is **Paid**, **Processing**, **Sent**, **Partially shipped** or a status you linked to one of them. A dash in place of the rate means there is no cart with an item over the period: the calculation is impossible.
 
 ## Step 4: read the checkout funnel
 
@@ -115,8 +115,8 @@ The checkout funnel is the path of a customer, from the cart to the paid order. 
 The three columns:
 
 - **Count**: how many carts or orders reached this step.
-- **VS PREVIOUS STEP**: the percentage compared with the row above. Example: 14 carts with an item out of 85 carts created give 16.5%.
-- **VS CARTS WITH A LINE**: the percentage compared with the **Carts with at least one line** row, with a bar to see it at a glance.
+- **vs previous step**: the percentage compared with the row above. Example: 14 carts with an item out of 85 carts created give 16.5%.
+- **vs carts with a line**: the percentage compared with the **Carts with at least one line** row, with a bar to see it at a glance.
 
 A dash replaces the percentage when the calculation is impossible, for example when the row above is at 0.
 
@@ -129,7 +129,7 @@ The table has two blocks. The **Carts** block follows the carts:
 
 The **Orders** block follows the orders:
 
-- **Orders placed**: the orders created over the period, wherever they come from. This row has no **VS PREVIOUS STEP** percentage.
+- **Orders placed**: the orders created over the period, wherever they come from. This row has no **vs previous step** percentage.
 - **Orders paid**: among them, the ones that are paid (statuses seen in step 3).
 
 Two rows need care:
@@ -148,9 +148,9 @@ It lists the words your visitors searched for without finding anything, with the
 The daily detail puts the same figures in a file, one day per row.
 
 1. At the top right, click **Export the daily detail**.
-2. The export form opens. It does not reuse the report's period: choose **Range date Start** and **Range date End**, then click **Do this export**. The steps are those of [Export your orders](/en/orders/export-orders/).
+2. The export form opens. It does not reuse the report's period, so choose **Range date Start** and **Range date End**, then click **Do this export**. The steps are those of [Export your orders](/en/orders/export-orders/).
 
-The CSV file is named `conversion_funnel.csv`. It has one row per day, including days without carts, with these columns: `date`, `carts_created`, `carts_with_items`, `carts_with_delivery_module`, `carts_with_payment_module`, `orders_created`, `orders_paid`. The last six columns repeat the six rows of the table, in the same order. There is no rate per day: the orders of one day come from carts created on other days, so a daily rate would be misleading.
+The CSV file is named `conversion_funnel.csv`. It has one row per day, including days without carts, with these columns: `date`, `carts_created`, `carts_with_items`, `carts_with_delivery_module`, `carts_with_payment_module`, `orders_created`, `orders_paid`. The last six columns repeat the six rows of the table, in the same order. There is no rate per day, because the orders of one day can come from carts created on other days and that rate would be misleading.
 
 A start date older than the cart retention cut-off, explained in step 3, is brought back to that cut-off.
 

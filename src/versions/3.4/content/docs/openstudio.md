@@ -14,8 +14,8 @@ Thelia est développé et maintenu par [OpenStudio](https://www.openstudio.fr). 
 
 ## Un logiciel libre, chez vous
 
-- Thelia est distribué sous licence libre GPL v3. Le code est public, vous pouvez le lire et le faire évoluer.
-- Le logiciel ne coûte rien : pas de licence à payer.
+- Thelia est distribué sous licence libre GPL v3. Le code est public, donc vous pouvez le lire et le faire évoluer.
+- Le logiciel ne coûte rien, car il n'y a pas de licence à payer.
 - La boutique s'installe sur le serveur de votre choix. Les données de vos clients et de vos commandes restent chez vous.
 
 ## L'IA, avec le fournisseur que vous choisissez

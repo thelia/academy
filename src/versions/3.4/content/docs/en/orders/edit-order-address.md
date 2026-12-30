@@ -1,11 +1,11 @@
 ---
-translatedFrom: '4520e459a454'
+translatedFrom: 'baec21662ab8'
 title: Correct an order address
 description: Change the delivery or billing address of an order when the customer made a mistake entering it.
 sidebar:
   order: 44
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/edit-order-address
   - thelia-templates/default-twig:order/detail.html.twig:126
@@ -42,7 +42,7 @@ The billing address is the one printed on the invoice. The delivery address is w
 
 ## Step 2: correct the fields
 
-The **Edit order address** window opens. The fields already contain the current address: change only what is wrong.
+The **Edit order address** window opens. The fields already contain the current address, so change only what is wrong.
 
 ![Address correction form](../../../../assets/captures/en/orders/edit-order-address/form.png)
 
@@ -54,7 +54,7 @@ The **Edit order address** window opens. The fields already contain the current 
 
 These fields are required: **First name**, **Last name**, **Street address**, **Zip code**, **City** and **Country**. The browser refuses to send the form if one of them is empty.
 
-The **Company**, **Company registration number** and **VAT number** fields are for purchases made by a business. Both numbers are optional. When **Company** is filled in, the format of the numbers is checked (for an address in France, the registration number is the SIRET, 14 digits). If the order was exempt from VAT, saving does not change these three fields.
+The **Company**, **Company registration number** and **VAT number** fields are for purchases made by a business. Both numbers are optional. When **Company** is filled in, the format of the numbers is checked. For an address in France, the registration number is the SIRET, which has 14 digits. If the order was exempt from VAT, saving does not change these three fields.
 
 ## Step 3: confirm
 
@@ -62,7 +62,7 @@ The **Company**, **Company registration number** and **VAT number** fields are f
 
 ![Confirm changes button](../../../../assets/captures/en/orders/edit-order-address/confirm.png)
 
-The page reloads with the corrected address. If saving fails, a red message says: **The address could not be saved. See the system log for the details.** In that case, ask the person who administers the shop to read that log.
+The page reloads on the **Ordered products** tab. The corrected address is in the **Invoice and Delivery** tab. If saving fails, a red message says: **The address could not be saved. See the system log for the details.** In that case, ask the person who administers the shop to read that log.
 
 **Cancel**, to the left of the button, closes the window without saving anything.
 
@@ -73,7 +73,7 @@ The page reloads with the corrected address. If saving fails, a red message says
 
 ## Find the correction in the history
 
-Each correction that changes at least one field adds a line to the **History** block, lower on the page: **Delivery address updated** or **Invoice address updated**, with the login of the person who made it and the date. Confirming without changing anything adds nothing.
+Each correction that changes at least one field adds a line to the **History** block, lower on the page. This line says **Delivery address updated** or **Invoice address updated**, with the login of the person who made it and the date. Confirming without changing anything adds nothing.
 
 ![History line after the correction](../../../../assets/captures/en/orders/edit-order-address/history.png)
 

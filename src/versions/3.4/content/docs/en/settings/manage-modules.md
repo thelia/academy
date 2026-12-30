@@ -1,11 +1,11 @@
 ---
-translatedFrom: '8de967183036'
+translatedFrom: '502c8b1ed150'
 title: Install, enable or disable a module
 description: Read the list of modules, enable or disable one, open its configuration and install a module from an archive.
 sidebar:
   order: 130
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:settings/manage-modules
   - thelia-templates/default-twig:src/Controller/Module/ModuleController.php:73
@@ -49,7 +49,7 @@ A module is an extension that adds a feature to your store, for example a paymen
 
 ![List of modules and summary of the number of modules](../../../../assets/captures/en/settings/manage-modules/list.png)
 
-Under the title **Modules management**, one line sums up the number of modules: the total, the active ones and the inactive ones. On the demo store, it shows "15 modules · 14 active · 1 inactive".
+Under the title **Modules management**, one line counts the installed, active and inactive modules. On the screenshot, it shows "15 modules · 14 active · 1 inactive".
 
 Each row of the list shows:
 
@@ -78,13 +78,15 @@ At first, the list only shows active modules. To see the others, use the bar abo
 
 ![Switch of an active module](../../../../assets/captures/en/settings/manage-modules/toggle.png)
 
-The click takes effect immediately: no window asks for confirmation. The page reloads with the **Active** filter: a module you have just disabled no longer appears there. A green switch is an active module, a grey switch is an inactive module, for example **FreeOrder** in the screenshot of the previous step.
+The click takes effect immediately, with no confirmation window. The page reloads with the **Active** filter, so a module you have just disabled no longer appears there. The switch is green for an active module and grey for an inactive one, like **FreeOrder** in the screenshot of the previous step.
 
-What changes in the store: a disabled payment or delivery module disappears from the choices offered to the customer at checkout, because only active modules are listed. Thelia also clears its cache on every change: the cache is the data Thelia keeps aside to display pages faster.
+In the store, a disabled payment or delivery module disappears from the choices offered to the customer at checkout. On every change, Thelia also clears its cache, that is the data it keeps aside to display pages faster.
 
-A required module has a locked switch: it cannot be disabled.
+An account limited by a profile needs the right on the module itself, on top of the right on modules. See [Limit access with an administrator profile](/en/settings/admin-profiles/).
 
-Thelia also refuses to disable a module that another active module depends on: disable the latter first. It refuses to enable a module that needs a more recent version of Thelia or a module that is missing. The module then keeps its status.
+A required module has a locked switch and cannot be disabled.
+
+Thelia also refuses to disable a module that another active module depends on, so disable that other module first. It refuses to enable a module that needs a more recent version of Thelia or a module that is missing. In all these cases, the module keeps its status.
 
 To go further with a payment method, see [Enable a payment method](/en/payment-delivery/enable-payment/). For a delivery method, see [Enable a delivery method and attach zones to it](/en/payment-delivery/enable-delivery/).
 
@@ -103,7 +105,7 @@ The **Configure : Cheque - Cheque** page opens.
 2. In **Cheque is payable to:**, type the name to write on checks, for example "My Store Ltd".
 3. Click **Save**.
 
-Only an active module that has a settings page shows the gear. For the others, the name opens the module's information form (title and descriptions).
+The gear only appears for an active module that has a settings page. For the others, the name opens the module's information form, with its title and descriptions.
 
 ## Step 5: install a new module
 
@@ -114,11 +116,15 @@ Only an active module that has a settings page shows the gear. For the others, t
 
 ![Module installation window](../../../../assets/captures/en/settings/manage-modules/install-open.png)
 
-The window only accepts a `.zip` file. The archive must contain a single folder at its root, the module's folder, for example `Cheque`. If it contains several, or if the module requires a more recent version of Thelia, the installation fails and an error message appears. Check the module before installing it: it runs on your store.
+Check the module before installing it, because it runs on your store.
+
+The window only accepts a `.zip` file, and the archive must contain a single folder at its root, the module's folder, for example `Cheque`. If it contains several, or if the module requires a more recent version of Thelia, the installation fails and an error message appears.
 
 If the **Install a module** button does not appear, installing from an archive is disabled on your site.
 
-A new module arrives inactive: click **Inactive** to see it, then enable it with its switch. If the module was already installed, the new version keeps its status, active or inactive. Some modules are not installed from this page but by the person who manages your site technically; the **Check** button, next to it, then refreshes the list.
+A new module arrives inactive. Click **Inactive** to see it, then enable it with its switch. If the module was already installed, the new version keeps its status, active or inactive.
+
+Some modules are not installed from this page but by the person who manages your site technically. In that case, click **Check**, next to **Install a module**, to refresh the list.
 
 ## The result
 

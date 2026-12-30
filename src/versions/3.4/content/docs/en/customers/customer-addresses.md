@@ -1,12 +1,14 @@
 ---
-translatedFrom: '181ef2f3b64c'
+translatedFrom: '1f3b5e5f9a34'
 title: Manage a customer's addresses
 description: Add, edit, set the default address or delete an address from a customer's page.
 sidebar:
   order: 14
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
+  - thelia-templates/default-twig:src/Controller/Customer/AddressVatVerificationController.php
+  - thelia-modules/SiretManagement:Service/VatNumberVerifier.php
   - capture:customers/customer-addresses
   - thelia-templates/default-twig:customer/edit.html.twig:277
   - thelia-templates/default-twig:customer/edit.html.twig:284
@@ -59,7 +61,7 @@ On the right of each row there are buttons: the pencil edits, the star sets the 
 
 Fields followed by an asterisk (*) are required: **Address label**, **Title**, **First name**, **Last name**, **Street address**, **Zip code**, **City** and **Country**. The others are optional:
 
-- **Company**: for a business address. As soon as you fill it in, the window says that the **Company registration number** (in France, the SIRET, 14 digits) and the **VAT number** (the country code followed by the national number) become required.
+- **Company**: for a business address. As soon as you fill it in, the window says that the **Company registration number** (in France, the SIRET, 14 digits) and the **VAT number** (the country code followed by the national number) become required. The store still saves the address when they are left empty.
 - **Address line 2** and **Address line 3**: building, floor, door code.
 - **State**, **Phone** and **Cellphone**.
 
@@ -75,14 +77,24 @@ If the customer had no address, the first one you add becomes their default addr
 
 You then return to the customer's page.
 
+### Check the VAT number
+
+The store only checks how the number is written. To find out whether it exists, you need a verification module, such as SiretManagement, which asks the European VIES service. When this module is enabled, the **Edit address** page of an address with a VAT number shows the **Verify the VAT number again** button.
+
+Click it. The store answers that the number is confirmed, that it is refused, or that the service could not answer. In this last case, nothing changes.
+
+The page shows the date of the last check, which stays valid for 90 days by default.
+
+A successful check only removes the VAT from an order if the **Intra-community VAT exemption** setting of the [store information](/en/getting-started/store-info/) allows it, for an invoice to another European Union country. With this setting, the check also runs by itself when the address is saved or chosen as the billing address.
+
 ## Step 4: choose the default address
+
+In the published 3.4 versions, the confirmation button of steps 4 and 5 changes nothing, because the window does not send the address you chose. Until version 3.5, the customer can change their default address or delete an address themselves, from their account on the store. The screens look like this:
 
 1. In the **Addresses** section, click the star on the address you want to make the main one.
 2. In the window that opens, click **Set as default**.
 
 ![Confirmation window for changing the default address](../../../../assets/captures/en/customers/customer-addresses/set-default.png)
-
-The **Default** badge moves to this address and disappears from the old one.
 
 ## Step 5: delete an address
 
@@ -91,7 +103,7 @@ The **Default** badge moves to this address and disappears from the old one.
 
 ![Confirmation window for deleting an address](../../../../assets/captures/en/customers/customer-addresses/delete.png)
 
-The default address cannot be deleted: the trash can is shown on its row, but clicking it removes nothing and no message explains why. To delete this address, first choose another default address (step 4).
+The default address cannot be deleted, even though the trash can is shown on its row. Another default address must be chosen first.
 
 ## The result
 
