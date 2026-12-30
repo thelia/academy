@@ -43,7 +43,7 @@ Pendant l'essai, tous les visiteurs de la boutique voient Stripe, et une carte d
 
 1. Cochez **Activer le paiement avec Stripe ?**.
 2. Saisissez la clé secrète dans **Votre clé secrète** et la clé publique dans **Votre clé publique**.
-3. Dans **Une chaine de caractère pour sécuriser le retour des Webhooks**, saisissez une suite de lettres et de chiffres que vous seul connaissez.
+3. Dans **Une chaîne de caractères pour sécuriser le retour des Webhooks**, saisissez une suite de lettres et de chiffres que vous seul connaissez.
 4. Dans **Votre clé Webhooks ?**, saisissez provisoirement un texte, par exemple `a-remplacer`.
 5. Cliquez sur **Enregistrer**.
 
@@ -51,13 +51,13 @@ Les quatre champs marqués d'une étoile sont obligatoires. Laissez **Activer El
 
 ## Étape 3 : déclarer le webhook
 
-Un webhook est un message que Stripe envoie à votre boutique quand un paiement change d'état. Sans lui, une commande payée sur la page de Stripe reste en attente de paiement. Après l'enregistrement, **Webhooks endpoint url** affiche l'adresse à donner à Stripe.
+Un webhook est un message que Stripe envoie à votre boutique quand un paiement change d'état. Sans lui, une commande payée sur la page de Stripe reste en attente de paiement. Après l'enregistrement, **URL du point de terminaison des webhooks** affiche l'adresse à donner à Stripe.
 
 ![Les réglages de Stripe avec l'adresse de notification](../../../assets/captures/fr/payment-delivery/stripe-payment/config.png)
 
-1. Copiez l'adresse de **Webhooks endpoint url**.
+1. Copiez l'adresse affichée sous **URL du point de terminaison des webhooks**.
 2. Dans le tableau de bord Stripe, créez un webhook avec cette adresse.
-3. Cochez les événements listés sous **Webhooks event to activate**.
+3. Cochez les événements listés sous **Événements de webhook à activer**.
 4. Copiez le secret de signature donné par Stripe, qui commence par `whsec_`.
 5. Collez-le dans **Votre clé Webhooks ?**, puis cliquez sur **Enregistrer**.
 

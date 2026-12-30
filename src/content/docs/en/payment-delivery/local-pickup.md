@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'cc50d8b9a032'
+translatedFrom: '4af46a5df7c8'
 title: Offer local pickup
 description: Activate pickup, link it to your shipping zones, set its price and the texts the customer reads.
 sidebar:
@@ -42,9 +42,9 @@ Local pickup lets the customer collect the order at your shop or workshop, witho
 
 ![The price and the two pickup texts](../../../../assets/captures/en/payment-delivery/local-pickup/config.png)
 
-If you chose a [VAT for postage](/en/payment-delivery/postage-tax/), it is added to this price in the order total. The delivery choice still shows the price excluding tax.
+If you chose a [VAT for postage](/en/payment-delivery/postage-tax/), it is added to this price, at the delivery choice as in the order total.
 
-The texts are saved in the language of the back office. For French, [switch the back office to French](/en/getting-started/switch-language/), enter the text, then save. The text boxes may then show another language again, so check the result in your shop.
+The texts are saved in the language of the selector, at the top right of the block. At first, it is the language of the back office. For French, choose **FR** in this selector, enter the texts, then save.
 
 ## Step 3: link the zones
 
