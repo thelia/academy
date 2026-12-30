@@ -6,6 +6,7 @@ shots:
   - name: menu
     url: /admin/configuration
     waitFor: '[data-testid="configuration-link-admin.delivery-date.list"]'
+    clip: '.bo-settings__group:has([data-testid="configuration-link-admin.delivery-date.list"])'
     highlight: '[data-testid="configuration-link-admin.delivery-date.list"]'
   - name: list
     url: /admin/configuration/delivery-dates

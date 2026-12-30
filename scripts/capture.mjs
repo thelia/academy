@@ -65,7 +65,12 @@ async function runAction(page, action, locale = 'fr') {
 	if (action.uncheck) await page.locator(action.uncheck).first().uncheck();
 	// The file is read from captures/_prepare/files/, so a state ships the sample it sends.
 	if (action.upload) await page.locator(action.upload.selector).first().setInputFiles(join(CAPTURES_SRC, '_prepare', 'files', action.upload.file));
-	if (action.waitFor) await page.locator(action.waitFor).first().waitFor();
+	// The page that follows a save is in the DOM before its scripts have run: a click on a dropdown or a tab would be lost.
+	if (action.waitFor) {
+		await page.locator(action.waitFor).first().waitFor();
+		// Lazy controllers of the new page must be there before the next gesture.
+		await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+	}
 	if (action.waitForUrl) await page.waitForURL(new RegExp(action.waitForUrl));
 }
 
@@ -111,6 +116,8 @@ async function prepareState(page, name, state, vars) {
 
 async function shoot(page, shot, locale, output) {
 	await page.goto(urlFor(shot.url, locale));
+	// The theme loads its controllers lazily: a click made before they are there is lost.
+	await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
 	for (const action of shot.actions ?? []) await runAction(page, action, locale);
 	if (shot.waitFor) await page.locator(shot.waitFor).first().waitFor();
 	await page.addStyleTag({

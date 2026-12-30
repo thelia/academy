@@ -6,6 +6,7 @@ shots:
   - name: menu
     url: /admin/configuration
     waitFor: '[data-testid="configuration-link-admin.gift-wrapping.default"]'
+    clip: '.bo-settings__group:has([data-testid="configuration-link-admin.gift-wrapping.default"])'
     highlight: '[data-testid="configuration-link-admin.gift-wrapping.default"]'
   - name: list
     url: /admin/configuration/gift-wrapping

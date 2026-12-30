@@ -6,7 +6,7 @@ viewport: { width: 1440, height: 2000 }
 login: admin
 shots:
   - name: customer
-    url: /admin/orders
+    url: { fr: '/admin/orders', en: '/admin/orders?edit_language_id=2' }
     waitFor: '#btn-create-order'
     actions:
       - click: '#btn-create-order'
@@ -17,7 +17,7 @@ shots:
       - select: { selector: '#modal-order-creation select[name="admin-order-creation-create[payment_module_id]"]', value: '12' }
     clip: '#modal-order-creation .modal-content'
   - name: products
-    url: /admin/orders
+    url: { fr: '/admin/orders', en: '/admin/orders?edit_language_id=2' }
     waitFor: '#btn-create-order'
     actions:
       - click: '#btn-create-order'
@@ -33,7 +33,7 @@ shots:
       - waitFor: '#modal-order-creation .js-select-product-sale-element:has(option)'
     clip: '#modal-order-creation .card:has(.js-table-product-line)'
   - name: totals
-    url: /admin/orders
+    url: { fr: '/admin/orders', en: '/admin/orders?edit_language_id=2' }
     waitFor: '#btn-create-order'
     actions:
       - click: '#btn-create-order'

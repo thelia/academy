@@ -5,7 +5,10 @@ prepare: [product-destination-restrictions-a-group, product-destination-restrict
 shots:
   - name: configuration-menu
     url: '/admin/configuration'
+    actions:
+      - hover: '[data-testid="configuration-link-admin.destination-restriction.default"]'
     waitFor: '[data-testid="configuration-link-admin.destination-restriction.default"]'
+    clip: '.bo-settings__group:has([data-testid="configuration-link-admin.destination-restriction.default"])'
     highlight: '[data-testid="configuration-link-admin.destination-restriction.default"]'
   - name: list
     url: '/admin/configuration/destination-restrictions'

@@ -17,7 +17,9 @@ shots:
     waitFor: '[data-testid="datatable-variables-table"]'
     clip: 'tr:has(.badge.bg-secondary)'
   - name: edit
-    url: /admin/configuration/variables
+    url:
+      fr: '/admin/configuration/variables?edit_language_id=1'
+      en: '/admin/configuration/variables?edit_language_id=2'
     waitFor: '[data-testid="datatable-variables-table"]'
     actions:
       - click: '[data-bs-target="#variable-edit-modal-120"]'

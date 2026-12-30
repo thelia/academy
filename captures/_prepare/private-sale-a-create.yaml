@@ -4,7 +4,7 @@ done:
   url: '/admin/sales'
   selector: '[data-testid="datatable-sales-row"]:has-text("Vente privée de février")'
 steps:
-  - url: '/admin/sales'
+  - url: '/admin/sales?edit_language_id=1'
     actions:
       - click: '[data-testid="sale-create-btn"]'
       - waitFor: '#sale-create-modal.show [data-testid="sale-create-submit"]'

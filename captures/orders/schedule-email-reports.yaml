@@ -5,9 +5,9 @@ login: admin
 prepare: [report-a-monthly]
 shots:
   - name: menu
-    url: '/admin/export'
+    url: '/admin/scheduled-reports'
     waitFor: '[data-testid="bo-nav-scheduled-reports"]'
-    clip: '[data-testid="bo-nav-tools"]'
+    clip: '[data-testid="bo-nav-reports"]'
   - name: list
     url: '/admin/scheduled-reports'
     waitFor: '[data-testid="scheduled-reports-page"] table'

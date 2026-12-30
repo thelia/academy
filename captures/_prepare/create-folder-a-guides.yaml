@@ -2,10 +2,10 @@
 # left as the draft the back office creates. The shop default language of the capture bac is English, so the
 # creation form stores the title it gets in English; the French title and summary are then written from the sheet.
 done:
-  url: '/admin/folders'
+  url: '/admin/folders?lang=en_US'
   selector: '[data-testid="datatable-folders-row"]:has-text("Buying guides")'
 steps:
-  - url: '/admin/folders'
+  - url: '/admin/folders?lang=en_US'
     actions:
       - click: '[data-testid="folder-create-button"]'
       - waitFor: '#folder-create-modal.show [data-testid="folder-create-submit"]'

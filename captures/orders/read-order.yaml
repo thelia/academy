@@ -18,7 +18,7 @@ shots:
     url: /admin/order/update/4
     waitFor: '#tab-cart.show table'
     actions:
-      - hover: '[data-testid="datatable-order-items-cell-line_ttc"]'
+      - hover: '[data-testid="datatable-order-items-cell-line_html"]'
     clip: '.table-responsive:has([data-testid="datatable-order-items-table"])'
   - name: billing
     url: /admin/order/update/4

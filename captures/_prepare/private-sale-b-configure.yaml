@@ -4,7 +4,7 @@ done:
   url: '/admin/sales?lang=en_US'
   selector: '[data-testid="datatable-sales-row"]:has-text("February private sale")'
 steps:
-  - url: '/admin/sales'
+  - url: '/admin/sales?edit_language_id=1'
     actions:
       - click: '[data-testid="datatable-sales-row"]:has-text("Vente privée de février") a[href*="/sale/update/"]'
       - waitFor: '[data-testid="sale-edit-form"]'

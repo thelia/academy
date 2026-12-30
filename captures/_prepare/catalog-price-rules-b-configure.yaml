@@ -4,7 +4,7 @@ done:
   url: '/admin/catalog-price-rule?lang=en_US'
   selector: '[data-testid="datatable-catalog-price-rules-row"]:has-text("Chairs: 15% off this winter")'
 steps:
-  - url: '/admin/catalog-price-rule'
+  - url: '/admin/catalog-price-rule?edit_language_id=1'
     actions:
       - click: '[data-testid="datatable-catalog-price-rules-row"]:has-text("Chaises : 15 % cet hiver") a[href*="/catalog-price-rule/update/"]'
       - waitFor: '[data-testid="catalog-price-rule-edit-form"]'
