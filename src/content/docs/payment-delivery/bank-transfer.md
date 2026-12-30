@@ -38,12 +38,12 @@ L'IBAN est le numéro international de votre compte et le BIC désigne votre ban
 1. Saisissez le nom du compte dans **Titulaire du compte**.
 2. Saisissez l'**IBAN (International Bank Account Number)**, sans espaces.
 3. Saisissez le **BIC (Bank Identifier Code)**.
-4. Si vous le souhaitez, écrivez une consigne dans **Message affiché à vos clients une fois leur commande payée**.
+4. Si vous le souhaitez, écrivez une consigne dans **Message affiché à vos clients une fois leur commande passée**.
 5. Cliquez sur **Enregistrer**.
 
 ![Les coordonnées bancaires remplies](../../../assets/captures/fr/payment-delivery/bank-transfer/config.png)
 
-Malgré son libellé, le message apparaît sur la page de confirmation dès que la commande est passée, donc avant tout paiement. Une phrase comme « Indiquez la référence de votre commande dans le libellé du virement » vous aidera à retrouver l'argent. Le même message sert pour toutes les langues.
+Le message apparaît sur la page de confirmation dès que la commande est passée, donc avant tout paiement. Une phrase comme « Indiquez la référence de votre commande dans le libellé du virement » vous aidera à retrouver l'argent. Le même message sert pour toutes les langues.
 
 Le virement n'est proposé que si le titulaire, l'IBAN et le BIC sont remplis et si le total à payer est supérieur à 0. Voir [Comprendre le paiement des commandes à 0 euro](/payment-delivery/free-orders/).
 

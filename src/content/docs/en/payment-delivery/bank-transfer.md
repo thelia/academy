@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'c368b554a03b'
+translatedFrom: '832ff01e6989'
 title: Set up payment by bank transfer
 description: Enter your bank details, see what the customer reads and set the order to Paid when the transfer arrives.
 sidebar:

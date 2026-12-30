@@ -41,9 +41,9 @@ Le retrait sur place permet au client de venir chercher sa commande à votre bou
 
 ![Le prix et les deux textes du retrait sur place](../../../assets/captures/fr/payment-delivery/local-pickup/config.png)
 
-Si vous avez choisi une [TVA pour les frais de port](/payment-delivery/postage-tax/), elle s'ajoute à ce prix dans le total de la commande. Le choix de la livraison affiche pourtant le prix hors taxes.
+Si vous avez choisi une [TVA pour les frais de port](/payment-delivery/postage-tax/), elle s'ajoute à ce prix, au choix de la livraison comme dans le total de la commande.
 
-Les textes s'enregistrent dans la langue du back-office. Pour l'anglais, [passez le back-office en anglais](/getting-started/switch-language/), saisissez le texte, puis enregistrez. Les zones de texte peuvent alors réafficher une autre langue, donc contrôlez le résultat dans la boutique.
+Les textes s'enregistrent dans la langue du sélecteur, en haut à droite du bloc. Au départ, c'est celle du back-office. Pour l'anglais, choisissez **EN** dans ce sélecteur, saisissez les textes, puis enregistrez.
 
 ## Étape 3 : relier les zones
 

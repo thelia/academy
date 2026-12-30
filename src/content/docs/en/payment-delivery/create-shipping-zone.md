@@ -1,5 +1,5 @@
 ---
-translatedFrom: '0dacda19c32f'
+translatedFrom: '9e4c1b879301'
 title: Create a shipping zone
 description: Group countries into a zone, to say where your carriers deliver.
 sidebar:
@@ -70,7 +70,7 @@ The zone page has two columns. On the left, the countries you can add. On the ri
 
 A few countries are split into states, provinces or departments: Argentina, Canada, France metropolitan, Indonesia, Italy, Japan, Mexico and USA. Their name, in bold, cannot be clicked. Just below it, click **All States** to deliver to the whole country, or a single state to deliver to that part of the country only.
 
-The **filter country** field does not find these countries by their name. To add one, empty the field and scroll through the list, which is in alphabetical order.
+When you type the name of one of these countries in **filter country**, the list keeps the country with all its states.
 
 To select all the countries that are in no zone at once, click **Select unassigned countries**, then **Add selected countries**.
 

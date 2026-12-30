@@ -69,7 +69,7 @@ La page de la zone a deux colonnes. À gauche, les pays que vous pouvez ajouter.
 
 Quelques pays sont découpés en états, provinces ou départements : Argentine, Canada, États-Unis, France métropolitaine, Indonésie, Italie, Japon et Mexique. Leur nom, en gras, ne se clique pas. Cliquez juste en dessous sur **Tous les états** pour livrer le pays entier, ou sur un seul état pour ne livrer que cette partie du pays.
 
-Le champ **filtre par pays** ne trouve pas ces pays par leur nom. Pour en ajouter un, videz le champ et faites défiler la liste, qui suit l'ordre alphabétique.
+Quand vous tapez le nom d'un de ces pays dans **filtre par pays**, la liste garde le pays avec tous ses états.
 
 Pour sélectionner d'un coup les pays qui ne sont dans aucune zone, cliquez sur **Sélectionner les pays sans zone**, puis sur **Ajouter les pays sélectionnés**.
 

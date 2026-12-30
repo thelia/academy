@@ -1,5 +1,5 @@
 ---
-translatedFrom: '30590a1c2090'
+translatedFrom: '688cb005c5dd'
 title: Set up card payment with Stripe
 description: Enter the keys of your Stripe account, declare the notification address and place a test order.
 sidebar:
