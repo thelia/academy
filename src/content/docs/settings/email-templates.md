@@ -4,7 +4,7 @@ description: Changer l'objet et le texte des e-mails automatiques de la boutique
 sidebar:
   order: 112
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/email-templates
   - thelia-templates/default-twig:configuration/index.html.twig:106
@@ -41,11 +41,12 @@ sources:
   - thelia/thelia:setup/thelia.sql:3022
   - thelia/thelia:setup/thelia.sql:5673
   - thelia-modules/Cheque:Listener/SendPaymentConfirmationEmail.php:51
+  - thelia-modules/TwigEngine:Template/Security/InlineTemplatePolicy.php:1
 ---
 
-Votre boutique envoie des e-mails automatiques : confirmation de commande, avis d'expédition, mot de passe oublié. Ce tutoriel montre comment changer leur objet et leur texte, pour qu'ils parlent comme votre boutique.
+Votre boutique envoie seule certains e-mails, comme la confirmation de commande, l'avis d'expédition ou le mot de passe oublié. Ce tutoriel montre comment changer leur objet et leur texte, pour qu'ils parlent comme votre boutique.
 
-**Avant de commencer :** il vous faut un compte administrateur. Pour recevoir un essai, l'envoi des e-mails doit fonctionner : voir [Vérifier l'envoi des e-mails de la boutique](/settings/mailing-test/).
+**Avant de commencer :** il vous faut un compte administrateur. Pour recevoir un essai, l'envoi des e-mails doit fonctionner. Voir [Vérifier l'envoi des e-mails de la boutique](/settings/mailing-test/).
 
 ## Étape 1 : choisir le message
 
@@ -71,7 +72,7 @@ Quelques messages utiles :
 
 ## Étape 2 : choisir la langue
 
-Un client reçoit l'e-mail dans sa propre langue. Chaque langue a donc son propre objet et son propre texte.
+Un client reçoit l'e-mail dans sa propre langue, donc chaque langue a son propre objet et son propre texte.
 
 1. Sur la fiche du message, ouvrez le sélecteur de langue, à droite des onglets.
 2. Choisissez la langue à modifier, par exemple **FR**.
@@ -85,33 +86,34 @@ L'objet est la ligne qui s'affiche dans la boîte de réception du client avant 
 ![Fiche d'un message e-mail](../../../assets/captures/fr/settings/email-templates/edit.png)
 
 1. Dans **Objet de l'e-mail**, modifiez le texte, par exemple `Merci pour votre commande {{ order_ref }}`.
-2. Ne modifiez pas **Code du message** : la boutique retrouve le message par ce code. Le champ **Titre** sert seulement à vous repérer dans la liste (c'est lui qui s'affiche dans la colonne **Objet**), le client ne le voit pas.
-
-Si la zone de texte du message est vide, comme pour la confirmation de commande (voir l'étape 4), n'enregistrez pas après avoir changé seulement l'objet : l'enregistrement retire le fichier qui porte le texte du message, et le message ne part plus. Saisissez aussi le texte à l'étape 4 avant d'enregistrer.
+2. Ne modifiez pas **Code du message**, car la boutique retrouve le message par ce code. Le champ **Titre** sert seulement à vous repérer, car c'est lui qui s'affiche dans la colonne **Objet** de la liste. Le client ne le voit pas.
 
 Dans l'objet et dans le texte, les éléments entre doubles accolades sont remplacés par la boutique au moment de l'envoi :
 
 - `{{ order_ref }}` devient la référence de la commande, par exemple `ORD000000000005`.
 - `{{ config("store_name") }}` devient le nom de votre boutique.
 
-Recopiez-les tels quels, avec les accolades et les espaces. Les variables disponibles dépendent du message : reprenez celles que le message contient déjà dans son objet.
+Recopiez-les tels quels, avec les accolades et les espaces. Les variables disponibles dépendent du message, donc reprenez celles qu'il contient déjà dans son objet.
 
 ## Étape 4 : changer le texte du message
 
-Un message existe en deux versions : une version **HTML** (mise en forme, couleurs, logo) et une version **texte** simple, utilisée par les messageries qui n'affichent pas la mise en forme.
+Un message existe en deux versions. La version **HTML** a une mise en forme, des couleurs et un logo. La version **texte**, toute simple, sert aux messageries qui n'affichent pas la mise en forme.
 
 Pour chaque version, le texte vient de deux endroits possibles :
 
 - un fichier du thème d'e-mail de la boutique, choisi dans la liste **Fichier gabarit HTML** (ou **Fichier de gabarit texte**). Quand un fichier est choisi, le texte saisi plus bas est ignoré ;
 - le texte saisi dans la zone sous la liste, quand la liste est sur **Utiliser le message HTML défini ci-dessous** (ou **Utiliser le message texte défini ci-dessous**).
 
-Un message comme la confirmation de paiement par chèque porte son texte dans la zone de saisie : vous le modifiez directement. La plupart des autres messages affichent une zone vide : leur texte vient d'un fichier, que cet écran ne montre pas. Leur liste **Fichier gabarit HTML** affiche pourtant **Utiliser le message HTML défini ci-dessous**.
+Certains messages, comme la confirmation de paiement par chèque, portent leur texte dans la zone de saisie, où vous le modifiez directement. La plupart des autres affichent une zone vide, car leur texte vient d'un fichier que cet écran ne montre pas. La liste donne alors le nom de ce fichier, par exemple `order_confirmation.html`, et l'enregistrement le conserve.
 
 ![Message dont la zone de texte est vide](../../../assets/captures/fr/settings/email-templates/edit-file.png)
 
-Pour mettre votre propre texte sur un message de ce type :
+Pour changer quelques phrases d'un message tiré d'un fichier sans toucher à sa mise en forme, passez par **Configuration**, **Traductions**, et choisissez **Templates E-mail** dans **Éléments à traduire** (voir [Traduire les textes de votre thème](/settings/translate-theme/)).
 
-1. Dans la zone sous **Version HTML du message**, écrivez le texte complet, par exemple :
+Pour le remplacer par votre propre texte :
+
+1. Dans la liste **Fichier gabarit HTML**, choisissez **Utiliser le message HTML défini ci-dessous**. Faites de même dans **Fichier de gabarit texte** avec **Utiliser le message texte défini ci-dessous**.
+2. Dans la zone sous **Version HTML du message**, écrivez le texte complet, par exemple :
 
    ```html
    <p>Bonjour,</p>
@@ -120,7 +122,7 @@ Pour mettre votre propre texte sur un message de ce type :
    ```
 
    Chaque `<p>` et `</p>` encadre un paragraphe. Ces repères se recopient tels quels.
-2. Dans la zone sous **Version texte du message**, écrivez le même message sans repères :
+3. Dans la zone sous **Version texte du message**, écrivez le même message sans repères :
 
    ```
    Bonjour,
@@ -128,14 +130,13 @@ Pour mettre votre propre texte sur un message de ce type :
    Nous la préparons et vous écrirons dès son expédition.
    ```
 
-3. Cliquez sur **Enregistrer**.
+4. Cliquez sur **Enregistrer**.
 
-Attention à quatre points avant d'enregistrer :
+Attention à trois points avant d'enregistrer :
 
-- Si la liste **Fichier gabarit HTML** affiche **Utiliser le message HTML défini ci-dessous** et que la zone est vide, l'enregistrement laisse le message sans texte. Un message dont les deux versions sont vides n'est pas envoyé.
-- Le choix du fichier est commun à toutes les langues, mais le texte saisi est propre à chaque langue.
-- Si vous avez remplacé un fichier par votre texte, saisissez aussi ce texte dans chaque autre langue de la boutique. Quand la zone d'une langue reste vide, les clients de cette langue ne reçoivent plus cet e-mail.
-- Si un message avait déjà son texte dans chaque langue, mettez à jour les autres langues si vous voulez le même contenu partout.
+- Le choix du fichier est commun à toutes les langues, mais le texte saisi est propre à chacune. Saisissez-le donc dans chaque langue de la boutique, sinon les clients d'une langue restée vide reçoivent celui de la langue par défaut.
+- Si aucun fichier n'est choisi et que vous n'avez saisi de texte dans aucune langue, l'e-mail n'est pas envoyé.
+- Twig est le langage des gabarits, et le texte saisi ici n'en accepte qu'une partie. Vous pouvez utiliser les variables de l'envoi, des conditions, des boucles, la mise en forme des dates et des nombres et les traductions, mais pas inclure un autre fichier. Un message qui contient une instruction refusée ne part pas, et la prévisualisation affiche une erreur.
 
 ## Étape 5 : prévisualiser et s'envoyer un essai
 
@@ -147,9 +148,9 @@ La prévisualisation montre le message enregistré. Enregistrez donc vos changem
 
 ![Onglet Prévisualisation avec une variable renseignée](../../../assets/captures/fr/settings/email-templates/preview-tab.png)
 
-Une fenêtre affiche le message tel que le client le verra. Si le message ne peut pas s'afficher, la fenêtre affiche une erreur qui évoque une variable manquante : ajoutez-la dans le tableau.
+Une fenêtre affiche le message tel que le client le verra. Si elle affiche une erreur qui évoque une variable manquante, ajoutez cette variable dans le tableau. Un compte limité par un profil peut aussi y lire **Ce message affiche des données que vous n'avez pas le droit de lire.**
 
-Pour recevoir un vrai e-mail d'essai, remplacez l'adresse du champ placé à gauche du bouton **Envoyer** par la vôtre, puis cliquez sur **Envoyer**. Ce champ contient au départ l'adresse e-mail de la boutique. Le résultat s'affiche sous les boutons.
+Pour recevoir un vrai e-mail d'essai, remplacez l'adresse de la boutique, dans le champ à gauche du bouton **Envoyer**, par la vôtre, puis cliquez sur **Envoyer**. Le résultat s'affiche sous les boutons. Si aucun serveur d'envoi n'est réglé, l'envoi est refusé (voir [Vérifier l'envoi des e-mails de la boutique](/settings/mailing-test/)).
 
 ## Le résultat
 

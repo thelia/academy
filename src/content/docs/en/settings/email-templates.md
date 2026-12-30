@@ -1,11 +1,11 @@
 ---
-translatedFrom: '17ab3a85951a'
+translatedFrom: 'fedabbf4b546'
 title: Change the text of the e-mails sent to customers
 description: Change the subject and text of the store's automatic e-mails, preview them, then send yourself a test.
 sidebar:
   order: 112
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/email-templates
   - thelia-templates/default-twig:configuration/index.html.twig:106
@@ -42,11 +42,12 @@ sources:
   - thelia/thelia:setup/thelia.sql:3022
   - thelia/thelia:setup/thelia.sql:5673
   - thelia-modules/Cheque:Listener/SendPaymentConfirmationEmail.php:51
+  - thelia-modules/TwigEngine:Template/Security/InlineTemplatePolicy.php:1
 ---
 
-Your store sends automatic e-mails: order confirmation, shipping notice, forgotten password. This tutorial shows how to change their subject and text so they sound like your store.
+Your store sends some e-mails on its own, such as the order confirmation, the shipping notice or the forgotten password. This tutorial shows how to change their subject and text so they sound like your store.
 
-**Before you start:** you need an administrator account. To receive a test, e-mail sending must work: see [Check that the store sends emails](/en/settings/mailing-test/).
+**Before you start:** you need an administrator account. To receive a test, e-mail sending must work. See [Check that the store sends emails](/en/settings/mailing-test/).
 
 ## Step 1: choose the message
 
@@ -72,7 +73,7 @@ A few useful messages:
 
 ## Step 2: choose the language
 
-A customer receives the e-mail in their own language. Each language therefore has its own subject and its own text.
+A customer receives the e-mail in their own language, so each language has its own subject and its own text.
 
 1. On the message page, open the language selector, to the right of the tabs.
 2. Choose the language to edit, for example **EN**.
@@ -86,33 +87,34 @@ The subject is the line shown in the customer's inbox before they open the messa
 ![Edit page of a mail message](../../../../assets/captures/en/settings/email-templates/edit.png)
 
 1. In **Mail subject**, edit the text, for example `Thank you for your order {{ order_ref }}`.
-2. Do not change **Message code**: the store finds the message by this code. The **Title** field only helps you spot the message in the list (it is what appears in the **Purpose** column). The customer does not see it.
-
-If the message's text area is empty, as for the order confirmation (see step 4), do not save after changing only the subject. Saving removes the file that holds the message text, and the message stops being sent. Enter the text in step 4 as well before you save.
+2. Do not change **Message code**, because the store finds the message by this code. The **Title** field only helps you spot the message, because it is what appears in the **Purpose** column of the list. The customer does not see it.
 
 In the subject and in the text, items between double curly braces are replaced by the store when the e-mail is sent:
 
 - `{{ order_ref }}` becomes the order reference, for example `ORD000000000005`.
 - `{{ config("store_name") }}` becomes your store's name.
 
-Copy them exactly, with the braces and the spaces. The available variables depend on the message: reuse the ones the message already contains in its subject.
+Copy them exactly, with the braces and the spaces. The available variables depend on the message, so reuse the ones it already contains in its subject.
 
 ## Step 4: change the message text
 
-A message exists in two versions: an **HTML** version (formatting, colors, logo) and a plain **text** version, used by mail apps that do not show formatting.
+A message exists in two versions. The **HTML** version has formatting, colors and a logo. The **text** version is plain and serves mail apps that do not show formatting.
 
 For each version, the text comes from one of two places:
 
 - a file from the store's e-mail theme, chosen in the **HTML template file** list (or **Text template file**). When a file is chosen, the text entered below is ignored;
 - the text you enter in the area under the list, when the list is set to **Use HTML message defined below** (or **Use text message defined below**).
 
-A message such as the cheque payment confirmation holds its text in the entry area: you edit it directly. Most other messages show an empty area: their text comes from a file that this screen does not show. Their **HTML template file** list nevertheless shows **Use HTML message defined below**.
+Some messages, such as the cheque payment confirmation, hold their text in the entry area, where you edit it directly. Most others show an empty area, because their text comes from a file that this screen does not show. The list then gives the name of that file, for example `order_confirmation.html`, and saving keeps it.
 
 ![Message whose text area is empty](../../../../assets/captures/en/settings/email-templates/edit-file.png)
 
-To put your own text on a message of this kind:
+To change a few sentences of a message taken from a file without touching its layout, go to **Configuration**, **Translations**, and choose **E-mail templates** in **Items to translate** (see [Translate the texts of your theme](/en/settings/translate-theme/)).
 
-1. In the area under **HTML version of this message**, write the full text, for example:
+To replace it with your own text:
+
+1. In the **HTML template file** list, choose **Use HTML message defined below**. Do the same in **Text template file** with **Use text message defined below**.
+2. In the area under **HTML version of this message**, write the full text, for example:
 
    ```html
    <p>Hello,</p>
@@ -121,7 +123,7 @@ To put your own text on a message of this kind:
    ```
 
    Each `<p>` and `</p>` wraps a paragraph. Copy these marks exactly.
-2. In the area under **Text version of this message**, write the same message without marks:
+3. In the area under **Text version of this message**, write the same message without marks:
 
    ```
    Hello,
@@ -129,14 +131,13 @@ To put your own text on a message of this kind:
    We are preparing it and will write to you as soon as it ships.
    ```
 
-3. Click **Save**.
+4. Click **Save**.
 
-Watch four points before you save:
+Watch three points before you save:
 
-- If the **HTML template file** list shows **Use HTML message defined below** and the area is empty, saving leaves the message without text. A message whose two versions are both empty is not sent.
-- The choice of file is shared by all languages, but the text you enter belongs to each language.
-- If you replaced a file with your own text, enter that text in every other language of the store too. When a language's area stays empty, customers in that language no longer receive this e-mail.
-- If a message already had its text in each language, update the other languages if you want the same content everywhere.
+- The choice of file is shared by all languages, but the text you enter belongs to one language. So enter it in every language of the store, otherwise customers of a language left empty receive the text of the default language.
+- If no file is chosen and you have entered no text in any language, the e-mail is not sent.
+- Twig is the language of templates, and the text entered here accepts only part of it. You can use the variables of the send, conditions, loops, date and number formatting and translations, but you cannot include another file. A message that contains a refused instruction is not sent, and the preview shows an error.
 
 ## Step 5: preview and send yourself a test
 
@@ -148,9 +149,9 @@ The preview shows the saved message, so save your changes first.
 
 ![Preview tab with one variable filled in](../../../../assets/captures/en/settings/email-templates/preview-tab.png)
 
-A window shows the message as the customer will see it. If the message cannot be displayed, the window shows an error that mentions a missing variable: add it to the table.
+A window shows the message as the customer will see it. If it shows an error that mentions a missing variable, add that variable to the table. An account limited by a profile may also read there **This message shows data you are not allowed to read.**
 
-To receive a real test e-mail, replace the address in the field to the left of the **Send** button with yours, then click **Send**. The field starts with the store's e-mail address. The result appears under the buttons.
+To receive a real test e-mail, replace the store's address, in the field to the left of the **Send** button, with yours, then click **Send**. The result appears under the buttons. If no mail server is set up, the send is refused (see [Check that the store sends emails](/en/settings/mailing-test/)).
 
 ## The result
 

@@ -4,7 +4,7 @@ description: Changer un libellé de votre boutique, comme « Connexion » dans l
 sidebar:
   order: 95
 thelia: '3.5.0'
-verified: 2026-12-03
+verified: 2026-12-30
 sources:
   - capture:settings/translate-theme
   - thelia-templates/default-twig:configuration/index.html.twig:29
@@ -33,7 +33,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Translation/Overlay/TranslationOverlayLoader.php:39
 ---
 
-Chaque bouton et chaque phrase de votre boutique vient du thème, par exemple **Connexion** dans l'en-tête. Vous pouvez changer ces textes vous-même, sans développeur, et une mise à jour du thème ne les efface pas.
+Les textes des boutons et des phrases de votre boutique viennent du thème, par exemple **Connexion** dans l'en-tête. Vous pouvez les changer vous-même, sans développeur, et une mise à jour du thème n'efface pas vos changements.
 
 **Avant de commencer :** il vous faut un compte administrateur qui peut modifier les traductions, et le thème Flexy.
 
@@ -42,7 +42,7 @@ Chaque bouton et chaque phrase de votre boutique vient du thème, par exemple **
 1. Dans le menu, cliquez sur **Configuration**.
 2. Dans le groupe **Votre boutique**, cliquez sur **Traductions**.
 3. Dans **Modifier la langue**, choisissez la langue à changer, par exemple **Français**.
-4. Dans **Elément à traduire**, choisissez **Templates Front-office**.
+4. Dans **Éléments à traduire**, choisissez **Templates Front-office**.
 5. Dans **Template front-office à traduire**, choisissez **flexy**.
 
 ![Choix de la langue, de l'élément et du template](../../../assets/captures/fr/settings/translate-theme/choose-theme.png)
@@ -63,7 +63,7 @@ Au-dessus du tableau, un compteur donne le nombre de textes affichés et de **Tr
 
 ![Le texte Login traduit par Mon compte](../../../assets/captures/fr/settings/translate-theme/edit-text.png)
 
-Un texte peut contenir des éléments entre pourcentages, comme `%count%`, ou plusieurs formes séparées par `|` (le singulier et le pluriel). Gardez-les tels quels dans votre version : un texte qui en perd ou en ajoute est signalé pendant la saisie et refusé à l'enregistrement. Dans ce cas, rien n'est enregistré, même pour les autres lignes modifiées.
+Un texte peut contenir des éléments entre pourcentages, comme `%count%`, ou plusieurs formes séparées par `|` (le singulier et le pluriel). Gardez-les tels quels dans votre version, car un texte qui en perd ou en ajoute est signalé pendant la saisie et refusé à l'enregistrement. Dans ce cas, rien n'est enregistré, pas même les autres lignes modifiées.
 
 Une ligne marquée **Absent des templates** n'est repérée dans aucun gabarit du thème, ou son texte se construit à l'affichage. Vous pouvez la traduire, mais vérifiez sur la boutique qu'elle s'affiche.
 
@@ -77,7 +77,7 @@ Le message **Traductions enregistrées : 1.** confirme l'enregistrement. Vos tra
 
 ![En-tête de la boutique avec Mon compte à la place de Connexion](../../../assets/captures/fr/settings/translate-theme/shop.png)
 
-Une erreur courante : la boutique tourne sur plusieurs serveurs. Le fichier n'existe alors que sur celui où vous avez enregistré. Copiez le dossier `local/I18n/symfony` sur chacun des autres, ou demandez-le à votre hébergeur.
+Si votre boutique tourne sur plusieurs serveurs, le fichier n'existe que sur celui où vous avez enregistré. Demandez à votre hébergeur de copier le dossier `local/I18n/symfony` sur chacun des autres et de vider leur cache.
 
 ## Étape 4 : retrouver le texte du thème
 
@@ -91,4 +91,4 @@ Votre version disparaît et la boutique affiche de nouveau le texte du thème. Q
 
 ## Le résultat
 
-Le texte change sur la boutique dès l'enregistrement, et reste en place quand le thème est mis à jour. Les templates d'e-mail et de PDF ont le même éditeur : choisissez-les dans **Elément à traduire**.
+Le texte change sur la boutique dès l'enregistrement, et reste en place quand le thème est mis à jour. Les templates d'e-mail et de PDF ont le même éditeur, il suffit de les choisir dans **Éléments à traduire**.

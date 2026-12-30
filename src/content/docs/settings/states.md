@@ -4,7 +4,7 @@ description: Ajouter, modifier, mettre hors ligne ou supprimer les États, provi
 sidebar:
   order: 85
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/states
   - thelia-templates/default-twig:src/Controller/Configuration/StateController.php:51
@@ -28,9 +28,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Model/Country.php:63
 ---
 
-Un État, une province ou un département est une subdivision d'un pays, par exemple l'Ontario pour le Canada. Quand un client saisit son adresse, il choisit son État dans une liste : cette page vous montre comment tenir cette liste à jour.
+Un État, une province ou un département est une subdivision d'un pays, par exemple l'Ontario pour le Canada. Quand un client saisit son adresse, il choisit son État dans une liste, que cette page vous apprend à tenir à jour.
 
-**Avant de commencer :** il vous faut un compte administrateur. La liste n'a d'intérêt que pour un pays dont vous livrez les clients et qui est découpé en régions, comme le Canada ou les États-Unis.
+**Avant de commencer :** il vous faut un compte administrateur. Un compte limité par un profil a besoin du droit `admin.configuration.state`. La liste n'a d'intérêt que pour un pays dont vous livrez les clients et qui est découpé en régions, comme le Canada ou les États-Unis.
 
 ## Étape 1 : ouvrir la liste des États
 
@@ -39,9 +39,9 @@ Un État, une province ou un département est une subdivision d'un pays, par exe
 
 ![Page Configuration, carte États / Provinces](../../../assets/captures/fr/settings/states/menu.png)
 
-La liste s'ouvre avec le titre **États**. Elle contient 20 lignes par page. Chaque ligne donne l'**ID** (le numéro interne), le nom (**État/région**), le code **ISO**, le **Pays** et la colonne **En ligne**. Cliquez sur **ID**, **État/région** ou **ISO** en haut d'une colonne pour trier la liste.
+La liste **États/régions** s'ouvre, avec 20 lignes par page. Chaque ligne donne le numéro interne (**ID**), le nom (**État/région**), le code **ISO**, le **Pays** et la colonne **En ligne**. Le code **ISO** est l'abréviation officielle de la région, par exemple `AB` pour l'Alberta.
 
-Le code **ISO** est l'abréviation officielle de la région, par exemple `AB` pour l'Alberta.
+Cliquez sur **ID**, **État/région** ou **ISO** en haut d'une colonne pour trier la liste.
 
 ## Étape 2 : chercher les États d'un pays
 
@@ -56,21 +56,21 @@ Pour revenir à tous les pays, choisissez **Tous les pays** puis cliquez sur **F
 
 ## Étape 3 : ajouter un État
 
-1. En haut à droite, cliquez sur **Ajouter un nouvel état**.
-2. Dans **Nom de la région**, saisissez le nom, par exemple `Finistère`.
+1. En haut à droite, cliquez sur **Ajouter un état/région**.
+2. Dans **Nom de l'état/région**, saisissez le nom, par exemple `Finistère`.
 3. Dans **Code ISO**, saisissez l'abréviation, par exemple `29`.
 4. Dans **Pays**, choisissez le pays de la région, par exemple **France métropolitaine**.
-5. Laissez l'interrupteur **Cette région est en ligne** activé (orange) pour que les clients la voient tout de suite.
+5. Laissez l'interrupteur **Cet état/région est en ligne** activé (orange) pour que les clients le voient tout de suite.
 6. Cliquez sur **Créer cet état**.
 
 ![Fenêtre de création d'un État](../../../assets/captures/fr/settings/states/create.png)
 
-Les trois champs **Nom de la région**, **Code ISO** et **Pays** sont obligatoires. Le nom est enregistré dans la langue dans laquelle vous utilisez le back-office. Un client ne voit l'État que s'il a un nom dans la langue où il consulte la boutique : traduisez-le dans chacune de vos langues (étape 4).
+Les trois champs **Nom de l'état/région**, **Code ISO** et **Pays** sont obligatoires. Le nom est enregistré dans la langue dans laquelle vous utilisez le back-office. Un client ne voit l'État que s'il a un nom dans la langue où il consulte la boutique, donc traduisez-le dans chacune de vos langues (étape 4).
 
 ## Étape 4 : modifier un État
 
 1. Dans la liste, sur la ligne de l'État, cliquez sur le bouton en forme de crayon.
-2. Changez le nom, le code ISO, le pays ou l'interrupteur **Cette région est en ligne**.
+2. Changez le nom, le code ISO, le pays ou l'interrupteur **Cet état/région est en ligne**.
 3. Cliquez sur **Enregistrer**.
 
 ![Fiche d'un État](../../../assets/captures/fr/settings/states/edit.png)
@@ -79,20 +79,20 @@ Pour donner le nom dans une autre langue, cliquez sur le bouton de langue sous l
 
 ## Étape 5 : mettre un État hors ligne ou le supprimer
 
-- **Mettre hors ligne :** dans la colonne **En ligne** de la liste, cliquez sur la coche verte. L'État passe hors ligne et disparaît de la liste proposée aux clients ; un nouveau clic le remet en ligne. Le changement est enregistré tout de suite, sans bouton de validation.
+- **Mettre hors ligne :** dans la colonne **En ligne** de la liste, cliquez sur la coche verte. L'État passe hors ligne et disparaît de la liste proposée aux clients. Un nouveau clic le remet en ligne. Chaque clic est enregistré tout de suite, sans bouton de validation.
 - **Supprimer :** sur la ligne, cliquez sur le bouton en forme de corbeille, puis confirmez dans la fenêtre **Voulez-vous vraiment supprimer cet état ?**. La suppression est définitive.
 
-Pour retirer un État du choix des clients sans le perdre, préférez le mettre hors ligne.
+Si vous pensez en avoir besoin plus tard, mettez-le hors ligne plutôt que de le supprimer.
 
 ## Étape 6 : savoir quand le client doit choisir un État
 
 Seuls les États en ligne du pays choisi apparaissent dans l'adresse du client. Le choix est obligatoire quand deux conditions sont réunies :
 
-- l'interrupteur **Gère les états** est activé sur la fiche du pays (voir [Gérer les pays livrés](/settings/countries/)) ;
+- l'interrupteur **Gère les états/régions** est activé sur la fiche du pays (voir [Gérer les pays livrés](/settings/countries/)) ;
 - le pays a au moins un État en ligne.
 
-Si le pays n'a aucun État en ligne, le client n'a rien à choisir et peut valider son adresse. Si l'interrupteur **Gère les états** est désactivé, le client peut laisser le champ vide, mais s'il choisit un État, celui-ci doit appartenir au pays saisi.
+Si le pays n'a aucun État en ligne, le client n'a rien à choisir et peut valider son adresse. Si l'interrupteur **Gère les états/régions** est désactivé, le client peut laisser le champ vide, mais s'il choisit un État, celui-ci doit appartenir au pays saisi.
 
 ## Le résultat
 
-Un État créé et en ligne apparaît dans la liste filtrée sur son pays. Les clients de ce pays le trouvent dans la liste des États du formulaire d'adresse.
+Un État créé et en ligne apparaît dans la liste filtrée sur son pays, et les clients de ce pays le trouvent dans le formulaire d'adresse.

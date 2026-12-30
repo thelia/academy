@@ -4,7 +4,7 @@ description: Comprendre la différence entre une taxe et une règle de taxe, et 
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:settings/tax-rules
   - thelia-templates/default-twig:configuration/tax-rule/list.html.twig:22
@@ -36,7 +36,9 @@ sources:
 
 La TVA est la taxe qui s'ajoute au prix hors taxes (HT) d'un produit pour donner le prix toutes taxes comprises (TTC). Ce tutoriel explique comment Thelia la calcule et comment l'appliquer, par exemple 20 % à tous vos produits.
 
-**Avant de commencer :** il vous faut un compte administrateur (voir [Découvrir le back-office](/getting-started/back-office-tour/)). La boutique de démonstration contient déjà des taxes et des règles : vous n'avez rien à créer pour appliquer 20 %.
+**Avant de commencer :** il vous faut un compte administrateur (voir [Découvrir le back-office](/getting-started/back-office-tour/)). La boutique de démonstration contient déjà des taxes et des règles, donc vous n'avez rien à créer pour appliquer 20 %.
+
+Si vous vendez à des particuliers d'autres pays de l'Union européenne, lisez aussi [Choisir son régime de TVA et suivre le guichet unique](/settings/vat-regime-oss/).
 
 ## Taxe et règle de taxe
 
@@ -67,11 +69,11 @@ La liste **Règles de taxes** contient les règles. Le badge **Défaut** repère
 2. Cliquez sur l'onglet **Taxes**.
 3. Dans **Choisissez un pays**, choisissez **France métropolitaine**.
 
-Le choix du pays sélectionne la configuration qui le concerne : ici **Configuration #1 (1 Pays)**.
+Le choix du pays sélectionne la configuration qui le concerne, ici **Configuration #1 (1 Pays)**.
 
 ![Choix de la configuration et du pays](../../../assets/captures/fr/settings/tax-rules/rule-country.png)
 
-Plus bas, le bloc **Configuration des taxes** montre la taxe appliquée : **TVA française à 20%** est dans la colonne de gauche. **TVA française à 10%** est dans **Taxes disponibles**, donc non appliquée.
+Plus bas, dans le bloc **Configuration des taxes**, la colonne de gauche contient la taxe appliquée, **TVA française à 20%**. **TVA française à 10%** est dans **Taxes disponibles**, donc elle n'est pas appliquée.
 
 ![Taxes appliquées par la règle](../../../assets/captures/fr/settings/tax-rules/rule-taxes.png)
 
@@ -83,16 +85,16 @@ Chaque produit porte une **Règle de taxe**. Elle se choisit à la création du 
 
 1. Dans le menu de gauche, cliquez sur **Catalogue**.
 2. Cliquez sur **Produits**.
-3. Cliquez sur **Ajouter un nouveau produit** : la fenêtre **Créer un nouveau produit** s'ouvre.
+3. Cliquez sur **Ajouter un nouveau produit**. La fenêtre **Créer un nouveau produit** s'ouvre.
 4. Dans **Règle de taxe**, choisissez la règle à appliquer, par exemple **Règle de taxes par défaut**.
 
 Cette liste affiche les noms des règles dans la langue de l'interface.
 
 ![Champ Règle de taxe à la création d'un produit](../../../assets/captures/fr/settings/tax-rules/product-modal.png)
 
-Le prix saisi dans **Prix de base HT** est un prix hors taxes : la règle choisie sert à calculer le prix TTC. La création complète d'un produit est décrite dans le tutoriel du catalogue.
+Le prix saisi dans **Prix de base HT** est un prix hors taxes, et la règle choisie sert à calculer le prix TTC. La création complète d'un produit est décrite dans [Créer un produit](/catalog/create-product/).
 
-Pour changer la règle d'un produit existant, ouvrez-le, puis l'onglet **Combinaisons** : le champ **Règle de taxe** s'y trouve. Pour un produit qui a des combinaisons (tailles, couleurs), il est au-dessus de leur liste et se valide avec **Enregistrer les modifications**. Pour un produit sans combinaison, il est dans le formulaire du produit et se valide avec **Enregistrer**.
+Pour changer la règle d'un produit existant, ouvrez-le, puis l'onglet **Combinaisons**. Le champ **Règle de taxe** est au-dessus du tableau et se valide avec **Enregistrer les modifications**. Un produit sans combinaison (sans tailles ni couleurs) se règle au même endroit.
 
 ## Étape 4 : créer une taxe (si besoin)
 
@@ -103,6 +105,8 @@ Ne créez une taxe que si aucune taxe existante ne convient, par exemple pour un
 3. Dans **Type**, choisissez **Pourcentage du prix du produit**.
 4. Dans **Pourcent**, saisissez le taux, par exemple `5.5`.
 5. Cliquez sur **Créer cette taxe**.
+
+Le type **Montant fixe** ajoute une somme au lieu d'un pourcentage. Vous la saisissez dans la devise par défaut, et la boutique la convertit pour les paniers dans une autre devise.
 
 ![Fenêtre de création d'une taxe](../../../assets/captures/fr/settings/tax-rules/tax-modal.png)
 
@@ -116,11 +120,17 @@ La taxe n'est appliquée à aucun produit tant qu'elle n'est pas placée dans un
 4. Cliquez sur **Appliquer**.
 5. Dans la fenêtre **Mettre à jour les taxes de la règle de taxe**, cliquez sur **Enregistrer la règle de taxes**.
 
-Le choix du pays ne marche que pour un pays qui a déjà une configuration dans la règle : sinon, la configuration affichée ne change pas. Ce cas n'est pas traité ici. La modification vaut pour tous les pays de la configuration.
+La modification vaut pour tous les pays de la configuration. Si le pays choisi n'a pas encore de configuration dans la règle, la configuration affichée ne change pas. Ce tutoriel ne traite pas ce cas.
 
-Les taxes d'un même groupe s'appliquent chacune sur le prix de départ. Les groupes s'appliquent de haut en bas, le prix obtenu par un groupe devenant le prix de départ du suivant.
+Pour un pays découpé en États ou en provinces, **Choisissez un pays** propose **tous les États** et chaque État. Un État qui a sa propre configuration utilise ses taxes à la place de celles du pays, et les autres gardent celles du pays.
 
-Une seconde TVA placée dans la même règle ne remplace pas la première : les deux s'ajoutent. Pour un taux réduit, il faut une règle à part, comme **TVA française à 10% (France métropolitaine seulement)** dans la démonstration.
+Les taxes d'un même groupe s'appliquent chacune sur le prix de départ. Les groupes s'appliquent de haut en bas, et le prix obtenu par un groupe devient le prix de départ du suivant.
+
+Une seconde TVA placée dans la même règle ne remplace pas la première, elle s'y ajoute. Pour un taux réduit, il faut donc une règle à part, comme **TVA française à 10% (France métropolitaine seulement)** dans la démonstration.
+
+## La TVA des frais de port
+
+La TVA des frais de port se règle à part, sous la liste des règles, dans **Règle de taxe pour les modules de livraison**. Un avertissement y nomme les modes de livraison facturés sans TVA parce qu'ils n'ont pas de règle. Voir [Choisir la TVA appliquée aux frais de port](/payment-delivery/postage-tax/).
 
 ## Le résultat
 

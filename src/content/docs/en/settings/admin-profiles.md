@@ -1,11 +1,11 @@
 ---
-translatedFrom: '743cc5eab372'
+translatedFrom: '73bce6912acb'
 title: Limit access with an administrator profile
 description: Create a profile that opens only some parts of the back office, then assign it to a colleague.
 sidebar:
   order: 105
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/admin-profiles
   - thelia-templates/default-twig:configuration/index.html.twig:115
@@ -37,11 +37,13 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Security/SecurityContext.php:216
   - thelia-modules/Cheque:Controller/ConfigureController.php:35
   - thelia-templates/default-twig:src/Controller/Module/ModuleConfigureController.php:44
+  - thelia/thelia:UPGRADE-3.5.md:1
+  - thelia-templates/default-twig:src/Controller/Module/ModuleController.php:208
 ---
 
-An administrator profile is a set of rights. It says what a person can see and change in the back office, the administration area of your shop. You create one per role, for example "Order manager" for someone who follows orders without touching the catalog.
+An administrator profile is a set of rights that says what a person can see and change in the back office, the administration area of your shop. You create one per role, for example "Order manager" for someone who follows orders without touching the catalog.
 
-An administrator with no profile has every right (a super administrator). Once a profile is assigned, the person has only the rights of that profile.
+An administrator with no profile is a super administrator, who has every right. Once you assign them a profile, they have only the rights of that profile.
 
 **Before you start:** your account must have access to profiles. If the **Administration profiles** card does not appear in **Configuration**, your account does not have this right. This tutorial creates the profile "Order manager".
 
@@ -52,7 +54,7 @@ An administrator with no profile has every right (a super administrator). Once a
 
 ![List of profiles](../../../../assets/captures/en/settings/admin-profiles/list.png)
 
-The **Profiles management** table shows each profile's **ID**, its **Code** (its identifier) and its **Title**. The title is shown in the shop's default language. While no profile exists, the table says **No profile defined yet.**
+The **Profiles management** table shows each profile's **ID**, its **Code**, which is its identifier, and its **Title**. The title is shown in your back office language, or in the shop's default language if it is not translated. While no profile exists, the table says **No profile defined yet.**
 
 ## Step 2: create the profile
 
@@ -71,7 +73,7 @@ The **Profile code** and the **Title** are required.
 
 3. Click **Create this profile**.
 
-You return to the list. A new profile has no rights: you tick them in the next step.
+You return to the list. A new profile has no rights, so you will tick them in the next step.
 
 ## Step 3: tick the rights on resources
 
@@ -82,11 +84,11 @@ A resource is a part of the back office, for example orders or products.
 
 ![Tabs of a profile's page](../../../../assets/captures/en/settings/admin-profiles/general.png)
 
-The **General** tab holds the profile's title and texts. The **Resources** tab is a table: one row per part of the back office, four columns of rights.
+The **General** tab holds the profile's title and texts. The **Resources** tab is a table, with one row per part of the back office and one column for each of the four rights.
 
 ![Table of rights on resources](../../../../assets/captures/en/settings/admin-profiles/resources.png)
 
-This screenshot shows only four rows of the full list, which is long. The column names are:
+The full list is long, and the screenshot shows only four rows of it. The column names are:
 
 - **VIEW**: see. Without this right, the part does not appear in the person's menu.
 - **CREATE**: add an item.
@@ -105,9 +107,11 @@ For the Order manager:
 4. On the `admin.order` row, tick **VIEW** and **UPDATE**.
 5. Click **Save resource access**.
 
+With **UPDATE** on `admin.order`, the person changes an order's status, references and addresses, but not its amounts. For them to also change its items, discount or shipping cost, tick **UPDATE** on `admin.order.edit`.
+
 The arrow button at the right of a row flips the boxes of that row (**Toggle line**). The one in the header flips the whole grid (**Toggle all rights**).
 
-Each tab has its own save button. Clicking **Save** in **General** does not save the rights ticked in **Resources**.
+Each tab has its own save button, so clicking **Save** in **General** does not save the rights ticked in **Resources**.
 
 ## Step 4: tick the rights on modules
 
@@ -119,9 +123,11 @@ A module adds a feature to the shop, such as a payment or delivery method.
 
 ![Table of rights on modules](../../../../assets/captures/en/settings/admin-profiles/modules.png)
 
-The list contains only enabled modules. The columns are the same as in step 3.
+The list contains every installed module, even the disabled ones. The columns are the same as in step 3.
 
-These rights serve to open and to save a module's settings page. To display the settings page of the `Cheque` module (payment by check), **VIEW** on its row is enough. To save its settings, you need **UPDATE** on its row here, and also **UPDATE** on the `admin.module` resource in the **Resources** tab.
+These rights are first used to open and save a module's settings page. To display the page of the check payment module, **VIEW** on the `Cheque` row is enough. To save its settings, the person needs **UPDATE** on that row, and also **UPDATE** on the `admin.module` resource in the **Resources** tab.
+
+The same goes for the list of modules. To enable, disable or delete a module, the right on `admin.module` is not enough, because the person also needs the right on the row of that module.
 
 ## Step 5: assign the profile to a colleague
 
@@ -132,15 +138,37 @@ A profile has no effect until an account uses it.
 
 The full procedure is in [Add an administrator](/en/settings/admin-users/).
 
+## Check your profiles after the update to 3.5
+
+Version 3.5 adds rights. No profile receives the following ones, so only a super administrator can use them until you tick them:
+
+- `admin.company`: business customers;
+- `admin.quote`: quotes;
+- `admin.customer.credit`: trade terms and customer credit accounts;
+- `admin.order.payment-refund`: refunds;
+- `admin.customer.impersonation` and `admin.customer.impersonation.log`: acting on behalf of a customer, and the log of those actions;
+- `admin.newsletter`: the newsletter;
+- `admin.configuration.state`: states and provinces.
+
+Three other rights copy the ones the profile already has on products:
+
+- `admin.supplier`: suppliers;
+- `admin.supplier-order`: supplier orders;
+- `admin.purchase-price`: purchase prices and margins.
+
+A profile that manages the catalog therefore sees the purchase prices after the update. Untick `admin.purchase-price` on the profiles that must not see them.
+
+Last, `admin.search.log` opens the reports on what customers search for. The profiles that could view the products receive it, read-only.
+
 ## What the person sees
 
 - The left menu offers only the parts where they have the **VIEW** right. With the example, they see **Customers** and **Orders**, not **Catalog**.
 - The **Configuration** page shows only the cards they have a right to.
-- If they open a page or try an action without the matching right, Thelia displays **Sorry, you're not allowed to perform this action.** The attempt is recorded in the log: see [View the administration log](/en/settings/admin-logs/).
+- If they open a page or try an action without the matching right, Thelia displays **Sorry, you're not allowed to perform this action.** The attempt is recorded in the log. See [View the administration log](/en/settings/admin-logs/).
 
 ## Delete a profile
 
-In the list, click the trash can **Delete this profile**, then confirm. Thelia does not delete a profile that is still assigned to an administrator: change the profile of those accounts first.
+In the list, click the trash can **Delete this profile**, then confirm. Thelia does not delete a profile that is still assigned to an administrator, so change the profile of those accounts first.
 
 ## The result
 

@@ -4,7 +4,7 @@ description: Retrouver qui a créé ou modifié quoi dans le back-office, et à 
 sidebar:
   order: 160
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/admin-logs
   - thelia-templates/default-twig:configuration/index.html.twig:116
@@ -24,29 +24,30 @@ sources:
   - thelia-templates/default-twig:src/Service/Admin/AdminFormAction.php:221
   - thelia/thelia:core/lib/Thelia/Model/AdminLogQuery.php:33
   - thelia/thelia:core/lib/Thelia/Model/AdminLogQuery.php:37
+  - thelia/thelia:core/lib/Thelia/Domain/Customer/Service/CustomerAdminLogEraser.php:1
 ---
 
-Le journal d'administration garde la trace des actions faites dans le back-office, l'espace d'administration de la boutique : qui, quand, sur quoi. Il sert à retrouver l'auteur d'une modification, par exemple une fiche produit modifiée par erreur.
+Le journal d'administration garde la trace des actions faites dans le back-office, l'espace d'administration de la boutique. Il note qui a fait quoi et à quel moment, donc il vous aide à retrouver l'auteur d'une modification, par exemple une fiche produit modifiée par erreur.
 
-**Avant de commencer :** votre compte doit avoir accès au journal. Si la carte **Gestion des logs** n'apparaît pas dans **Configuration**, il n'a pas ce droit : voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/).
+**Avant de commencer :** votre compte doit avoir accès au journal. Si la carte **Gestion des logs** n'apparaît pas dans **Configuration**, il n'a pas ce droit. Voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/).
 
 ## Étape 1 : ouvrir le journal
 
 1. Dans le menu, cliquez sur **Configuration**.
 2. Dans le groupe **Équipe et accès**, cliquez sur **Gestion des logs**. Un log est une ligne du journal.
 
-La page s'ouvre sur un formulaire de filtres. Aucune ligne n'est affichée tant que vous n'avez pas cliqué sur **Voir les logs**.
+La page s'ouvre sur un formulaire de filtres. Elle n'affiche aucune ligne tant que vous n'avez pas cliqué sur **Voir les logs**.
 
 ## Étape 2 : choisir ce que vous cherchez
 
 ![Filtres du journal](../../../assets/captures/fr/settings/admin-logs/filters.png)
 
 1. Dans **De** et **A**, choisissez la première et la dernière date. À l'ouverture, **De** est réglé sur il y a 7 jours et **A** sur aujourd'hui. Le jour de la date **A** est compris.
-2. Sous **Administrateurs**, laissez cochées les personnes dont vous voulez voir les actions. Décochez les autres.
-3. Sous **Ressources**, choisissez les parties du back-office concernées. Un nom comme `admin.product` désigne les produits, `admin.order` les commandes, `admin.configuration.tag` les étiquettes.
+2. Sous **Administrateurs**, laissez cochées les personnes dont vous voulez voir les actions. Décochez les autres. La case **Sans compte** couvre les lignes sans administrateur, comme une connexion refusée.
+3. Sous **Ressources**, choisissez les parties du back-office concernées. Un nom comme `admin.product` désigne les produits, `admin.order` les commandes, `admin.configuration.tag` les étiquettes. **Connexions et mots de passe** (`admin`) couvre les connexions et les demandes de mot de passe.
 4. Sous **Modules**, choisissez les modules concernés.
 
-Tout est coché au départ : l'écran n'a pas de bouton pour tout décocher. Pour une recherche précise, réduisez l'intervalle de dates ou décochez les administrateurs, puis lisez la colonne **Ressource** du résultat.
+Tout est coché au départ et l'écran n'a pas de bouton pour tout décocher. Pour une recherche précise, il est donc plus rapide de réduire l'intervalle de dates ou de décocher des administrateurs, puis de lire la colonne **Ressource** du résultat.
 
 ## Étape 3 : afficher les entrées
 
@@ -61,14 +62,16 @@ Le bloc **Entrées de journal** affiche le nombre de lignes trouvées en haut à
 - **Ressource** : la partie du back-office, l'action, puis le numéro de l'élément quand il y en a un, séparés par `:`. Exemple : `admin.product:UPDATE:32` veut dire « produit numéro 32 modifié ». `CREATE` signifie créé, `UPDATE` modifié.
 - **Message** : une phrase qui décrit l'action, par exemple `Product BANC-PIN-01 (ID 31) created`. Les messages sont en anglais, même si le back-office est en français.
 
-Si rien ne correspond, le tableau indique **Aucune entrée de journal ne correspond au filtre actuel.** Élargissez alors les dates.
+Si le tableau indique **Aucune entrée de journal ne correspond au filtre actuel.**, élargissez les dates.
 
 ## Ce que le journal contient
 
-- Des créations et modifications faites depuis le back-office, par exemple sur les produits, les profils ou les réglages. Tout geste n'y laisse pas de ligne : un prix modifié dans l'onglet **Combinaisons** d'un produit n'y apparaît pas.
-- Les accès refusés : quand une personne tente une action que son profil n'autorise pas, le message commence par `User is not granted for resources`.
-- Les connexions sont enregistrées elles aussi, mais le tableau ne les affiche pas avec les filtres d'origine.
+- Des créations et modifications faites depuis le back-office, par exemple sur les produits, les profils ou les réglages. Certains gestes ne laissent pas de ligne, comme un prix modifié dans l'onglet **Combinaisons** d'un produit.
+- Les actions qu'une personne a tentées sans que son profil l'y autorise. Leur message commence par `User is not granted for resources`.
+- Les connexions au back-office, réussies ou refusées, sous la ressource `admin`.
+
+Quand un client est anonymisé ou supprimé, les lignes qui contiennent son adresse e-mail ou son nom complet restent dans le journal, mais leur contenu est effacé.
 
 ## Le résultat
 
-Le tableau liste les actions de la période choisie, de la plus ancienne à la plus récente. Vous y lisez l'auteur, l'heure et l'élément touché.
+Le tableau liste les actions de la période choisie, de la plus récente à la plus ancienne. Vous y lisez l'auteur, l'heure et l'élément touché.

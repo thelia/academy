@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'df52cf47dd90'
+translatedFrom: '90652229381a'
 title: Show the terms and conditions at payment
 description: Set the boxes the customer sees before paying, such as acceptance of the terms and conditions of sale.
 sidebar:
   order: 116
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/checkout-consents
   - thelia-templates/default-twig:configuration/index.html.twig:75
@@ -45,7 +45,7 @@ A consent is a box the customer must tick before paying, for example to accept y
 
 ![Checkout consents card in the configuration](../../../../assets/captures/en/settings/checkout-consents/menu.png)
 
-The list shows one consent installed with the store: the terms and conditions of sale (code `terms_and_conditions`).
+A first consent is installed with the store, the one for the terms and conditions of sale. Its code is `terms_and_conditions`.
 
 ![List of checkout consents](../../../../assets/captures/en/settings/checkout-consents/list.png)
 
@@ -54,8 +54,8 @@ Its columns:
 - **Title**: the sentence the customer sees next to the box.
 - **Code**: a short name, specific to the store, that identifies the consent.
 - **Mandatory**: a tick means the customer cannot order without ticking the box.
-- **Active**: a tick means the box is shown. Click the icon to turn it on or off; it is saved at once.
-- **Position**: the display order. Drag a line by its handle to move it; it is saved when you release.
+- **Active**: a tick means the box is shown. Click the icon to turn it on or off, and the change is saved at once.
+- **Position**: the display order. Drag a line by its handle to move it, and the new order is saved when you release.
 
 ## Step 2: edit a consent
 
@@ -65,17 +65,17 @@ Its columns:
 
 2. In **Title**, write the sentence shown next to the box, for example `I have read and accept the terms and conditions of sale`.
 3. In **Description**, add if needed a short text shown under the box, for example `You can also find these conditions in the store footer.` It is plain text, without formatting.
-4. In **Linked content**, choose the page that holds the full text, for example **Terms and Conditions (#2)**. The list offers only published contents.
+4. In **Linked content**, choose the page that holds the full text, for example **Terms and Conditions (#2)**. The list only offers published contents, but the one you have already chosen stays in it even if you take it offline.
 5. Set the two switches:
    - **This consent is mandatory**: the customer must tick the box to order.
    - **This consent is active**: the box is shown.
 6. Click **Save**.
 
-The **Code** field is greyed out: it is set when the consent is created and can no longer be changed.
+The **Code** field is greyed out, because it can no longer be changed once the consent is created.
 
 To write the text in another language, open the language selector under the page title, then repeat with **Title** and **Description**.
 
-The terms and conditions consent is required by the store: it cannot be deleted. You can still turn it off or make it optional.
+The store needs the terms and conditions consent, so you cannot delete it. You can still turn it off or make it optional.
 
 ## Step 3: add a consent
 
@@ -91,7 +91,7 @@ Add a consent for another box to tick, for example the confirmation of legal age
 
 ![Create a new consent window](../../../../assets/captures/en/settings/checkout-consents/create.png)
 
-To remove a box you created, turn it off in the **Active** column, or delete it with the delete button in the list, after a confirmation request. In both cases, the answers already collected stay on past orders.
+To remove a box you created, turn it off in the **Active** column, or click the delete button in the list and confirm. In both cases, the answers already collected stay on past orders.
 
 ## What the customer sees
 
@@ -103,4 +103,4 @@ This display is that of the Flexy theme. If your store uses another theme, check
 
 ## The result
 
-The boxes you turned on appear at payment. For each order, open the order page: the **Consents** block shows the accepted text and the date of the answer.
+The boxes you turned on appear at payment. To know what a customer accepted, open the page of their order, where the **Consents** block shows the text and the date of the answer.

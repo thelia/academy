@@ -1,11 +1,11 @@
 ---
-translatedFrom: '005687e70aaa'
+translatedFrom: '0a50e618a601'
 title: Set up the checkout steps
 description: Choose whether the order is placed on one screen or step by step, and see which steps the store asks for.
 sidebar:
   order: 114
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/checkout-steps
   - thelia-templates/default-twig:configuration/index.html.twig:74
@@ -40,7 +40,7 @@ sources:
 
 The checkout is the series of screens your customers go through to buy, from the cart to the confirmation. This tutorial shows how to choose how it is displayed and how to read the list of its steps.
 
-**Before you start:** you need an administrator account. You test the settings by placing an order from the store, with a test cart.
+**Before you start:** you need an administrator account. Have a test cart ready too, because you check these settings by placing an order from the store.
 
 ## Step 1: open the page
 
@@ -55,16 +55,16 @@ The **Checkout steps management** page opens.
 
 ## Step 2: choose the layout
 
-The **Checkout layout** block sets how the steps are presented. It does not change the steps asked of the customer.
+The **Checkout layout** block sets how the steps are presented, but does not change the ones asked of the customer.
 
 1. In the **Checkout layout** list, choose one of the two options:
    - the one that starts with **In steps** ("one screen per step"): the customer moves from one screen to the next, from the cart to the confirmation. This is the default setting.
-   - the one that starts with **One page** ("all steps one under the other"): the customer sees all the steps on the same screen, one under the other. Only the confirmation, which appears once the order is placed, keeps its own screen.
+   - the one that starts with **One page** ("every step one under the other"): the customer sees all the steps on the same screen, one under the other. Only the confirmation, which appears once the order is placed, keeps its own screen.
 2. Click **Save**.
 
 ![Checkout layout list and Save button](../../../../assets/captures/en/settings/checkout-steps/layout.png)
 
-This setting applies to the whole store. The Flexy theme can display both layouts. If your store uses another theme, place a test order after the change.
+This setting applies to the whole store. The Flexy theme can display both layouts, but if your store uses another theme, place a test order after the change.
 
 ## Step 3: read the list of steps
 
@@ -78,7 +78,7 @@ The table lists the steps in the order the customer goes through them. Its colum
 
 Three steps are always present: **Your cart** first, **Payment** second to last, **Confirmation** last. They cannot be moved out of that place or turned off.
 
-Two lines show a technical name instead of a readable one: `company.spending_limit` and `credit.on_account`. They are checks. The first verifies that a customer attached to a company is allowed to order for it. The second verifies that a customer who pays on account stays within the limit granted to them. They apply only to the customers concerned and have no effect for the others: leave them as they are.
+Two other rows are checks, with no screen for the customer. **Spending limit** verifies that a customer attached to a company is allowed to order for it. **Payment on account** verifies that a customer who pays on account stays within the limit granted to them. Leave them as they are, because they have no effect for other customers.
 
 ## Step 4: change the order of a step
 
@@ -93,9 +93,11 @@ The page reloads and the new position is saved without another click. A move tha
 
 The change is saved at once, without confirmation. To turn the step back on, click the icon in the **Active** column again.
 
-On a basic store, only the **Delivery** line can be turned off: all the others are mandatory. Turning off a step removes its screen, not its check. When the order is validated, the store still checks what the step used to check, for example that a valid delivery is chosen. Place a full test order before letting a customer buy with a step turned off.
+On a basic store, only the **Delivery** line can be turned off, because all the others are mandatory.
 
-A step can also be skipped without you doing anything. **Delivery** does not appear for a cart that contains only virtual products, meaning downloadable products with no weight.
+Turning off a step removes its screen, but not its check. When the order is validated, the store still checks what the step used to check, for example that a valid delivery is chosen. So place a full test order before letting a customer buy with a step turned off.
+
+A step can also be skipped without any action on your part. For example, **Delivery** does not appear for a cart that contains only virtual products, meaning downloadable products with no weight.
 
 ## The result
 
