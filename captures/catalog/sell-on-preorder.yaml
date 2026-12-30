@@ -7,6 +7,9 @@ shots:
     url:
       fr: '/admin/products/update?product_id=3&edit_language_id=1&current_tab=pse'
       en: '/admin/products/update?product_id=3&edit_language_id=2&current_tab=pse'
+    actions:
+      - waitFor: '#tab-pse.show [data-testid="combinations-table"]'
+      - check: '[data-testid="combinations-folds-toggle"]'
     waitFor: '#tab-pse.show [data-testid="combinations-table"]'
     highlight: '[data-testid="combinations-stock-fields-12"]'
     clip: '[data-testid="combinations-row-12"]'
@@ -16,11 +19,11 @@ shots:
     highlight: '[data-testid="config-store-stock"]'
     clip: '[data-testid="config-store-stock"]'
   - name: menu
-    url: '/admin/products'
-    waitFor: '[data-testid="bo-nav-catalog"]'
+    url: '/admin/orders'
+    waitFor: '[data-testid="bo-nav-order"]'
     actions:
       - waitFor: '[data-testid="bo-nav-catalog-preorders"]'
-    clip: '[data-testid="bo-nav-catalog"]'
+    clip: '[data-testid="bo-nav-order"]'
   - name: tracking
     url: '/admin/preorders'
     waitFor: '[data-testid="preorder-tracking-page"] table'

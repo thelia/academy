@@ -5,7 +5,7 @@ shots:
   - name: menu
     url: /admin/configuration
     waitFor: '[data-testid="configuration-page"]'
-    clip: '[data-testid="configuration-section"]'
+    clip: '.bo-settings__group:has([data-testid="configuration-link-admin.configuration.messages.default"])'
     highlight: '[data-testid="configuration-link-admin.configuration.messages.default"]'
   - name: list
     url: /admin/configuration/messages

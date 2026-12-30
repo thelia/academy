@@ -6,6 +6,7 @@ shots:
     url: /admin/configuration
     waitFor: main
     fullPage: true
+    clip: '.bo-settings__group:has(a[href$="/admin/configuration/store"])'
     highlight: 'a[href$="/admin/configuration/store"]'
   - name: general
     url: /admin/configuration/store

@@ -7,7 +7,9 @@ shots:
     waitFor: '[data-testid="categories-page"]'
     highlight: 'tbody tr:first-child .bo-position'
   - name: tree
-    url: /admin/categories/tree
+    url:
+      fr: '/admin/categories/tree?edit_language_id=1'
+      en: '/admin/categories/tree?edit_language_id=2'
     waitFor: '[data-testid="category-tree-page"]'
     highlight: '[data-testid="category-tree-root"]'
   - name: parent

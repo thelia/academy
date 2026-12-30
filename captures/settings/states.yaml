@@ -5,6 +5,7 @@ shots:
   - name: menu
     url: /admin/configuration
     waitFor: '[data-testid="configuration-page"]'
+    clip: '.bo-settings__group:has(a[href="/admin/configuration/states"])'
     highlight: 'a[href="/admin/configuration/states"]'
   - name: list
     url: /admin/configuration/states?country_id=246

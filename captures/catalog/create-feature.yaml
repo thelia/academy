@@ -5,6 +5,7 @@ shots:
   - name: configuration
     url: /admin/configuration
     waitFor: '[data-testid="configuration-page"]'
+    clip: '.bo-settings__group:has([data-testid="configuration-link-admin.configuration.features.default"])'
     highlight: '[data-testid="configuration-link-admin.configuration.features.default"]'
   - name: list
     url: /admin/configuration/features

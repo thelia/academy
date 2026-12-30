@@ -5,7 +5,7 @@ done:
   url: '/admin/sales?lang=en_US'
   selector: '[data-testid="datatable-sales-row"]:has-text("Private sale for professionals")'
 steps:
-  - url: '/admin/sales'
+  - url: '/admin/sales?edit_language_id=1'
     actions:
       - click: '[data-testid="sale-create-btn"]'
       - waitFor: '#sale-create-modal.show [data-testid="sale-create-submit"]'

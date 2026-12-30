@@ -13,6 +13,7 @@ shots:
   - name: hub
     url: /admin/configuration
     waitFor: 'a[href$="/admin/configuration/shipping_zones"]'
+    clip: '.bo-settings__group:has(a[href$="/admin/configuration/shipping_zones"])'
     highlight: 'a[href$="/admin/configuration/shipping_zones"]'
   - name: zones-list
     url: /admin/configuration/shipping_zones

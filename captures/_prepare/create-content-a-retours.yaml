@@ -2,10 +2,10 @@
 # languages (the guard refuses to publish a content with no body in the shop default language, English on the capture
 # bac), then published now.
 done:
-  url: '/admin/folders?folder_id=1'
+  url: '/admin/folders?folder_id=1&lang=en_US'
   selector: '[data-testid="datatable-folder-contents-row"]:has-text("Returns and refunds")'
 steps:
-  - url: '/admin/folders?folder_id=1'
+  - url: '/admin/folders?folder_id=1&lang=en_US'
     actions:
       - click: '[data-testid="content-create-button"]'
       - waitFor: '#content-create-modal.show [data-testid="content-create-submit"]'
