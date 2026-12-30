@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'a4fccd934040'
+translatedFrom: '8cd274d7fc4a'
 title: Create price lists and assortments
 description: Give a customer group or a customer their own prices, reserve part of the catalog for them and choose who sees the prices.
 sidebar:
   order: 330
 thelia: '3.5.0'
-verified: 2026-12-15
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:318
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:319
@@ -23,16 +23,6 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3420
   - thelia-templates/flexy:components/Molecules/PriceBlock/Base.html.twig
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:705
-  - thelia/thelia:CHANGELOG.md:109
-  - thelia/thelia:CHANGELOG.md:111
-  - thelia/thelia:CHANGELOG.md:112
-  - thelia/thelia:CHANGELOG.md:113
-  - thelia/thelia:CHANGELOG.md:117
-  - thelia/thelia:CHANGELOG.md:118
-  - thelia/thelia:CHANGELOG.md:184
-  - thelia/thelia:CHANGELOG.md:186
-  - thelia/thelia:CHANGELOG.md:187
-  - thelia/thelia:CHANGELOG.md:188
   - thelia/thelia:setup/update/sql/3.5.0.sql:2342
   - thelia-templates/default-twig:pricing/price-list/list.html.twig:30
   - thelia-templates/default-twig:src/Service/PriceList/PriceListTierPolicySetting.php:26
@@ -41,13 +31,16 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:5150
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:392
   - thelia-templates/flexy:components/Organisms/CartItem/Base.html.twig:138
+  - thelia/thelia:core/lib/Thelia/Domain/Pricing/PriceList/PriceListTierPolicy.php
+  - thelia/thelia:core/lib/Thelia/Domain/Pricing/PriceList/PriceListProductLines.php
+  - thelia-templates/default-twig:src/Service/SaleUnit/RestrictedAdminGuard.php
 ---
 
-A price list gives a customer group, or a single customer, negotiated prices. An assortment reserves part of the catalog for the people who are entitled to it. This is useful for selling to businesses: each one sees their own catalog at their own prices.
+A price list gives a customer group, or a single customer, negotiated prices. An assortment reserves part of the catalog for the people who are entitled to it. This is useful for selling to businesses, since each one sees their own catalog at their own prices.
 
 Example: a "Resellers" list with product A at 50 and product B at 60, assigned to the resellers group.
 
-**Before you start:** the products and their combinations exist, with a reference (see [Create a product](/en/catalog/create-product/)). The customer groups exist (see [Create customer groups](/en/customers/customer-groups/)). A shop that is updated does not change until you create a list or an assortment rule, and as long as the price display stays on **Visible**.
+**Before you start:** the products and their combinations exist, with a reference (see [Create a product](/en/catalog/create-product/)). The customer groups exist (see [Create customer groups](/en/customers/customer-groups/)). A shop that is updated does not change until you create a list or an assortment rule, and as long as the price display stays on **Visible**. An administrator limited to some sale units can view price lists and assortment rules, but not change them.
 
 A combination is a variant of the product, for example a volume.
 
@@ -55,13 +48,13 @@ A combination is a variant of the product, for example a volume.
 
 A customer can be covered by several lists. The shop looks them up by priority, the smallest number first. At equal priority, the list assigned to the customer comes before the list of their group.
 
-The first list that has a line for the combination and the quantity ordered sets the price. By default, that price is final: no group price, group discount, catalog price rule, reserved sale or customer discount is added on top.
+The first list that has a line for the combination and the quantity ordered sets the price. No group price, group discount, catalog price rule, reserved sale or customer discount is added to that price. Only tiers, which are the lines whose minimum quantity is above 1, can give way to a promotion or a discount, depending on the setting described below.
 
 Example: a group list (priority 30) gives 50 for A and 60 for B. A customer list (priority 10) gives 45 for A. The customer pays 45 for A, 60 for B and the catalog price for everything else.
 
 ## Choose how a tier meets a promotion
 
-A tier is a line whose minimum quantity is above 1: "from 10: 85". When the product is also on promotion, or the customer has a discount, the shop must know which one wins. This choice applies to the whole shop and to all the lists.
+A tier is, for example, "from 10: 85". When the product is also on promotion, or the customer has a discount, the shop must know which one wins. This choice applies to the whole shop and to all the lists.
 
 1. In the left menu, click **Prices and promotions**, then **Price lists**.
 2. In the **Tier combination rule** block, under **When a tier meets a promotion or a discount**, choose a rule.
@@ -77,9 +70,9 @@ The three rules, with a product at 100 in the catalog, on promotion at 70, a cus
 
 For the first rule, the buyer's starting price, with no promotion and no discount, never goes ahead of the tier. A group that has its own price of 80 and a tier at 85 pays 85. With a 10 % customer discount, it pays 72.
 
-For the third rule, a tier written as a price replaces the catalog price: the promotion does not apply, the customer discount does.
+For the third rule, a tier written as a price replaces the catalog price. The promotion therefore does not apply, but the customer discount does.
 
-A new shop starts on **The lowest price wins**. An updated shop starts on **The tier prevails, neither promotion nor discount**: its prices do not change until you choose another rule.
+A new shop starts on **The lowest price wins**. An updated shop starts on **The tier prevails, neither promotion nor discount**, so its prices do not change until you choose another rule.
 
 ## Step 1: create the list
 
@@ -90,12 +83,12 @@ A new shop starts on **The lowest price wins**. An updated shop starts on **The 
 5. In **Currency**, choose the currency of the prices. It can no longer change once the list has lines.
 6. In **Priority**, enter a number. The smallest is looked up first. The starting value is `100`.
 7. In **Starts at** and **Ends at**, enter a validity period, or leave them empty for a list with no limit.
-8. Tick **Exclusive** to limit purchases to the products of the list (see the section below).
-9. Tick **For all buyers** so that the list applies to everyone (see the section below).
+8. Tick **Exclusive** to limit purchases to the products of the list (see below).
+9. Tick **For all buyers** so that the list applies to everyone (see below).
 10. Leave **Active** ticked. A list that is turned off applies to nobody.
 11. Click **Create**.
 
-A list in another currency than the one the customer is browsing prices nothing.
+A list prices nothing when the customer is browsing in a currency other than the list's.
 
 ### Exclusive list
 
@@ -103,7 +96,7 @@ With an exclusive list, the customer can buy only the combinations it contains. 
 
 ### List for all buyers
 
-A list ticked **For all buyers** applies to visitors, guests and customers of any group, including groups created later. The groups and customers you assign to it come in addition. The **Assignments** tab reminds you of it.
+A list ticked **For all buyers** applies to visitors, guests and customers of any group, even one created later. The groups and customers you assign to it come in addition. The **Assignments** tab reminds you of it.
 
 A list that is both **Exclusive** and **For all buyers** closes to everyone the combinations it does not contain, except to a buyer that a list of higher rank prices. The page of the list shows a warning.
 
@@ -131,7 +124,7 @@ For a product that has several combinations (a size, a color), avoid entering th
 4. Enter either a **Price (excl. taxes)** or a **Discount (%)**, never both.
 5. Click **Add**.
 
-The same tier is written on every combination of the product, in a single operation. If a combination already has a tier from this quantity, the shop refuses everything and writes nothing: choose another quantity or change the existing tier. A combination created afterwards does not have this tier: add its own line, or import the tier again.
+The same tier is written on every combination of the product, in a single operation. If a combination already has a tier from this quantity, the shop refuses everything and writes nothing. Choose another quantity or change the existing tier. A combination created afterwards does not have this tier. Add its own line, or import the tier again.
 
 ### Import the lines from a file
 
@@ -143,7 +136,7 @@ For a long list, import a CSV file of 5 MB at most.
 4. Read the figures: **Lines to create**, **Lines to update**, **Lines refused**, with the reason for each refusal and its line number in the file.
 5. Click **Confirm the import**, or **Abandon**.
 
-Nothing is written before you confirm. A `product_ref` line is counted once per combination. Three refusal reasons are specific to it: **No product has this reference**, **The product has no sale element** and **The line names a product and a sale element: it needs one of them.**
+Nothing is written before you confirm. The **Export CSV** button downloads the lines of the list, if you want to start from what exists. A `product_ref` line is counted once per combination. Three refusal reasons are specific to it: **No product has this reference**, **The product has no sale element** and **The line names a product and a sale element: it needs one of them.**
 
 ## Step 3: assign the list
 
@@ -173,7 +166,7 @@ The rules read as follows:
 
 A closed product appears in no list, no search and no sitemap. Its address shows a page not found. It cannot be added to the cart.
 
-To see how many products a group or a customer is left with, use the **Products left visible** block on the same page, then **Count**.
+To see how many products a group or a customer is left with, use the **Products left visible** block on the same page, then **Count the products**.
 
 ## Step 5: choose who sees the prices
 
@@ -184,23 +177,24 @@ The price display is set for the whole shop, then overridden product by product.
 3. In the **Prices** card, choose **Display of the prices**:
    - **Visible**: every visitor sees the prices and may buy.
    - **Identified customers only**: a visitor sees no price and is asked to sign in.
-   - **On request**: nobody sees a price, a price request is offered instead.
+   - **On request**: nobody sees a price, and a price request is offered instead.
 4. Save.
 
-For a single product, open it, click the **Combinations** tab, find **Display of the prices**, choose an option in **Display for this product** and save. **Like the shop** follows the general setting.
+For a single product, open it and click the **Prices & stock** tab. In the **Other prices** block, open the **Display of the prices** tab, choose an option in **Display for this product**, then save. **Like the shop** follows the general setting.
 
 In the two modes that hide the price, the product shows no price and no buy button, and adding it to the cart is refused even by a direct call. In **On request** mode, a price request button leads to the contact form, filled in with the product reference. Sorting and filtering by price do not reveal hidden prices.
 
 ## Step 6: check what a customer sees
 
-1. Open a product, then the **Combinations** tab.
-2. In **Effective prices**, enter at least 3 characters of a customer's name, e-mail or reference, then click **Search**. For a visitor who is not signed in, click **See what a visitor pays**.
+1. Open a product, then the **Prices & stock** tab.
+2. In the **Other prices** block, open the **Effective prices** tab.
+3. Enter at least 3 characters of a customer's name, e-mail or reference, then click **Search**. For a visitor who is not signed in, click **See what a visitor pays**.
 
-The table gives, for each combination: the price kept (excluding taxes), its **Source** (list, rule or catalog price), whether it can be bought (**Can be bought**), and its **Tiers**. This block appears only if your account may view prices and customers.
+The table gives, for each combination, the **Catalog price**, the **Price paid**, the reason in **Why** (list, rule or catalog price), whether it **Can be bought** and its **Tiers**. Prices are given excluding and including tax, and the one the customer sees is in bold. The tab appears only if your account may view prices and customers.
 
 ## What the customer sees
 
-- On the product page, the customer sees their price and, when the price changes with the quantity, the **Price by quantity** list ("From 10: ..."). The list gives the price each tier really gives with the chosen combination rule. When the customer changes the quantity, the displayed price follows (**Your price**) and the tier reached is marked.
+- On the product page, the customer sees their price and, when the price changes with the quantity, the **Price by quantity** list ("From 10: ..."). The price shown for each tier takes the chosen combination rule into account. When the customer changes the quantity, the displayed price follows (**Your price**) and the tier reached is marked.
 - In the cart, under a product line, a sentence tells how many more units reach the next tier and at what price per unit, for example "From 10: 85 per unit (3 more)".
 - A visitor of a shop in **Identified customers only** mode reads "Log in to see the prices" with a sign-in button. In **On request** mode, the visitor reads "Price on request" with the **Request a price** button.
 - A customer whose list is exclusive sees the other products marked "Not available for purchase", with no add button.
@@ -208,8 +202,8 @@ The table gives, for each combination: the price kept (excluding taxes), its **S
 
 ## What this feature does not do
 
-- A list is not assigned to a company: only to a group or to a customer.
-- The quick order without a cart and the shopping lists pick the tier from the typed quantity alone.
+- A list is not assigned to a company, only to a group or to a customer.
+- The quick order without a cart and the purchase lists pick the tier from the typed quantity alone.
 - A combination created after a tier was entered for the whole product does not get that tier.
 - A cart line keeps the trace of a deleted list until the cart is used or purged.
 

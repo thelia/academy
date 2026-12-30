@@ -1,14 +1,14 @@
 ---
-translatedFrom: 'a1f21cad6268'
+translatedFrom: '46bc009cb1eb'
 title: Create a category
 description: Add a category, or a subcategory, to organize your products by department.
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/create-category
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:292
   - thelia-templates/default-twig:catalog/category/list.html.twig:37
   - thelia-templates/default-twig:catalog/category/list.html.twig:149
   - thelia-templates/default-twig:catalog/category/list.html.twig:163
@@ -17,8 +17,8 @@ sources:
   - thelia-templates/default-twig:src/Form/Catalog/CategoryType.php:43
   - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:93
   - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:109
-  - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:435
-  - thelia-templates/default-twig:catalog/category/edit.html.twig:127
+  - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:441
+  - thelia-templates/default-twig:catalog/category/edit.html.twig:132
   - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:85
   - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:129
   - thelia-templates/default-twig:src/Controller/Catalog/CategoryController.php:179
@@ -49,8 +49,8 @@ A **Create a new category** window opens.
 
 ![Create a new category window](../../../../assets/captures/en/catalog/create-category/modal.png)
 
-1. In **Category title**, enter the name your customers will see, for example `Shoes`. This field is required (it has an asterisk).
-2. Leave **This category is online** ticked (it is ticked by default) if customers should see it right away. If left unticked, the category is created offline: customers cannot open its page.
+1. In **Category title**, enter the name your customers will see, for example `Shoes`. This field is required, as its asterisk shows.
+2. Leave **This category is online** ticked (it is ticked by default) if customers should see it right away. If left unticked, the category is created offline and customers cannot open its page.
 3. Click **Create**.
 
 To close the window without creating anything, click **Cancel**.
@@ -61,7 +61,7 @@ From the top-level list, the new category is a top-level category. The form has 
 
 After you click **Create**, the category page opens. It is shown here with the demo's **Living Room** category.
 
-The highlighted flag next to **Edit in** shows the language of the page. It is not always the interface language. The title you just entered is saved in that language. To enter it in another one, click the flag of that language, for example **EN**.
+The button with a flag, to the right of the tabs, shows the language of the page, which is not always the interface language. The title you just entered is saved in that language. To enter it in another one, click this button, then choose the language under **Edit in**.
 
 ![Category page](../../../../assets/captures/en/catalog/create-category/result.png)
 

@@ -4,23 +4,23 @@ description: Ajouter une vidéo YouTube, Vimeo, Dailymotion ou un fichier vidéo
 sidebar:
   order: 210
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-videos
   - thelia-templates/default-twig:catalog/product/edit.html.twig:451
-  - thelia-templates/default-twig:file/_form.html.twig:29
-  - thelia-templates/default-twig:file/_form.html.twig:68
-  - thelia-templates/default-twig:file/_form.html.twig:84
-  - thelia-templates/default-twig:file/_form.html.twig:88
+  - thelia-templates/default-twig:file/_form.html.twig:32
+  - thelia-templates/default-twig:file/_form.html.twig:71
+  - thelia-templates/default-twig:file/_form.html.twig:87
+  - thelia-templates/default-twig:file/_form.html.twig:91
   - thelia-templates/default-twig:file/_video_add_fields.html.twig:31
   - thelia-templates/default-twig:file/_video_add_fields.html.twig:38
   - thelia-templates/default-twig:file/_video_add_fields.html.twig:40
   - thelia-templates/default-twig:file/_video_add_fields.html.twig:59
   - thelia-templates/default-twig:file/_video_add_fields.html.twig:64
   - thelia-templates/default-twig:file/_video_card.html.twig:20
-  - thelia-templates/default-twig:file/_video_card.html.twig:23
-  - thelia-templates/default-twig:file/_video_card.html.twig:46
-  - thelia-templates/default-twig:file/_video_card.html.twig:51
+  - thelia-templates/default-twig:file/_video_card.html.twig:22
+  - thelia-templates/default-twig:file/_video_card.html.twig:44
+  - thelia-templates/default-twig:file/_video_card.html.twig:49
   - thelia-templates/default-twig:file/_card_actions.html.twig:4
   - thelia-templates/default-twig:file/_card_actions.html.twig:15
   - thelia-templates/default-twig:file/video-edit.html.twig:51
@@ -34,23 +34,23 @@ sources:
   - thelia-templates/default-twig:src/Form/File/VideoType.php:97
   - thelia-templates/default-twig:src/Form/File/VideoType.php:106
   - thelia-templates/default-twig:src/Form/File/VideoType.php:122
-  - thelia-templates/default-twig:src/Controller/File/FileController.php:138
-  - thelia-templates/default-twig:src/Controller/File/FileController.php:594
-  - thelia-templates/default-twig:src/Controller/File/FileController.php:602
+  - thelia-templates/default-twig:src/Controller/File/FileController.php:140
+  - thelia-templates/default-twig:src/Controller/File/FileController.php:635
+  - thelia-templates/default-twig:src/Controller/File/FileController.php:643
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:102
   - thelia-templates/default-twig:assets/controllers/bo-video-form_controller.js:52
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:278
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:284
-  - thelia-templates/default-twig:configuration/store/index.html.twig:205
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:290
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:296
+  - thelia-templates/default-twig:configuration/store/index.html.twig:213
   - thelia-templates/default-twig:configuration/index.html.twig:26
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:216
   - thelia-templates/default-twig:file/_video_card.html.twig:7
-  - thelia-templates/default-twig:form/bo_form_theme.html.twig:58
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:295
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:296
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:563
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:588
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2268
+  - thelia-templates/default-twig:form/bo_form_theme.html.twig:61
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:311
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:312
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:579
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:605
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2299
   - thelia/thelia:core/lib/Thelia/Core/File/FileConfiguration.php:60
   - thelia/thelia:core/lib/Thelia/Core/File/FileConfiguration.php:63
   - thelia/thelia:core/lib/Thelia/Domain/Media/Video/VideoProviderResolver.php:37
@@ -63,7 +63,7 @@ sources:
   - thelia-templates/flexy:components/Organisms/VideoPlayer/Base.html.twig:39
 ---
 
-Une vidéo montre votre produit en situation : un vélo pliant qu'on plie en deux minutes, par exemple. Elle s'ajoute à la fiche du produit, à côté des photos.
+Une vidéo montre votre produit en situation, par exemple un vélo pliant qu'on plie en deux minutes. Elle s'ajoute à la fiche du produit, à côté des photos.
 
 **Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)) et soit l'adresse d'une vidéo déjà publiée sur YouTube, Vimeo ou Dailymotion, soit un fichier vidéo sur votre ordinateur. Pour les photos, voir [Ajouter des images à un produit](/catalog/add-product-images/).
 
@@ -88,9 +88,9 @@ Une vidéo vient de deux sources possibles. Remplissez l'une ou l'autre, jamais 
 1. Ouvrez la vidéo sur la plateforme et copiez l'adresse dans la barre de votre navigateur.
 2. Dans **Adresse de la vidéo**, collez-la, par exemple `https://www.youtube.com/watch?v=Xk3pQ8mWz1A`.
 
-Thelia ne garde que l'identifiant de la vidéo, la partie qui la distingue des autres (ici `Xk3pQ8mWz1A`). La vidéo est lue depuis la plateforme.
+Thelia ne garde que l'identifiant de la vidéo, la partie qui la distingue des autres, ici `Xk3pQ8mWz1A`. La vidéo est lue depuis la plateforme.
 
-**Cas 2 : vous avez le fichier.** Dans **Ou un fichier vidéo**, cliquez sur **Choisir un fichier** et choisissez un fichier MP4, WebM ou Ogg (trois formats de fichier vidéo que les navigateurs savent lire). La boutique l'héberge elle-même. Elle le diffuse tel quel, sans en changer le format : préparez-le avant l'envoi.
+**Cas 2 : vous avez le fichier.** Dans **Ou un fichier vidéo**, cliquez sur **Choisir un fichier** et choisissez un fichier MP4, WebM ou Ogg, trois formats vidéo que les navigateurs savent lire. La boutique l'héberge elle-même. Elle le diffuse tel quel, sans en changer le format, donc préparez-le avant l'envoi.
 
 Les deux champs sont marqués **(facultatif)**, mais il en faut un. Sinon, le formulaire répond :
 
@@ -101,7 +101,7 @@ Les deux champs sont marqués **(facultatif)**, mais il en faut un. Sinon, le fo
 ## Étape 3 : titre, texte alternatif et mise en ligne
 
 1. Dans **Titre**, saisissez le nom de la vidéo, par exemple `Plier le vélo Urbain en 2 minutes`.
-2. Dans **Texte alternatif**, décrivez ce que montre la vidéo, par exemple `Démonstration du pliage du vélo Urbain, étape par étape`. Ce texte est lu à voix haute par le logiciel d'une personne malvoyante (un lecteur d'écran). Laissé vide, le titre est utilisé.
+2. Dans **Texte alternatif**, décrivez ce que montre la vidéo, par exemple `Démonstration du pliage du vélo Urbain, étape par étape`. Ce texte est lu à voix haute par un lecteur d'écran, le logiciel qu'utilise une personne malvoyante. Laissé vide, le titre est utilisé.
 3. Laissez cochée **Cette vidéo est en ligne** pour que les clients la voient. Décochez-la pour l'ajouter sans la montrer pour l'instant.
 4. Cliquez sur **Ajouter une vidéo**.
 
@@ -125,7 +125,7 @@ Une carte de vidéo ressemble à celle d'une photo :
 ![Carte d'une vidéo](../../../assets/captures/fr/catalog/product-videos/video-card.png)
 
 - **Titre** et **Texte alternatif** se corrigent dans la carte, puis **Enregistrer** ;
-- l'œil masque la vidéo sans la supprimer (survolez-le pour lire **Masquer**, ou **Afficher**). Une fois la page rechargée, une vidéo masquée porte le badge **Masqué** ;
+- l'œil masque la vidéo sans la supprimer (survolez-le pour lire **Masquer**, ou **Afficher**). Une vidéo masquée porte le badge **Masqué** ;
 - la corbeille la supprime après la demande **Êtes-vous sûr ?**
 
 Pour changer plus que le titre, cliquez sur l'image ou l'icône en haut de la carte. La page de la vidéo permet de :
@@ -147,7 +147,7 @@ Votre boutique accepte par défaut YouTube, Vimeo et Dailymotion. Pour en retire
 
 ![Bloc Vidéos produit](../../../assets/captures/fr/catalog/product-videos/video-platforms.png)
 
-Les trois cases sont dans l'ordre YouTube, Vimeo, Dailymotion, mais leur nom ne s'affiche pas à côté d'elles dans cette version. Une adresse d'une plateforme décochée est refusée. Une vidéo déjà ajoutée depuis cette plateforme n'apparaît plus sur la boutique.
+Une adresse d'une plateforme décochée est refusée. Une vidéo déjà ajoutée depuis cette plateforme n'apparaît plus sur la boutique.
 
 ## Ce que voit le client
 

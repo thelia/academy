@@ -3,36 +3,36 @@ title: Créer un pack de produits
 description: Vendre plusieurs produits ensemble sous un seul produit, choisir son prix, composer ses éléments et voir ce que l'acheteur en voit.
 sidebar:
   order: 290
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:catalog/create-bundle
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:155
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:429
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:161
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:435
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:9
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3179
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3227
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:63
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:127
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:205
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:180
   - thelia-templates/default-twig:assets/controllers/bo-bundle-settings_controller.js
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3177
-  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1042
-  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1040
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3225
+  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1051
+  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1049
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundlePriceMode.php:20
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleDiscountType.php:19
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:284
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:391
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:296
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:430
   - thelia-templates/default-twig:src/Controller/Catalog/ProductBundleController.php:223
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleAvailability.php:146
-  - thelia/thelia:core/lib/Thelia/Domain/Pricing/BundleQuoter.php:66
-  - thelia/thelia:core/lib/Thelia/Model/OrderProduct.php:104
-  - thelia/thelia:CHANGELOG.md:16
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleAvailability.php:189
+  - thelia/thelia:core/lib/Thelia/Domain/Pricing/BundleQuoter.php:68
+  - thelia/thelia:core/lib/Thelia/Model/OrderProduct.php:105
+  - thelia/thelia:CHANGELOG.md:618
   - thelia-templates/flexy:components/Organisms/BundleComposition/Base.html.twig:41
   - thelia-templates/flexy:components/Organisms/BundleComposition/Base.html.twig:60
   - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:535
   - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:473
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:680
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:691
   - thelia-templates/flexy:src/Service/BundleSelectionService.php:141
   - thelia-templates/pdf:invoice.html.twig:243
   - thelia-templates/pdf:delivery.html.twig:232
@@ -40,7 +40,7 @@ sources:
 
 Un pack vend plusieurs produits ensemble, comme un seul produit. Par exemple, un « Pack salon Nigel » réunit un canapé Nigel, deux fauteuils Victoria et, si l'acheteur le veut, un ou deux tabourets Nibbler, avec 10 % de remise.
 
-L'acheteur met le pack dans son panier en une fois. Vous ne gérez pas de stock à part : le pack se sert dans le stock de chaque produit qui le compose.
+L'acheteur met le pack dans son panier en une fois. Vous ne gérez pas de stock à part, car le pack se sert dans le stock de chaque produit qui le compose.
 
 **Avant de commencer :** les produits qui composent le pack existent déjà dans votre catalogue. Le pack de l'exemple n'existe pas dans les données de démonstration : il a été créé pour cette page.
 
@@ -52,7 +52,7 @@ Un pack est un produit comme un autre. Créez-le comme indiqué dans [Créer un 
 - **Titre du produit** : Pack salon Nigel
 - **Catégorie par défaut** : Salon
 
-Créez un produit neuf pour le pack. Un produit qui a déjà plusieurs combinaisons (par exemple plusieurs couleurs) ne peut pas devenir un pack : Thelia l'indique par le message **Le produit … a … combinaisons : un pack n'en a qu'une, il ne peut donc pas devenir un pack.**
+Créez un produit neuf pour le pack. Un produit qui a déjà plusieurs combinaisons, par exemple plusieurs couleurs, ne peut pas devenir un pack. Thelia l'indique par le message **Le produit … a … combinaisons : un pack n'en a qu'une, il ne peut donc pas devenir un pack.**
 
 ## Étape 2 : en faire un pack et choisir son prix
 
@@ -90,7 +90,7 @@ Une fois le produit enregistré comme pack, un onglet **Composition** apparaît 
 
 ![Bloc Ajouter un composant, avec la catégorie Canapés, le produit Nigel, la combinaison Couleur: Beige, la quantité et la case Obligatoire](../../../assets/captures/fr/catalog/create-bundle/add-component.png)
 
-Une combinaison déjà dans le pack n'est plus proposée : sur la capture, Nigel bleu est déjà un composant, la liste propose donc ses autres couleurs.
+Une combinaison déjà dans le pack n'est plus proposée : sur la capture, Nigel bleu est déjà un composant et la liste propose donc ses autres couleurs.
 
 Un composant est un produit qui entre dans le pack. Un pack ne peut pas contenir un autre pack.
 
@@ -110,7 +110,7 @@ La liste **Composants** montre ce que contient le pack. Le badge **Obligatoire**
 
 ![Liste Composants : Nigel 1 fois et Victoria 2 fois, obligatoires, Nibbler optionnel de 0 à 2](../../../assets/captures/fr/catalog/create-bundle/components.png)
 
-Pour changer une quantité, cliquez sur le crayon de la ligne, modifiez les champs, puis cliquez sur **Enregistrer**. La combinaison d'un composant ne se change pas : retirez le composant avec la corbeille, puis ajoutez l'autre combinaison.
+Pour changer une quantité, cliquez sur le crayon de la ligne, modifiez les champs, puis cliquez sur **Enregistrer**. La combinaison d'un composant ne se change pas. Retirez le composant avec la corbeille, puis ajoutez l'autre combinaison.
 
 ![Fenêtre Modifier ce composant pour le tabouret Nibbler](../../../assets/captures/fr/catalog/create-bundle/edit-component.png)
 
@@ -124,9 +124,9 @@ Avec l'exemple, le prix se calcule sur la composition par défaut, c'est-à-dire
 
 - **Somme des composants** : 638,00 € pour le canapé, plus 2 × 138,00 € pour les fauteuils, soit 914,00 € HT.
 - **Prix du pack** : 914,00 € moins 10 %, soit 822,60 € HT.
-- **Disponibilité** : 46 canapés bleus et 34 fauteuils noirs en stock. Chaque pack prend 1 canapé et 2 fauteuils : les canapés suffisent pour 46 packs, les fauteuils pour 17. Le plus petit des deux chiffres donne 17 packs commandables.
+- **Disponibilité** : 46 canapés bleus et 34 fauteuils noirs en stock. Chaque pack prend 1 canapé et 2 fauteuils, donc les canapés suffisent pour 46 packs et les fauteuils pour 17. Le plus petit des deux chiffres donne 17 packs commandables.
 
-Le stock que vous saisiriez pour le produit du pack lui-même n'est pas utilisé : l'onglet **Combinaisons** le rappelle.
+Le stock que vous saisiriez pour le produit du pack lui-même n'est pas utilisé : l'onglet **Prix et stock** le rappelle.
 
 Si le bloc affiche **Un composant obligatoire est hors ligne ou supprimé : ce pack ne peut pas être vendu.** ou **Un composant est en rupture de stock : ce pack ne peut pas être commandé pour le moment.**, remettez en ligne ou réapprovisionnez le produit concerné.
 

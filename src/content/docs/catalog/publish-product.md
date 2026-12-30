@@ -4,23 +4,23 @@ description: Cacher un produit à vos clients sans le supprimer, ou le rendre vi
 sidebar:
   order: 50
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/publish-product
-  - thelia-templates/default-twig:catalog/product/list.html.twig:213
-  - thelia-templates/default-twig:catalog/product/list.html.twig:227
-  - thelia-templates/default-twig:assets/controllers/bo-bulk-action-picker_controller.js:41
-  - thelia-templates/default-twig:catalog/product/list.html.twig:276
+  - thelia-templates/default-twig:catalog/product/list.html.twig:228
+  - thelia-templates/default-twig:catalog/product/list.html.twig:242
+  - thelia-templates/default-twig:assets/controllers/bo-bulk-action-picker_controller.js:49
+  - thelia-templates/default-twig:catalog/product/list.html.twig:294
   - thelia-templates/default-twig:components/DataTable/cells/toggle.html.twig:6
-  - thelia-templates/default-twig:components/DataTable/cells/toggle.html.twig:13
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:135
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:281
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:590
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:331
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:685
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:524
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:1143
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:1162
+  - thelia-templates/default-twig:components/DataTable/cells/toggle.html.twig:14
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:141
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:287
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:620
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:342
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:715
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:559
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:1178
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:1197
   - thelia/thelia:core/lib/Thelia/Core/View/ViewRenderer.php:75
   - thelia-templates/flexy:category.html.twig:63
   - thelia-templates/flexy:search.html.twig:20
@@ -40,9 +40,9 @@ Un produit hors ligne reste dans votre catalogue, mais vos clients ne peuvent pl
 
 ![Colonne En ligne de la liste des produits](../../../assets/captures/fr/catalog/publish-product/list.png)
 
-Le changement est immédiat : il n'y a ni confirmation ni bouton **Enregistrer**. Pour revenir en arrière, cliquez à nouveau sur la pastille.
+Le changement est immédiat, sans confirmation ni bouton **Enregistrer**. Pour revenir en arrière, cliquez à nouveau sur la pastille.
 
-Sur cette capture, le produit **TAB-CHENE-01**, créé pour l'exemple, est hors ligne : sa pastille est un rond gris vide. La liste affiche les titres dans la langue du back-office.
+Sur cette capture, le produit **TAB-CHENE-01**, créé pour l'exemple, est hors ligne et sa pastille est un rond gris vide. La liste affiche les titres dans la langue du back-office.
 
 ![Un produit hors ligne dans la liste, avec son rond gris](../../../assets/captures/fr/catalog/publish-product/offline.png)
 
@@ -74,4 +74,4 @@ Quand un produit est hors ligne, il n'apparaît plus dans les pages de catégori
 
 ## Le résultat
 
-Dans **Catalogue**, **Produits**, la colonne **En ligne** affiche une pastille verte pour un produit visible et un rond gris pour un produit caché. Le produit n'a pas bougé du catalogue : sa fiche, son prix et son stock sont intacts.
+Dans **Catalogue**, **Produits**, la colonne **En ligne** affiche une pastille verte pour un produit visible et un rond gris pour un produit caché. Le produit caché reste dans le catalogue, avec sa fiche, son prix et son stock intacts.

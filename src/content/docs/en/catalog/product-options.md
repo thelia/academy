@@ -1,11 +1,11 @@
 ---
-translatedFrom: '9f1f3f32f9e9'
+translatedFrom: 'b6ff4d6493bb'
 title: Sell paid options with a product
 description: Sell an engraving, a message, a date or a file to print with a product, and choose the surcharge the customer pays.
 sidebar:
   order: 225
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:catalog/product-options
   - thelia-modules/Option:Readme.md
@@ -35,7 +35,7 @@ sources:
 
 An option is a paid service or extra sold with a product: gift wrapping, an engraving, a warranty. The customer picks it on the product page. It can also ask them for a text, a date or a file.
 
-**Before you start:** you need Thelia 3.1 or later, the Option module version 3.1.0, activated (see [Install, enable or disable a module](/en/settings/manage-modules/)), and an existing product (see [Create a product](/en/catalog/create-product/)).
+**Before you start:** you need Thelia 3.1 or later, the Option module version 3.1.0 or later, activated (see [Install, enable or disable a module](/en/settings/manage-modules/)), and an existing product (see [Create a product](/en/catalog/create-product/)).
 
 ## Step 1: create the option
 
@@ -59,7 +59,7 @@ An option is a paid service or extra sold with a product: gift wrapping, an engr
 | **Checkbox** | Ticks the option | Gift wrapping |
 | **Short text** | Writes 50 characters at most | Name to engrave |
 | **Long text** | Writes 2,000 characters at most | Message on a card |
-| **List of choices** | Picks one line in a list | Ribbon colour |
+| **List of choices** | Picks one line in a list | Ribbon color |
 | **Date** | Picks a date | Date to embroider |
 | **File** | Sends a file | Photo to print |
 
@@ -88,7 +88,7 @@ The surcharge counts for every unit. Two engraved products cost two surcharges.
 
 ## Step 3: attach the option to a product
 
-1. Open the product page in the back office, then the **Options** tab.
+1. Open the product page in the back office, then the **Options** tab. If it is not in the tab bar, open the **More** menu at the end of the bar.
 2. In **Paid options management**, choose the option.
 3. Click **Apply**.
 
@@ -170,7 +170,7 @@ In the back office, the answer is also below the product line. The file name is 
 - The weight of an option does not count in the shipping cost.
 - If your store has prices per customer group, you need Thelia 3.5 with Option 3.1.0. On version 3.4 or older, the order loses the amount of the options.
 - With Thelia 3.5, a cart that holds options cannot be sent as a quote request. The customer must first remove them from the cart.
-- For a subscription, the options are counted on the first order only. The following instalments do not include them.
+- For a subscription, the options are counted on the first order only. The following installments do not include them.
 - When you edit an order, the line of an option does not follow the product. Change its quantity or remove it yourself.
 - An application or a separate site can also add a product with its options through the API, from Thelia 3.3.
 

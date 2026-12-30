@@ -1,38 +1,38 @@
 ---
-translatedFrom: '23824e2bde3e'
+translatedFrom: '609d45c1f3f3'
 title: Create the combinations of a product (sizes, colors)
 description: Offer the same product in several colors or sizes, each variant having its own stock, price and reference.
 sidebar:
   order: 160
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-combinations
   - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:36
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:211
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:225
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:447
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:710
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:756
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:772
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:806
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:825
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:837
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:213
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:227
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:449
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:712
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:758
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:774
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:808
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:827
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:839
   - thelia-templates/default-twig:catalog/product/_combination_row_actions.html.twig:14
   - thelia-templates/default-twig:catalog/product/_combination_row_actions.html.twig:51
   - thelia-templates/default-twig:assets/controllers/bo-combination-creation_controller.js:21
   - thelia-templates/default-twig:assets/controllers/bo-combination-default_controller.js:19
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:342
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:694
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:738
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:836
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1003
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1020
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1049
+  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:351
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:702
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:746
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:920
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1103
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1124
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1153
   - thelia/thelia:core/lib/Thelia/Action/ProductSaleElement.php:85
   - thelia/thelia:core/lib/Thelia/Action/ProductSaleElement.php:100
-  - thelia/thelia:core/lib/Thelia/Action/ProductSaleElement.php:410
-  - thelia/thelia:core/lib/Thelia/Model/Product.php:215
+  - thelia/thelia:core/lib/Thelia/Action/ProductSaleElement.php:433
+  - thelia/thelia:core/lib/Thelia/Model/Product.php:216
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.php:86
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.php:94
 ---
@@ -41,15 +41,15 @@ A combination is a variant of a product that the customer can buy separately, fo
 
 **Before you start:** the product exists and its template contains at least one attribute, for example **Colors**. An attribute is a choice offered to the customer (see [Create an attribute](/en/catalog/create-attribute/)). The template groups the attributes of a type of product (see [Create a product template](/en/catalog/product-template/) to create it, and [Fill in a product's features](/en/catalog/product-features/) to apply it to the product).
 
-## Step 1: open the Combinations tab
+## Step 1: open the Prices & stock tab
 
 1. In the left menu, click **Catalog**, then **Products**.
 2. Click the product to edit.
-3. Click the **Combinations** tab.
+3. Click the **Prices & stock** tab.
 
 A product without combinations shows a single row, **This product, without combination**. This row holds its price and its stock.
 
-![Combinations tab of a product without combinations, with the Add a combination and Combination builder buttons](../../../../assets/captures/en/catalog/product-combinations/empty.png)
+![Prices & stock tab of a product without combinations, with the Add a combination and Combination builder buttons](../../../../assets/captures/en/catalog/product-combinations/empty.png)
 
 The **Add a combination** and **Combination builder** buttons appear only if the product's template contains an attribute. If they are missing, apply a template first.
 
@@ -59,7 +59,7 @@ The builder creates one combination for each ticked value. It is the fastest way
 
 1. Click **Combination builder**.
 2. Tick the values to offer, for example `Blue`, `Red` and `Green` for **Colors**.
-3. In **Reference**, type the reference, for example `CHAISE-HETRE`. All the combinations created get this same reference: you can change it row by row in step 4. If left empty, the product's reference is used.
+3. In **Reference**, type the reference, for example `CHAISE-HETRE`. All the combinations created get this same reference, which you can change row by row in step 4. If left empty, the product's reference is used.
 4. In **Price (excl. taxes)**, type the price before tax, for example `79`.
 5. In **Stock**, type the quantity of each combination, for example `10`. The minimum is 1.
 6. Check the counter, here **3 combinations will be generated.**
@@ -67,13 +67,13 @@ The builder creates one combination for each ticked value. It is the fastest way
 
 ![Combination builder window with three colors ticked and the counter outlined](../../../../assets/captures/en/catalog/product-combinations/builder.png)
 
-The other fields are optional: **Sale price (excl. taxes)**, **Weight**, **GTIN** (the barcode, see [Enter the barcode of a combination](/en/catalog/product-gtin/)), **On sale** and **New product**. Whatever you type here applies to all the combinations created. The **Create combinations** button stays greyed out until a value is ticked.
+The other fields are optional: **Sale price (excl. taxes)**, **Weight**, **GTIN**, which is the barcode (see [Enter the barcode of a combination](/en/catalog/product-gtin/)), **On sale** and **New product**. Whatever you type here applies to all the combinations created. The **Create combinations** button stays greyed out until a value is ticked.
 
 With several attributes, the builder crosses all the ticked values: 3 colors and 2 sizes give 6 combinations.
 
 The first combination created is the default combination.
 
-If the product already has combinations, the window shows a warning: they are deleted, then recreated from the ticked values. Their current prices, stocks and references are lost.
+If the product already has combinations, the window shows a warning, because they are deleted, then recreated from the ticked values. Their current prices, stocks and references are therefore lost.
 
 ![Builder warning on a product that already has combinations](../../../../assets/captures/en/catalog/product-combinations/warning.png)
 
@@ -100,9 +100,13 @@ The grid lists one row per combination, named after its values, for example **Co
 
 ![Combinations grid with the By default marker and the eye button outlined](../../../../assets/captures/en/catalog/product-combinations/grid.png)
 
-1. Edit **Ref.**, **Stock**, **Weight**, **Price excl. taxes** or **Price incl. taxes** on the row. The price including taxes is the price before tax plus VAT; VAT is set with **Tax rule** (see [Set a product's price, VAT and stock](/en/catalog/set-price-stock/)).
+1. Edit **Ref.**, **Stock**, **Weight**, **Price excl. taxes** or **Price incl. taxes** on the row. The price including taxes is the price before tax plus VAT. VAT is set with **Tax rule** (see [Set a product's price, VAT and stock](/en/catalog/set-price-stock/)).
 2. To remove a combination from the store without deleting it, click the eye button (**Visible in the shop**) on its row.
 3. Click **Save changes**, at the bottom of the tab. This button appears as soon as you change a field.
+
+The other fields of a row, such as the manufacturer part number, what happens at zero stock or the low stock threshold, are folded away. To show them, click **Show the other fields** on the row, or turn on **Show every field** above the grid.
+
+To give the same value to several combinations, click **Bulk edit**, tick the rows, fill in the fields, then click **Apply to the selection**. Then save the grid with **Save changes**.
 
 The combination marked **By default** provides the price shown on the product thumbnail, that is, its small card in the store's lists. To change it:
 
@@ -116,4 +120,4 @@ The same menu offers to associate images, documents, videos or a virtual documen
 
 ## The result
 
-The **Combinations** tab lists one row per variant, with its stock and price, and the **By default** marker on one of them. A product that keeps a single **This product, without combination** row has no variant.
+The **Prices & stock** tab lists one row per variant, with its stock and price, and the **By default** marker on one of them. A product that keeps a single **This product, without combination** row has no variant.

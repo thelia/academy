@@ -4,7 +4,7 @@ description: Envoyer un fichier de tableur pour changer en une fois la quantité
 sidebar:
   order: 260
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:catalog/import-stock
   - thelia/thelia:core/lib/Thelia/Config/Resources/import.xml:18
@@ -50,19 +50,19 @@ sources:
   - thelia-templates/default-twig:tools/index.html.twig:33
 ---
 
-Un fichier de tableur permet de changer le stock de dizaines d'articles en une seule opération. C'est utile après un inventaire ou à la réception d'une livraison : au lieu d'ouvrir chaque fiche produit, vous envoyez une liste « article, quantité ».
+Un fichier de tableur permet de changer le stock de dizaines d'articles en une seule opération. C'est utile après un inventaire ou à la réception d'une livraison. Au lieu d'ouvrir chaque fiche produit, vous envoyez une liste « article, quantité ».
 
-**Avant de commencer :** il vous faut un tableur capable d'enregistrer un fichier au format CSV (un tableau enregistré en texte simple) et un compte autorisé à lancer des imports. Sans cette autorisation, la page de l'import affiche **Vous pouvez consulter cet import, pas le lancer.**
+**Avant de commencer :** il vous faut un tableur capable d'enregistrer un fichier au format CSV (un tableau enregistré en texte simple) et un compte autorisé à lancer des imports. Sans cette autorisation, la page de l'import affiche **Vous pouvez consulter cet import, pas le lancer.** Un administrateur limité à certains points de vente ne peut pas lancer d'import.
 
 ## Ce qu'il faut savoir avant
 
 Le stock se compte par combinaison. Une combinaison est une variante vendable d'un produit, par exemple le fauteuil en gris ou en noir. Un produit sans variante a une seule combinaison. Pour le détail, voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/).
 
-Dans le fichier, chaque ligne désigne une combinaison par son identifiant, un numéro propre à chaque combinaison. Les messages d'erreur de l'import l'appellent « id de déclinaison de produit » ou « déclinaison n° ». C'est ce même numéro. La valeur du fichier remplace le stock actuel : elle ne s'y ajoute pas.
+Dans le fichier, chaque ligne désigne une combinaison par son identifiant, un numéro propre à chaque combinaison. Les messages d'erreur de l'import l'appellent « id de déclinaison de produit » ou « déclinaison n° ». C'est ce même numéro. La valeur du fichier remplace le stock actuel, elle ne s'y ajoute pas.
 
 ## Étape 1 : récupérer les identifiants
 
-Les numéros ne s'affichent pas dans les fiches produit. Le plus simple est de les prendre dans un export de vos prix : il liste toutes les combinaisons avec leur numéro.
+Les numéros ne s'affichent pas dans les fiches produit. Le plus simple est de les prendre dans un export de vos prix, qui liste toutes les combinaisons avec leur numéro.
 
 1. Dans le menu à gauche, cliquez sur **Outils**, puis sur **Exporter**.
 2. Dans le groupe **Produits**, sur la ligne **Prix hors taxes**, cliquez sur **Exporter**.
@@ -80,7 +80,7 @@ Les titres des exports et des imports s'affichent dans la langue de votre interf
 
 La colonne **id** contient le numéro cherché. Les autres colonnes aident à reconnaître l'article : **product_title** (le nom du produit) et **attributes** (la variante, par exemple sa couleur).
 
-Une même combinaison peut apparaître sur plusieurs lignes : une par langue du produit, et aussi une par devise ou par élément de la variante (par exemple sa couleur et sa taille). Gardez une seule ligne par numéro.
+Une même combinaison apparaît sur plusieurs lignes quand elle a un prix dans plusieurs devises. Gardez une seule ligne par numéro.
 
 ## Étape 2 : préparer le fichier
 
@@ -93,20 +93,19 @@ id,stock
 14,8
 ```
 
-Ici, la combinaison 12 passe à 30 unités, la 13 à 0 (plus de stock) et la 14 à 8.
+Ici, la combinaison 12 passe à 30 unités et la 14 à 8. La 13 passe à 0, donc elle n'a plus de stock.
 
 Les règles du fichier :
 
-- Les cellules sont séparées par des **virgules**, pas par des points-virgules. Si votre tableur propose de choisir le séparateur à l'enregistrement, prenez la virgule. Avec des points-virgules, l'import s'arrête avec le message **Il manque les colonnes suivantes: id, stock**.
-- La quantité s'écrit avec un chiffre ou un point : `8` ou `12.5`. Une virgule décimale (`12,5`) est refusée.
+- Les cellules sont séparées par des virgules ou des points-virgules. La boutique reconnaît le séparateur dans la première ligne.
+- La quantité s'écrit en chiffres, avec un point pour les décimales : `8` ou `12.5`. Une virgule décimale (`12,5`) est refusée.
 - Une quantité décimale n'est acceptée que si la combinaison se vend avec des décimales. Pour une vente à l'unité, `12.5` est refusé.
 - Une quantité de zéro ou négative est acceptée.
 - Une cellule vide ou un texte à la place de la quantité fait refuser la ligne.
-- Une ligne qui n'a pas le même nombre de cellules que la première ligne est ignorée sans message. Vérifiez qu'aucune cellule ne manque.
-- Si le message annonce qu'il manque une colonne alors qu'elle est bien dans le fichier, le fichier commence peut-être par un caractère invisible, la signature UTF-8 (appelée BOM). Réenregistrez-le en UTF-8 sans signature, si votre tableur le propose.
+- Une ligne qui n'a pas le même nombre de cellules que la première ligne est refusée, et le compte rendu la cite avec son numéro.
 - Le formulaire accepte d'autres formats (voir **Formats acceptés** à l'étape 3). Ce tutoriel ne traite que le CSV.
 
-Deux colonnes facultatives existent : `ean` (le code-barres de la combinaison) et `mpn` (la référence donnée par le fabricant). Elles ne servent pas à mettre à jour le stock : ajoutez-les seulement pour les corriger en même temps. Un code-barres invalide fait refuser la ligne.
+Deux colonnes facultatives existent : `ean` (le code-barres de la combinaison) et `mpn` (la référence donnée par le fabricant). Elles ne servent pas à mettre à jour le stock. Ajoutez-les seulement pour les corriger en même temps. Un code-barres invalide fait refuser la ligne.
 
 Le bouton **Télécharger un gabarit CSV** de l'étape suivante donne un fichier qui ne contient que la ligne des noms de colonnes : `id`, `stock`, `ean`, `mpn`.
 
@@ -127,7 +126,7 @@ Le bouton **Télécharger un gabarit CSV** de l'étape suivante donne un fichier
 
 Le champ **Langue** n'a pas d'effet sur cet import, laissez-le tel quel. Le texte bleu rappelle les colonnes attendues. Les **Formats acceptés** sont écrits sous le champ **Fichier**.
 
-L'import commence tout de suite. Il n'y a pas de simulation : ce qui est valable s'écrit dans le stock dès le clic.
+L'import commence tout de suite. Il n'y a pas de simulation, donc ce qui est valable s'écrit dans le stock dès le clic.
 
 ## Étape 4 : lire le compte rendu
 
@@ -151,12 +150,12 @@ id,stock
 
 - Le badge **Terminé** indique que l'import est allé au bout.
 - **1 ligne(s) modifiée(s).** compte les lignes écrites dans le stock.
-- **Lignes refusées** liste chaque ligne rejetée avec son motif : **L'id de déclinaison de produit 999999 n'existe pas** (le numéro ne correspond à aucune combinaison) et **La valeur « plein » de la colonne stock n'est pas un nombre (id de déclinaison de produit 25)**.
+- **Lignes refusées** liste chaque ligne rejetée avec son motif : **L'id de déclinaison de produit 999999 n'existe pas**, quand le numéro ne correspond à aucune combinaison, et **La valeur « plein » de la colonne stock n'est pas un nombre (id de déclinaison de produit 25)**.
 
-Une ligne refusée n'empêche pas les autres : les lignes correctes sont écrites. Corrigez les lignes refusées dans le fichier et renvoyez-les seules.
+Une ligne refusée n'empêche pas les lignes correctes d'être écrites. Corrigez les lignes refusées dans le fichier et renvoyez-les seules.
 
-Si le fichier lui-même est inutilisable (une colonne manquante, par exemple), l'import échoue en entier et le stock reste comme avant. La raison s'affiche dans un message d'erreur sur le formulaire ou, sur la page dédiée, en rouge sous le badge **En échec**. Le bouton **Retour à l'import** de cette page revient au formulaire.
+Si le fichier lui-même est inutilisable, par exemple s'il manque une colonne, l'import échoue en entier et le stock reste comme avant. La raison s'affiche dans un message d'erreur sur le formulaire ou, sur la page dédiée, en rouge sous le badge **En échec**. Le bouton **Retour à l'import** de cette page revient au formulaire.
 
 ## Le résultat
 
-Le stock des combinaisons listées est celui du fichier. Ouvrez la fiche d'un produit, onglet **Combinaisons**, pour le vérifier (voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/)).
+Le stock des combinaisons listées est celui du fichier. Ouvrez la fiche d'un produit, onglet **Prix et stock**, pour le vérifier (voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/)).

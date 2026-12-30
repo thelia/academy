@@ -1,11 +1,11 @@
 ---
-translatedFrom: '5fc3fafebf1a'
+translatedFrom: '45b52530b15e'
 title: Limit a product to certain countries
 description: Create a group of countries, choose whether it forbids those countries or is the only one served, then attach products to it.
 sidebar:
   order: 230
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-destination-restrictions
   - thelia-templates/default-twig:configuration/index.html.twig:64
@@ -61,7 +61,7 @@ The list shows one group per row: its **Title**, its **Code**, its **Mode**, whe
 The two modes:
 
 - **Listed destinations are refused**: the countries in the list are forbidden. All others are served. Example: a list with Germany for a product you do not deliver to Germany.
-- **Only listed destinations are served**: only the countries in the list are served. All others are refused. Example: a list with metropolitan France for a product delivered only in France.
+- **Only listed destinations are served**: only the countries in the list are served. All others are refused. Example: a list with mainland France for a product delivered only in France.
 
 Once the group is created, its edit page opens.
 
@@ -84,7 +84,7 @@ To target a region rather than a whole country:
 2. Click **Choose the region**.
 3. In the list that appears, choose the region, then click **Add**. **Whole country** adds the entire country.
 
-A region is a subdivision of a country. On the demo shop, metropolitan France offers its departments, such as **Ain** or **Aisne**. Only countries that have regions in the shop are offered in this list.
+A region is a subdivision of a country. On the demo shop, mainland France offers its departments, such as **Ain** or **Aisne**. Only countries that have regions in the shop are offered in this list.
 
 To remove a row, click **Remove**.
 
@@ -97,7 +97,7 @@ To remove a row, click **Remove**.
 
 ![Destination restrictions block of a product page, with the Destination restriction list and the Attach button](../../../../assets/captures/en/catalog/product-destination-restrictions/product-card.png)
 
-The attachment saves by itself: there is no **Save** button. The group then appears in the block, with its mode.
+The attachment saves by itself, so there is no **Save** button. The group then appears in the block, with its mode.
 
 ![Group attached to a product page, with the Detach button](../../../../assets/captures/en/catalog/product-destination-restrictions/product-attached.png)
 
@@ -111,7 +111,7 @@ On the product page, the shop lists the countries served or refused, followed by
 
 With the **Listed destinations are refused** mode, the note reads "Cannot be delivered to:" followed by the countries.
 
-When the customer's address is refused, the page also shows "This product cannot be delivered to your address." The product is refused at three moments: when it is added to the cart, at the address step and at checkout. The shop checks the delivery address, except for a virtual product (a file to download), for which it checks the billing address.
+When the customer's address is refused, the page also shows "This product cannot be delivered to your address." The product is refused at three moments: when it is added to the cart, at the address step and at checkout. The shop checks the delivery address, except for a virtual product, that is, a file to download, for which it checks the billing address.
 
 ## Pause or delete a group
 
@@ -120,4 +120,4 @@ When the customer's address is refused, the page also shows "This product cannot
 
 ## The result
 
-The product is refused to the addresses the group does not allow, and the customer reads your reason on the product page. The group is found under **Configuration**, **Destination restrictions**.
+The product is refused for the addresses the group does not allow, and the customer reads your reason on the product page. The group is found under **Configuration**, **Destination restrictions**.

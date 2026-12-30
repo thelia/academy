@@ -4,7 +4,7 @@ description: Offrir les frais de port d'un produit, ajouter un supplément pour 
 sidebar:
   order: 220
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-shipping-options
   - thelia-templates/default-twig:catalog/product/edit.html.twig:111
@@ -29,7 +29,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:44
 ---
 
-Par défaut, les frais de port d'une commande dépendent du mode de livraison choisi par le client. Pour un produit, vous pouvez en décider autrement : le livrer gratuitement, facturer un supplément pour un article encombrant ou lui interdire un transporteur.
+Par défaut, les frais de port d'une commande dépendent du mode de livraison choisi par le client. Pour un produit, vous pouvez en décider autrement, par exemple le livrer gratuitement, facturer un supplément pour un article encombrant ou lui interdire un transporteur.
 
 **Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)) et au moins un mode de livraison actif (voir [Activer un mode de livraison](/payment-delivery/enable-delivery/)).
 
@@ -52,17 +52,17 @@ Les réglages de livraison sont dans la colonne de droite, dans le bloc **Livrai
 
 ![Case Livraison offerte pour ce produit cochée](../../../assets/captures/fr/catalog/product-shipping-options/free-shipping.png)
 
-Les champs du supplément disparaissent dès que la case est cochée : un produit offert n'a pas de supplément. Le montant saisi avant est conservé, mais il n'est pas appliqué.
+Les champs du supplément disparaissent dès que la case est cochée, puisqu'un produit livré gratuitement n'a pas de supplément. Le montant saisi avant est conservé, mais il n'est pas appliqué.
 
 Voici ce que cela change pour le client :
 
-- Si la commande ne contient que des produits offerts, les frais de port sont de 0.
+- Si la commande ne contient que des produits à livraison offerte, les frais de port sont de 0.
 - Si elle contient aussi d'autres produits, le transporteur calcule le prix sur ces autres produits seulement.
-- Sur un produit virtuel (un fichier à télécharger), cette case n'a aucun effet, pas plus que le supplément.
+- Sur un produit virtuel, c'est-à-dire un fichier à télécharger, cette case n'a aucun effet, pas plus que le supplément.
 
 ## Étape 3 : ajouter un supplément de livraison
 
-Le supplément s'ajoute aux frais de port de la commande. Il sert pour les produits lourds ou fragiles.
+Le supplément s'ajoute aux frais de port de la commande. Il sert pour les produits lourds ou fragiles. Quand les **Conditions commerciales** d'un client lui offrent le port à partir d'un montant, le supplément est offert aussi.
 
 1. Vérifiez que **Livraison offerte pour ce produit** est décochée.
 2. Dans **Supplément de livraison (HT)**, saisissez le montant, par exemple `12`. HT veut dire hors taxes, c'est-à-dire sans la TVA. Le montant est dans la devise par défaut de la boutique, affichée à droite du champ. Laissez `0` pour ne pas appliquer de supplément.
@@ -74,7 +74,7 @@ Le supplément s'ajoute aux frais de port de la commande. Il sert pour les produ
 La différence entre les deux choix se voit avec la quantité. Avec un supplément de 12 :
 
 - **Par unité** : un client qui commande 3 bancs paie 36 de supplément.
-- **Par ligne de panier** : il paie 12, quelle que soit la quantité. Une ligne de panier est un produit, avec sa combinaison (sa variante, par exemple une couleur), quel que soit le nombre d'exemplaires.
+- **Par ligne de panier** : il paie 12, quelle que soit la quantité. Une ligne de panier est un produit avec sa combinaison, c'est-à-dire sa variante, par exemple une couleur. Le nombre d'exemplaires ne la change pas.
 
 ## Étape 4 : interdire un transporteur pour ce produit
 
@@ -86,11 +86,11 @@ Un transporteur exclu n'est pas proposé pour une commande qui contient le produ
 
 ![Bloc Transporteurs exclus avec un transporteur dans la liste](../../../assets/captures/fr/catalog/product-shipping-options/excluded-carriers.png)
 
-Ce bloc s'enregistre tout seul : il n'y a pas de bouton **Enregistrer**. La page se recharge après l'ajout, donc enregistrez d'abord vos autres modifications.
+Ce bloc s'enregistre tout seul, donc il n'y a pas de bouton **Enregistrer**. La page se recharge après l'ajout. Enregistrez d'abord vos autres modifications.
 
 Pour autoriser à nouveau un transporteur, cliquez sur l'icône de corbeille de sa ligne (**Autoriser à nouveau**), puis sur **Confirmer**.
 
-Si vous excluez tous les transporteurs actifs qui ont une zone de livraison (un groupe de pays qu'ils desservent), ce message apparaît en haut de la fiche. Pour un produit virtuel, il apparaît seulement si vous excluez tous les transporteurs actifs :
+Si vous excluez tous les transporteurs actifs qui ont une zone de livraison, c'est-à-dire un groupe de pays qu'ils desservent, ce message apparaît en haut de la fiche. Pour un produit virtuel, il apparaît seulement si vous excluez tous les transporteurs actifs :
 
 ![Message d'avertissement quand plus aucun transporteur ne peut livrer le produit](../../../assets/captures/fr/catalog/product-shipping-options/no-carrier-warning.png)
 

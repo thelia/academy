@@ -1,11 +1,11 @@
 ---
-translatedFrom: '27e174d04a4a'
+translatedFrom: 'db5a1acdcd35'
 title: Associate products with each other
 description: Offer, on a product page, other products that go with it, complete it or replace it.
 sidebar:
   order: 180
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/related-products
   - thelia-templates/default-twig:catalog/product/edit.html.twig:77
@@ -29,7 +29,7 @@ sources:
   - thelia-templates/flexy:components/Layouts/CrossSelling/Base.php:42
 ---
 
-Associating products means telling Thelia which products to show under another product's page. For example, under a camera, a case and a memory card: customers see other items they can add to their cart.
+Associating products means telling Thelia which products to show under another product's page. For example, under a camera, you show a case and a memory card. Customers then see other items they can add to their cart.
 
 **Before you start:** the products to associate already exist in the catalog (see [Create a product](/en/catalog/create-product/)).
 
@@ -43,7 +43,7 @@ A new installation has three types:
 - **Complementary products**: what goes well with it (a mug for a coffee maker);
 - **Higher-end models**: products of the same kind, a range above.
 
-You can rename these types and create your own: see [Create a product relation type](/en/catalog/relation-types/).
+You can rename these types and create your own (see [Create a product relation type](/en/catalog/relation-types/)).
 
 ## Step 1: open the Related tab
 
@@ -57,7 +57,7 @@ The screen first shows **Related content** (to link site content to this product
 
 ![The product's association blocks](../../../../assets/captures/en/catalog/related-products/blocks.png)
 
-Each block's table lists the products already associated. In the example, the product "Horatio" has two accessories: "Travis" and "Stacy". A green check next to a name means the product is online. A grey cross means it is offline: it stays in the list, but visitors do not see it on the store.
+Each block's table lists the products already associated. In the example, the product "Horatio" has two accessories: "Travis" and "Stacy". A green check next to a name means the product is online. A gray cross means it is offline. It then stays in the list, but visitors do not see it on the store.
 
 ## Step 2: search for the product to associate
 
@@ -67,7 +67,7 @@ Each block's table lists the products already associated. In the example, the pr
 
 ![Searching for a product in the Complementary products block](../../../../assets/captures/en/catalog/related-products/search.png)
 
-A list of products appears under the field, with the reference in parentheses. It shows 20 products at most: type more letters to narrow it down. The product itself is not in the list, nor are the ones already in this block. The search looks at the title in all the store's languages.
+A list of products appears under the field, with the reference in parentheses. It shows 20 products at most, so type more letters if yours is not there. The product itself is not in the list, nor are the ones already in this block. The search looks at the title in all the store's languages.
 
 ## Step 3: add the product
 
@@ -76,9 +76,9 @@ A list of products appears under the field, with the reference in parentheses. I
 
 ![Product chosen, + button active](../../../../assets/captures/en/catalog/related-products/picked.png)
 
-The **+** button stays grey until you choose a product from the list. A product typed by hand without being chosen is not added.
+The **+** button stays gray until you choose a product from the list. A product typed by hand without being chosen is not added.
 
-The page reloads and the product appears in the block's table. When the type is reciprocal, like **Complementary products** in a new installation, the addition works both ways: the product you chose also gets yours in its own block. A type that is not reciprocal adds in one direction only.
+The page reloads and the product appears in the block's table. When the type is reciprocal, like **Complementary products** in a new installation, the addition works both ways. The product you chose also gets yours in its own block. A type that is not reciprocal adds in one direction only.
 
 ## Step 4: change the order
 

@@ -1,39 +1,39 @@
 ---
-translatedFrom: '03064ced9e29'
+translatedFrom: '2a8a6e7b9848'
 title: Create a product bundle
 description: Sell several products together as one product, choose its price, set up its components and see what the customer sees.
 sidebar:
   order: 290
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:catalog/create-bundle
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:155
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:429
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:161
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:435
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:9
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3179
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3227
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:63
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:127
   - thelia-templates/default-twig:catalog/product/_bundle_tab.html.twig:205
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:180
   - thelia-templates/default-twig:assets/controllers/bo-bundle-settings_controller.js
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3177
-  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1042
-  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1040
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3225
+  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1051
+  - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:1049
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundlePriceMode.php:20
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleDiscountType.php:19
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:284
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:391
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:296
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleCompositionService.php:430
   - thelia-templates/default-twig:src/Controller/Catalog/ProductBundleController.php:223
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleAvailability.php:146
-  - thelia/thelia:core/lib/Thelia/Domain/Pricing/BundleQuoter.php:66
-  - thelia/thelia:core/lib/Thelia/Model/OrderProduct.php:104
-  - thelia/thelia:CHANGELOG.md:16
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Bundle/BundleAvailability.php:189
+  - thelia/thelia:core/lib/Thelia/Domain/Pricing/BundleQuoter.php:68
+  - thelia/thelia:core/lib/Thelia/Model/OrderProduct.php:105
+  - thelia/thelia:CHANGELOG.md:618
   - thelia-templates/flexy:components/Organisms/BundleComposition/Base.html.twig:41
   - thelia-templates/flexy:components/Organisms/BundleComposition/Base.html.twig:60
   - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:535
   - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:473
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:680
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:691
   - thelia-templates/flexy:src/Service/BundleSelectionService.php:141
   - thelia-templates/pdf:invoice.html.twig:243
   - thelia-templates/pdf:delivery.html.twig:232
@@ -41,7 +41,7 @@ sources:
 
 A bundle sells several products together as one product. For example, a "Nigel living room set" brings together a Nigel sofa, two Victoria armchairs and, if the customer wants, one or two Nibbler stools, with 10% off.
 
-The customer adds the bundle to the cart in one go. You do not manage a separate stock: the bundle is served from the stock of each product it contains.
+The customer adds the bundle to the cart in one go. You do not manage a separate stock, because the bundle is served from the stock of each product it contains.
 
 **Before you start:** the products that make up the bundle already exist in your catalog. The bundle in the example is not in the demo data: it was created for this page.
 
@@ -53,7 +53,7 @@ A bundle is a product like any other. Create it as described in [Create a produc
 - **Product title**: Nigel living room set
 - **Default product category**: Living Room
 
-Create a new product for the bundle. A product that already has several combinations (for example several colors) cannot become a bundle. The bundle messages also call a combination a "sale element": Thelia says so with the message **Product … has … sale elements: a bundle has a single one, so it cannot become a bundle.**
+Create a new product for the bundle. A product that already has several combinations, for example several colors, cannot become a bundle. The bundle messages also call a combination a "sale element". Thelia says so with the message **Product … has … sale elements: a bundle has a single one, so it cannot become a bundle.**
 
 ## Step 2: make it a bundle and choose its price
 
@@ -111,7 +111,7 @@ The **Components** list shows what the bundle contains. The **Required** or **Op
 
 ![Components list: Nigel 1 time and Victoria 2 times, required, Nibbler optional from 0 to 2](../../../../assets/captures/en/catalog/create-bundle/components.png)
 
-To change a quantity, click the pencil on the line, edit the fields, then click **Save**. The combination of a component cannot be changed: remove the component with the trash can, then add the other combination.
+To change a quantity, click the pencil on the line, edit the fields, then click **Save**. The combination of a component cannot be changed. Remove the component with the trash can, then add the other combination.
 
 ![Edit this component window for the Nibbler stool](../../../../assets/captures/en/catalog/create-bundle/edit-component.png)
 
@@ -125,9 +125,9 @@ In the example, the price is calculated on the default composition, that is, wit
 
 - **Sum of the components**: €638.00 for the sofa, plus 2 × €138.00 for the armchairs, which makes €914.00 excl. tax.
 - **Bundle price**: €914.00 minus 10%, which makes €822.60 excl. tax.
-- **Availability**: 46 blue sofas and 34 black armchairs in stock. Each bundle takes 1 sofa and 2 armchairs: the sofas are enough for 46 bundles, the armchairs for 17. The smaller of the two numbers gives 17 bundles that can be ordered.
+- **Availability**: 46 blue sofas and 34 black armchairs in stock. Each bundle takes 1 sofa and 2 armchairs, so the sofas are enough for 46 bundles and the armchairs for 17. The smaller of the two numbers gives 17 bundles that can be ordered.
 
-The stock you would enter for the bundle's own product is not used: the **Combinations** tab says so.
+The stock you would enter for the bundle's own product is not used: the **Prices & stock** tab says so.
 
 If the block shows **A required component is offline or deleted: this bundle cannot be sold.** or **A component is out of stock: this bundle cannot be ordered for now.**, put the product back online or restock it.
 

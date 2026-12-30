@@ -1,48 +1,29 @@
 ---
-translatedFrom: '5e1c302fe17a'
+translatedFrom: 'cefe01a10799'
 title: Sell on preorder and follow your stock
 description: Choose what happens when a product runs out of stock, set a restock date, reserve the stock of carts and follow the preorders.
 sidebar:
   order: 310
 thelia: '3.5.0'
-verified: 2026-11-09
+verified: 2026-12-30
 sources:
   - capture:catalog/sell-on-preorder
   - thelia-templates/default-twig:catalog/product/edit.html.twig:68
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:8
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:15
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:16
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:20
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:24
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:25
-  - thelia-templates/default-twig:catalog/product/_combination_sellable.html.twig:33
-  - thelia-templates/default-twig:catalog/product/_combination_sellable.html.twig:39
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:154
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:299
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:352
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:353
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:354
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3477
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3482
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3485
+  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig
+  - thelia-templates/default-twig:catalog/product/_combination_sellable.html.twig
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig
+  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php
   - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:configuration/store/index.html.twig:154
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:241
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:246
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:255
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:260
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3488
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3490
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3493
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:238
-  - thelia-templates/default-twig:catalog/preorders.html.twig:63
-  - thelia-templates/default-twig:catalog/preorders.html.twig:69
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php
+  - thelia-templates/default-twig:catalog/preorders.html.twig
   - thelia-templates/default-twig:src/Controller/Catalog/PreorderTrackingController.php:42
   - thelia-templates/default-twig:src/Repository/PreorderTrackingRepository.php:36
   - thelia-templates/default-twig:src/Repository/PreorderTrackingRepository.php:63
   - thelia-templates/default-twig:src/Repository/PreorderTrackingRepository.php:133
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php:21
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php:32
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/SellableStock.php:59
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/PreorderRule.php:29
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/StockSettings.php:38
@@ -53,7 +34,6 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/LowStockCrossingListener.php:53
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/LowStockAlertMailer.php:53
   - thelia/thelia:core/lib/Thelia/Mailer/MailerFactory.php:222
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:1148
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:39
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:55
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:58
@@ -62,16 +42,13 @@ sources:
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.html.twig:15
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:689
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:293
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:564
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:572
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:588
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/PreorderRule.php:43
   - thelia-templates/email:low_stock_alert.html.twig:17
 ---
 
 By default, a product at zero stock can no longer be sold. You can instead keep selling it as a preorder, with a restock date, and keep the last item for the customer who put it in their cart.
 
-A preorder is a sale made before the stock arrives: the customer orders, and you deliver when the stock comes in. For example, the blue Stacy armchair is sold out and you expect 10 more at the beginning of March.
+A preorder is a sale made before the stock arrives. The customer orders, and you deliver when the stock comes in. For example, the blue Stacy armchair is sold out and you expect 10 more at the beginning of March.
 
 **Before you start:** the product exists and its stock is entered. See [Create a product](/en/catalog/create-product/) and [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/).
 
@@ -81,21 +58,23 @@ This choice is made for each combination. A combination is a variant of the prod
 
 1. In the left menu, click **Catalog**, then **Products**.
 2. Open the product, for example Stacy.
-3. Click the **Combinations** tab.
+3. Click the **Prices & stock** tab.
 4. Find the combination, for example the one of the blue armchair (**Colors: Blue** in the demo).
-5. In **At zero stock**, choose one of the three options.
+5. Click **Show the other fields**.
+6. In **At zero stock**, choose one of the options.
 
 ![Stock settings of a combination: At zero stock, Restock date and Low stock threshold](../../../../assets/captures/en/catalog/sell-on-preorder/stock-fields.png)
 
-The three options:
+The options:
 
 - **Refuse the sale**: this is the starting setting. At zero, the customer can no longer order.
 - **Keep selling**: the customer can order any quantity, even with no stock.
 - **Sell up to a limit (preorder)**: the customer can order up to a limit that you set.
+- **Sell and order from the supplier**: sales go on without limit. Once the order is paid, the store creates a supplier order for what is missing. Depending on the supplier's settings, it is sent on its own or stays a draft for you to send. This choice is accepted only for a combination that has an active supplier you still order from.
 
-With the last option, an empty field appears below it, with the grayed hint **Preorder limit**, which disappears when you enter a number. Enter the number of units that can be sold below zero, for example 10. With a stock of 0 and a limit of 10, you sell 10 units, then the 11th is refused.
+With the preorder limit, an empty field appears below it, with the grayed hint **Preorder limit**, which disappears when you enter a number. Enter the number of units that can be sold below zero, for example 10. With a stock of 0 and a limit of 10, you sell 10 units, then the 11th is refused.
 
-For a product without combinations, the same fields are in the **Stock** block of the **Combinations** tab.
+For a product without combinations, the same fields are on the **This product, without combination** line.
 
 ## Step 2: give the restock date
 
@@ -104,7 +83,7 @@ For a product without combinations, the same fields are in the **Stock** block o
 
 The date is shown to the customer as soon as the sale goes below the stock. Without a date, the store only says that it is a preorder.
 
-Under the **Stock** field (or **Stock quantity** for a product without combinations), a line **Sellable: 10** shows how many units the customer can still order: the stock, plus the preorder limit, minus the units that carts are holding. Hover over the information icon to see what the carts are holding.
+On the right of the **Stock** field, an icon shows how many units the customer can still order. Hover over it to read, for example, **Sellable: 10 on preorder** and what the carts are holding. This number is the stock, plus the preorder limit, minus the units held in carts.
 
 ## Step 3: set the cart reservation
 
@@ -125,12 +104,12 @@ The checkout is the series of screens the customer goes through between the cart
 
 ## Step 4: get warned before you run out
 
-The store writes to you when the stock of a combination falls to a low level: the low stock threshold.
+The store writes to you when the stock of a combination falls to a low level, called the low stock threshold.
 
 1. In the **Stock** block of the store configuration, enter the threshold for the whole store in **Low stock threshold**, for example 5. This is the starting setting.
 2. For a combination that needs another threshold, enter it in its own **Low stock threshold** field (step 1). When it is left empty, the store threshold applies. The screen shows it in gray inside the field.
 
-The e-mail is sent when the stock goes from above the threshold to equal to or below it. It is sent once, not for every sale that follows. It gives the product, the combination reference, the remaining stock and the threshold.
+The e-mail is sent when the stock, which was above the threshold, reaches it or goes below it. It is not sent again for every sale that follows. It gives the product, the combination reference, the remaining stock and the threshold.
 
 It is sent to the addresses in the **Email addresses of notification recipients** field of the **Store info** screen.
 
@@ -141,7 +120,7 @@ When customers have ordered below zero stock, you need to know how many to order
 1. In the left menu, click **Orders**.
 2. Click **Preorders**.
 
-![Catalog menu, with Preorder follow-up](../../../../assets/captures/en/catalog/sell-on-preorder/menu.png)
+![Orders menu, with Preorders](../../../../assets/captures/en/catalog/sell-on-preorder/menu.png)
 
 The screen lists each combination sold below zero stock:
 
@@ -151,9 +130,9 @@ The screen lists each combination sold below zero stock:
 - **Open orders**: the number of orders that contain a preorder of this combination and that are not shipped, canceled or refunded.
 - **Restock date**: the one you entered. The nearest dates come first, and the combinations with no restock date come last.
 
-**To order** is not the sum of the preorder lines: the first units of an order may have been served by the stock that was left.
+**To order** is not the sum of the preorder lines, because the first units of an order may have been served by the stock that was left.
 
-When you receive the stock, enter it in the combination's **Stock** field. The line leaves the screen as soon as the stock is no longer below zero.
+When you receive the stock, enter it in the **Stock** field of the **Prices & stock** tab. The line leaves the screen as soon as the stock is no longer below zero.
 
 ## What the customer sees
 
@@ -169,4 +148,4 @@ The **Pre-order** tag shows as long as the next unit sold goes beyond the availa
 
 ## The result
 
-A combination at zero stock sells up to the limit you chose, with its restock date. The **Preorder follow-up** screen tells you what is left to order, and you receive an e-mail when the stock falls to the threshold.
+A combination at zero stock sells up to the limit you chose, with its restock date. The **Preorder follow-up** screen tells you what is left to order, and you receive an e-mail when the stock reaches the threshold.

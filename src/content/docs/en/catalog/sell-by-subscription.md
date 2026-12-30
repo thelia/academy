@@ -1,11 +1,11 @@
 ---
-translatedFrom: '9400b3aa625f'
+translatedFrom: '19a60e390fb0'
 title: Sell a product by subscription
 description: Create subscription plans on a product, choose the period, the trial, the commitment and the price of an installment, and know what the customer sees.
 sidebar:
   order: 340
 thelia: '3.5.0'
-verified: 2026-11-16
+verified: 2026-12-30
 sources:
   - capture:catalog/sell-by-subscription
   - thelia-templates/default-twig:catalog/product/_plans_tab.html.twig:12
@@ -29,13 +29,13 @@ A subscription lets you sell a product once, then bill it every period without t
 
 Example: a box of products delivered every month at 12.50 excl. tax, with a 7-day trial.
 
-**Before you start:** the product exists and is online (see [Create a product](/en/catalog/create-product/)). A payment module must be able to charge a card that is already stored, without the customer. No module shipped with Thelia does it yet: without such a module, the plans are shown but the customer cannot pay for a first subscription.
+**Before you start:** the product exists and is online (see [Create a product](/en/catalog/create-product/)). A payment module must be able to charge a card that is already stored, without the customer. No module shipped with Thelia does it yet, and without such a module the plans are shown but the customer cannot pay for a first subscription.
 
 ## Step 1: open the plans tab
 
 1. In the left menu, click **Catalog**, then **Products**.
 2. Open the product to sell by subscription.
-3. Click the **Subscription plans** tab.
+3. Click the **Subscription plans** tab. If it is not in the tab bar, open the **More** menu at the end of the bar.
 
 ![Product sheet, Subscription plans tab outlined](../../../../assets/captures/en/catalog/sell-by-subscription/tab.png)
 
@@ -77,7 +77,7 @@ On the product page, the plans are shown next to **One-time purchase**, with the
 ![Product page of the shop, with the one-time purchase and two plans](../../../../assets/captures/en/catalog/sell-by-subscription/shop.png)
 
 - The customer must be signed in. A visitor sees the plans with **Sign in to subscribe**.
-- A cart that holds a subscription holds nothing else: one order takes one subscription, with the payment method that will serve the following installments.
+- A cart that holds a subscription holds nothing else. One order takes one subscription, with the payment method that will serve the following installments.
 - With a trial, the first order is at 0 and the cart gives the date of the first charge.
 - A product whose price is on request offers no plan.
 

@@ -4,10 +4,10 @@ description: Ajouter une marque, lui donner une présentation et un logo, puis y
 sidebar:
   order: 110
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-brand
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:291
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:294
   - thelia-templates/default-twig:catalog/brand/list.html.twig:23
   - thelia-templates/default-twig:catalog/brand/list.html.twig:34
   - thelia-templates/default-twig:catalog/brand/_create_modal.html.twig:13
@@ -20,10 +20,10 @@ sources:
   - thelia-templates/default-twig:src/Controller/Catalog/BrandController.php:88
   - thelia-templates/default-twig:src/Controller/Catalog/BrandController.php:99
   - thelia-templates/default-twig:src/Controller/Catalog/BrandController.php:300
-  - thelia-templates/default-twig:catalog/brand/edit.html.twig:35
-  - thelia-templates/default-twig:catalog/brand/edit.html.twig:109
-  - thelia-templates/default-twig:catalog/brand/edit.html.twig:134
-  - thelia-templates/default-twig:catalog/brand/edit.html.twig:212
+  - thelia-templates/default-twig:catalog/brand/edit.html.twig:39
+  - thelia-templates/default-twig:catalog/brand/edit.html.twig:114
+  - thelia-templates/default-twig:catalog/brand/edit.html.twig:139
+  - thelia-templates/default-twig:catalog/brand/edit.html.twig:217
   - thelia-templates/default-twig:catalog/product/edit.html.twig:258
   - thelia-templates/flexy:brand.html.twig:26
   - thelia-templates/flexy:brand.html.twig:29
@@ -56,7 +56,7 @@ Une fenêtre **Ajouter une nouvelle marque** s'ouvre.
 
 ![Fenêtre Ajouter une nouvelle marque](../../../assets/captures/fr/catalog/create-brand/modal.png)
 
-1. Dans **Nom de la marque**, saisissez le nom du fabricant, par exemple `Atelier Lumière`. Ce champ est obligatoire : il porte une étoile.
+1. Dans **Nom de la marque**, saisissez le nom du fabricant, par exemple `Atelier Lumière`. Ce champ est obligatoire, comme l'indique son étoile.
 2. Laissez **Cette marque est en ligne** cochée (elle l'est par défaut) pour que la marque soit visible tout de suite. Décochée, la marque est créée hors ligne : les fiches de ses produits n'affichent pas de lien vers elle.
 3. Cliquez sur **Créer**.
 
@@ -73,10 +73,10 @@ Dans l'onglet **Général** :
 1. **Résumé** (facultatif) : une phrase de présentation, affichée sous le nom de la marque. Exemple : `Le mobilier audacieux qui ne passe pas inaperçu.`
 2. **Description détaillée** (facultatif) : un texte plus long. Sur la page de la boutique, il s'affiche plus bas, et un lien **Lire la suite** sous le résumé y mène.
 3. **Conclusion** (facultatif) : un court texte affiché en petits caractères après la description.
-4. **Sélectionnez le logo de la marque** : choisissez l'image qui servira de logo. La liste ne propose que les images déjà envoyées : tant qu'il n'y en a pas, la fiche affiche **Téléversez des images dans l'onglet Images avant de choisir un logo.** Cliquez sur **Aller à l'onglet Images**, envoyez votre fichier, puis revenez dans l'onglet **Général** pour le choisir. Le bouton rond barré, à côté des images, retire le logo.
+4. **Sélectionnez le logo de la marque** : choisissez l'image qui servira de logo. La liste ne propose que les images déjà envoyées. Tant qu'il n'y en a pas, la fiche affiche **Téléversez des images dans l'onglet Images avant de choisir un logo.** Cliquez sur **Aller à l'onglet Images**, envoyez votre fichier, puis revenez dans l'onglet **Général** pour le choisir. Le bouton rond barré, à côté des images, retire le logo.
 5. Cliquez sur **Enregistrer** pour garder vos changements et rester sur la fiche, ou sur **Enregistrer et fermer** pour revenir à la liste.
 
-Les textes sont enregistrés pour la langue choisie en haut à droite de la fiche (le sélecteur **FR** sur la capture). Pour une boutique en plusieurs langues, changez de langue et saisissez les textes de cette langue. Le logo, lui, est le même dans toutes les langues.
+Les textes sont enregistrés pour la langue choisie dans le sélecteur en haut à droite de la fiche, **FR** sur la capture. Pour une boutique en plusieurs langues, changez de langue et saisissez les textes de cette langue. Le logo, lui, est le même dans toutes les langues.
 
 ## Étape 4 : régler l'adresse de la page
 
@@ -111,6 +111,6 @@ Pour rattacher la marque à beaucoup de produits d'un coup, voir [Modifier plusi
 
 ## Le résultat
 
-La page de la marque affiche son nom, son résumé, le nombre de produits en ligne rattachés et leur liste, avec des filtres, puis sa description. En haut, elle montre les images en ligne de l'onglet **Images** de la marque, et non seulement l'image choisie comme logo : gardez une seule image en ligne, celle du logo.
+La page de la marque affiche son nom, son résumé, le nombre de produits en ligne rattachés et leur liste, avec des filtres, puis sa description. En haut, elle montre toutes les images en ligne de l'onglet **Images** de la marque, et pas seulement l'image choisie comme logo. Gardez donc une seule image en ligne, celle du logo.
 
 La fiche de chaque produit rattaché affiche le nom de la marque avec un lien vers cette page, quand la marque est en ligne. Vous retrouvez la marque dans **Catalogue**, **Marques**.

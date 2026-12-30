@@ -4,7 +4,7 @@ description: Définir un choix proposé au client, comme la taille ou la couleur
 sidebar:
   order: 120
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-attribute
   - thelia-templates/default-twig:configuration/index.html.twig:35
@@ -17,7 +17,7 @@ sources:
   - thelia-templates/default-twig:src/Form/Attribute/AttributeType.php:53
   - thelia-templates/default-twig:src/Controller/Configuration/AttributeController.php:98
   - thelia-templates/default-twig:src/Controller/Configuration/AttributeController.php:235
-  - thelia-templates/default-twig:src/Controller/Configuration/AttributeController.php:365
+  - thelia-templates/default-twig:src/Controller/Configuration/AttributeController.php:371
   - thelia-templates/default-twig:configuration/attribute/edit.html.twig:22
   - thelia-templates/default-twig:configuration/attribute/edit.html.twig:24
   - thelia-templates/default-twig:configuration/attribute/edit.html.twig:27
@@ -32,8 +32,8 @@ sources:
   - thelia-templates/default-twig:src/Controller/Configuration/AttributeAvController.php:143
   - thelia-templates/default-twig:assets/controllers/bo-inline-edit_controller.js:4
   - thelia-templates/default-twig:components/SaveModeToolbar/SaveModeToolbar.html.twig:35
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:342
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:709
+  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:351
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:711
   - thelia/thelia:core/lib/Thelia/Action/Attribute.php:36
   - thelia/thelia:core/lib/Thelia/Action/Attribute.php:48
   - thelia/thelia:core/lib/Thelia/Action/Attribute.php:95
@@ -52,7 +52,7 @@ Une déclinaison est un choix que le client fait avant d'acheter un produit, par
 
 ![Page Configuration, carte Déclinaisons produit](../../../assets/captures/fr/catalog/create-attribute/configuration.png)
 
-La page s'intitule **Gestion des déclinaisons**. Son fil d'Ariane, la ligne de liens en haut de la page, la nomme **Attributs** : c'est le même écran.
+La page s'intitule **Gestion des déclinaisons**.
 
 ## Étape 2 : créer la déclinaison
 
@@ -61,7 +61,7 @@ La page s'intitule **Gestion des déclinaisons**. Son fil d'Ariane, la ligne de 
 ![Liste des déclinaisons, bouton Ajouter une déclinaison](../../../assets/captures/fr/catalog/create-attribute/list.png)
 
 2. Dans la fenêtre **Créer une nouvelle déclinaison**, saisissez dans **Titre** le nom du choix, par exemple `Taille`. Ce champ est obligatoire.
-3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : cochée ou non, la nouvelle déclinaison est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 5). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
+3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : qu'elle soit cochée ou non, la nouvelle déclinaison est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 5). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
 4. Cliquez sur **Créer**.
 
 ![Fenêtre Créer une nouvelle déclinaison, titre Taille saisi](../../../assets/captures/fr/catalog/create-attribute/modal.png)
@@ -85,13 +85,13 @@ La page se recharge et la valeur apparaît dans le tableau. Recommencez pour `M`
 
 Dans le tableau des valeurs :
 
-- pour corriger une valeur, cliquez dans son champ, changez le texte, puis appuyez sur Entrée ou cliquez ailleurs : la modification est enregistrée tout de suite. Une valeur ne peut pas être laissée vide ;
+- pour corriger une valeur, cliquez dans son champ, changez le texte, puis appuyez sur Entrée ou cliquez ailleurs. La modification est enregistrée tout de suite. Une valeur ne peut pas être laissée vide ;
 - pour changer l'ordre, glissez la ligne par la poignée à gauche de la ligne (une info-bulle indique « Glisser pour réordonner ») ;
 - pour retirer une valeur, cliquez sur la corbeille de sa ligne, puis confirmez la question **Supprimer cette valeur ?**.
 
 ## Étape 4 : renommer la déclinaison
 
-Le titre, le **Résumé**, la **Description détaillée** et la **Conclusion** (ces trois champs sont facultatifs) se modifient dans le bloc **Général**.
+Le titre, le **Résumé**, la **Description détaillée** et la **Conclusion** se modifient dans le bloc **Général**. Les trois derniers sont facultatifs.
 
 1. Changez le texte voulu.
 2. Cliquez sur **Enregistrer** pour rester sur la page, ou sur **Enregistrer et fermer** pour revenir à la liste. **Fermer** quitte la page sans enregistrer.
@@ -107,7 +107,7 @@ Une déclinaison n'apparaît dans la fiche d'un produit que si le gabarit de ce 
 
 Ces deux actions sont aussi dans le menu à trois points de chaque ligne de la liste.
 
-Sur un produit dont le gabarit contient la déclinaison, l'onglet **Combinaisons** propose **Ajouter une combinaison** : une liste de choix par déclinaison, avec une entrée **- Non utilisé -** pour ne pas s'en servir. Le prix et le stock de chaque combinaison se règlent dans [Fixer le prix, la TVA et le stock](/catalog/set-price-stock/).
+Sur un produit dont le gabarit contient la déclinaison, l'onglet **Prix et stock** propose **Ajouter une combinaison**, avec une liste de choix par déclinaison et une entrée **- Non utilisé -** pour ne pas s'en servir. Le prix et le stock de chaque combinaison se règlent dans [Fixer le prix, la TVA et le stock](/catalog/set-price-stock/).
 
 ## Le résultat
 

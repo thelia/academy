@@ -4,7 +4,7 @@ description: Vendre une gravure, un message, une date ou un fichier à imprimer 
 sidebar:
   order: 225
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:catalog/product-options
   - thelia-modules/Option:Readme.md
@@ -34,7 +34,7 @@ sources:
 
 Une option est un service ou un ajout payant vendu avec un produit : un emballage cadeau, une gravure, une garantie. Le client la choisit sur la page du produit. Elle peut aussi lui demander un texte, une date ou un fichier.
 
-**Avant de commencer :** il faut Thelia 3.1 au minimum, le module Option en version 3.1.0, activé (voir [Installer, activer ou désactiver un module](/settings/manage-modules/)), et un produit existant (voir [Créer un produit](/catalog/create-product/)).
+**Avant de commencer :** il faut Thelia 3.1 au minimum, le module Option en version 3.1.0 ou plus récente, activé (voir [Installer, activer ou désactiver un module](/settings/manage-modules/)), et un produit existant (voir [Créer un produit](/catalog/create-product/)).
 
 ## Étape 1 : créer l'option
 
@@ -87,7 +87,7 @@ Le supplément compte pour chaque exemplaire. Deux produits gravés coûtent deu
 
 ## Étape 3 : rattacher l'option à un produit
 
-1. Ouvrez la fiche du produit, puis l'onglet **Options**.
+1. Ouvrez la fiche du produit, puis l'onglet **Options**. S'il n'est pas dans la barre des onglets, ouvrez le menu **Plus**, au bout de la barre.
 2. Dans **Gestion des options payantes**, choisissez l'option.
 3. Cliquez sur **Appliquer**.
 

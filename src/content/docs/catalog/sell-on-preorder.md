@@ -4,44 +4,25 @@ description: Choisir ce qui se passe quand un produit n'est plus en stock, fixer
 sidebar:
   order: 310
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/sell-on-preorder
   - thelia-templates/default-twig:catalog/product/edit.html.twig:68
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:8
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:15
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:16
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:20
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:24
-  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig:25
-  - thelia-templates/default-twig:catalog/product/_combination_sellable.html.twig:33
-  - thelia-templates/default-twig:catalog/product/_combination_sellable.html.twig:39
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:154
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:299
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:352
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:353
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:354
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3477
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3482
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3485
+  - thelia-templates/default-twig:catalog/product/_combination_stock_fields.html.twig
+  - thelia-templates/default-twig:catalog/product/_combination_sellable.html.twig
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig
+  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php
   - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:configuration/store/index.html.twig:154
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:241
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:246
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:255
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:260
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3488
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3490
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:3493
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:238
-  - thelia-templates/default-twig:catalog/preorders.html.twig:63
-  - thelia-templates/default-twig:catalog/preorders.html.twig:69
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php
+  - thelia-templates/default-twig:catalog/preorders.html.twig
   - thelia-templates/default-twig:src/Controller/Catalog/PreorderTrackingController.php:42
   - thelia-templates/default-twig:src/Repository/PreorderTrackingRepository.php:36
   - thelia-templates/default-twig:src/Repository/PreorderTrackingRepository.php:63
   - thelia-templates/default-twig:src/Repository/PreorderTrackingRepository.php:133
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php:21
-  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php:32
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/OutOfStockPolicy.php
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/SellableStock.php:59
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/PreorderRule.php:29
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/StockSettings.php:38
@@ -52,7 +33,6 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/LowStockCrossingListener.php:53
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/LowStockAlertMailer.php:53
   - thelia/thelia:core/lib/Thelia/Mailer/MailerFactory.php:222
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:1148
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:39
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:55
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:58
@@ -61,16 +41,13 @@ sources:
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.html.twig:15
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:689
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:293
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:564
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:572
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:588
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/PreorderRule.php:43
   - thelia-templates/email:low_stock_alert.html.twig:17
 ---
 
 Par défaut, un produit à zéro stock ne se vend plus. Vous pouvez au contraire continuer à le vendre en précommande, avec une date de réassort, et garder le dernier article pour le client qui l'a mis au panier.
 
-Une précommande est une vente faite avant l'arrivée du stock : le client commande, vous livrez au réassort. Par exemple, le fauteuil Stacy en bleu est épuisé et vous attendez 10 pièces début mars.
+Une précommande est une vente faite avant l'arrivée du stock. Le client commande, et vous livrez au réassort. Par exemple, le fauteuil Stacy en bleu est épuisé et vous attendez 10 pièces début mars.
 
 **Avant de commencer :** le produit existe et son stock est saisi. Voir [Créer un produit](/catalog/create-product/) et [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/).
 
@@ -80,21 +57,23 @@ Ce choix se fait pour chaque combinaison. Une combinaison est une variante du pr
 
 1. Dans le menu de gauche, cliquez sur **Catalogue**, puis sur **Produits**.
 2. Ouvrez le produit, par exemple Stacy.
-3. Cliquez sur l'onglet **Combinaisons**.
-4. Repérez la combinaison, par exemple celle du fauteuil bleu (**Colors: Blue** dans la démo).
-5. Dans **À stock épuisé**, choisissez l'une des trois options.
+3. Cliquez sur l'onglet **Prix et stock**.
+4. Repérez la combinaison, par exemple celle du fauteuil bleu (**Couleur: Bleu** dans la démo).
+5. Cliquez sur **Voir les autres champs**.
+6. Dans **À stock épuisé**, choisissez l'une des options.
 
 ![Réglages de stock d'une combinaison : À stock épuisé, Date de réassort et Seuil de stock bas](../../../assets/captures/fr/catalog/sell-on-preorder/stock-fields.png)
 
-Les trois options :
+Les options :
 
 - **Refuser la vente** : c'est le réglage de départ. À zéro, le client ne peut plus commander.
 - **Continuer à vendre** : le client peut commander toute quantité, même sans stock.
 - **Vendre jusqu'à une limite (précommande)** : le client peut commander jusqu'à une limite que vous fixez.
+- **Vendre et commander au fournisseur** : la vente continue sans limite. Une fois la commande payée, la boutique crée une commande au fournisseur pour ce qui manque. Selon le réglage du fournisseur, elle part toute seule ou reste en brouillon pour que vous l'envoyiez. Ce choix n'est accepté que pour une combinaison qui a un fournisseur actif, et auprès duquel vous commandez encore.
 
-Avec la dernière option, un champ vide apparaît dessous, avec l'indication grisée **Limite de précommande**, qui disparaît quand vous saisissez un nombre. Saisissez le nombre d'unités vendables sous zéro, par exemple 10. Avec un stock de 0 et une limite de 10, vous vendez 10 unités, puis la 11e est refusée.
+Avec la limite de précommande, un champ vide apparaît dessous, avec l'indication grisée **Limite de précommande**, qui disparaît quand vous saisissez un nombre. Saisissez le nombre d'unités vendables sous zéro, par exemple 10. Avec un stock de 0 et une limite de 10, vous vendez 10 unités, puis la 11e est refusée.
 
-Pour un produit sans combinaison, les mêmes champs sont dans le bloc **Stock** de l'onglet **Combinaisons**.
+Pour un produit sans combinaison, les mêmes champs sont sur la ligne **Ce produit, sans combinaison**.
 
 ## Étape 2 : indiquer la date de réassort
 
@@ -103,7 +82,7 @@ Pour un produit sans combinaison, les mêmes champs sont dans le bloc **Stock** 
 
 La date est montrée au client dès que la vente se fait sous le stock. Sans date, la boutique indique seulement qu'il s'agit d'une précommande.
 
-Sous le champ **Stock** (ou **Quantité en stock** pour un produit sans combinaison), une ligne **Vendable : 10** indique combien d'unités le client peut encore commander : le stock, plus la limite de précommande, moins les unités que des paniers retiennent. Survolez l'icône d'information pour voir ce que retiennent les paniers.
+À droite du champ **Stock**, une icône indique combien d'unités le client peut encore commander. Survolez-la pour lire, par exemple, **Vendable : 10 en précommande** et ce que retiennent les paniers. Ce nombre est le stock, plus la limite de précommande, moins les unités retenues dans des paniers.
 
 ## Étape 3 : régler la réservation du panier
 
@@ -124,12 +103,12 @@ Le tunnel de commande est la suite d'écrans que le client parcourt entre le pan
 
 ## Étape 4 : être prévenu avant la rupture
 
-La boutique vous écrit quand le stock d'une combinaison passe à un niveau bas : le seuil de stock bas.
+La boutique vous écrit quand le stock d'une combinaison passe à un niveau bas, appelé seuil de stock bas.
 
 1. Dans le bloc **Stock** de la configuration de la boutique, saisissez dans **Seuil de stock bas** le seuil de toute la boutique, par exemple 5. C'est le réglage de départ.
 2. Pour une combinaison qui demande un autre seuil, saisissez-le dans son champ **Seuil de stock bas** (étape 1). Laissé vide, le seuil de la boutique s'applique. L'écran l'affiche en grisé dans le champ.
 
-L'e-mail part quand le stock passe de plus que le seuil à égal ou en dessous. Il part une seule fois, pas à chaque vente qui suit. Il indique le produit, la référence de la combinaison, le stock restant et le seuil.
+L'e-mail part quand le stock, qui était au-dessus du seuil, l'atteint ou passe en dessous. Il ne repart pas à chaque vente qui suit. Il indique le produit, la référence de la combinaison, le stock restant et le seuil.
 
 Il est envoyé aux adresses du champ **Adresses e-mail des destinataires de notifications** de l'écran **Informations de la boutique**.
 
@@ -140,7 +119,7 @@ Quand des clients ont commandé sous le stock zéro, vous devez savoir combien c
 1. Dans le menu de gauche, cliquez sur **Commandes**.
 2. Cliquez sur **Précommandes**.
 
-![Menu Catalogue, avec Suivi des précommandes](../../../assets/captures/fr/catalog/sell-on-preorder/menu.png)
+![Menu Commandes, avec Précommandes](../../../assets/captures/fr/catalog/sell-on-preorder/menu.png)
 
 L'écran liste chaque combinaison vendue sous le stock zéro :
 
@@ -150,9 +129,9 @@ L'écran liste chaque combinaison vendue sous le stock zéro :
 - **Commandes ouvertes** : le nombre de commandes qui contiennent une précommande de cette combinaison et qui ne sont ni expédiées, ni annulées, ni remboursées.
 - **Date de réassort** : celle que vous avez saisie. Les dates les plus proches sont en haut, et les combinaisons sans date de réassort viennent en dernier.
 
-**À commander** n'est pas la somme des lignes en précommande : les premières unités d'une commande ont pu être servies par le stock qui restait.
+**À commander** n'est pas la somme des lignes en précommande, car les premières unités d'une commande ont pu être servies par le stock qui restait.
 
-Quand vous recevez le stock, saisissez-le dans le champ **Stock** de la combinaison. La ligne disparaît de l'écran dès que le stock n'est plus sous zéro.
+Quand vous recevez le stock, saisissez-le dans le champ **Stock** de l'onglet **Prix et stock**. La ligne disparaît de l'écran dès que le stock n'est plus sous zéro.
 
 ## Ce que voit le client
 
@@ -168,4 +147,4 @@ Le repère **Précommande** s'affiche tant que la prochaine unité vendue dépas
 
 ## Le résultat
 
-Une combinaison à zéro stock se vend jusqu'à la limite choisie, avec sa date de réassort. L'écran **Suivi des précommandes** dit ce qu'il reste à commander, et vous recevez un e-mail quand le stock passe sous le seuil.
+Une combinaison à zéro stock se vend jusqu'à la limite choisie, avec sa date de réassort. L'écran **Suivi des précommandes** dit ce qu'il reste à commander, et vous recevez un e-mail quand le stock atteint le seuil.
