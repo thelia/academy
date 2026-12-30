@@ -44,7 +44,7 @@ Agir pour le compte d'un client, c'est ouvrir la boutique connecté comme lui, s
 
 La boutique s'ouvre avec le compte du client, ses prix, son assortiment et un panier vide. Vous restez connecté au back-office dans le même navigateur. Le lien utilisé ne vaut que deux minutes et une seule fois.
 
-Le bouton n'est pas proposé pour un client sans compte, ni pour un client dont le compte attend la confirmation de son adresse e-mail. Vous n'agissez que pour un client à la fois.
+Le bouton n'est pas proposé pour un client sans compte, pour un client [anonymisé](/customers/personal-data/), ni pour un client dont le compte attend la confirmation de son adresse e-mail. Vous n'agissez que pour un client à la fois.
 
 ## Étape 2 : travailler sous le bandeau
 

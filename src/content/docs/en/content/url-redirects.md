@@ -1,5 +1,5 @@
 ---
-translatedFrom: '5fef99951b75'
+translatedFrom: '889d52b66c0b'
 title: Redirect an old address
 description: What happens to the address of a renamed page, pages that cannot be found and redirects to add.
 sidebar:
@@ -38,7 +38,7 @@ The block lists the **Current URLs** and the **Redirected URLs**. It also appear
 
 ![Addresses of a product under the SEO tab](../../../../assets/captures/en/content/url-redirects/product-tab.png)
 
-In the lower list, the **Redirected to** column shows a number rather than an address. It is the number of the line in the upper list that the old address sends to.
+In the lower list, the **Redirected to** column gives the address that the old one sends to.
 
 Below the lists, **New URL** adds an address to the page:
 
@@ -55,10 +55,10 @@ Before you delete a product, send its addresses to another page. This action can
 
 ## Step 2: handle pages that cannot be found
 
-The shop records the requested addresses that lead nowhere, with the number of visits, but not missing files, such as images.
+The shop records the requested addresses that lead nowhere, with the number of visits, but not missing files, such as images, nor the addresses of the back office and the API.
 
 1. In the menu, click **Content and SEO**, then **404 errors**.
-2. On the line of an address visited often, scroll the list to the right and click **Redirection**.
+2. On the line of an address visited often, click **Redirection**.
 3. Enter the destination address, starting with `/`, for example `/nibbler-tabouret.html`.
 4. Click **Save**.
 

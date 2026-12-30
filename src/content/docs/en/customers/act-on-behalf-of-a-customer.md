@@ -1,5 +1,5 @@
 ---
-translatedFrom: '8c242fb21f57'
+translatedFrom: '960cd6835351'
 title: Act on behalf of a customer
 description: Open the shop as a customer of your portfolio to help them or order in their place, set what can be paid, and read the log of these actions.
 sidebar:
@@ -45,7 +45,7 @@ Acting on behalf of a customer means opening the shop signed in as them, without
 
 The shop opens with the customer's account, their prices, their range and an empty cart. You stay signed in to the back office in the same browser. The link used is valid for two minutes and only once.
 
-The button is not offered for a customer without an account, or for one whose account is waiting for the confirmation of their e-mail address. You only act for one customer at a time.
+The button is not offered for a customer without an account, for an [anonymized](/en/customers/personal-data/) customer, or for one whose account is waiting for the confirmation of their e-mail address. You only act for one customer at a time.
 
 ## Step 2: work under the banner
 

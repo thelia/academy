@@ -37,7 +37,7 @@ Le bloc liste les **URLs actuelles** et les **URLs redirigées**. Il est aussi p
 
 ![Adresses d'un produit sous l'onglet SEO](../../../assets/captures/fr/content/url-redirects/product-tab.png)
 
-Dans la liste du bas, la colonne **Redirigée vers** affiche un numéro et non une adresse. C'est celui de la ligne de la liste du haut vers laquelle l'ancienne adresse renvoie.
+Dans la liste du bas, la colonne **Redirigée vers** donne l'adresse vers laquelle l'ancienne renvoie.
 
 Sous les listes, **Nouvelle URL** permet d'ajouter une adresse à la page :
 
@@ -54,10 +54,10 @@ Avant de supprimer un produit, envoyez ses adresses vers une autre page. Cette a
 
 ## Étape 2 : traiter les pages introuvables
 
-La boutique note les adresses demandées qui ne mènent nulle part, avec le nombre de visites, mais pas les fichiers manquants, comme les images.
+La boutique note les adresses demandées qui ne mènent nulle part, avec le nombre de visites, mais pas les fichiers manquants, comme les images, ni les adresses du back-office et de l'API.
 
 1. Dans le menu, cliquez sur **Contenus et référencement**, puis sur **Erreurs 404**.
-2. Sur la ligne d'une adresse souvent visitée, faites défiler la liste vers la droite et cliquez sur **Redirection**.
+2. Sur la ligne d'une adresse souvent visitée, cliquez sur **Redirection**.
 3. Saisissez l'adresse de destination, en commençant par `/`, par exemple `/nibbler-tabouret.html`.
 4. Cliquez sur **Enregistrer**.
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'e84299bdbd13'
+translatedFrom: '589fa0a9c6d1'
 title: Add an administrator
 description: Give a colleague their own access to the back office, with an account in their name.
 sidebar:
@@ -56,7 +56,7 @@ Example:
 - **Email**: `camille@ma-boutique.fr`.
 - **First name**: `Camille`.
 - **Last name**: `Martin`.
-- **Password**: a starting password. Thelia only requires 4 characters, but choose more.
+- **Password**: a starting password. Thelia only requires 4 characters at first, but choose more. The `minimum_admin_password_length` setting raises this minimum (see [Edit a configuration parameter](/en/settings/system-variables/)).
 - **Profile**: see step 3.
 
 The fields marked with a star are required, and **Profile** is optional. The **Login** and the **Email** must not already belong to another administrator. Otherwise, Thelia refuses the creation.

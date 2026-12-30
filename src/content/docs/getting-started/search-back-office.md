@@ -37,7 +37,7 @@ Exemple : saisir `PROD001` pour ouvrir le produit de cette référence, ou le no
 
 **Avant de commencer :** rien de particulier. Vous ne voyez que ce que votre profil a le droit de consulter.
 
-Si la page de résultats montre des tableaux intitulés **Customer**, **Orders** et **Category**, votre boutique utilise le module TntSearch. Les étapes 2 et 3 ne décrivent pas cette page, donc lisez plutôt [Avec le module TntSearch](#avec-le-module-tntsearch).
+Si la page de résultats montre des tableaux intitulés **Client**, **Commandes** et **Catégorie**, votre boutique utilise le module TntSearch. Les étapes 2 et 3 ne décrivent pas cette page, donc lisez plutôt [Avec le module TntSearch](#avec-le-module-tntsearch).
 
 ## Étape 1 : saisir un terme
 
@@ -92,7 +92,7 @@ Au-delà de 120 recherches en une minute, la page répond **Trop de recherches �
 
 Une installation standard contient le module TntSearch, activé. La page de résultats est alors la sienne, et non celle des étapes 2 et 3.
 
-La page de TntSearch range les résultats en tableaux pour les clients, les commandes, les catégories, les produits, les dossiers, les contenus et les marques, avec 25 résultats au plus par tableau. Les sept tableaux s'affichent toujours, et celui qui n'a rien trouvé le dit, par exemple « No order found for "PROD001" ». Les titres sont en anglais quelle que soit la langue du back-office.
+La page de TntSearch range les résultats en tableaux pour les clients, les commandes, les catégories, les produits, les dossiers, les contenus et les marques, avec 25 résultats au plus par tableau. Les sept tableaux s'affichent toujours, et celui qui n'a rien trouvé le dit, par exemple **Aucune commande trouvée pour « PROD001 »**.
 
 TntSearch ne cherche ni les combinaisons, ni les promotions, ni les codes promo, ni les administrateurs, ni les modules.
 
