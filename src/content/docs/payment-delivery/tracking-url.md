@@ -4,7 +4,7 @@ description: Indiquer l'adresse de la page de suivi de votre transporteur pour q
 sidebar:
   order: 70
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/tracking-url
   - thelia-templates/default-twig:configuration/index.html.twig:62
@@ -52,7 +52,7 @@ L'adresse que vous enregistrez est un modèle. À la place du numéro de colis, 
 
 Par exemple, avec le modèle `https://suivi.exemple.fr/?n=%ID%` et le numéro `6A12345678901`, le lien du client est `https://suivi.exemple.fr/?n=6A12345678901`.
 
-Trouvez ce modèle sur le site de votre transporteur : ouvrez la page de suivi d'un colis, regardez l'adresse dans la barre du navigateur, et remplacez le numéro de colis par `%ID%`.
+Pour trouver ce modèle sur le site de votre transporteur, ouvrez la page de suivi d'un colis, regardez l'adresse dans la barre du navigateur, et remplacez le numéro de colis par `%ID%`.
 
 ## Étape 1 : ouvrir la configuration du transport
 
@@ -79,11 +79,11 @@ Sinon rien n'est enregistré et un message d'erreur reprend cette règle : « L'
 
 Pour retirer le lien, videz le champ et enregistrez.
 
-Certains modules de livraison fabriquent eux-mêmes leur lien. Leur page affiche alors « Ce module construit lui-même le lien de suivi de ses colis. » à la place du champ : il n'y a rien à saisir.
+Certains modules de livraison fabriquent eux-mêmes leur lien. Leur page affiche alors « Ce module construit lui-même le lien de suivi de ses colis. » à la place du champ, et vous n'avez rien à saisir.
 
 ## Autre endroit : la page du module CustomDelivery
 
-Le module **CustomDelivery** a le même réglage sur sa propre page de configuration, sous le nom **URL de suivi**. Les deux champs modifient la même adresse : celle enregistrée à un endroit apparaît aussi à l'autre.
+Le module **CustomDelivery** a le même réglage sur sa propre page de configuration, sous le nom **URL de suivi**. Les deux champs modifient la même adresse, donc celle enregistrée à un endroit apparaît aussi à l'autre.
 
 1. Dans le menu à gauche, cliquez sur **Modules**, puis sur **Modules**.
 2. Au-dessus de la liste, cliquez sur **Livraison**.
@@ -93,13 +93,13 @@ Le module **CustomDelivery** a le même réglage sur sa propre page de configura
 
 ![Le champ URL de suivi sur la page du module CustomDelivery](../../../assets/captures/fr/payment-delivery/tracking-url/module-page.png)
 
-Cette page enregistre aussi la méthode de calcul, la règle de taxe et la case sur l'e-mail d'expédition : voir [Fixer ses tarifs de livraison par prix ou par poids](/payment-delivery/custom-delivery-rates/).
+Cette page enregistre aussi la méthode de calcul, la règle de taxe et la case sur l'e-mail d'expédition. Voir [Fixer ses tarifs de livraison par prix ou par poids](/payment-delivery/custom-delivery-rates/).
 
 ## Où le client retrouve le lien
 
 Le lien se fabrique à partir du numéro de suivi de la commande. Sans numéro de suivi, ou sans adresse enregistrée pour ce mode de livraison, il n'y a pas de lien.
 
-- Dans l'e-mail d'expédition, envoyé quand la commande passe à **Envoyée**.
+- Dans l'e-mail d'expédition, envoyé quand la commande passe à **Envoyée**. Si elle part en plusieurs colis, l'e-mail donne le numéro et le lien de chacun.
 - Dans le compte du client, sur sa commande, bloc **Suivi de la livraison** : le numéro apparaît à côté de **N° de suivi** et le bouton **Suivre mon colis** ouvre la page du transporteur. Ces libellés sont ceux du thème Flexy.
 - Dans le back-office, sur l'onglet **Expéditions** de la commande : le numéro du colis est cliquable.
 

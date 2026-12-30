@@ -4,7 +4,7 @@ description: Refuser ou n'autoriser que certains codes postaux dans une zone de 
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/zip-code-rules
   - capture:payment-delivery/create-shipping-zone
@@ -34,6 +34,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:96
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:98
   - thelia/thelia:core/lib/Thelia/Model/AreaZipCodeRuleQuery.php:82
+  - thelia/thelia:core/lib/Thelia/Action/Area.php:119
   - thelia-templates/default-twig:configuration/area/edit.html.twig:118
   - thelia-templates/default-twig:src/Controller/Configuration/AreaController.php:530
   - thelia-templates/default-twig:src/Service/Shipping/ZipCodeFormat.php:33
@@ -55,7 +56,7 @@ Une zone de livraison est un groupe de pays. Avec les règles de codes postaux, 
 
 Les règles s'appliquent à la zone, donc à tous les modes de livraison qui lui sont rattachés. Le code testé est celui de l'adresse de livraison du client. Tant que le client n'a pas d'adresse, aucune règle n'est appliquée.
 
-Il n'existe pas de règle par rayon autour d'une adresse : seuls les codes postaux sont comparés.
+Il n'existe pas de règle par rayon autour d'une adresse, car seuls les codes postaux sont comparés.
 
 ## Étape 1 : ouvrir la zone
 
@@ -98,6 +99,8 @@ La page se recharge sur le bloc **Codes postaux** avec le message **La règle de
 
 Pour la retirer, cliquez sur le bouton corbeille en bout de ligne, puis confirmez dans la fenêtre qui s'ouvre. Sans règle, la zone reprend tous les codes postaux de ses pays.
 
+Si vous retirez un pays de la zone, les règles écrites pour ce pays sont supprimées avec lui. Elles ne reviennent pas si vous ajoutez de nouveau le pays.
+
 ## Deux exemples
 
 - **Ne pas livrer la Corse** : une règle `20*`, **Exclus**, pays **France métropolitaine**. Les codes qui commencent par 20 sont refusés, les autres passent.
@@ -109,7 +112,7 @@ Combinez les deux sens : une règle **Inclus** `75*` et une règle **Exclus** `7
 
 Au moment de choisir sa livraison, le client ne se voit proposer un mode de livraison que si l'une des zones de ce mode qui couvrent son pays accepte le code postal de son adresse.
 
-Cela ne vaut pas pour un panier qui ne contient que des produits virtuels, par exemple des fichiers à télécharger : les codes postaux n'y sont pas vérifiés.
+Cela ne vaut pas pour un panier qui ne contient que des produits virtuels, par exemple des fichiers à télécharger. Les codes postaux n'y sont alors pas vérifiés.
 
 Un mode de livraison rattaché à deux zones qui couvrent le même pays est proposé dès qu'une des deux accepte le code.
 

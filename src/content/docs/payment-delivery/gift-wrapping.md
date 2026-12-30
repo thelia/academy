@@ -4,7 +4,7 @@ description: Créer un emballage cadeau, fixer son prix et l'activer pour que le
 sidebar:
   order: 110
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/gift-wrapping
   - thelia-templates/default-twig:configuration/index.html.twig:76
@@ -34,7 +34,7 @@ sources:
 
 Un emballage cadeau est un service que le client ajoute à sa commande pour qu'elle arrive emballée, par exemple « Papier kraft et ruban ». Vous le proposez gratuitement ou avec un prix, et le client peut y joindre un petit message pour la personne qui recevra le colis.
 
-**Avant de commencer :** il vous faut un compte administrateur qui a accès à la configuration. Tant qu'aucun emballage n'est actif, le parcours d'achat reste celui d'avant : rien ne s'affiche chez le client.
+**Avant de commencer :** il vous faut un compte administrateur qui a accès à la configuration. Tant qu'aucun emballage n'est actif, le parcours d'achat reste celui d'avant et rien ne s'affiche chez le client.
 
 ## Étape 1 : ouvrir la liste des emballages
 
@@ -53,7 +53,7 @@ La page **Gestion des emballages cadeaux** liste vos emballages avec leur prix h
 2. Dans **Code**, écrivez un identifiant court, sans espace. Exemple : `coffret-bois`. Il apparaît comme référence sur la facture et dans l'e-mail de confirmation de commande, et il ne pourra plus être changé ensuite.
 3. Dans **Titre**, écrivez le nom que verra le client. Exemple : `Coffret en bois`.
 4. Dans **Description**, écrivez une phrase affichée sous le titre. Exemple : `Coffret en bois gravé, fermeture par ficelle.` Ce champ est facultatif.
-5. Dans **Prix (hors taxes)**, indiquez le prix sans la taxe. Exemple : `6.50`. Écrivez `0` pour offrir l'emballage.
+5. Dans **Prix (hors taxes)**, indiquez le prix sans la taxe. Exemple : `6.50`. Écrivez `0` pour offrir l'emballage. Le prix se saisit dans la devise par défaut de la boutique, et une commande dans une autre devise le paie converti au taux de cette devise.
 6. Dans **Règle de taxe**, choisissez la règle qui donne la taxe à ajouter au prix, par exemple **Règle de taxes par défaut**.
 7. Laissez cochée **Cet emballage cadeau est proposé dans le tunnel** pour le proposer tout de suite. Décochez-la pour le préparer sans le montrer.
 8. Cliquez sur **Créer**.
@@ -72,7 +72,7 @@ Le titre et la description sont enregistrés dans la langue du back-office que v
 
 ![Modification d'un emballage cadeau](../../../assets/captures/fr/payment-delivery/gift-wrapping/edit.png)
 
-Le champ **Code** est grisé : on ne le change plus. Il est marqué « (facultatif) » sur cet écran, mais vous n'avez rien à y faire. Le prix s'affiche avec six chiffres après la virgule, par exemple `3,900000` pour 3,90. Renommer un emballage ne change pas le libellé des commandes déjà passées.
+Le champ **Code** est grisé, car il ne se change plus. Renommer un emballage ne change pas le libellé des commandes déjà passées.
 
 ## Étape 4 : activer, ordonner, supprimer
 

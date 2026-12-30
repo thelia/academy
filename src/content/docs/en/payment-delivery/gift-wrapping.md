@@ -1,11 +1,11 @@
 ---
-translatedFrom: '685ae905b24e'
+translatedFrom: '2a0f7276f618'
 title: Offer gift wrapping
 description: Create a gift wrapping, set its price and activate it so the customer can add it to their order.
 sidebar:
   order: 110
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/gift-wrapping
   - thelia-templates/default-twig:configuration/index.html.twig:76
@@ -35,12 +35,12 @@ sources:
 
 A gift wrapping is a service the customer adds to their order so that it arrives wrapped, for example "Kraft paper and ribbon". You offer it for free or at a price, and the customer can add a short message for the person who will receive the parcel.
 
-**Before you start:** you need an administrator account with access to the configuration. As long as no wrapping is active, the buying path stays as it was before: nothing is shown to the customer.
+**Before you start:** you need an administrator account with access to the configuration. As long as no wrapping is active, the buying path stays as it was before and nothing is shown to the customer.
 
 ## Step 1: open the list of wrappings
 
 1. In the left menu, click **Configuration**.
-2. In the **Checkout** group, click **Gift wrappings**. The order path is the customer's buying path, from the cart to payment.
+2. In the **Checkout** group, click **Gift wrappings**. The checkout is the customer's buying path, from the cart to payment.
 
 ![Configuration page, Gift wrappings card](../../../../assets/captures/en/payment-delivery/gift-wrapping/menu.png)
 
@@ -54,7 +54,7 @@ The **Gift wrappings management** page lists your wrappings with their price exc
 2. In **Code**, write a short identifier with no spaces. Example: `coffret-bois`. It appears as a reference on the invoice and in the order confirmation email, and it cannot be changed afterwards.
 3. In **Title**, write the name the customer will see. Example: `Coffret en bois`.
 4. In **Description**, write one sentence shown under the title. Example: `Coffret en bois gravé, fermeture par ficelle.` This field is optional.
-5. In **Price (tax excluded)**, enter the price without tax. Example: `6.50`. Enter `0` to offer the wrapping for free.
+5. In **Price (tax excluded)**, enter the price without tax. Example: `6.50`. Enter `0` to offer the wrapping for free. The price is typed in the default currency of the store, and an order in another currency pays it converted at the rate of that currency.
 6. In **Tax rule**, choose the rule that gives the tax to add to the price, for example **Default Tax Rule**.
 7. Leave **This gift wrapping is offered at checkout** checked to offer it right away. Uncheck it to prepare the wrapping without showing it.
 8. Click **Create**.
@@ -73,7 +73,7 @@ The title and description are saved in the language of the back office you are u
 
 ![Editing a gift wrapping](../../../../assets/captures/en/payment-delivery/gift-wrapping/edit.png)
 
-The **Code** field is greyed out: it can no longer be changed. It is marked "(optional)" on this screen, but you have nothing to do there. The price is shown with six digits after the decimal point, for example `3.900000` for 3.90. Renaming a wrapping does not change the label on orders already placed.
+The **Code** field is greyed out, because it can no longer be changed. Renaming a wrapping does not change the label on orders already placed.
 
 ## Step 4: activate, order, delete
 
