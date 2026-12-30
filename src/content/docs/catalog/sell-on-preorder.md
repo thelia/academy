@@ -62,7 +62,7 @@ Ce choix se fait pour chaque combinaison. Une combinaison est une variante du pr
 5. Cliquez sur **Voir les autres champs**.
 6. Dans **À stock épuisé**, choisissez l'une des options.
 
-![Réglages de stock d'une combinaison : À stock épuisé, Date de réassort et Seuil de stock bas](../../../assets/captures/fr/catalog/sell-on-preorder/stock-fields.png)
+![Réglages de stock d'une combinaison : À stock épuisé, limite de précommande et Seuil de stock bas, avec Réassort prévu le sur la ligne d'alerte](../../../assets/captures/fr/catalog/sell-on-preorder/stock-fields.png)
 
 Les options :
 
@@ -77,8 +77,10 @@ Pour un produit sans combinaison, les mêmes champs sont sur la ligne **Ce produ
 
 ## Étape 2 : indiquer la date de réassort
 
-1. Dans **Date de réassort**, choisissez la date à laquelle vous attendez le stock, par exemple le 1er mars 2027.
+1. Dans **Réassort prévu le**, sur la ligne d'alerte sous la combinaison, choisissez la date à laquelle vous attendez le stock, par exemple le 1er mars 2027.
 2. Cliquez sur **Enregistrer les modifications**. Ce bouton apparaît dès que vous modifiez un champ.
+
+La ligne d'alerte s'affiche quand le stock est bas. Tant qu'il ne l'est pas, le même champ s'appelle **Date de réassort** et vous le trouvez avec les autres champs de la combinaison.
 
 La date est montrée au client dès que la vente se fait sous le stock. Sans date, la boutique indique seulement qu'il s'agit d'une précommande.
 

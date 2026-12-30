@@ -93,12 +93,12 @@ Les six premiers statuts (de **Non payée** à **Remboursée**) sont protégés,
 2. Dans **Nom du statut de commande**, saisissez le nom, par exemple `Prêt pour le retrait`.
 3. Dans **Code du statut de commande**, saisissez un code en minuscules, sans accent ni espace, par exemple `ready_for_pickup`. Chaque code doit être différent de ceux qui existent déjà.
 4. Dans **Équivalent à**, choisissez comment Thelia doit traiter ce statut (voir plus bas). Pour « Prêt pour le retrait », **Traitement**.
-5. Dans **Couleur**, saisissez un code couleur, par exemple `#2e86de` (un bleu).
+5. Dans **Couleur**, cliquez sur le carré et choisissez une teinte, par exemple un bleu.
 6. Cliquez sur **Créer**.
 
 ![Fenêtre de création d'un statut](../../../assets/captures/fr/orders/order-statuses/create.png)
 
-La couleur doit comporter exactement six chiffres ou lettres de a à f après le dièse, sinon le formulaire la refuse. Le nouveau statut se place en dernier dans la liste.
+Le nouveau statut se place en dernier dans la liste.
 
 ### À quoi sert « Équivalent à »
 

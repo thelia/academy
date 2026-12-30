@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'dfe2064a99ef'
+translatedFrom: 'db960d331209'
 title: Create or edit a customer by hand
 description: Add a customer account from the back office, for example for a phone or in-store sale, then correct their information later.
 sidebar:
@@ -97,13 +97,13 @@ These settings are optional. If you leave them alone, the customer is created wi
 
 The store creates the account with a random password that nobody knows, then opens the new customer's page. It also sends the customer an email telling them that your team created their account and reminding them which address to use to log in. This email does not contain the password.
 
-For the customer to be able to log in, send them a link to choose their password, see [Send a password reset link](/en/customers/send-password-link/).
+For the customer to be able to log in, send them a link to choose their password, see [Send a password reset link](/en/customers/send-password-link/). As the window for adding a customer says, they can also choose it themselves with the “forgot password” link of the store.
 
 ## The result
 
 ![The page of the new customer Camille Fontaine, its title circled](../../../../assets/captures/en/customers/create-customer/created.png)
 
-The page opens on **Edit customer: Camille Fontaine**, followed by the reference (here `CUS000000000012`, which the store assigns by itself). The overview shows revenue of €0.00 and no orders, since the customer is brand new. They are also in the customer list, see [Find a customer](/en/customers/find-customer/). To read the rest of the page, see [Read a customer page](/en/customers/read-customer/).
+The page opens on **Edit customer: Camille Fontaine**, followed by the reference (here `CUS000000000013`, which the store assigns by itself). The overview shows revenue of €0.00 and no orders, since the customer is brand new. They are also in the customer list, see [Find a customer](/en/customers/find-customer/). To read the rest of the page, see [Read a customer page](/en/customers/read-customer/).
 
 ## Edit a customer
 

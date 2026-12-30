@@ -1,5 +1,5 @@
 ---
-translatedFrom: '0942b911fc01'
+translatedFrom: 'ebe904609630'
 title: Spot the articles in overstock
 description: Read the Overstock report to see what you hold beyond what you sell, set the duration, export the list or receive it by e-mail every week.
 sidebar:
@@ -52,12 +52,12 @@ The columns:
 - **Article**: the title, and under it the reference of the combination. Click the title to open the product.
 - **Stock** and **Ordered**: what you have, and what your sent supplier orders still expect. The quantity in draft is shown below and does not enter the calculation.
 - **Sales per day**: the average the shop forecasts, with the method chosen on the **To order** screen.
-- **Days of coverage**: how long the stock and what is expected last at that sales rate.
+- **Days of coverage**: how long the stock and the ordered quantity last at that sales rate.
 - **Surplus**: the quantity beyond the chosen duration, rounded down to the unit.
 - **Value of the surplus**: that quantity at the purchase cost of the article, excluding tax.
 - **Supplier orders in progress**: the orders to review, with their number, the supplier, the quantity and the expected delivery date. Click the number to open it.
 
-In the screenshot, the article Zoe has 45 in stock and 30 ordered. One piece was sold in 90 days, a rate the screen rounds to 0.01 per day. The stock and what is expected therefore cover 6,750 days. Beyond the 730 days chosen, the surplus is 66 pieces, or €825.00 at €12.50 each.
+In the screenshot, the article Zoe has 45 in stock and 30 ordered. One piece was sold in 90 days, a rate the screen rounds to 0.01 per day. The stock and the order in progress therefore cover 6,750 days. Beyond the 730 days chosen, the surplus is 66 pieces, or €825.00 at €12.50 each.
 
 A value of **Unknown** means the article has neither a purchase price nor a price from a supplier. The shop does not invent one and does not count it as zero. These articles are counted in **Articles without a known cost**, and are left out of **Value of the surplus**.
 

@@ -92,6 +92,7 @@ Les filtres se combinent, et un client doit répondre à tous ceux que vous rég
 | **Langue** | La langue du client. Cliquez sur une ou plusieurs langues. | **English** |
 | **Civilité** | **M.**, **Mme**, etc. | **Mme** |
 | **Groupe de clients** | Le groupe auquel appartient le client (voir [Créer des groupes de clients](/customers/customer-groups/)). | **Groupe de clients par défaut** |
+| **Commercial** | Le commercial qui suit le client. Ce filtre n'apparaît que si votre boutique a des commerciaux (voir [Créer des commerciaux](/customers/set-up-sales-representatives/)). | Le nom d'un commercial |
 
 Le **Téléphone**, les dates et les montants se règlent comme les autres. Saisissez la valeur, puis **Appliquer**. Pour un champ à deux bornes (**CA client**, **Nombre de commandes**), vous pouvez remplir une seule des deux : la limite vide n'est pas appliquée.
 
@@ -106,7 +107,9 @@ Chaque filtre posé apparaît dans la ligne **Filtres actifs**, au-dessus du tab
 1. Cliquez sur un filtre de cette ligne pour le retirer seul.
 2. Cliquez sur **Tout effacer** pour retirer tous les filtres.
 
-Pour trier le tableau, cliquez sur le titre d'une colonne qui porte des flèches : **Référence**, **Client**, **Groupe**, **CA client** ou **Inscrit le**. Un second clic inverse l'ordre. Sur un écran d'ordinateur portable, le tableau est souvent plus large que l'écran. Faites-le alors défiler vers la droite pour voir les dernières colonnes, comme la date d'inscription. Sur un écran étroit, certaines colonnes (téléphone, société, dernière commande, étiquettes) ne s'affichent pas.
+Pour trier le tableau, cliquez sur le titre d'une colonne qui porte des flèches : **Référence**, **Client**, **Groupe**, **CA client** ou **Inscrit le**. Un second clic inverse l'ordre.
+
+Sur un écran d'ordinateur portable, le tableau est souvent plus large que l'écran. Faites-le alors défiler vers la droite pour voir les dernières colonnes, comme la date d'inscription. Sur un écran étroit, certaines colonnes (téléphone, société, dernière commande, étiquettes, commercial) ne s'affichent pas.
 
 ## Le résultat
 

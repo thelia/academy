@@ -91,7 +91,7 @@ Ces listes ne concernent que ce groupe, et les autres groupes gardent leurs prop
 
 Cliquez sur **Enregistrer** pour garder vos réglages.
 
-Le titre et la description se traduisent. Changez de langue avec les boutons **Modifier en** (**FR**, **EN**…) en haut de la fiche, puis enregistrez dans chaque langue.
+Le titre et la description se traduisent. Pour changer de langue, cliquez en haut de la fiche sur le bouton qui porte le drapeau et le code de la langue, par exemple **FR**, puis choisissez-en une dans le menu **Modifier en**. Enregistrez dans chaque langue.
 
 ## Étape 4 : placer un client dans le groupe
 

@@ -27,6 +27,8 @@ sources:
   - thelia-templates/default-twig:configuration/template/edit.html.twig:60
   - thelia-templates/default-twig:configuration/template/edit.html.twig:61
   - thelia-templates/default-twig:configuration/template/edit.html.twig:81
+  - thelia-templates/default-twig:catalog/_choice_filter_section.html.twig:7
+  - thelia/thelia:core/lib/Thelia/Api/Bridge/Propel/Filter/CustomFilters/FilterService.php:573
   - thelia-templates/default-twig:configuration/template/edit.html.twig:82
   - thelia-templates/default-twig:configuration/template/edit.html.twig:111
   - thelia-templates/default-twig:configuration/template/_features_table.html.twig:6
@@ -93,6 +95,8 @@ Pour en ajouter une :
 La liste déroulante et son bouton **Ajouter** n'apparaissent que s'il reste au moins un élément à ajouter. Sur la capture, tout est déjà ajouté.
 
 Pour retirer un élément du gabarit, cliquez sur la corbeille de sa ligne. L'élément n'est pas supprimé de la boutique, il quitte seulement ce gabarit.
+
+Sous les blocs, le tableau **Filtrer les positions pour ce gabarit** règle les filtres proposés sur les pages des catégories qui ont ce gabarit par défaut, sauf si une catégorie a son propre réglage. Pour chaque filtre, vous choisissez **Visible**, **Position** et **Type d'affichage**, puis vous cliquez sur **Enregistrer** sous le tableau.
 
 Plus bas dans la page, le tableau **Produits utilisant ce gabarit** liste les produits qui l'utilisent. Le tableau **Gabarit par défaut pour les catégories** liste les catégories dont le champ **Gabarit de produit par défaut** (dans la fiche de la catégorie) désigne ce gabarit.
 

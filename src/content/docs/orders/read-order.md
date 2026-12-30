@@ -90,7 +90,7 @@ Les colonnes se lisent ainsi :
 - **Prix unitaire** : le prix d'une unité, hors taxes, puis la taxe, puis le prix taxes comprises ;
 - **Total** : le même détail pour toute la ligne.
 
-![Onglet Produits commandés, colonnes de droite](../../../assets/captures/fr/orders/read-order/products-end.png)
+![Tableau des articles, avec les colonnes Prix unitaire et Total](../../../assets/captures/fr/orders/read-order/products-end.png)
 
 HT veut dire hors taxes et TTC toutes taxes comprises. La taxe est ici la TVA, voir [Régler la TVA](/settings/tax-rules/).
 

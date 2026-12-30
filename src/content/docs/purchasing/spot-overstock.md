@@ -51,12 +51,12 @@ Les colonnes :
 - **Article** : le titre, et dessous la référence de la combinaison. Cliquez sur le titre pour ouvrir le produit.
 - **Stock** et **Commandé** : ce que vous avez, et ce que vos commandes fournisseur envoyées attendent encore. La quantité en brouillon s'affiche en dessous, sans entrer dans le calcul.
 - **Ventes par jour** : la moyenne que la boutique prévoit, avec la méthode choisie dans l'écran **À commander**.
-- **Jours de couverture** : le temps que durent le stock et l'attendu à ce rythme de vente.
+- **Jours de couverture** : le temps que durent le stock et les quantités commandées à ce rythme de vente.
 - **Surplus** : la quantité au-delà de la durée choisie, arrondie à l'unité en dessous.
 - **Valeur du surplus** : cette quantité au coût d'achat de l'article, hors taxes.
 - **Commandes fournisseur en cours** : les commandes à revoir, avec leur numéro, le fournisseur, la quantité et la date de livraison attendue. Cliquez sur le numéro pour l'ouvrir.
 
-Dans la capture, l'article Zoe a 45 en stock et 30 commandées. Il s'en est vendu une pièce en 90 jours, un rythme que l'écran arrondit à 0,01 par jour. Le stock et l'attendu couvrent donc 6 750 jours. Au-delà des 730 jours choisis, le surplus est de 66 pièces, soit 825,00 € à 12,50 € l'une.
+Dans la capture, l'article Zoe a 45 en stock et 30 commandées. Il s'en est vendu une pièce en 90 jours, un rythme que l'écran arrondit à 0,01 par jour. Le stock et la commande en cours couvrent donc 6 750 jours. Au-delà des 730 jours choisis, le surplus est de 66 pièces, soit 825,00 € à 12,50 € l'une.
 
 Une valeur **Inconnue** veut dire que l'article n'a ni prix d'achat ni prix chez un fournisseur. La boutique ne l'invente pas et ne le compte pas comme zéro. Ces articles sont comptés dans **Articles sans coût connu**, et ne comptent pas dans **Valeur du surplus**.
 

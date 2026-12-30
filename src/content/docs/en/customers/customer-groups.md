@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a20e5679e3f3'
+translatedFrom: 'c0d8a405d7a4'
 title: Create customer groups
 description: Gather customers in a group that has its own discount, tax-excluded or tax-included prices, payment methods, categories and registration link.
 sidebar:
@@ -92,7 +92,7 @@ These lists apply to this group only, and other groups keep their own settings.
 
 Click **Save** to keep your settings.
 
-The title and the description can be translated. Switch language with the **Edit in** buttons (**FR**, **EN**...) at the top of the page, then save in each language.
+The title and the description can be translated. To switch language, click the button with the flag and the language code at the top of the page, for example **EN**, then pick one in the **Edit in** menu. Save in each language.
 
 ## Step 4: put a customer in the group
 

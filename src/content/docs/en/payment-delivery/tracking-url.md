@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'dc8894baae1e'
+translatedFrom: '95455bdd3d63'
 title: Set up the parcel tracking link
 description: Enter the address of your carrier's tracking page so your customers can follow their parcel in one click.
 sidebar:
@@ -55,13 +55,13 @@ For example, with the template `https://tracking.example.com/?n=%ID%` and the nu
 
 To find this template on your carrier's website, open the tracking page for a parcel, look at the address in the browser bar, and replace the parcel number with `%ID%`.
 
-## Step 1: open the shipping configuration
+## Step 1: open the delivery modes per zone
 
 1. In the left menu, click **Configuration**.
 2. In the **Shipping** group, click the **Delivery modes per zone** card (the card is shown in [Enable a delivery method and attach zones to it](/en/payment-delivery/enable-delivery/)).
 3. On the row of your delivery method, for example **CustomDelivery - Custom Delivery**, click the pencil icon, **Actions** column.
 
-![The pencil on the CustomDelivery row in the shipping configuration](../../../../assets/captures/en/payment-delivery/tracking-url/carriers-list.png)
+![The pencil on the CustomDelivery row on the Delivery modes per zone page](../../../../assets/captures/en/payment-delivery/tracking-url/carriers-list.png)
 
 ## Step 2: enter the tracking address
 

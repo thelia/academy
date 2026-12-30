@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2a8a6e7b9848'
+translatedFrom: '6942a636daeb'
 title: Create a product bundle
 description: Sell several products together as one product, choose its price, set up its components and see what the customer sees.
 sidebar:
@@ -139,7 +139,7 @@ The price shown is that of the chosen composition, with the sum crossed out and 
 
 ![Bundle page in the shop: composition, optional stool at 0, price of €987.12 instead of €1,096.80](../../../../assets/captures/en/catalog/create-bundle/shop-page.png)
 
-Without an image, the photo area stays empty: add an image to the bundle as for any product, see [Add images to a product](/en/catalog/add-product-images/).
+Without an image, the shop shows a picture with the Thelia logo instead of the photo. So add an image to the bundle as for any product, see [Add images to a product](/en/catalog/add-product-images/).
 
 The price takes into account the discount of the logged-in customer's group, and is shown excluding tax if their group sees prices excluding tax.
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ab20ac1c60dc'
+translatedFrom: 'f0e14fa671e7'
 title: Offer a delivery day and time slot
 description: Let the customer choose the day, or a time range within a day, when they want to be delivered.
 sidebar:
@@ -54,7 +54,7 @@ A slot is a time range within a day, for example "Morning, 8 am to 12 pm".
 1. In the left menu, click **Configuration**.
 2. In the **Shipping** group, click **Delivery dates**.
 
-![Configuration page, Delivery dates card](../../../../assets/captures/en/payment-delivery/delivery-dates/menu.png)
+![The Delivery dates card, in the Shipping group](../../../../assets/captures/en/payment-delivery/delivery-dates/menu.png)
 
 The page lists the carriers. The **Customers pick** column shows what each one offers: **Nothing**, **A day** or **A slot of a day**. A carrier that does not accept dates shows **This carrier does not accept delivery dates** and has no button.
 

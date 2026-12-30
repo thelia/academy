@@ -54,13 +54,13 @@ Par exemple, avec le modèle `https://suivi.exemple.fr/?n=%ID%` et le numéro `6
 
 Pour trouver ce modèle sur le site de votre transporteur, ouvrez la page de suivi d'un colis, regardez l'adresse dans la barre du navigateur, et remplacez le numéro de colis par `%ID%`.
 
-## Étape 1 : ouvrir la configuration du transport
+## Étape 1 : ouvrir les modes de livraison par zone
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Livraison**, cliquez sur la carte **Modes de livraison par zone** (la carte est montrée dans [Activer un mode de livraison et lui associer des zones](/payment-delivery/enable-delivery/)).
 3. Sur la ligne de votre mode de livraison, par exemple **CustomDelivery - Livraison Personnalisée**, cliquez sur l'icône en forme de crayon, colonne **Actions**.
 
-![Le crayon de la ligne CustomDelivery dans la configuration du transport](../../../assets/captures/fr/payment-delivery/tracking-url/carriers-list.png)
+![Le crayon de la ligne CustomDelivery dans la page Modes de livraison par zone](../../../assets/captures/fr/payment-delivery/tracking-url/carriers-list.png)
 
 ## Étape 2 : saisir l'adresse de suivi
 

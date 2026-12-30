@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2a0f7276f618'
+translatedFrom: '1c519e6b2174'
 title: Offer gift wrapping
 description: Create a gift wrapping, set its price and activate it so the customer can add it to their order.
 sidebar:
@@ -42,7 +42,7 @@ A gift wrapping is a service the customer adds to their order so that it arrives
 1. In the left menu, click **Configuration**.
 2. In the **Checkout** group, click **Gift wrappings**. The checkout is the customer's buying path, from the cart to payment.
 
-![Configuration page, Gift wrappings card](../../../../assets/captures/en/payment-delivery/gift-wrapping/menu.png)
+![The Gift wrappings card, in the Checkout group](../../../../assets/captures/en/payment-delivery/gift-wrapping/menu.png)
 
 The **Gift wrappings management** page lists your wrappings with their price excluding tax, their tax rule, their status (**Active**) and their **Position**.
 

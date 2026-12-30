@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2d8f9d5808f4'
+translatedFrom: '0dacda19c32f'
 title: Create a shipping zone
 description: Group countries into a zone, to say where your carriers deliver.
 sidebar:
@@ -40,7 +40,7 @@ A shipping zone is a group of countries, for example "France" or "Europe". You c
 1. In the left menu, click **Configuration**.
 2. In the **Shipping** group, click the **Shipping zones** card.
 
-![The Shipping zones management card on the Configuration page](../../../../assets/captures/en/payment-delivery/create-shipping-zone/configuration-hub.png)
+![The Shipping zones card, in the Shipping group](../../../../assets/captures/en/payment-delivery/create-shipping-zone/configuration-hub.png)
 
 Do not confuse it with the **Delivery modes per zone** card next to it, which attaches zones to delivery methods (see [Enable a delivery method](/en/payment-delivery/enable-delivery/)).
 

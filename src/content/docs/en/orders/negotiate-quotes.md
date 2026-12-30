@@ -1,5 +1,5 @@
 ---
-translatedFrom: '98d168853e5a'
+translatedFrom: '06475ad62e4b'
 title: Negotiate a quote with a business buyer
 description: Turn quotes on, receive a buyer's request, price the quote line by line, send it, answer a counter-proposal, remind the buyer or extend a quote.
 sidebar:
@@ -91,7 +91,7 @@ The validity is the number of days a buyer can accept a quote after it is sent, 
 This step happens in the shop, on the buyer's side. It shows you what you are going to receive.
 
 1. In the shop, the buyer fills their cart and opens it.
-2. They click **Request a quote**, next to **Order**.
+2. They click **Request a quote**, below **Continue to delivery**.
 
 ![The Request a quote button in the cart](../../../../assets/captures/en/orders/negotiate-quotes/cart.png)
 
@@ -111,7 +111,7 @@ The shop receives an e-mail for each request, then for each answer of the buyer.
 
 1. In the left menu, open **Orders**, then click **Quotes**.
 2. Find the row whose **Status** is **Requested**. The **Total with taxes** column then carries the mention **Requested amount**, meaning the total of the buyer's cart.
-3. For a shorter list, use **Reference or customer**, **Status**, **Total with taxes** or **Valid until**, then click **Filter**.
+3. For a shorter list, use **Reference or customer**, **Status**, **Total with taxes** or **Valid until**, then click **Filter**. A **Company** filter is added when quotes come from business customers.
 
 ![The list of quotes](../../../../assets/captures/en/orders/negotiate-quotes/list.png)
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'd6ce0e51a1b2'
+translatedFrom: 'e17ef040029c'
 title: Set up VAT (taxes and tax rules)
 description: Understand the difference between a tax and a tax rule, and apply 20% VAT to your products.
 sidebar:
@@ -95,7 +95,7 @@ This list shows the rule names in the interface language.
 
 The price entered in **Base price (excluding taxes)** is a price excluding tax, and the chosen rule is used to calculate the price including tax. Creating a product in full is described in [Create a product](/en/catalog/create-product/).
 
-To change the rule of an existing product, open it, then the **Combinations** tab. The **Tax rule** field is above the table and is saved with **Save changes**. A product without combination (no sizes or colors) is set in the same place.
+To change the rule of an existing product, open it, then the **Prices & stock** tab. The **Tax rule** field is above the table and is saved with **Save changes**. A product without combination (no sizes or colors) is set in the same place.
 
 ## Step 4: create a tax (if needed)
 

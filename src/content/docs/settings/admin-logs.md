@@ -42,7 +42,7 @@ La page s'ouvre sur un formulaire de filtres. Elle n'affiche aucune ligne tant q
 
 ![Filtres du journal](../../../assets/captures/fr/settings/admin-logs/filters.png)
 
-1. Dans **De** et **A**, choisissez la première et la dernière date. À l'ouverture, **De** est réglé sur il y a 7 jours et **A** sur aujourd'hui. Le jour de la date **A** est compris.
+1. Dans **De** et **À**, choisissez la première et la dernière date. À l'ouverture, **De** est réglé sur il y a 7 jours et **À** sur aujourd'hui. Le jour de la date **À** est compris.
 2. Sous **Administrateurs**, laissez cochées les personnes dont vous voulez voir les actions. Décochez les autres. La case **Sans compte** couvre les lignes sans administrateur, comme une connexion refusée.
 3. Sous **Ressources**, choisissez les parties du back-office concernées. Un nom comme `admin.product` désigne les produits, `admin.order` les commandes, `admin.configuration.tag` les étiquettes. **Connexions et mots de passe** (`admin`) couvre les connexions et les demandes de mot de passe.
 4. Sous **Modules**, choisissez les modules concernés.
@@ -66,7 +66,7 @@ Si le tableau indique **Aucune entrée de journal ne correspond au filtre actuel
 
 ## Ce que le journal contient
 
-- Des créations et modifications faites depuis le back-office, par exemple sur les produits, les profils ou les réglages. Certains gestes ne laissent pas de ligne, comme un prix modifié dans l'onglet **Combinaisons** d'un produit.
+- Des créations et modifications faites depuis le back-office, par exemple sur les produits, les profils ou les réglages. Certains gestes ne laissent pas de ligne, comme un prix modifié dans l'onglet **Prix et stock** d'un produit.
 - Les actions qu'une personne a tentées sans que son profil l'y autorise. Leur message commence par `User is not granted for resources`.
 - Les connexions au back-office, réussies ou refusées, sous la ressource `admin`.
 

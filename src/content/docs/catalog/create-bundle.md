@@ -138,7 +138,7 @@ Le prix affiché est celui de la composition choisie, avec le prix barré de la 
 
 ![Page du pack en boutique : composition, tabouret optionnel à 0, prix de 987,12 € au lieu de 1 096,80 €](../../../assets/captures/fr/catalog/create-bundle/shop-page.png)
 
-Sans image, la place de la photo reste vide : ajoutez une image au pack comme pour tout produit, voir [Ajouter des images à un produit](/catalog/add-product-images/).
+Sans image, la boutique affiche un visuel au logo Thelia à la place de la photo. Ajoutez donc une image au pack comme pour tout produit, voir [Ajouter des images à un produit](/catalog/add-product-images/).
 
 Le prix tient compte de la remise du groupe du client connecté, et s'affiche hors taxes si son groupe voit les prix hors taxes.
 

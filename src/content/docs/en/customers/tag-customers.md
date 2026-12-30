@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a63a6dd4ad57'
+translatedFrom: '783f24cfeac2'
 title: Sort customers with tags
 description: Create tags such as VIP or Reseller, put them on customer pages and find the customers who carry one.
 sidebar:

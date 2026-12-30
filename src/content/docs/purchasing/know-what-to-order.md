@@ -45,7 +45,7 @@ La page d'accueil de l'administration a aussi un bloc **Achats**, avec le nombre
 
 ## Étape 2 : lire la proposition
 
-![Écran À commander : un groupe par fournisseur, avec le stock, l'attendu, les ventes par jour, le délai et la quantité](../../../assets/captures/fr/purchasing/know-what-to-order/screen.png)
+![Écran À commander : un groupe par fournisseur, avec les colonnes Stock, Commandé, Ventes par jour, Délai et Quantité](../../../assets/captures/fr/purchasing/know-what-to-order/screen.png)
 
 Une combinaison apparaît quand l'une de ces deux choses est vraie :
 
@@ -92,7 +92,7 @@ Sous les groupes, le bloc **Paramètres** règle la façon de prévoir les vente
 4. Dans **Délai fournisseur par défaut (jours)**, saisissez le délai à compter quand aucun n'est renseigné, 7 au départ.
 5. Cliquez sur **Enregistrer**.
 
-![Bloc Paramètres : prévision des ventes, jours de ventes pris en moyenne et jours couverts après la livraison](../../../assets/captures/fr/purchasing/know-what-to-order/settings.png)
+![Bloc Paramètres : prévision des ventes, jours de ventes pris en moyenne, jours couverts après la livraison et délai fournisseur par défaut](../../../assets/captures/fr/purchasing/know-what-to-order/settings.png)
 
 **Simple** prend la moyenne des derniers jours. **Saisonnière** prend les ventes de la même période l'an dernier, corrigées de l'évolution des ventes depuis. Elle convient à un produit qui se vend par saison, comme un parasol.
 

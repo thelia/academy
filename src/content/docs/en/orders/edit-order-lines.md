@@ -1,5 +1,5 @@
 ---
-translatedFrom: '6d7a9668a5b2'
+translatedFrom: '28ae523fcc27'
 title: Change the products of an order
 description: Add, remove or change an item, a price, a discount or the shipping of an order already placed.
 sidebar:
@@ -28,7 +28,7 @@ sources:
 
 A customer picked the wrong size, wants one more item, or you promised a discount on the phone. You can correct the order instead of canceling it and placing a new one.
 
-**Before you start:** a **Not paid** order and the **Editing the lines of an order** right, ticked in the **UPDATE** column of the [profile](/en/settings/admin-profiles/). The super administrator already has it.
+**Before you start:** a **Not paid** order and the **Editing the lines of an order** right, ticked in the **Update** column of the [profile](/en/settings/admin-profiles/). The super administrator already has it.
 
 ## How long an order stays editable
 

@@ -153,7 +153,7 @@ Si des clients ont commandé en précommande (voir [Vendre en précommande et su
 
 Pour chaque combinaison de la commande, la date de réassort devient alors la date d'arrivée attendue la plus proche parmi vos commandes envoyées.
 
-Sur la fiche d'un produit, l'onglet **Fournisseurs** montre dans **Attendu des commandes fournisseur** ce qui est en route.
+Sur la fiche d'un produit, l'onglet **Fournisseurs** affiche **Commandé** à côté d'une combinaison, suivi de la quantité en route. Ce qui n'est encore qu'en brouillon porte la mention **en brouillon**.
 
 ## Le résultat
 

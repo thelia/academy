@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2ff04bb0b69e'
+translatedFrom: '4bbc4f40ea91'
 title: View the administration log
 description: Find out who created or changed what in the back office, and when.
 sidebar:
@@ -67,7 +67,7 @@ If the table says **No log entries match the current filter.**, widen the dates.
 
 ## What the log contains
 
-- Creations and changes made from the back office, for example on products, profiles or settings. Some actions leave no line, such as a price changed in a product's **Combinations** tab.
+- Creations and changes made from the back office, for example on products, profiles or settings. Some actions leave no line, such as a price changed in a product's **Prices & stock** tab.
 - The actions a person tried without their profile allowing it. Their message starts with `User is not granted for resources`.
 - Back office logins, successful or refused, under the `admin` resource.
 
