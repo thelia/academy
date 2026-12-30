@@ -4,7 +4,7 @@ description: Laisser le client choisir le jour, ou la plage horaire d'un jour, o
 sidebar:
   order: 100
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/delivery-dates
   - thelia-templates/default-twig:configuration/index.html.twig:63
@@ -76,7 +76,7 @@ Le bloc **Ce que choisit le client** règle le calendrier proposé au client.
 4. Pour garder les jours sans livraison de la boutique, laissez cochée la case **Mêmes jours de fermeture que la boutique**. Pour donner à ce transporteur ses propres jours, décochez-la, puis cochez les jours où il ne livre pas, par exemple **Dimanche**.
 5. Cliquez sur **Enregistrer**.
 
-Le dernier jour ne peut pas venir avant le premier : sinon la page affiche un message de refus et rien n'est enregistré. Si vous décochez **Mêmes jours de fermeture que la boutique** sans cocher aucun jour, le transporteur livre tous les jours de la semaine.
+Le dernier jour ne peut pas venir avant le premier, sinon la page affiche un message de refus et rien n'est enregistré. Si vous décochez **Mêmes jours de fermeture que la boutique** sans cocher aucun jour, le transporteur livre tous les jours de la semaine.
 
 Si le transporteur ne gère plus ce type de date, la page l'indique et aucune date n'est proposée au client.
 
@@ -94,7 +94,7 @@ Cette étape ne concerne que **Un créneau dans un jour**. Les créneaux sont pr
 
 Une capacité doit être d'au moins 1. Quand un créneau a reçu autant de commandes que sa capacité, il n'est plus proposé ce jour-là. Un créneau du jour dont l'heure de fin est passée n'est plus proposé non plus.
 
-Pour changer un créneau, modifiez sa ligne puis cliquez sur la coche. La corbeille le supprime. Les commandes déjà passées gardent le jour et les heures choisis ; un panier qui contenait le créneau supprimé redemande au client d'en choisir un autre.
+Pour changer un créneau, modifiez sa ligne puis cliquez sur la coche. La corbeille le supprime. Les commandes déjà passées gardent le jour et les heures choisis. Un panier qui contenait le créneau supprimé redemande au client d'en choisir un autre.
 
 Le nom d'un créneau s'écrit langue par langue. Pour le traduire, changez la langue avec le bouton de langue (**FR**) en haut de la page, à côté du bouton **Fermer**. Sans nom dans la langue du client, le créneau s'affiche avec ses horaires seuls.
 

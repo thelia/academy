@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'd4a646760ff7'
+translatedFrom: '2d8f9d5808f4'
 title: Create a shipping zone
 description: Group countries into a zone, to say where your carriers deliver.
 sidebar:
   order: 40
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/create-shipping-zone
   - thelia-templates/default-twig:configuration/index.html.twig:61
@@ -14,6 +14,7 @@ sources:
   - thelia-templates/default-twig:configuration/area/edit.html.twig:40
   - thelia-templates/default-twig:configuration/area/edit.html.twig:60
   - thelia-templates/default-twig:configuration/area/edit.html.twig:67
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1918
   - thelia-templates/default-twig:configuration/shipping-zone/list.html.twig:22
   - thelia-templates/default-twig:src/Controller/Configuration/AreaController.php:104
   - thelia-templates/default-twig:src/Controller/Configuration/AreaController.php:174
@@ -32,7 +33,7 @@ sources:
 
 A shipping zone is a group of countries, for example "France" or "Europe". You create your zones once, then tell each delivery method which zones it delivers to. At checkout, customers only see the delivery methods whose zones include the country of their address.
 
-**Before you start:** you need access to the back office (see [Discover the back office](/en/getting-started/back-office-tour/)). The demo store already contains zones: you can look at them without changing anything.
+**Before you start:** you need access to the back office (see [Discover the back office](/en/getting-started/back-office-tour/)). The demo store already contains zones, which you can look at without changing anything.
 
 ## Step 1: open the shipping zones
 
@@ -61,13 +62,15 @@ The zone page opens. It does not contain any country yet.
 
 The zone page has two columns. On the left, the countries you can add. On the right, **Countries assigned to this zone**. The screenshot shows the demo store's **France** zone.
 
-1. In the **filter country** field, type the name of the country. The list gets shorter.
+1. In the **filter country** field, type the name of the country, for example `Belgium`. The list gets shorter.
 2. Click a country. To pick several, hold down the Ctrl key (Cmd on Mac) while clicking.
 3. Click **Add selected countries**.
 
 ![The block for adding countries](../../../../assets/captures/en/payment-delivery/create-shipping-zone/add-countries.png)
 
-Some countries expand into states or provinces (for example Argentina, with **All States** followed by the list of states). Select **All States** to deliver to the whole country, or a single state to deliver to that part of the country only.
+A few countries are split into states, provinces or departments: Argentina, Canada, France metropolitan, Indonesia, Italy, Japan, Mexico and USA. Their name, in bold, cannot be clicked. Just below it, click **All States** to deliver to the whole country, or a single state to deliver to that part of the country only.
+
+The **filter country** field does not find these countries by their name. To add one, empty the field and scroll through the list, which is in alphabetical order.
 
 To select all the countries that are in no zone at once, click **Select unassigned countries**, then **Add selected countries**.
 
@@ -87,4 +90,4 @@ To rename the zone:
 
 ## The result
 
-The zone's countries appear in the right column of the zone page, and in the **Included countries** column of the list. You still need to attach the zone to a delivery method: a zone with no delivery method is flagged by a warning in **Delivery modes per zone**.
+The zone's countries appear in the right column of the zone page, and in the **Included countries** column of the list, which shows six at most. You still need to attach the zone to a delivery method. Until you do, a warning names the zone in **Delivery modes per zone**.

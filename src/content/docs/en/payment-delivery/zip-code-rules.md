@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'a524c58da9b0'
+translatedFrom: '6f82178d387a'
 title: Limit a shipping zone by postal code
 description: Refuse or allow only certain postal codes in a shipping zone, for example to avoid delivering to Corsica.
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/zip-code-rules
   - capture:payment-delivery/create-shipping-zone
@@ -35,6 +35,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:96
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/DeliveryModuleEligibilityChecker.php:98
   - thelia/thelia:core/lib/Thelia/Model/AreaZipCodeRuleQuery.php:82
+  - thelia/thelia:core/lib/Thelia/Action/Area.php:119
   - thelia-templates/default-twig:configuration/area/edit.html.twig:118
   - thelia-templates/default-twig:src/Controller/Configuration/AreaController.php:530
   - thelia-templates/default-twig:src/Service/Shipping/ZipCodeFormat.php:33
@@ -56,7 +57,7 @@ A shipping zone is a group of countries. With postal code rules, you keep the zo
 
 Rules apply to the zone, so to every delivery method attached to it. The code tested is the one in the customer's delivery address. As long as the customer has no address, no rule is applied.
 
-There is no rule by distance around an address: only postal codes are compared.
+There is no rule by distance around an address, because only postal codes are compared.
 
 ## Step 1: open the zone
 
@@ -99,6 +100,8 @@ The page reloads on the **Postal codes** block with the message **The postal cod
 
 To remove it, click the trash button at the end of the row, then confirm in the window that opens. With no rule, the zone goes back to accepting every postal code of its countries.
 
+If you remove a country from the zone, the rules written for that country are deleted with it. They do not come back if you add the country again.
+
 ## Two examples
 
 - **Do not deliver to Corsica**: one rule `20*`, **Excluded**, country **France metropolitan**. Codes that start with 20 are refused, the others go through.
@@ -110,7 +113,7 @@ You can combine both kinds: an **Included** rule `75*` and an **Excluded** rule 
 
 When choosing delivery, the customer is offered a delivery method only if one of the method's zones that cover their country accepts the postal code of their address.
 
-This does not apply to a cart that contains only virtual products, for example files to download: postal codes are not checked there.
+This does not apply to a cart that contains only virtual products, for example files to download. Postal codes are then not checked.
 
 A delivery method attached to two zones that cover the same country is offered as soon as one of the two accepts the code.
 

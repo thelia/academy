@@ -1,11 +1,11 @@
 ---
-translatedFrom: '8901ef99f59c'
+translatedFrom: '339dbcd7053b'
 title: Choose the VAT applied to postage
 description: Tell the store which tax rule applies to the delivery price, for the whole store or module by module.
 sidebar:
   order: 80
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/postage-tax
   - thelia-templates/default-twig:configuration/index.html.twig:47
@@ -34,7 +34,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/PostageTaxBreakdownCalculator.php:218
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/PostageTaxBreakdownCalculator.php:73
   - thelia/thelia:core/lib/Thelia/Model/OrderPostage.php:88
-  - thelia-modules/CustomDelivery:CustomDelivery.php:473
+  - thelia-modules/CustomDelivery:CustomDelivery.php:236
   - thelia-modules/CustomDelivery:Form/ConfigurationForm.php:126
 ---
 
@@ -44,7 +44,9 @@ Postage is the price of delivery. Like products, it can carry VAT. This tutorial
 
 ## What happens with no setting
 
-As long as no rule is chosen, and with the default choice in step 3, postage is charged without VAT: the delivery price is the displayed price. This is the case on the demo store, where no rule is chosen.
+As long as no rule is chosen, and with the default choice in step 3, postage is charged without VAT, so the delivery price is the displayed price. This is the case on the demo store, where no rule is chosen.
+
+As long as the store charges VAT, a message on the tax rules page names the modules concerned: **The postage of these modules is charged without VAT, for want of a tax rule**. Ignore it if your shipping is not taxed.
 
 Each delivery method comes from a delivery module, for example **Custom Delivery**. For a delivery method, the rule used is the first one found in this order:
 
@@ -82,7 +84,7 @@ The table lists the enabled delivery modules. If there are none, it shows **No d
 
 If a row shows the message **This module carries its own postage tax rule, which takes precedence.**, your choice in this table is ignored for that module. If the **Configure** link appears at the end of the message, click it to open the module's settings.
 
-The **Custom Delivery** module also has its own list of tax rules, on its configuration page. If a rule is chosen there, it comes before this table and before step 1, but the table does not show it.
+The **Custom Delivery** module also has its own list of tax rules, on its configuration page. If a rule is chosen there, it comes before this table and before step 1, and the module's row shows the message above. With **No taxes**, its postage stays without VAT whatever you choose here, and the table does not say so.
 
 ## Step 3: choose how tax is split on a mixed cart
 
@@ -105,7 +107,7 @@ Example: a cart contains 80 € of products at 20% before tax and 20 € of prod
 - With **Split over the goods**, 8 € of postage is taxed at 20% and 2 € at 5.5%.
 - With **Highest rate of the cart**, the whole 10 € is taxed at 20%.
 
-The last two options change the VAT the store declares on mixed carts. A yellow message reminds you: they apply to orders placed from now on, and nothing is recalculated on existing orders. Ask your accountant before turning them on.
+The last two options change the VAT the store declares on mixed carts. A yellow message reminds you that they apply to orders placed from now on, and nothing is recalculated on existing orders. Ask your accountant before turning them on.
 
 ## The result
 

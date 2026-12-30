@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'b99b1de1b992'
+translatedFrom: 'dc8894baae1e'
 title: Set up the parcel tracking link
 description: Enter the address of your carrier's tracking page so your customers can follow their parcel in one click.
 sidebar:
   order: 70
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/tracking-url
   - thelia-templates/default-twig:configuration/index.html.twig:62
@@ -53,7 +53,7 @@ The address you save is a template. In place of the parcel number, you write `%I
 
 For example, with the template `https://tracking.example.com/?n=%ID%` and the number `6A12345678901`, the customer's link is `https://tracking.example.com/?n=6A12345678901`.
 
-Find this template on your carrier's website: open the tracking page for a parcel, look at the address in the browser bar, and replace the parcel number with `%ID%`.
+To find this template on your carrier's website, open the tracking page for a parcel, look at the address in the browser bar, and replace the parcel number with `%ID%`.
 
 ## Step 1: open the shipping configuration
 
@@ -80,11 +80,11 @@ Otherwise nothing is saved and an error message repeats this rule: "The tracking
 
 To remove the link, empty the field and save.
 
-Some delivery modules build their own link. Their page then shows "This module builds the tracking link of its parcels itself." in place of the field: there is nothing to enter.
+Some delivery modules build their own link. Their page then shows "This module builds the tracking link of its parcels itself." in place of the field, and you have nothing to enter.
 
 ## Another place: the CustomDelivery module page
 
-The **CustomDelivery** module has the same setting on its own configuration page, named **Tracking URL**. Both fields change the same address: the one saved in one place also appears in the other.
+The **CustomDelivery** module has the same setting on its own configuration page, named **Tracking URL**. Both fields change the same address, so the one saved in one place also appears in the other.
 
 1. In the left menu, click **Modules**, then **Modules**.
 2. Above the list, click **Delivery**.
@@ -94,13 +94,13 @@ The **CustomDelivery** module has the same setting on its own configuration page
 
 ![The Tracking URL field on the CustomDelivery module page](../../../../assets/captures/en/payment-delivery/tracking-url/module-page.png)
 
-This page also saves the calculation method, the tax rule and the box for the shipping e-mail: see [Set your delivery rates by price or weight](/en/payment-delivery/custom-delivery-rates/).
+This page also saves the calculation method, the tax rule and the box for the shipping e-mail. See [Set your delivery rates by price or weight](/en/payment-delivery/custom-delivery-rates/).
 
 ## Where the customer finds the link
 
 The link is built from the order's tracking number. Without a tracking number, or without an address saved for this delivery method, there is no link.
 
-- In the shipping e-mail, sent when the order moves to **Sent**.
+- In the shipping e-mail, sent when the order moves to **Sent**. If the order leaves in several parcels, the e-mail gives the number and the link of each one.
 - In the customer's account, on their order, in the **Delivery tracking** block: the number appears next to **Tracking number** and the **Track my package** button opens the carrier's page. These labels are those of the Flexy theme.
 - In the back office, on the order's **Shipments** tab: the parcel number is clickable.
 
