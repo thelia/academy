@@ -1,11 +1,11 @@
 ---
-translatedFrom: '078f027f84b6'
+translatedFrom: 'd14af4ece429'
 title: Edit several products at once
 description: Tick several products in the list to change their category, brand or online status in one go.
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/bulk-edit-products
   - thelia-templates/default-twig:catalog/product/list.html.twig:222
@@ -22,18 +22,19 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-bulk-select_controller.js:38
   - thelia-templates/default-twig:assets/controllers/bo-bulk-action-picker_controller.js:34
   - thelia-templates/default-twig:assets/controllers/bo-bulk-action-picker_controller.js:41
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:90
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:93
   - thelia-templates/default-twig:src/Controller/Catalog/ProductBulkController.php:66
   - thelia-templates/default-twig:src/Controller/Catalog/ProductBulkController.php:80
   - thelia-templates/default-twig:src/Controller/Catalog/ProductBulkController.php:107
   - thelia-templates/default-twig:src/Controller/Catalog/ProductBulkController.php:112
-  - thelia-templates/default-twig:src/Service/Catalog/ProductBulkAction.php:50
-  - thelia-templates/default-twig:src/Service/Catalog/ProductBulkAction.php:80
-  - thelia-templates/default-twig:src/Service/Catalog/ProductBulkAction.php:163
-  - thelia/thelia:core/lib/Thelia/Model/Product.php:131
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:903
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:927
+  - thelia-templates/default-twig:src/Service/Catalog/ProductBulkAction.php:51
+  - thelia-templates/default-twig:src/Service/Catalog/ProductBulkAction.php:81
+  - thelia-templates/default-twig:src/Service/Catalog/ProductBulkAction.php:164
+  - thelia/thelia:core/lib/Thelia/Model/Product.php:132
   - thelia/thelia:core/lib/Thelia/Action/Product.php:938
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:962
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:973
+  - thelia-templates/default-twig:catalog/product/price_from_cost_preview.html.twig:19
 ---
 
 In the product list, you tick several products and apply the same change to all of them. For example, take 10 products offline at the end of the season, or move 20 products to another category, without reopening each product page.
@@ -61,12 +62,13 @@ The page shows 25 products at most, and the header box only ticks the products o
 1. In the bar, open the **Bulk actions** list.
 2. Choose one of the actions:
    - **Put online** and **Take offline** apply immediately, without asking for confirmation;
+   - **Set the price from the cost** computes sale prices from purchase prices (see below);
    - **Delete** asks you to confirm, and a deletion cannot be undone;
-   - **Edit** opens a window to change several things at once: this is the next step.
+   - **Edit** opens a window to change several things at once (see step 4).
 
 ## Step 4: fill in the window
 
-The **Edit the selected products** window lists the products concerned (their references). A field left on **Unchanged** keeps the current value of each product: fill in only what you want to change.
+The **Edit the selected products** window lists the products concerned (their references). A field left on **Unchanged** keeps the current value of each product, so fill in only what you want to change.
 
 ![Edit the selected products window](../../../../assets/captures/en/catalog/bulk-edit-products/modal.png)
 
@@ -81,9 +83,9 @@ Further down in the window, other lists add items to all the ticked products, or
 
 ![Bottom of the window: related products](../../../../assets/captures/en/catalog/bulk-edit-products/modal-relations.png)
 
-1. **Add additional categories** and **Remove additional categories**: put the products in other categories, or take them out.
+1. **Add additional categories** and **Remove additional categories**: put the products in other categories, or take them out. A product always keeps its default category: to take it out, first choose another default category for it.
 2. **Add associated contents** and **Remove associated contents**: attach information pages of the store to the products, for example **Maintenance of leather** or **Delivery**.
-3. **Relation type**: first choose the type of link between products, for example **Accessories**. This list changes nothing on its own: it sets which block of the product page receives the next two lists.
+3. **Relation type**: first choose the type of link between products, for example **Accessories**. This list changes nothing on its own. It sets which block of the product page receives the next two lists.
 4. **Add related products** and **Remove related products**: add or remove products offered together with the ticked products (see [Link products together](/en/catalog/related-products/)). A product is never linked to itself.
 
 ## Step 5: apply
@@ -93,6 +95,18 @@ Further down in the window, other lists add items to all the ticked products, or
 To close the window without changing anything, click **Cancel**.
 
 If you click without choosing any change, the page shows **Nothing to apply: pick at least one change.**
+
+## Set prices from the cost
+
+This action needs the right to edit products and the right to see purchase prices.
+
+1. Tick the products, then choose **Set the price from the cost** in **Bulk actions**.
+2. In **Target**, choose **Coefficient** or **Markup rate (%)**. The coefficient multiplies the cost. The markup rate is the share of the price excluding taxes that you keep as margin.
+3. Enter the **Value**. For a cost of €10, a coefficient of `2` gives a price of €20 excluding taxes, and a markup rate of `50` also gives €20 excluding taxes.
+4. Click **Preview the prices**.
+5. Check the prices shown, then confirm with the **Apply … prices** button.
+
+Nothing is saved before this confirmation. Only the regular price in the default currency changes. Sale prices stay as they are. A combination without a cost keeps its price.
 
 ## The result
 

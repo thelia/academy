@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'db7e45d73e6f'
+translatedFrom: 'a88012875cfb'
 title: Reorder your categories
 description: Change the order in which your categories are shown and move them under another category.
 sidebar:
   order: 100
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/reorder-categories
   - thelia-templates/default-twig:catalog/category/list.html.twig:28
@@ -36,7 +36,7 @@ sources:
   - thelia-templates/flexy:category.html.twig:27
 ---
 
-The categories of your store follow an order, and a category can sit under another one. For example, put **Dining Room** before **Living Room** in the menu, or place **Armchairs** under **Living Room**. This tutorial shows both: changing the order, then changing the parent category.
+The categories of your store follow an order, and a category can sit under another one. For example, put **Dining Room** before **Living Room** in the menu, or place **Armchairs** under **Living Room**. This tutorial shows how to change the order, then how to change the parent category.
 
 **Before you start:** you need an administrator account allowed to edit categories, and at least two categories (see [Create a category](/en/catalog/create-category/)).
 
@@ -67,18 +67,18 @@ The tree view shows all the categories at once, with their sub-categories indent
 
 ![Category tree](../../../../assets/captures/en/catalog/reorder-categories/tree.png)
 
-Each row shows the name, the status (**Online** or **Offline**) and the position. The arrow at the left of a row folds or unfolds its sub-categories. The names appear in the default language of the store, whatever the language of the back office. The demonstration store in the screenshot is set to English: in your store, you will see your usual names.
+Each row shows the name, the status (**Online** or **Offline**) and the position. The arrow at the left of a row folds or unfolds its sub-categories. The names appear in the language of the back office.
 
 ## Step 4: move a category under another one
 
 1. Hold the click on the category to move, for example **Armchairs**.
 2. Drop it on the category that must contain it, for example **Dining Room**.
 
-The page reloads: the category is now a sub-category of the one where you dropped it. To bring a sub-category back to the top level, use the category page instead (next section). The text on the screen mentions a root drop zone, but there is no visible place to drop the category.
+The page reloads, and the category is now a sub-category of the one you dropped it on. To move a sub-category back to the top level, drop it on the **Drop a category here to move it to the top level** area, above the tree.
 
-If the category does not move, the move was refused: a category cannot become its own sub-category, nor go into one of its own sub-categories. The screen then shows no message.
+A category cannot go into one of its own sub-categories. The screen then shows a message, and nothing changes.
 
-The tree changes the parent category, not the order. After a move, open the list of the parent category (step 1) to check the order of its sub-categories and correct it with step 2.
+The tree is not for choosing the rank, because the moved category goes to the end of its new level. To change its place, open the list of the parent category and go back to step 2.
 
 ## Other method: choose the parent category on the category page
 

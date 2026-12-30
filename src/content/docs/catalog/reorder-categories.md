@@ -4,7 +4,7 @@ description: Changer l'ordre d'affichage de vos catégories et les déplacer sou
 sidebar:
   order: 100
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/reorder-categories
   - thelia-templates/default-twig:catalog/category/list.html.twig:28
@@ -35,7 +35,7 @@ sources:
   - thelia-templates/flexy:category.html.twig:27
 ---
 
-Les catégories de votre boutique se rangent dans un ordre, et une catégorie peut se placer sous une autre. Par exemple, mettre **Salle à manger** avant **Salon** dans le menu, ou ranger **Fauteuils** sous **Salon**. Ce tutoriel montre les deux gestes : changer l'ordre, puis changer la catégorie parente.
+Les catégories de votre boutique se rangent dans un ordre, et une catégorie peut se placer sous une autre. Par exemple, mettre **Salle à manger** avant **Salon** dans le menu, ou ranger **Fauteuils** sous **Salon**. Ce tutoriel montre comment changer l'ordre, puis comment changer la catégorie parente.
 
 **Avant de commencer :** il vous faut un compte administrateur autorisé à modifier les catégories, et au moins deux catégories (voir [Créer une catégorie](/catalog/create-category/)).
 
@@ -66,18 +66,18 @@ L'arborescence montre toutes les catégories d'un coup, avec leurs sous-catégor
 
 ![Arborescence des catégories](../../../assets/captures/fr/catalog/reorder-categories/tree.png)
 
-Chaque ligne affiche le nom, l'état (**En ligne** ou **Hors ligne**) et la position. La flèche à gauche d'une ligne replie ou déplie ses sous-catégories. Les noms s'affichent dans la langue par défaut de la boutique, quelle que soit la langue du back-office. La boutique de démonstration de la capture est réglée en anglais : chez vous, ce seront vos noms habituels.
+Chaque ligne affiche le nom, l'état (**En ligne** ou **Hors ligne**) et la position. La flèche à gauche d'une ligne replie ou déplie ses sous-catégories. Les noms s'affichent dans la langue du back-office.
 
 ## Étape 4 : déplacer une catégorie sous une autre
 
 1. Maintenez le clic sur la catégorie à déplacer, par exemple **Fauteuils**.
 2. Déposez-la sur la catégorie qui doit la contenir, par exemple **Salle à manger**.
 
-La page se recharge : la catégorie est devenue une sous-catégorie de celle où vous l'avez déposée. Pour faire remonter une sous-catégorie au premier niveau, utilisez plutôt la fiche de la catégorie (section suivante) : le texte de l'écran parle d'une zone racine, mais elle n'a pas d'emplacement visible où déposer la catégorie.
+La page se recharge, et la catégorie est devenue une sous-catégorie de celle où vous l'avez déposée. Pour faire remonter une sous-catégorie au premier niveau, déposez-la sur la zone **Déposez une catégorie ici pour la déplacer au niveau supérieur**, au-dessus de l'arborescence.
 
-Si la catégorie ne bouge pas, le déplacement est refusé : une catégorie ne peut pas devenir sa propre sous-catégorie, ni aller dans l'une de ses propres sous-catégories. L'écran n'affiche alors aucun message.
+Une catégorie ne peut pas aller dans l'une de ses propres sous-catégories. L'écran affiche alors un message, et rien ne change.
 
-L'arborescence change la catégorie parente, pas l'ordre. Après un déplacement, ouvrez la liste de la catégorie parente (étape 1) pour vérifier l'ordre de ses sous-catégories et le corriger avec l'étape 2.
+L'arborescence ne sert pas à choisir le rang, car la catégorie déplacée se range à la fin de son nouveau niveau. Pour changer sa place, ouvrez la liste de la catégorie parente et reprenez l'étape 2.
 
 ## Autre méthode : choisir la catégorie parente dans la fiche
 

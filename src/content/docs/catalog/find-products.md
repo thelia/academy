@@ -4,7 +4,7 @@ description: Chercher un produit par son titre ou sa référence, filtrer la lis
 sidebar:
   order: 60
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/find-products
   - thelia-templates/default-twig:catalog/product/list.html.twig:28
@@ -15,21 +15,21 @@ sources:
   - thelia-templates/default-twig:catalog/product/list.html.twig:200
   - thelia-templates/default-twig:catalog/product/list.html.twig:277
   - thelia-templates/default-twig:catalog/product/list.html.twig:302
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:90
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:683
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:789
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:148
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:226
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:262
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:324
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:338
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:355
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:377
-  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:389
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:93
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:710
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:816
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:149
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:227
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:263
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:326
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:340
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:357
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:379
+  - thelia-templates/default-twig:src/Service/Catalog/ProductFilters.php:391
   - thelia-templates/default-twig:src/Service/Catalog/ProductFilterPresenter.php:94
   - thelia-templates/default-twig:src/Service/Catalog/ProductPricingPresenter.php:67
   - thelia-templates/default-twig:components/DataTable/DataTable.html.twig:85
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1571
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1591
 ---
 
 La liste des produits peut compter des centaines de lignes. Ce tutoriel montre comment trouver un produit, ou un groupe de produits, sans la parcourir en entier, par exemple tous les produits d'une marque qui sont hors ligne.
@@ -44,13 +44,13 @@ La liste des produits peut compter des centaines de lignes. Ce tutoriel montre c
 
 ![Zone de recherche de la liste des produits](../../../assets/captures/fr/catalog/find-products/search.png)
 
-La liste garde les produits dont le titre ou la référence (le code interne du produit, par exemple `PROD010`) contient ce que vous avez tapé. Exemples sur la démo : `sig` trouve « Sigmund » ; `PROD01` trouve les produits dont la référence contient `PROD01`.
+La liste garde les produits dont le titre ou la référence contient ce que vous avez tapé. La référence est le code interne du produit, par exemple `PROD010`. Exemples sur la démo : `sig` trouve « Sigmund », et `PROD01` trouve les produits dont la référence contient `PROD01`.
 
 Le titre est cherché dans la langue de l'interface du back-office. Si l'interface est en français, un titre qui n'existe qu'en anglais n'est pas trouvé.
 
-Le champ cherche aussi parmi les combinaisons du produit (les variantes vendues : une taille, une couleur) :
+Le champ cherche aussi parmi les combinaisons du produit, c'est-à-dire les variantes vendues comme une taille ou une couleur :
 
-- par code-barres, appelé GTIN (le numéro imprimé sous le code-barres). Le numéro doit être entier ; les espaces et les tirets sont ignorés ;
+- par code-barres, appelé GTIN (le numéro imprimé sous le code-barres). Le numéro doit être entier. Les espaces et les tirets sont ignorés ;
 - par référence fabricant (la référence que le fabricant donne à son produit), à partir de son début.
 
 ## Étape 2 : choisir une catégorie
@@ -69,18 +69,19 @@ Seuls les produits classés dans cette catégorie restent affichés. Les produit
 
 ![Filtres avancés de la liste des produits](../../../assets/captures/fr/catalog/find-products/advanced.png)
 
-Les filtres se cumulent : un produit doit répondre à tous ceux que vous avez réglés.
+Les filtres se cumulent, donc un produit doit répondre à tous ceux que vous avez réglés.
 
+- **Fournisseur** : le fournisseur du produit. Ce filtre n'apparaît que si la boutique a des fournisseurs et si votre compte a le droit de les voir.
 - **Marque / Fournisseur** : la marque du produit, par exemple **OFFUS** sur la démo.
-- **Gabarit du produit** : le gabarit appliqué au produit. Un gabarit est un modèle qui indique les attributs et les caractéristiques utilisables sur la fiche.
+- **Gabarit du produit** : le gabarit appliqué au produit. Un gabarit est un modèle qui indique les déclinaisons et les caractéristiques utilisables sur la fiche.
 - **En ligne** : **Oui** pour les produits visibles par les clients, **Non** pour les produits cachés. **Tous** ne filtre pas.
 - **En promotion** : **Oui** garde les produits dont au moins une combinaison est en promotion.
 - **Nouveau** : **Oui** garde les produits dont au moins une combinaison est marquée comme nouveauté.
 - **Pack** : **Oui** garde les packs (voir [Créer un pack de produits](/catalog/create-bundle/)), **Non** les autres produits. Si ce filtre n'apparaît pas, votre version de Thelia ne gère pas les packs.
 - **Prix (HT)** : un prix minimum et un prix maximum, hors taxe. Remplissez un seul des deux pour ne fixer qu'une borne. Le prix comparé est celui de la combinaison par défaut du produit.
 - **Stock** : un stock minimum et un stock maximum. Le stock comparé est le total de toutes les combinaisons du produit.
-- **Caractéristiques** : une caractéristique est une information fixe de la fiche technique, comme la matière. Sélectionnez-en une ou plusieurs (maintenez la touche Ctrl, ou Cmd sur Mac) pour garder les produits qui ont au moins l'une d'elles.
-- **Attributs** : un attribut est ce qui change d'une variante à l'autre, comme la couleur. Le fonctionnement est le même que pour les caractéristiques.
+- **Caractéristiques** : une caractéristique est une information fixe de la fiche technique, comme la matière. Sélectionnez-en une ou plusieurs, en maintenant la touche Ctrl (Cmd sur Mac), pour garder les produits qui ont au moins l'une d'elles.
+- **Déclinaisons** : une déclinaison est ce qui change d'une variante à l'autre, comme la couleur. Le fonctionnement est le même que pour les caractéristiques.
 
 Le nombre à côté de **Filtres avancés** indique combien de filtres avancés sont actifs.
 

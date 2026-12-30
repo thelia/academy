@@ -1,11 +1,11 @@
 ---
-translatedFrom: '82be43e0c000'
+translatedFrom: '36302758ace2'
 title: Create a product template
 description: Group the attributes and features of a type of product, then apply the template to a product.
 sidebar:
   order: 140
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-template
   - thelia-templates/default-twig:configuration/index.html.twig:35
@@ -21,8 +21,8 @@ sources:
   - thelia-templates/default-twig:src/Form/Template/TemplateType.php:55
   - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:106
   - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:123
-  - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:346
-  - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:430
+  - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:353
+  - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:437
   - thelia-templates/default-twig:configuration/template/edit.html.twig:22
   - thelia-templates/default-twig:configuration/template/edit.html.twig:35
   - thelia-templates/default-twig:configuration/template/edit.html.twig:60
@@ -38,23 +38,24 @@ sources:
   - thelia-templates/default-twig:catalog/product/_attributes_tab.html.twig:22
   - thelia-templates/default-twig:catalog/product/_attributes_tab.html.twig:35
   - thelia-templates/default-twig:catalog/product/_attributes_tab.html.twig:66
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:506
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1571
-  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:342
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:514
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1697
+  - thelia-templates/default-twig:src/Service/Product/CombinationsTabContextBuilder.php:351
   - thelia/thelia:core/lib/Thelia/Action/Template.php:65
   - thelia/thelia:core/lib/Thelia/Action/Template.php:126
   - thelia/thelia:core/lib/Thelia/Action/Template.php:130
   - thelia/thelia:core/lib/Thelia/Action/Template.php:162
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:891
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:895
-  - thelia/thelia:core/lib/Thelia/Action/ProductSaleElement.php:352
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:931
-  - thelia/thelia:core/lib/Thelia/Action/Product.php:957
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:926
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:930
+  - thelia/thelia:core/lib/Thelia/Action/ProductSaleElement.php:375
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:966
+  - thelia/thelia:core/lib/Thelia/Action/Product.php:992
+  - thelia-templates/default-twig:src/Controller/Configuration/TemplateController.php:187
 ---
 
-A product template says which attributes (size, color) and which features (material, weight) apply to a type of product. For example, the **Clothing** template contains the **Size** attribute and the **Material** feature. A product can use these settings only if you give it a template.
+A product template groups the attributes and the features that apply to a type of product. Size and color are attributes, while material and weight are features. For example, the **Clothing** template contains the **Size** attribute and the **Material** feature. A product can use these settings only if you give it a template.
 
-**Before you start:** first create the attributes ([Create an attribute](/en/catalog/create-attribute/)) and the features ([Create a product feature](/en/catalog/create-feature/)) that the template will group.
+**Before you start:** first create the attributes (see [Create an attribute](/en/catalog/create-attribute/)) and the features (see [Create a product feature](/en/catalog/create-feature/)) that the template will group.
 
 ## Step 1: open the list of templates
 
@@ -96,7 +97,7 @@ To remove an item from the template, click the trash can on its row. The item is
 
 Further down the page, the **Products using this template** table lists the products that use it. The **Default template for categories** table lists the categories whose **Default product template** field (in the category page) points to this template.
 
-To rename the template, change **Template name** and click **Save** or **Save and close**. The **Title**, **Summary**, **Detailed description** and **Conclusion** fields, shown lower in the **General** block, are not saved: leave them empty.
+To rename the template, change **Template name** and click **Save** or **Save and close**.
 
 ## Step 4: apply the template to a product
 
@@ -110,17 +111,17 @@ A product created with the **Create a new product** window has no template until
 
 ![Attributes & Features tab of a product, template choice](../../../../assets/captures/en/catalog/product-template/product-tab.png)
 
-Under the template choice, the **Product attributes** and **Product features** blocks list what the template provides. This tab shows names in the default language of the shop: on the demo shop, it is English, hence **demo template**, **Colors** and **Material** on the screenshot.
+Under the template choice, the **Product attributes** and **Product features** blocks list what the template provides. This tab shows names in the interface language.
 
 Changing the template of a product has effects, applied as soon as you click **Apply**:
 
 - the feature values that the new template does not contain are erased from the product;
 - the combinations that use an attribute missing from the new template are deleted;
-- **Do not use a product template** therefore erases the values of all the features of the current template and deletes the combinations that use one of its attributes. The last combination is never deleted: it loses its attributes and keeps its price and stock, which become those of the product.
+- **Do not use a product template** therefore erases the values of all the features of the current template and deletes the combinations that use one of its attributes. The last combination is never deleted. It loses its attributes and keeps its price and stock, which become those of the product.
 
-After changing a template, check the prices and stocks in the **Combinations** tab.
+After changing a template, check the prices and stocks in the **Prices & stock** tab.
 
-On a product with a template, the attributes of the template are offered in the **Combinations** tab by **Add a combination**, see [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/). Without a template, or with a template that has no attribute, this button is not offered.
+On a product with a template, the attributes of the template are offered in the **Prices & stock** tab by **Add a combination**, see [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/). Without a template, or with a template that has no attribute, this button is not offered.
 
 ## Step 5: duplicate or delete a template
 
@@ -132,7 +133,7 @@ In the list of templates, each row has three icons: edit, duplicate (in the midd
 
 The copy keeps the attributes and the features of the original template.
 
-To delete a template, click the trash can on its row and confirm. A template used by at least one product is not deleted and stays in the list: first change the template of those products (their list is in **Products using this template**).
+To delete a template, click the trash can on its row and confirm. A template used by at least one product is not deleted. The page shows **The template was not deleted: 2 product(s) still use it. Give them another template first.**, with the number of products concerned. First change the template of those products (their list is in **Products using this template**).
 
 ## The result
 

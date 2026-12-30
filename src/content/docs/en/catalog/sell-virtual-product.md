@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c3246949792d'
+translatedFrom: 'cdde57be9c97'
 title: Sell a downloadable product
 description: Mark a product as virtual, attach a file to download, and see how the customer gets it after payment.
 sidebar:
   order: 240
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/sell-virtual-product
   - thelia-templates/default-twig:catalog/product/edit.html.twig:170
@@ -28,7 +28,7 @@ sources:
   - thelia-templates/flexy:src/Controller/AccountOrderController.php:352
 ---
 
-A downloadable product is a file the customer collects from their account after paying: a PDF guide, a printable template, a pattern. There is nothing to ship. This tutorial shows how to mark the product as virtual and attach its file.
+A downloadable product is a file the customer collects from their account after paying, for example a PDF guide, a printable template or a pattern. There is nothing to ship. This tutorial shows how to mark the product as virtual and attach its file.
 
 **Before you start:** you need the file ready on your computer and the **Virtual Products Delivery** delivery method active, which is the case on the demo shop (see [Enable a delivery method](/en/payment-delivery/enable-delivery/)). This method needs no delivery zone and no setting.
 
@@ -42,9 +42,9 @@ A virtual product is a product that is not shipped.
 
 ![Virtual product box ticked on the product page](../../../../assets/captures/en/catalog/sell-virtual-product/virtual-box.png)
 
-The box also exists in the product creation window: you can tick it from the start.
+The box also exists in the product creation window, so you can tick it from the start.
 
-Leave the product weight at 0 (the **Weight (kg)** field at creation, the **Weight** field of each combination on the **Combinations** tab). If a combination has a weight, the cart that contains it is no longer treated as containing only virtual products.
+Leave the product weight at 0, in the **Weight (kg)** field at creation and then in the **Weight** field of each combination on the **Prices & stock** tab. If a combination has a weight, the cart that contains it is no longer treated as containing only virtual products.
 
 ## Step 2: upload the file
 
@@ -55,7 +55,7 @@ Leave the product weight at 0 (the **Weight (kg)** field at creation, the **Weig
 
 ![Documents tab, with the document hidden](../../../../assets/captures/en/catalog/sell-virtual-product/documents-tab.png)
 
-The document must stay hidden: only documents that are not visible can be chosen as the file to download.
+The document must stay hidden, because only documents that are not visible can be chosen as the file to download.
 
 ## Step 3: choose the file to sell
 
@@ -65,22 +65,22 @@ The document must stay hidden: only documents that are not visible can be chosen
 
 ![Virtual document list with the document chosen](../../../../assets/captures/en/catalog/sell-virtual-product/virtual-document.png)
 
-If the list is empty, the text under the field tells you to add a document on the **Documents** tab and leave it not visible: go back to step 2.
+If the list is empty, the text under the field tells you to add a document on the **Documents** tab and leave it not visible. In that case, go back to step 2.
 
 ## A product with several combinations
 
-A combination is a variant of the product, for example a colour or a size. When a product has several, the **Virtual document** list is replaced by a message: each combination gets its own file.
+A combination is a variant of the product, for example a color or a size. When a product has several, the **Virtual document** list is replaced by a message, because each combination gets its own file.
 
 ![Message asking to attach a document to each combination](../../../../assets/captures/en/catalog/sell-virtual-product/per-combination-note.png)
 
-1. Click the **Combinations** tab.
+1. Click the **Prices & stock** tab.
 2. On the combination's row, click the three vertical dots.
 3. Click **Associate virtual document**.
 4. In the window, click the card of the document you want: the **✓ Associated** label appears on the card. Clicking the same card again removes the association.
 
 ![Combination menu with Associate virtual document](../../../../assets/captures/en/catalog/sell-virtual-product/associate-document.png)
 
-This capture shows the menu on a demo product that is not virtual: the entry is the same for a virtual product.
+This capture shows the menu on a demo product that is not virtual, but the entry is the same for a virtual product.
 
 ## What the customer does
 
@@ -89,4 +89,4 @@ This capture shows the menu on a demo product that is not virtual: the entry is 
 
 ## The result
 
-The product is sold as a file: no delivery to organise, no shipping cost. To find a product's file, open its page: it is in **Virtual document** (**General** tab) and on the **Documents** tab.
+The product is sold as a file, with no delivery to organize and no shipping cost. To find a product's file, open its page. It is in **Virtual document**, on the **General** tab, and on the **Documents** tab.
