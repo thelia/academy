@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'fb2f0236e292'
+translatedFrom: 'd2c687efb4e0'
 title: Manage currencies
 description: "Understand the store's currencies, their exchange rate, the default currency and what the customer sees."
 sidebar:
   order: 70
 thelia: '3.5.0'
-verified: 2026-10-30
+verified: 2026-12-30
 sources:
   - capture:settings/currencies
   - thelia-templates/default-twig:configuration/currency/list.html.twig
@@ -24,11 +24,12 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Template/Loop/ProductSaleElements.php:261
   - thelia/thelia:core/lib/Thelia/Core/EventListener/RequestListener.php:232
   - thelia-templates/flexy:components/Organisms/CurrencySelect/Base.php:43
+  - thelia/thelia:core/lib/Thelia/Domain/Pricing/DefaultCurrencySwitch.php:1
 ---
 
-A currency is the money your prices are shown in, for example the euro or the US dollar. To show your prices in dollars as well, set the **United States Dollar** currency to **Visible**: your customers can then choose to see prices in that currency.
+A currency is the money your prices are shown in, for example the euro or the US dollar. To show your prices in dollars as well, make the **United States Dollar** currency **Visible**, and your customers will be able to see prices in that currency.
 
-**Before you start:** you need an administrator account. You enter your prices in one currency only, the default currency; the others are calculated.
+**Before you start:** you need an administrator account. You enter your prices in one currency only, the default currency, and the store calculates the others.
 
 ## Step 1: open the list of currencies
 
@@ -43,7 +44,7 @@ The **Currencies management** page lists every currency the store knows. Each ro
 
 The exchange rate says how much one unit of the default currency is worth in this currency. With the euro as default and a rate of 1.26 for the dollar, a 10 euro product is shown at 12.60 dollars. The default currency has a rate of 1, which **Update rates** sets back to 1.
 
-You do not need to enter your product prices again: each price is calculated by multiplying the price in the default currency by the rate. The one exception is a price you entered by hand on the product for this currency: it is then used as is.
+You do not need to enter your product prices again, because the store multiplies the price in the default currency by the rate. However, if you entered a price by hand for this currency on the product, the store uses it as is.
 
 To view or correct a rate:
 
@@ -58,23 +59,37 @@ Click **Cancel** to close the form without changing anything.
 
 ## Step 3: update the rates
 
-Rates do not update by themselves. The **Update rates** button at the top of the list fetches today's rates for every currency except the default one. The rates come from the European Central Bank's daily file.
+By default, rates do not update by themselves. The **Update rates** button at the top of the list fetches today's rates for every currency except the default one. The rates come from the European Central Bank's daily file.
 
 1. Click **Update rates**.
-2. If a message says **No exchange rate could be fetched for:** followed by a list of currencies, for example "Lei (MDL)", those currencies have no published rate: their rate has not changed, so correct it by hand.
+2. If a message says **No exchange rate could be fetched for:** followed by a list of currencies, for example "Lei (MDL)", those currencies have no published rate. Their rate has not changed, so correct it by hand.
 
-Warning: this update overwrites every rate it fetches, including the ones you entered by hand. An automatic update exists, but it is turned off by default; it is set up on the hosting side, by the person who manages your server.
+Warning: this update overwrites every rate it fetches, including the ones you entered by hand.
+
+An automatic update exists, but it is turned off by default. To turn it on, ask the person who manages your server.
 
 ## Step 4: choose what customers see
 
 In the list, two columns decide the role of each currency.
 
 - **Visible**: the currency is offered to customers. A currency that is not visible stays in the list but is not offered.
-- **Default**: the currency in which you enter your prices. Clicking the round button on another row changes the default currency and immediately starts an update of all the rates. That currency is also made visible. Warning: this change does not convert the prices already entered, which stay saved in the old currency.
+- **Default**: the currency in which you enter your prices. Clicking the round button on another row changes the default currency and immediately starts an update of all the rates. That currency is also made visible.
+
+When you change the default currency, the store converts at the current rate the product prices that followed the exchange rate, and the discounts of the public sales based on those prices. It therefore keeps selling at the same prices.
+
+It does not convert the amounts entered without a currency:
+
+- promo codes;
+- shipping costs and gift wrappings;
+- fixed-amount taxes;
+- company limits;
+- module thresholds.
+
+Check them after the change, because they are now read in the new currency. A message reminds you to do so.
 
 The default currency cannot be hidden or deleted. To delete another currency, use the trash button on its row.
 
-In the store, the customer sees a currency selector in the header, for example "€ EUR". It only appears if at least two currencies are **Visible**. Choosing a currency converts the prices displayed.
+In the store, the customer sees a currency selector in the header, for example "€ EUR". It only appears if at least two currencies are **Visible**. When the customer chooses a currency, the prices displayed are converted. A fixed amount entered in the default currency, such as that of a promo code, a gift wrapping or a tax, is converted at the rate of the cart's currency.
 
 ## The result
 

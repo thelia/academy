@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'e4c4077c8669'
+translatedFrom: 'b22742e30a3a'
 title: Follow background jobs
 description: Read the Background jobs page to know whether an email, an export or an import went out, and retry what failed.
 sidebar:
   order: 170
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/background-jobs
   - thelia-templates/default-twig:configuration/index.html.twig:136
@@ -43,11 +43,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Scheduler/EventListener/RecurringTaskFailureListener.php:33
 ---
 
-Some operations (an email, an export, an import…) can be handed to a program on the server that carries them out a little later, so you do not have to wait on screen. These are called background jobs.
+A background job is an operation the store hands to a program on the server, which carries it out a little later so that you do not have to wait on screen. Sending an email to a customer, preparing an export file, importing products or updating the site search can go this way.
 
-This only happens if your server has a queue. Without a queue, they run at once, in the page that asks for them. This page shows where they stand and lets you retry the ones that failed.
-
-Examples of jobs: sending an email to a customer, preparing an export file, importing products, updating the site search.
+This requires your server to have a queue. Without a queue, these operations run at once, in the page that asks for them. The **Background jobs** page shows where they stand and lets you retry the ones that failed.
 
 **Before you start:** you need an administrator account allowed to see this page.
 
@@ -64,17 +62,17 @@ Examples of jobs: sending an email to a customer, preparing an export file, impo
 
 - **Queue**: tells you whether the store puts jobs in a queue, like customers waiting at a counter.
   - **None**: there is no queue. Each job runs at once, in the page that asked for it. This is the case on the screenshot.
-  - **Configured**: jobs wait until a program on the server runs them (called the worker, a word the box shows in this case).
+  - **Configured**: jobs wait until a program on the server runs them. The box calls it the worker.
 - **Waiting**: the number of jobs waiting for their turn. Without a queue, the box shows a dash.
 - **Failed**: the number of jobs that did not succeed. The number turns red as soon as it is above zero.
 
-Whether you have a queue is a server setting (the `MESSENGER_TRANSPORT_DSN` variable, written in the box). You cannot change it from this page: ask your host or the person who looks after your server.
+The queue depends on a server setting, the `MESSENGER_TRANSPORT_DSN` variable, which the box names when there is no queue. You cannot change it from this page, so ask your host or the person who looks after your server.
 
 ## Step 3: deal with a failed job
 
-The **Failed jobs** list only applies to a store with a queue (the **Configured** box). Without a queue, a job that fails does so directly in the page that asked for it: it is neither retried nor added to this list. The box for recurring jobs, further down, can appear in both cases.
+The **Failed jobs** list only applies to a store whose queue is **Configured**. Without a queue, the failure happens in the page that asked for the job, so the job is neither retried nor added to this list.
 
-The **Failed jobs** box shows **No job has failed.** when all is well. Otherwise it lists the last 100, most recent first. For an email, the store first retries three times, after 30 seconds, 2 minutes and 8 minutes. Only then does it mark the job as failed. An export or an import that fails is marked as failed immediately.
+The **Failed jobs** box shows **No job has failed.** when all is well. Otherwise it lists the last 100, most recent first. For an email, the store first retries three times, after 30 seconds, 2 minutes and 8 minutes, and only then marks the job as failed. An export or an import that fails is marked as failed immediately.
 
 Each row has five columns:
 
@@ -84,32 +82,32 @@ Each row has five columns:
 - **Attempts**: the number of retries already made.
 - **Actions**: the **Replay** and **Delete** buttons. Each one appears only if your account has the matching right (edit, delete) on this page.
 
-To try again, click **Replay** on the row. The job starts again with its attempt counter reset. The message **The job is back in the queue.** (or **The job ran again.** if there is no queue) confirms it. If it fails again, the page shows **The job failed again. The details are in the server log.**
+To try again, click **Replay** on the row. The job starts again with its attempt counter reset. The message **The job is back in the queue.** confirms it.
+
+If there is no longer a queue, the job runs at once and the page shows **The job ran again.** or, if it fails again, **The job failed again. The details are in the server log.**
 
 To give up on a job, click **Delete** and confirm. It disappears and can no longer be replayed.
 
-A job the store can no longer read has no **Replay** button: it can only be deleted.
+A job the store can no longer read has no **Replay** button and can only be deleted.
 
-If a recurring job (one that starts at a fixed time) has failed, a **Recurring tasks that failed** box appears below. These jobs are not replayed by hand: they start again at their next time, and a job's row disappears as soon as one of its runs succeeds.
+A [recurring task](/en/settings/scheduled-tasks/) is a job that starts at a fixed time. If one of them has failed, a **Recurring tasks that failed** box appears below, whether the store has a queue or not. You do not have to replay it, because it starts again at its next time. Its row disappears as soon as a run succeeds.
 
-An email that does not go out can also come from the sending setting: see [Check that the store sends emails](/en/settings/mailing-test/).
+An email that does not go out can also come from the sending setting. See [Check that the store sends emails](/en/settings/mailing-test/).
 
 ## Step 4: follow an export or an import
 
-The **Recent exports** and **Recent imports** boxes show your last 20 requests. An administrator only sees their own, unless they are a super-administrator: then they see everyone's.
+The **Recent exports** and **Recent imports** boxes each show your last 20 requests. You only see your own, unless you are a super-administrator, in which case you see those of every administrator.
 
 ![The Recent imports box, with the Details button outlined](../../../../assets/captures/en/settings/background-jobs/imports.png)
 
-Each row shows the name of the export or import, the date of the request, the number of rows processed and a status:
+Each row shows the name of the export or import in your back office language, the date of the request, the number of rows processed and a status:
 
 - **Waiting**: the job has not started yet.
 - **Running**: it is in progress.
 - **Done**: it succeeded.
 - **Failed**: it stopped on an error.
 
-Click **Details** to open the job page: the report and, for an export, the link to download the file. This button only appears if your account has access to exports (or imports).
-
-The name of an export or import is shown in the store's default language, not in the language of your interface. It can therefore be in English while the menu is in French.
+Click **Details** to open the job page. It gives the report and, for an export, the link to download the file. This button only appears if your account has access to exports, or to imports for the second box.
 
 ## The result
 

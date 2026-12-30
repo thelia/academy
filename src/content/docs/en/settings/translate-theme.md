@@ -1,11 +1,11 @@
 ---
-translatedFrom: '9e32d8e953d9'
+translatedFrom: '0d21bdb42a74'
 title: Translate the texts of your theme
 description: Change a label of your store, such as Login in the header, from the back office without touching the theme.
 sidebar:
   order: 95
 thelia: '3.5.0'
-verified: 2026-12-03
+verified: 2026-12-30
 sources:
   - capture:settings/translate-theme
   - thelia-templates/default-twig:configuration/index.html.twig:29
@@ -34,7 +34,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Translation/Overlay/TranslationOverlayLoader.php:39
 ---
 
-Every button and sentence of your store comes from the theme, for example **Login** in the header. You can change these texts yourself, without a developer, and an update of the theme does not erase them.
+The texts of the buttons and sentences of your store come from the theme, for example **Login** in the header. You can change them yourself, without a developer, and an update of the theme does not erase your changes.
 
 **Before you start:** you need an administrator account that can edit translations, and the Flexy theme.
 
@@ -64,7 +64,7 @@ Above the table, a counter gives the number of shown texts and of **Missing tran
 
 ![The Login text translated as My account](../../../../assets/captures/en/settings/translate-theme/edit-text.png)
 
-A text can contain items between percent signs, such as `%count%`, or several forms separated by `|` (singular and plural). Keep them as they are in your version: a text that drops or adds one is flagged while you type and refused when you save. In that case nothing is saved, not even the other changed lines.
+A text can contain items between percent signs, such as `%count%`, or several forms separated by `|` (singular and plural). Keep them as they are in your version, because a text that drops or adds one is flagged while you type and refused when you save. In that case nothing is saved, not even the other changed lines.
 
 A line marked **Not found in the templates** is not spotted in any template of the theme, or its text is built at display time. You can translate it, but check on the store that it shows.
 
@@ -78,7 +78,7 @@ The message **Translations saved: 1.** confirms the save. Your translations are 
 
 ![Store header showing My account instead of Login](../../../../assets/captures/en/settings/translate-theme/shop.png)
 
-A common mistake: the store runs on several servers. The file then exists only on the one where you saved. Copy the `local/I18n/symfony` folder to each of the others, or ask your host to do it.
+If your store runs on several servers, the file exists only on the one where you saved. Ask your host to copy the `local/I18n/symfony` folder to each of the others and to clear their cache.
 
 ## Step 4: get the theme's text back
 
@@ -92,4 +92,4 @@ Your version goes away and the store shows the theme's text again. When no trans
 
 ## The result
 
-The text changes on the store as soon as you save, and stays in place when the theme is updated. E-mail and PDF templates have the same editor: choose them in **Items to translate**.
+The text changes on the store as soon as you save, and stays in place when the theme is updated. E-mail and PDF templates have the same editor, so you only need to choose them in **Items to translate**.

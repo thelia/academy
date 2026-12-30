@@ -4,7 +4,7 @@ description: Créer un profil qui n'ouvre que certaines parties du back-office, 
 sidebar:
   order: 105
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/admin-profiles
   - thelia-templates/default-twig:configuration/index.html.twig:115
@@ -36,13 +36,15 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Security/SecurityContext.php:216
   - thelia-modules/Cheque:Controller/ConfigureController.php:35
   - thelia-templates/default-twig:src/Controller/Module/ModuleConfigureController.php:44
+  - thelia/thelia:UPGRADE-3.5.md:1
+  - thelia-templates/default-twig:src/Controller/Module/ModuleController.php:208
 ---
 
-Un profil d'administration est un jeu de droits : il dit ce qu'une personne peut voir et modifier dans le back-office, l'espace d'administration de la boutique. Vous en créez un par fonction, par exemple « Gestionnaire de commandes » pour quelqu'un qui suit les commandes sans toucher au catalogue.
+Un profil d'administration est un jeu de droits qui dit ce qu'une personne peut voir et modifier dans le back-office, l'espace d'administration de la boutique. Vous en créez un par fonction, par exemple « Gestionnaire de commandes » pour quelqu'un qui suit les commandes sans toucher au catalogue.
 
-Un administrateur sans profil a tous les droits (c'est un superadministrateur). Dès qu'un profil lui est attribué, il n'a plus que les droits de ce profil.
+Un administrateur sans profil est un superadministrateur, qui a tous les droits. Dès que vous lui attribuez un profil, il n'a plus que les droits de ce profil.
 
-**Avant de commencer :** votre compte doit avoir accès aux profils. Si la carte **Profils d'administration** n'apparaît pas dans **Configuration**, c'est que votre compte n'a pas ce droit. Ce tutoriel crée le profil « Gestionnaire de commandes ».
+**Avant de commencer :** votre compte doit avoir accès aux profils. Si la carte **Profils d'administration** n'apparaît pas dans **Configuration**, votre compte n'a pas ce droit. Ce tutoriel crée le profil « Gestionnaire de commandes ».
 
 ## Étape 1 : ouvrir la liste des profils
 
@@ -51,7 +53,7 @@ Un administrateur sans profil a tous les droits (c'est un superadministrateur). 
 
 ![Liste des profils](../../../assets/captures/fr/settings/admin-profiles/list.png)
 
-Le tableau **Gestion des profils** donne, pour chaque profil, son **ID**, son **Code** (son identifiant) et son **Titre**. Le titre s'affiche dans la langue par défaut de la boutique. Tant qu'aucun profil n'existe, le tableau indique **Aucun profil défini pour le moment.**
+Le tableau **Gestion des profils** donne, pour chaque profil, son **ID**, son **Code**, qui est son identifiant, et son **Titre**. Le titre s'affiche dans la langue de votre back-office, ou dans la langue par défaut de la boutique s'il n'est pas traduit. Tant qu'aucun profil n'existe, le tableau indique **Aucun profil défini pour le moment.**
 
 ## Étape 2 : créer le profil
 
@@ -70,7 +72,7 @@ Le **Code du profil** et le **Titre** sont obligatoires.
 
 3. Cliquez sur **Créer ce profil**.
 
-Vous revenez sur la liste. Un profil neuf n'a aucun droit : il faut les cocher à l'étape suivante.
+Vous revenez sur la liste. Un profil neuf n'a aucun droit. Vous cocherez ceux qu'il lui faut à l'étape suivante.
 
 ## Étape 3 : cocher les droits sur les ressources
 
@@ -81,11 +83,11 @@ Une ressource est une partie du back-office, par exemple les commandes ou les pr
 
 ![Onglets de la fiche d'un profil](../../../assets/captures/fr/settings/admin-profiles/general.png)
 
-L'onglet **Général** reprend le titre et les textes du profil. L'onglet **Ressources** est un tableau : une ligne par partie du back-office, quatre colonnes de droits.
+L'onglet **Général** reprend le titre et les textes du profil. L'onglet **Ressources** est un tableau, avec une ligne par partie du back-office et une colonne pour chacun des quatre droits.
 
 ![Tableau des droits sur les ressources](../../../assets/captures/fr/settings/admin-profiles/resources.png)
 
-Cette capture n'affiche que quatre lignes sur la liste complète, qui est longue. Les noms des colonnes sont en anglais :
+La liste complète est longue, et la capture n'en montre que quatre lignes. Les noms des colonnes sont en anglais :
 
 - **VIEW** : voir. Sans ce droit, la partie n'apparaît pas dans le menu de la personne.
 - **CREATE** : ajouter un élément.
@@ -104,9 +106,11 @@ Pour le Gestionnaire de commandes :
 4. Sur la ligne `admin.order`, cochez **VIEW** et **UPDATE**.
 5. Cliquez sur **Enregistrer les accès aux ressources**.
 
+Avec **UPDATE** sur `admin.order`, la personne change le statut d'une commande, ses références et ses adresses, mais pas ses montants. Pour qu'elle puisse aussi modifier les articles, la remise ou les frais de port, cochez **UPDATE** sur `admin.order.edit`.
+
 Le bouton fléché à droite d'une ligne inverse les cases de cette ligne (**Inverser la ligne**). Celui de l'en-tête inverse toute la grille (**Inverser tous les droits**).
 
-Chaque onglet a son propre bouton d'enregistrement. Cliquer sur **Enregistrer** dans **Général** n'enregistre pas les droits cochés dans **Ressources**.
+Chaque onglet a son propre bouton d'enregistrement, donc cliquer sur **Enregistrer** dans **Général** n'enregistre pas les droits cochés dans **Ressources**.
 
 ## Étape 4 : cocher les droits sur les modules
 
@@ -118,9 +122,11 @@ Un module ajoute une fonction à la boutique, comme un moyen de paiement ou de l
 
 ![Tableau des droits sur les modules](../../../assets/captures/fr/settings/admin-profiles/modules.png)
 
-La liste ne contient que les modules activés. Les colonnes sont les mêmes qu'à l'étape 3.
+La liste contient tous les modules installés, même ceux qui sont désactivés. Les colonnes sont les mêmes qu'à l'étape 3.
 
-Ces droits servent à ouvrir et à enregistrer la page de réglage d'un module. Pour afficher la page de réglage du module `Cheque` (paiement par chèque), **VIEW** sur sa ligne suffit. Pour enregistrer ses réglages, il faut **UPDATE** sur sa ligne ici, et aussi **UPDATE** sur la ressource `admin.module` de l'onglet **Ressources**.
+Ces droits servent d'abord à ouvrir et à enregistrer la page de réglage d'un module. Pour afficher celle du module de paiement par chèque, **VIEW** sur la ligne `Cheque` suffit. Pour enregistrer ses réglages, il faut **UPDATE** sur cette ligne, et aussi **UPDATE** sur la ressource `admin.module` de l'onglet **Ressources**.
+
+Il en va de même dans la liste des modules. Pour activer, désactiver ou supprimer un module, le droit sur `admin.module` ne suffit pas, la personne doit aussi avoir le droit sur la ligne de ce module.
 
 ## Étape 5 : attribuer le profil à un collaborateur
 
@@ -131,15 +137,37 @@ Le profil n'a d'effet que lorsqu'un compte l'utilise.
 
 La marche à suivre complète est dans [Ajouter un administrateur](/settings/admin-users/).
 
+## Vérifier les profils après la mise à jour en 3.5
+
+La version 3.5 ajoute des droits. Aucun profil ne reçoit les suivants, donc seul un superadministrateur peut s'en servir tant que vous ne les avez pas cochés :
+
+- `admin.company` : les sociétés clientes ;
+- `admin.quote` : les devis ;
+- `admin.customer.credit` : les conditions commerciales et les comptes clients à crédit ;
+- `admin.order.payment-refund` : les remboursements ;
+- `admin.customer.impersonation` et `admin.customer.impersonation.log` : agir au nom d'un client, et le journal de ces actions ;
+- `admin.newsletter` : la newsletter ;
+- `admin.configuration.state` : les États et provinces.
+
+Trois autres droits reprennent ceux que le profil a déjà sur les produits :
+
+- `admin.supplier` : les fournisseurs ;
+- `admin.supplier-order` : les commandes fournisseurs ;
+- `admin.purchase-price` : les prix d'achat et les marges.
+
+Un profil qui gère le catalogue voit donc les prix d'achat après la mise à jour. Décochez `admin.purchase-price` sur les profils qui ne doivent pas les voir.
+
+Enfin, `admin.search.log` ouvre les rapports sur les recherches des clients. Les profils qui pouvaient voir les produits le reçoivent, en lecture seule.
+
 ## Ce que voit la personne
 
 - Le menu de gauche ne propose que les parties où elle a le droit **VIEW**. Avec l'exemple, elle voit **Clients** et **Commandes**, pas **Catalogue**.
 - La page **Configuration** ne montre que les cartes auxquelles elle a droit.
-- Si elle ouvre une page ou tente un geste sans le droit correspondant, Thelia affiche **Vous n'êtes pas autorisé à effectuer cette action.** La tentative est notée dans le journal : voir [Consulter le journal d'administration](/settings/admin-logs/).
+- Si elle ouvre une page ou tente un geste sans le droit correspondant, Thelia affiche **Vous n'êtes pas autorisé à effectuer cette action.** La tentative est notée dans le journal. Voir [Consulter le journal d'administration](/settings/admin-logs/).
 
 ## Supprimer un profil
 
-Dans la liste, cliquez sur la corbeille **Supprimer ce profil**, puis confirmez. Thelia ne supprime pas un profil encore attribué à un administrateur : changez d'abord le profil de ces comptes.
+Dans la liste, cliquez sur la corbeille **Supprimer ce profil**, puis confirmez. Thelia ne supprime pas un profil encore attribué à un administrateur, donc changez d'abord le profil de ces comptes.
 
 ## Le résultat
 

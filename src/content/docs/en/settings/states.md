@@ -1,11 +1,11 @@
 ---
-translatedFrom: '79012ae86e5a'
+translatedFrom: '9f84e3b01f7a'
 title: Manage states and provinces
 description: Add, edit, put offline or delete the states, provinces or departments offered to customers in their address.
 sidebar:
   order: 85
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/states
   - thelia-templates/default-twig:src/Controller/Configuration/StateController.php:51
@@ -29,9 +29,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Model/Country.php:63
 ---
 
-A state, province or department is a subdivision of a country, for example Ontario in Canada. When a customer types an address, they pick their state from a list. This page shows you how to keep that list up to date.
+A state, province or department is a subdivision of a country, for example Ontario in Canada. When a customer types an address, they pick their state from a list, and this page shows you how to keep it up to date.
 
-**Before you start:** you need an administrator account. The list only matters for a country you deliver to and that is divided into regions, such as Canada or the United States.
+**Before you start:** you need an administrator account. An account limited by a profile needs the `admin.configuration.state` right. The list only matters for a country you deliver to and that is divided into regions, such as Canada or the United States.
 
 ## Step 1: open the list of states
 
@@ -40,9 +40,9 @@ A state, province or department is a subdivision of a country, for example Ontar
 
 ![Configuration page, States / Provinces card](../../../../assets/captures/en/settings/states/menu.png)
 
-The list opens with the title **States**. It shows 20 rows per page. Each row gives the **ID** (the internal number), the name (**State**), the **ISO** code, the **Country** and the **Online** column. Click **ID**, **State** or **ISO** at the top of a column to sort the list.
+The **States** list opens, with 20 rows per page. Each row gives the internal number (**ID**), the name (**State**), the **ISO** code, the **Country** and the **Online** column. The **ISO** code is the official abbreviation of the region, for example `AB` for Alberta.
 
-The **ISO** code is the official abbreviation of the region, for example `AB` for Alberta.
+Click **ID**, **State** or **ISO** at the top of a column to sort the list.
 
 ## Step 2: find the states of a country
 
@@ -80,10 +80,10 @@ To give the name in another language, click the language button under the title 
 
 ## Step 5: put a state offline or delete it
 
-- **Put it offline:** in the **Online** column of the list, click the green check mark. The state goes offline and disappears from the list offered to customers. Click again to put it back online. The change is saved immediately, with no confirmation button.
+- **Put it offline:** in the **Online** column of the list, click the green check mark. The state goes offline and disappears from the list offered to customers. Click again to put it back online. Each click is saved immediately, with no confirmation button.
 - **Delete it:** on the row, click the trash button, then confirm in the window **Do you really want to delete this state?**. Deletion is permanent.
 
-To remove a state from the customers' choice without losing it, put it offline instead.
+If you think you will need it later, put it offline instead of deleting it.
 
 ## Step 6: know when the customer must choose a state
 
@@ -96,4 +96,4 @@ If the country has no online state, the customer has nothing to choose and can c
 
 ## The result
 
-A state that you created and put online appears in the list filtered on its country. Customers from that country find it in the list of states of the address form.
+A state that you created and put online appears in the list filtered on its country, and customers from that country find it in the address form.

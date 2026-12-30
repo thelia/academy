@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c8b7e9483106'
+translatedFrom: 'ee88c2062537'
 title: Edit a configuration parameter
 description: Change the value of a technical setting of the store, understand locked rows and know when to leave it alone.
 sidebar:
   order: 140
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:settings/system-variables
   - thelia-templates/default-twig:src/Controller/Configuration/ConfigController.php:76
@@ -34,11 +34,11 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/LowStockThreshold.php:61
 ---
 
-A configuration parameter is a technical setting of the store, saved as a name and a value. For example, `low_stock_threshold` is `5`: a combination (a variant of a product, for example a size) is flagged as low on stock when its stock falls to 5 or less, unless you gave it its own threshold on the product page.
+A configuration parameter is a technical setting of the store, saved as a name and a value. For example, `low_stock_threshold` is `5`, so a combination is flagged as low on stock when its stock falls to 5 or less, unless you gave it its own threshold on the product page. A combination is a variant of a product, for example a size.
 
 This page shows where to read these settings and how to change one.
 
-**Before you start:** you need an administrator account. Many settings have a dedicated screen that is clearer, such as **Store info** (see [Fill in your store information](/en/getting-started/store-info/)). Use this page only if the setting does not exist elsewhere. The stock threshold used as an example here can also be set in **Store info**, in the **Low stock threshold** field.
+**Before you start:** you need an administrator account. Many settings have a dedicated screen that is clearer, so use this page only if yours does not exist elsewhere. The threshold used as an example here can also be set in **Store info**, in the **Low stock threshold** field (see [Fill in your store information](/en/getting-started/store-info/)).
 
 ## Step 1: open the list of parameters
 
@@ -53,13 +53,13 @@ The table has three columns:
 - **Name**: the technical name of the parameter, for example `low_stock_threshold`.
 - **Value**: the current setting.
 
-Click **Name** or **Value** at the top of the column to sort the list. Some parameters do not appear: the **Hidden from the list** box is ticked on their page (see step 4).
+Click **Name** or **Value** at the top of the column to sort the list. Some parameters do not appear there, because the **Hidden from the list** box is ticked on their page (see step 4).
 
 ## Step 2: change a value in the list
 
 1. Find the parameter's row using its **Purpose** column.
 2. Click in the box of the **Value** column and type the new value, for example `10` instead of `5` for `low_stock_threshold`.
-3. If you change your mind before saving, click the circular arrow to the right of the box: it restores the original value.
+3. If you change your mind before saving, click the circular arrow to the right of the box, which restores the original value.
 4. At the bottom of the page, click **Save values**.
 
 ![Parameter value edited in the list](../../../../assets/captures/en/settings/system-variables/inline.png)
@@ -72,8 +72,8 @@ Values are plain text. Many parameters expect `1` for yes and `0` for no, or a n
 
 Some rows have no box in the **Value** column:
 
-- An **.env** badge in front of the value means the value is set by an `.env` file, a settings file of the server (the tooltip says: "This variable is overridden in an .env file."). The back office cannot change it: the row has no edit button and no delete button. Ask the person who manages the server.
-- A value shown alone, without a box, belongs to a protected parameter. It cannot be deleted (no trash button). Its value cannot be changed in the list, but with the pencil button (step 4).
+- An **.env** badge in front of the value means the value is set by an `.env` file, a settings file of the server, as the tooltip reminds you. The row therefore has no edit button and no delete button. To change it, ask the person who manages the server.
+- A value shown alone, without a box, belongs to a protected parameter, which cannot be deleted. Its value cannot be changed in the list, but with the pencil button (step 4).
 
 ![Row whose value comes from an .env file](../../../../assets/captures/en/settings/system-variables/env.png)
 
@@ -86,8 +86,8 @@ The name to look for in the `.env` file is derived from the parameter name: `act
 
 ![Window for editing a parameter](../../../../assets/captures/en/settings/system-variables/edit.png)
 
-- **Name**: the technical name. Do not change it: a different name is no longer recognized by the store.
-- **Purpose**: the sentence that describes the parameter. In this window it appears in the store's default language, whereas the list shows it in the language of your back office.
+- **Name**: the technical name. Do not change it, because the store no longer recognizes a different name.
+- **Purpose**: the sentence that describes the parameter. The list shows it in your back office language, but this window shows it in the language chosen with the selector above the list.
 - **Value**: the setting, optional.
 - **Hidden from the list**: if the box is ticked, the parameter disappears from the list.
 - **Prevent modification or deletion (super-admin only)**: if the box is ticked, the parameter can no longer be deleted and its value can no longer be changed in the list.
