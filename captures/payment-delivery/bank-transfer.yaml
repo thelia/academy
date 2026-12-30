@@ -15,6 +15,10 @@ shots:
     url: /admin/module/WireTransfer
     login: admin
     waitFor: '#wiretransfer_iban'
+    # The module keeps a single message for every language: typed here, never saved, then the field is left.
+    actions:
+      - fill: { selector: '#wiretransfer_message', value: { fr: 'Indiquez la référence de votre commande dans le libellé du virement.', en: 'Put your order reference in the label of the transfer.' } }
+      - click: '[data-testid="module-configure-page"] h1, [data-testid="module-configure-page"] h2 >> nth=0'
     clip: '[data-testid="module-configure-page"]'
   - name: confirmation
     url: { fr: '/stacy-1.html?lang=fr_FR', en: '/stacy-1.html?lang=en_US' }
