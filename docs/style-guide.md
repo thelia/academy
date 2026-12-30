@@ -31,6 +31,9 @@ Le lecteur découvre. Chaque page doit pouvoir se suivre sans aide.
 - Les libellés de l'écran s'écrivent en **gras**, recopiés à la lettre, fautes comprises. Si un libellé est mauvais, on le signale comme bug du logiciel, on ne le corrige pas dans la page.
 - Un terme du métier (TVA, panier moyen, déclinaison) est expliqué à sa première apparition, ou renvoie au lexique.
 - Phrases courtes, voix active, « vous ».
+- Deux faits liés se disent dans la même phrase avec leur lien (« car », « donc », « mais »), quand ce lien est vrai.
+- Pas de deux-points au milieu d'une phrase pour annoncer la suite. Ils restent devant une liste, un code ou la valeur d'un exemple.
+- Pas de parenthèse ni de point-virgule pour ranger un fait utile, qui mérite sa propre phrase.
 - Bannis ✓ : tiret cadratin « — », « n'hésitez pas », « il convient de », « simplement », « facilement », « en quelques clics », « puissant », « robuste », « incontournable ».
 - Pas d'emphase, pas de point d'exclamation, pas de conclusion qui répète la page.
 - Neutre : aucun nom de prestataire, d'agence ou d'hébergeur dans un tutoriel. L'éditeur n'est cité que dans le pied de page et la page qui lui est dédiée.

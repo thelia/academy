@@ -120,6 +120,11 @@ function checkTree({ docs, version, release }) {
 				warnings.push(`${where}: paragraph of ${words} words, split it (style guide: 70 max)`);
 		}
 
+		// Each language links to its own pages: /en/... from an English page, never from a French one.
+		for (const [, href] of page.body.matchAll(/(?<!!)\[[^\]]*\]\((\/[^)\s]*)/g)) {
+			if (href.startsWith('/en/') !== (page.locale === 'en')) errors.push(`${where}: link to the other language: ${href}`);
+		}
+
 		for (const [, src] of page.body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
 			if (/^https?:/.test(src)) continue;
 			if (!existsSync(resolve(dirname(page.path), src))) errors.push(`${where}: image not found: ${src}`);
