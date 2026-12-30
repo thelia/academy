@@ -4,7 +4,7 @@ description: Lire les trois rapports Stock (valorisation, rotation, stock dorman
 sidebar:
   order: 600
 thelia: '3.5.0'
-verified: 2026-12-26
+verified: 2026-12-30
 sources:
   - capture:purchasing/value-your-stock
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:394
@@ -40,13 +40,13 @@ Les trois rapports **Stock** disent ce que votre stock vaut, à quelle vitesse i
 
 Par exemple, une boutique qui garde 50 exemplaires d'une référence sans en vendre aucun depuis six mois la retrouve dans **Stock dormant**, avec l'argent qu'elle immobilise.
 
-**Avant de commencer :** pour valoriser au coût d'achat, il faut un coût connu et le droit de voir les prix d'achat et les marges. Voir l'étape 5. Sans coût, le rapport reste utilisable : il donne la valeur au prix de vente.
+**Avant de commencer :** pour valoriser au coût d'achat, il faut un coût connu et le droit de voir les prix d'achat et les marges. Voir l'étape 5. Sans coût, le rapport reste utilisable et donne la valeur au prix de vente.
 
 ## Étape 1 : ouvrir les rapports
 
 1. Dans le menu de gauche, cliquez sur **Statistiques**, puis sur **Stock**.
 
-Quatre onglets se partagent l'écran : **Valorisation**, **Rotation**, **Stock dormant** et **Surstock**, ce dernier détaillé dans [Repérer les articles en surstock](/purchasing/spot-overstock/). Chaque ligne est une déclinaison, c'est-à-dire une variante du produit, par exemple une couleur. Les produits virtuels n'y figurent pas, faute de stock. Les listes se lisent par pages de 25 lignes.
+Quatre onglets se partagent l'écran : **Valorisation**, **Rotation**, **Stock dormant** et **Surstock**, ce dernier détaillé dans [Repérer les articles en surstock](/purchasing/spot-overstock/). Chaque ligne est une déclinaison, c'est-à-dire une variante du produit, par exemple une couleur. Les produits virtuels et les packs n'y figurent pas, faute de stock propre. Les listes se lisent par pages de 25 lignes.
 
 ## Étape 2 : lire la valorisation
 
@@ -81,9 +81,9 @@ La valeur utilise le coût d'aujourd'hui, pas celui d'il y a un an. Ce n'est pas
 1. Cliquez sur l'onglet **Rotation**.
 2. Choisissez la période avec les boutons (**Aujourd'hui**, **7 jours**, **30 jours**, **90 jours**, **Ce mois-ci**, **Cette année**) ou avec les dates **De** et **à**, puis **Appliquer**.
 
-La rotation est la quantité vendue divisée par le stock moyen de la période. Elle dit combien de fois le stock s'est renouvelé : 0,35 veut dire un peu plus d'un tiers du stock écoulé.
+La rotation est la quantité vendue divisée par le stock moyen de la période. Elle dit combien de fois le stock s'est renouvelé, et 0,35 veut dire un peu plus d'un tiers du stock écoulé.
 
-Le stock moyen est une **estimation** : le stock d'aujourd'hui plus la moitié des ventes de la période. La boutique ne garde pas le niveau de stock jour par jour.
+Le stock moyen est une **estimation**, égale au stock d'aujourd'hui plus la moitié des ventes de la période. La boutique ne garde pas le niveau de stock jour par jour.
 
 Seules les commandes **payées, en traitement ou expédiées** comptent. Une déclinaison sans vente reste listée avec une rotation de 0, sauf si son stock est vide aussi.
 
@@ -96,7 +96,7 @@ La liste part des plus lentes. Cliquez sur **Rotation (estimation)** pour invers
 1. Cliquez sur l'onglet **Stock dormant**.
 2. Dans **Jours sans vente**, saisissez le nombre de jours, de 1 à 3 650, puis cliquez sur **Appliquer**.
 
-L'onglet liste les déclinaisons sans aucune vente depuis ce nombre de jours, le plus gros stock en tête. Le rapport s'ouvre sur 180 jours. Une déclinaison à stock vide est listée aussi. Une durée hors limites est refusée : l'écran le dit et applique 180 jours.
+L'onglet liste les déclinaisons sans aucune vente depuis ce nombre de jours, le plus gros stock en tête. Le rapport s'ouvre sur 180 jours. Une déclinaison à stock vide est listée aussi. Quand la durée saisie est hors limites, l'écran le dit et applique 180 jours.
 
 Dans la capture, PROD006-4 compte 50 pièces à 357,28 € de coût, soit 17 864,00 € immobilisés.
 
@@ -104,7 +104,7 @@ Les boutons **Coût, sinon prix de vente** et **Prix de vente HT** valorisent le
 
 ## Étape 5 : saisir le prix d'achat d'une déclinaison
 
-1. Ouvrez le produit, puis l'onglet **Combinaisons**.
+1. Ouvrez le produit, puis l'onglet **Prix et stock**.
 2. Sur la ligne de la déclinaison, cliquez sur **Voir les autres champs**.
 3. Dans **Coût propre HT**, saisissez ce que vous coûte une unité, hors taxes, dans la devise de la boutique.
 4. Enregistrez.
@@ -113,15 +113,17 @@ Les boutons **Coût, sinon prix de vente** et **Prix de vente HT** valorisent le
 
 Laissé vide, ce champ veut dire que le coût est le prix du fournisseur principal. Il ne s'affiche que si vous avez le droit de voir les prix d'achat, et ne se modifie qu'avec le droit de les écrire. Le prix d'achat n'apparaît jamais sur la boutique.
 
-Il est aussi recalculé à la réception d'une commande fournisseur. Dans le bloc **Réception**, la case **Recalculer le coût moyen** est cochée au départ : le prix d'achat devient la moyenne de votre stock et de ce qui arrive. Décochez-la pour le garder tel quel. La case n'est proposée qu'avec le droit sur les prix d'achat. Voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/).
+Il est aussi recalculé à la réception d'une commande fournisseur. Dans le bloc **Réception**, la case **Recalculer le coût moyen** est cochée au départ, donc le prix d'achat devient la moyenne de votre stock et de ce qui arrive. Décochez-la pour le garder tel quel. La case n'est proposée qu'avec le droit sur les prix d'achat. Voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/).
 
 ## Étape 6 : exporter ou programmer l'envoi
 
 1. Cliquez sur **Exporter**, en haut à droite de l'onglet.
 
-Vous recevez un fichier CSV avec les lignes de l'onglet affiché : pour la rotation, la période choisie ; pour le stock dormant, le nombre de jours saisi. Le fichier de valorisation donne la valeur au coût, vide sans coût, et la valeur au prix de vente. Celui du stock dormant donne la valeur au coût sinon au prix de vente, et la valeur au prix de vente.
+Vous recevez un fichier CSV avec les lignes de l'onglet affiché. Pour la rotation, ce sont celles de la période choisie, et pour le stock dormant, celles du nombre de jours saisi.
 
-Pour recevoir un rapport chaque semaine, créez un rapport programmé : dans **Statistiques**, **Rapports programmés**, **Nouveau rapport**, puis choisissez **Valorisation du stock**, **Rotation du stock** ou **Stock dormant** dans **Export**. Voir [Programmer l'envoi de rapports par e-mail](/orders/schedule-email-reports/).
+Le fichier de valorisation donne la valeur au coût, vide sans coût, et la valeur au prix de vente. Celui du stock dormant donne la valeur au coût sinon au prix de vente, et la valeur au prix de vente.
+
+Pour recevoir un rapport chaque semaine, créez un rapport programmé dans **Statistiques**, **Rapports programmés**, **Nouveau rapport**, puis choisissez **Valorisation du stock**, **Rotation du stock** ou **Stock dormant** dans **Export**. Voir [Programmer l'envoi de rapports par e-mail](/orders/schedule-email-reports/).
 
 Un rapport programmé de stock dormant n'a pas de réglage de durée : il prend toujours 180 jours.
 
@@ -129,8 +131,8 @@ Un rapport programmé de stock dormant n'a pas de réglage de durée : il prend 
 
 Sans le droit de voir les prix d'achat et les marges :
 
-- l'écran valorise le stock au prix de vente HT, sans bouton de méthode ;
-- le fichier exporté n'a plus les colonnes de coût et de valeur au coût ;
+- l'écran valorise le stock au prix de vente HT, sans bouton de méthode.
+- le fichier exporté n'a plus les colonnes de coût et de valeur au coût.
 - le fichier de valorisation est trié par valeur au prix de vente, pour que l'ordre ne trahisse pas les coûts.
 
 Un rapport reçu par e-mail n'a jamais ces colonnes, quel que soit le droit de son auteur.

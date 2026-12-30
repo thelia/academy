@@ -1,11 +1,11 @@
 ---
-translatedFrom: '52f32d098924'
+translatedFrom: '54810e63f27a'
 title: Apply a price rule to part of the catalog
 description: Lower or fix the price of all the chairs, of a brand or of a material for a period, check the new prices before putting them online and set the order of the rules.
 sidebar:
   order: 60
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/catalog-price-rules
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:314
@@ -71,11 +71,11 @@ The list shows the existing rules: their **Priority**, their **Effect** (for exa
 
 ![New rule window](../../../../assets/captures/en/marketing/catalog-price-rules/create-modal.png)
 
-The rule is created switched off: no price changes in the store until you activate it. The settings screen opens. The **Description** field of the **General information** block is optional and is only for you: write for example `All the chairs, 15% off during the sales.`
+The rule is created switched off and no price changes in the store until you activate it. The settings screen opens. The **Description** field of the **General information** block is optional and is only for you. You can write in it, for example, `All the chairs, 15% off during the sales.`
 
 ## Step 2: choose the products concerned
 
-The **Scope** block describes the products affected. You choose criteria; a product is concerned if it meets all of them.
+The **Scope** block describes the products affected. You choose criteria, and a product is concerned if it meets all of them.
 
 ![Scope block, Chairs category selected](../../../../assets/captures/en/marketing/catalog-price-rules/scope.png)
 
@@ -84,8 +84,8 @@ The **Scope** block describes the products affected. You choose criteria; a prod
 
 How the criteria combine:
 
-- Between two lists, it is an "and". Category **Chairs** and brand **MAGIS**: only the chairs of this brand are concerned.
-- Within one list, it is an "or". **Chairs** and **Armchairs**: the products of either.
+- Between two lists, it is an "and". With the category **Chairs** and the brand **MAGIS**, only the chairs of this brand are concerned.
+- Within one list, it is an "or". With **Chairs** and **Armchairs**, the rule takes the products of either.
 - A list where nothing is selected limits nothing. If all the lists are empty, the rule covers the whole catalog.
 
 A few details about the lists:
@@ -97,9 +97,7 @@ A few details about the lists:
 
 ### Name products one by one
 
-The **Named products** section is used to choose products one by one. It combines with the other lists by an "and": the rule then covers only the ticked products, and only if they also meet the other criteria. For a rule on a list of products chosen one by one, leave the other lists empty.
-
-The help text on the screen says that a named product is covered "whatever the other criteria say about it": in version 3.5.0, this is wrong.
+The **Named products** section is used to choose products one by one. It combines with the other lists by an "and", so the rule covers only the ticked products that also meet the other criteria. For a rule on a list of products chosen one by one, leave the other lists empty.
 
 1. In the category list of the section, click a category, for example **Armchairs**.
 2. Click **Load products**.
@@ -117,12 +115,12 @@ The **Effect** block says what the rule does to the price.
    - **Percentage off**: takes a percentage off the price, for example 15%.
    - **Amount off, per currency**: takes a fixed sum off, for example 10 euros.
    - **Fixed price, per currency**: replaces the product price with the price you enter, for example 49 euros.
-2. For a percentage, enter it in **Percentage taken off**: more than 0 and at most 100, for example `15`. The label says "optional" but it is required for this type of effect: saving is refused if it is empty, at 0 or above 100.
+2. For a percentage, enter it in **Percentage taken off**: more than 0 and at most 100, for example `15`. This field is required for this type of effect and saving is refused if it is empty, at 0 or above 100.
 3. For an amount or a fixed price, enter one value per currency in **Value per currency, tax included** (one line per currency of the store, for example **EUR**). A currency left empty is not touched by the rule. A negative value is refused.
 
 Amounts and fixed prices include tax, which is the price the customer pays. A price never goes below zero.
 
-A new rule first offers 10%: remember to change the figure.
+A new rule first offers 10%, so remember to change the figure.
 
 ## Step 4: set the period and the order
 
@@ -134,15 +132,15 @@ The **Parameters** block, on the right, sets the life of the rule.
 2. In **End date**, enter the end, for example `2027-02-02 23:59:59`. Without an end date, the rule runs until you deactivate it. An end before the start is refused.
 3. Leave **Show the catalog price struck through next to the rule price** ticked to show the old price next to the new one, or untick it.
 
-The dates apply by themselves, with no periodic check: on the end date, the original price comes back on its own.
+The dates apply by themselves, with no periodic check. On the end date, the original price comes back on its own.
 
 ### Several rules on the same product
 
-A product can be covered by several rules. The **Priority** decides the order: the smallest is applied first, then the next, each starting from the price the previous one left. A new rule has priority 100.
+A product can be covered by several rules. The **Priority** decides the order. The smallest is applied first, then the next, each starting from the price the previous one left. A new rule has priority 100.
 
-Example: rule A (priority 10) takes 15% off, rule B (priority 20) takes 5% off. A product at 100 euros goes to 85 euros with A, then to 80.75 euros with B. At equal priority, the rule created first goes first.
+Take a rule A (priority 10) that takes 15% off and a rule B (priority 20) that takes 5% off. A product at 100 euros goes to 85 euros with A, then to 80.75 euros with B. At equal priority, the rule created first goes first.
 
-With **Stop examining the other rules once this one has applied**, the rule is the last one: the rules that follow are ignored for this product. Useful for a fixed price that must not add up with another discount.
+With **Stop examining the other rules once this one has applied**, the rule is the last one and the rules that follow are ignored for this product. This is useful for a fixed price that must not add up with another discount.
 
 This priority concerns price rules only. The priority of coupons is set separately (see [Choose the order and stacking of promotions](/en/marketing/promotion-priority/)).
 
@@ -153,10 +151,10 @@ The **Audience** block says who the price is for.
 ![Audience block: Everyone, Named customers only, Customer groups only](../../../../assets/captures/en/marketing/catalog-price-rules/audience.png)
 
 - **Everyone**: the price applies to all visitors. This is the default choice.
-- **Named customers only**: a list appears; select at least one customer.
-- **Customer groups only**: a list appears; select at least one group (see [Create customer groups](/en/customers/customer-groups/)).
+- **Named customers only**: a list appears. Select at least one customer.
+- **Customer groups only**: a list appears. Select at least one group (see [Create customer groups](/en/customers/customer-groups/)).
 
-A reserved price is not recorded in advance: it is calculated for each customer at the moment they browse the store. Without the right to view customers, an administrator account cannot change this audience: a warning is shown instead and the current audience is kept when you save.
+A reserved price is not recorded in advance. It is calculated for each customer at the moment they browse the store. Without the right to view customers, an administrator account cannot change this audience. A warning is shown instead and the current audience is kept when you save.
 
 ## Step 6: preview the prices
 
@@ -166,28 +164,28 @@ Before activating, check what the rule would give.
 
 ![Preview: prices before and after the rule](../../../../assets/captures/en/marketing/catalog-price-rules/preview.png)
 
-The sentence above the table says how many products and combinations the rule covers: here **14 product(s), 39 sale element(s)**. The table shows, for a sample, the **Reference**, the **Before (tax incl.)** price and the **After (tax incl.)** price. A greyed price is a price this rule does not change.
+The sentence above the table says how many products and combinations the rule covers, here **14 product(s), 39 sale element(s)**. The table shows, for a sample, the **Reference**, the **Before (tax incl.)** price and the **After (tax incl.)** price. A greyed price is a price this rule does not change.
 
-The preview starts from the form as it is on screen: it works before saving and changes nothing.
+The preview starts from the form as it is on screen, so it works before saving and changes nothing.
 
 ## Step 7: activate the rule
 
 1. In the **Parameters** block, tick **Turn this rule on**.
 2. Click **Save** at the top right.
 
-In the list, the **State** column gives the state of each rule: **Inactive**, **Scheduled** (activated, but its start date has not arrived), **Running** or **Expired** (its end date has passed). A **Scheduled** rule has no effect yet: prices change on the planned date.
+In the list, the **Status** column gives the state of each rule, either **Inactive**, **Scheduled** (activated, but its start date has not arrived), **Running** or **Expired** (its end date has passed). A **Scheduled** rule has no effect yet: prices change on the planned date.
 
-To switch a rule off later, untick the box and save, or click its state in the **State** column of the list. A click on **Inactive** activates it.
+To switch a rule off later, untick the box and save, or click its state in the **Status** column of the list. A click on **Inactive** activates it.
 
-Prices are recalculated when you save. If the rule affects more than 5,000 combinations (a store setting), the calculation is postponed: the list then shows **Prices pending** next to the rule.
+Prices are recalculated when you save. If the rule affects more than 5,000 combinations (a store setting), the calculation is postponed and the list then shows **Prices pending** next to the rule.
 
 The **Recompute pending prices** button, above the list, finishes this work right away. It is also used after a change of tax rate or currency, which puts the active rules back on hold.
 
 ## Delete a rule
 
-In the **Actions** column of the list, the red button deletes the rule after confirmation. The products it covered get their catalog price back immediately.
+In the **Actions** column of the list, the red button deletes the rule after confirmation. The products it covered go back immediately to the price they have without it, which is their catalog price if no other rule or promotion applies to them.
 
-From the list of promotions, the **Convert to a catalog price rule** action (three-dot menu) creates deactivated rules equivalent to a promotion and leaves the promotion intact: you switch off one and activate the other yourself.
+From the list of promotions, the **Convert to a catalog price rule** action (three-dot menu) creates deactivated rules equivalent to a promotion and leaves the promotion intact. You switch off one and activate the other yourself.
 
 ## The result
 

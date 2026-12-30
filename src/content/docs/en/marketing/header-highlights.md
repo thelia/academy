@@ -1,11 +1,11 @@
 ---
-translatedFrom: '46737f6295fb'
+translatedFrom: '3bf94e1c24f0'
 title: Edit the highlights on your home page
 description: Choose the images, texts and buttons of the banner at the top of your shop, for computers and for phones.
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/header-highlights
   - thelia-modules/HeaderHighlights:Hook/BackHook.php:45
@@ -35,7 +35,7 @@ sources:
 
 The home banner is the image area at the top of your shop, just under the menu. You use it to announce a new collection, a special offer or a category to feature. Each block combines an image, a text and a button that leads to a page of your shop.
 
-**Before you start:** the "Header highlights" module must be enabled (**Modules** menu), and you need an image on your computer in JPEG, PNG, GIF or WebP format.
+**Before you start:** the "Header highlights" module must be enabled (**Modules** menu), your profile must be allowed to edit this module, and you need an image on your computer in JPEG, PNG, GIF or WebP format.
 
 ## Step 1: open the highlights screen
 
@@ -60,9 +60,9 @@ In the frame of the block you want to show, fill in the fields. Thelia accepts t
 2. **Call to action**: the text written on the button, 50 characters at most. Example: `See the armchairs`. Without text, the button does not appear.
 3. **url**: the page the button leads to. You can enter the address of a page of your shop, for example `/armchairs.html`. Only the button leads to this page: the image is not clickable.
 4. **Catchphrase**: a short sentence under the title, 100 characters at most. Example: `Seats for the living room and the dining room`.
-5. **Image**: click **Choose File** and select your image.
+5. **Image**: click **Choose File** and select your image. Under the field, the screen recalls the recommended size, 780 x 480.
 
-The **Category** field saves a catalog category, but the Flexy theme supplied with Thelia does not use it: leaving it on **Choose a category** changes nothing in the display.
+The **Category** field is used when **url** stays empty. The button then leads to the chosen category, if it is visible. The button still appears only if **Call to action** is filled in.
 
 When an image has already been uploaded, a thumbnail appears in the block. Clicking it opens the full image in a new tab. To replace it, choose another file and save.
 
@@ -76,9 +76,7 @@ The button saves the three blocks of the tab at once. It only saves the tab on d
 
 The texts and the **url** are specific to each language, while the image is shared by all languages.
 
-The screen shows the blocks in the language of the shop you opened last in this browser, and in English if you have not opened it. A block then appears empty, with the message **No image uploaded** in place of the thumbnail, until something has been saved in that language. Your image is not lost.
-
-To see your blocks in French, first open your shop in French in the same browser, then come back to this screen.
+The screen shows and saves the texts in the language of your administration. In a language where nothing has been entered yet, the text fields are empty and the image is kept.
 
 ## Step 5: set the display on a phone
 
@@ -94,8 +92,14 @@ A block filled in only in the **Mobile** tab, with no image in **Desktop**, is n
 
 ## The result
 
-The banner appears at the top of the shop, under the menu. With the Flexy theme, it is shown on every page, not only on the home page: category pages, product pages, cart. If no block has an image, the banner is not shown.
+The banner appears at the top of the shop, under the menu. With the Flexy theme, it is shown on every page, including category pages, product pages and the cart. If no block has an image, the banner is not shown.
 
 ![The home page with the banner](../../../../assets/captures/en/marketing/header-highlights/home.png)
 
-With the Flexy theme supplied in this version, the banner has no styling: the image is at the top left, the texts are below it, and the title, catchphrase and button appear twice, once for computers and once for phones. The content you enter is correct. Only the presentation needs to be reworked in your shop's theme.
+With the Flexy theme, a large screen shows the content of the **Desktop** tab and a phone that of the **Mobile** tab.
+
+## Best sellers and recently viewed products
+
+The banner only shows what you enter in it. A standard Thelia installation displays no block that computes the best sellers. The "Recently viewed products" module is installed, but the Flexy theme displays no block for it.
+
+With the TheliaCMS module, the home page created at installation has a **Best sellers** highlight. It is a text and a button that you edit in **CMS** > **Pages**, with no link to your sales. The BestSellers module, installed separately, adds a **Best sellers** sort to the product lists of the shop.

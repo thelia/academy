@@ -4,7 +4,7 @@ description: Lire le rapport Surstock pour voir ce que vous avez en trop au rega
 sidebar:
   order: 500
 thelia: '3.5.0'
-verified: 2026-12-12
+verified: 2026-12-30
 sources:
   - capture:purchasing/spot-overstock
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:397
@@ -30,9 +30,9 @@ sources:
 
 Le rapport **Surstock** liste les articles que vous avez en plus grande quantité que ce que vous vendez. Vous savez ainsi quelles commandes ralentir, ou quel stock écouler.
 
-Par exemple, une boutique qui vend une chemise par jour et en garde 400 en stock a plus d'un an de ventes devant elle : elle figure au rapport.
+Par exemple, une boutique qui vend une chemise par jour et en garde 400 en stock a plus d'un an de ventes devant elle, et cette chemise figure au rapport.
 
-**Avant de commencer :** vos ventes servent de base au calcul, avec la prévision réglée dans [Savoir quoi commander et en quelle quantité](/purchasing/know-what-to-order/). Pour voir la valeur du surplus, il faut avoir le droit de voir les prix d'achat et les marges, et un coût connu pour l'article : voir [Créer ses fournisseurs et les rattacher à ses produits](/purchasing/create-suppliers/).
+**Avant de commencer :** vos ventes servent de base au calcul, avec la prévision réglée dans [Savoir quoi commander et en quelle quantité](/purchasing/know-what-to-order/). Pour voir la valeur du surplus, il faut avoir le droit de voir les prix d'achat et les marges, et un coût connu pour l'article (voir [Créer ses fournisseurs et les rattacher à ses produits](/purchasing/create-suppliers/)).
 
 ## Étape 1 : ouvrir le rapport
 
@@ -44,23 +44,23 @@ La capture montre une durée de 730 jours. Le rapport s'ouvre sur 180 jours.
 
 ## Étape 2 : lire la liste
 
-Un article figure au rapport quand son stock, plus ce que vos commandes fournisseur déjà envoyées n'ont pas encore livré, couvre plus de jours de ventes prévues que la durée choisie. Les commandes fournisseur encore en brouillon ne comptent pas : elles ne sont pas passées.
+Un article figure au rapport quand son stock, plus ce que vos commandes fournisseur déjà envoyées n'ont pas encore livré, couvre plus de jours de ventes prévues que la durée choisie. Les commandes fournisseur encore en brouillon ne comptent pas, puisqu'elles ne sont pas passées.
 
 Les colonnes :
 
 - **Article** : le titre, et dessous la référence de la combinaison. Cliquez sur le titre pour ouvrir le produit.
-- **Stock** et **En commande** : ce que vous avez, et ce que vos commandes fournisseur envoyées attendent encore.
+- **Stock** et **Commandé** : ce que vous avez, et ce que vos commandes fournisseur envoyées attendent encore. La quantité en brouillon s'affiche en dessous, sans entrer dans le calcul.
 - **Ventes par jour** : la moyenne que la boutique prévoit, avec la méthode choisie dans l'écran **À commander**.
 - **Jours de couverture** : le temps que durent le stock et l'attendu à ce rythme de vente.
 - **Surplus** : la quantité au-delà de la durée choisie, arrondie à l'unité en dessous.
 - **Valeur du surplus** : cette quantité au coût d'achat de l'article, hors taxes.
 - **Commandes fournisseur en cours** : les commandes à revoir, avec leur numéro, le fournisseur, la quantité et la date de livraison attendue. Cliquez sur le numéro pour l'ouvrir.
 
-Dans la capture, l'article Zoe a 45 en stock et 30 en commande. À 0,01 vente par jour, cela couvre 6 750 jours : le surplus est de 66 pièces, soit 825,00 € à 12,50 € l'une.
+Dans la capture, l'article Zoe a 45 en stock et 30 commandées. Il s'en est vendu une pièce en 90 jours, un rythme que l'écran arrondit à 0,01 par jour. Le stock et l'attendu couvrent donc 6 750 jours. Au-delà des 730 jours choisis, le surplus est de 66 pièces, soit 825,00 € à 12,50 € l'une.
 
-Une valeur **Inconnue** veut dire que l'article n'a ni prix d'achat ni prix chez un fournisseur : la boutique ne l'invente pas et ne le compte pas comme zéro. Ces articles sont comptés dans **Articles sans coût connu**, et ne comptent pas dans **Valeur du surplus**.
+Une valeur **Inconnue** veut dire que l'article n'a ni prix d'achat ni prix chez un fournisseur. La boutique ne l'invente pas et ne le compte pas comme zéro. Ces articles sont comptés dans **Articles sans coût connu**, et ne comptent pas dans **Valeur du surplus**.
 
-Un article sans vente prévue n'est jamais listé, quel que soit son stock : c'est un article dormant, pas un article en surstock.
+Un article sans vente prévue n'est jamais listé, quel que soit son stock, car c'est un article dormant et pas un article en surstock.
 
 ## Étape 3 : régler la durée
 
@@ -69,7 +69,7 @@ Un article sans vente prévue n'est jamais listé, quel que soit son stock : c'e
 
 ![Champ de durée du rapport Surstock](../../../assets/captures/fr/purchasing/spot-overstock/duration.png)
 
-Une durée hors de ces limites est refusée : la boutique l'indique et applique la durée par défaut. Le lien **Revenir à 180 jours** remet la durée de départ.
+Une durée hors de ces limites est refusée. La boutique l'indique et applique la durée par défaut. Le lien **Revenir à 180 jours** remet la durée de départ.
 
 La durée tapée ici sert à cet écran et à l'export lancé depuis lui. Elle n'est pas enregistrée pour la boutique.
 
@@ -90,7 +90,7 @@ Vous recevez un fichier CSV avec les mêmes lignes et la même durée que l'écr
 
 ![Message du formulaire quand on choisit l'export Surstock](../../../assets/captures/fr/purchasing/spot-overstock/schedule.png)
 
-Choisir **Surstock** fait apparaître le message de la capture. Le rapport porte sur le stock du jour : il n'a pas de période. L'e-mail garde la durée de départ de la boutique, 180 jours, et il ne porte aucun coût.
+Choisir **Surstock** fait apparaître le message de la capture. Le rapport porte sur le stock du jour et n'a donc pas de période. L'e-mail garde la durée de départ de la boutique, 180 jours, et il ne porte aucun coût.
 
 Pour les autres réglages de l'envoi, voir [Programmer l'envoi de rapports par e-mail](/orders/schedule-email-reports/).
 

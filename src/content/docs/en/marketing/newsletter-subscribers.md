@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'a91b07d84f08'
+translatedFrom: 'b9a719967000'
 title: View and export newsletter subscribers
 description: See the list of people signed up to your newsletter, download it as a file and stop new sign-ups.
 sidebar:
   order: 80
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/newsletter-subscribers
   - thelia-templates/default-twig:newsletter/list.html.twig:20
@@ -70,13 +70,13 @@ The export creates a CSV file, which you open in a spreadsheet (Excel, LibreOffi
 
 The file contains one line per sign-up, with the columns `email`, `firstname`, `lastname`, `locale` and `created_at`. The values are separated by commas. If your spreadsheet shows everything in a single column or garbles the accents, use its text import function and choose the comma as separator and UTF-8 as encoding.
 
-Note: the file also contains the people who have unsubscribed, although the list on screen hides them. The file has no column that tells them apart. Do not use it as it is for a mailing without first removing these people on your side.
+People who have unsubscribed are not in the file.
 
 ## Step 4: remove a subscriber
 
 1. On the person's line, click the red button shaped like a trash can. Its name on hover is **Unsubscribe**.
 
-There is no confirmation question: the click is enough. The person disappears from the list, but Thelia keeps their record, marked as unsubscribed.
+The click is enough, with no confirmation question. The person disappears from the list, but Thelia keeps their record, marked as unsubscribed.
 
 ## Step 5: stop or resume sign-ups
 
@@ -86,9 +86,9 @@ At the top of the page, a sentence shows the state: **Newsletter sign-up is on**
 
 What the **Turn newsletter sign-up off** button changes:
 
-- the box "I agree to receive promotional offers by newsletter" disappears from the account creation form of the shop;
-- a new sign-up request is not saved;
-- the subscribers already signed up are kept.
+- The box "I agree to receive promotional offers by newsletter" disappears from the account creation form of the shop.
+- A new sign-up request is not saved.
+- The subscribers already signed up are kept.
 
 The page then shows the warning "The shop no longer offers newsletter sign-up. Existing subscribers are kept." The button becomes **Turn newsletter sign-up on** to go back.
 
