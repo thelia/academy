@@ -1,5 +1,5 @@
 ---
-translatedFrom: '3becc573a603'
+translatedFrom: '8dcf50b87e38'
 title: Create a free page
 description: Create a page that is not part of the catalog (delivery and returns, about us), fill it with blocks, choose its address, then publish or hide it.
 sidebar:
@@ -36,9 +36,9 @@ sources:
 
 A free page is a page of your site that shows no product and no category, for example **Delivery and returns** or **About us**. You write it once, it has its own address, and you find it in the **Pages** menu of the back office.
 
-For a text page filed in a folder (terms of sale, legal notices), see [Write a content item](/en/content/create-content/).
+For a text page filed in a folder, such as terms of sale or legal notices, see [Write a content](/en/content/create-content/).
 
-**Before you start:** the **Page** module must be installed and enabled (it is not shipped with a standard installation; see [Install, enable or disable a module](/en/settings/manage-modules/)). Your account must be allowed to edit pages. The screenshots on this page show the creation of the page "Delivery and returns".
+**Before you start:** the **Page** module must be installed and enabled, because it is not shipped with a standard installation. See [Install, enable or disable a module](/en/settings/manage-modules/). Your account must be allowed to edit pages. The screenshots on this page show the creation of the page "Delivery and returns".
 
 ## Step 1: open the list of pages
 
@@ -46,7 +46,7 @@ For a text page filed in a folder (terms of sale, legal notices), see [Write a c
 
 ![Pages entry in the left menu](../../../../assets/captures/en/content/manage-pages/menu.png)
 
-The list shows one row per page: its number, its **Title**, its **Code**, its **Thelia block** (the group of blocks displayed on the page), its address, its **Tag**, and two switches, **Visible** and **Homepage**.
+The list shows one row per page: its number, its **Title**, its **Code**, its **Thelia block**, which is the group of blocks displayed on the page, its address, its **Tag**, and two switches, **Visible** and **Homepage**.
 
 ![List of pages](../../../../assets/captures/en/content/manage-pages/list.png)
 
@@ -90,7 +90,7 @@ The **Page title**, **Page code** and **Page type** fields are the ones from ste
 
 ## Step 5: choose the address and the search listing
 
-1. Open the **SEO** tab. SEO stands for search engine optimization: the way search engines find and display your page.
+1. Open the **SEO** tab. SEO stands for search engine optimization, meaning the way search engines find and display your page.
 2. In **Rewriting URL**, enter the end of the page address, for example `delivery-and-returns.html`. It will be available at `https://www.my-store.com/delivery-and-returns.html`. This field is required.
 3. In **Page title**, check the title. It replaces the one from the **Configuration** tab when you save.
 4. In **Meta title**, enter the title offered to search engines, for example `Delivery and returns | My store`.
@@ -108,8 +108,8 @@ The switches are in the list of pages. They apply immediately, without a **Save*
 ![Visible and Homepage switches in the list](../../../../assets/captures/en/content/manage-pages/list-right.png)
 
 - **Visible**: click the circle to show or hide the page. A hidden page displays a "page not found" error to anyone who types its address.
-- **Homepage**: click the star to make this page replace the home page of your site. Only one page can be the homepage: choosing one removes the star from the previous one. If the homepage is hidden, the site shows its usual home page.
-- The pencil icon opens the page, the trash icon deletes it. Deletion is immediate: Thelia asks for no confirmation.
+- **Homepage**: click the star to make this page replace the home page of your site. Only one page can be the homepage, so choosing one removes the star from the previous one. If the homepage is hidden, the site shows its usual home page.
+- The pencil icon opens the page, the trash icon deletes it. A window asks you to confirm, because the sub-pages of the page are deleted with it.
 
 On small windows the table is wider than the screen: scroll it to the right to see **Homepage** and the actions.
 

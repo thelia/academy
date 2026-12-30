@@ -1,11 +1,11 @@
 ---
-translatedFrom: '3f296755916b'
+translatedFrom: 'fb36dbfb5dca'
 title: Handle a customer return
 description: Read a return request, accept or refuse it, note the arrival of the parcel and close the file, or open a return yourself.
 sidebar:
   order: 160
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/handle-return
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:79
@@ -66,7 +66,7 @@ sources:
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:75
 ---
 
-A return is a request from a customer who is sending back a product they already received. This tutorial follows one request from start to finish: you read it, you answer yes or no, you note that the parcel arrived, then you close the file.
+A return is a request from a customer who is sending back a product they already received. This tutorial follows one request from start to finish. You read it, you answer yes or no, you note that the parcel arrived, then you close the file.
 
 **Before you start:** returns must be turned on, see [Turn on product returns](/en/orders/enable-returns/). To complete the reasons offered to the customer, see [Define return reasons](/en/orders/return-reasons/). A request arrives when a customer clicks **Request a return** on their order page, or when you open it yourself (step 6).
 
@@ -79,8 +79,8 @@ In the left menu, click **Returns**.
 Each line is a request:
 
 - **Order**: the order reference, then the return reference (it starts with `RET`) and the date of the request.
-- **Customer**, **Products** and **Reason**: who sends back what, and why.
-- **Expected resolution**: what the customer wants. The three possible choices are **Refund**, **Credit note** (credit to spend in your store) and **Exchange**.
+- **Customer**, **Products** and **Reason**: who sends back what and why.
+- **Expected resolution**: what the customer wants. The three possible choices are **Refund**, **Credit note**, meaning credit to spend in your store, and **Exchange**.
 - **Status**: where the request stands, see the table below.
 - **Refundable**: the amount the return represents, taxes included.
 
@@ -100,7 +100,7 @@ To find a request, type a return or order reference, a name or an email address 
 | **Received** | The parcel has arrived. | **Mark as settled** |
 | **Refused**, **Settled**, **Expired** | The file is closed. | Nothing: no more buttons |
 
-Only these transitions exist: you cannot skip a status, or go back after a final one.
+Only these transitions exist, so you cannot skip a status or go back after a final one.
 
 ## Step 2: read the request
 
@@ -109,9 +109,9 @@ Click the eye icon at the right of the line.
 ![Return in the Requested status](../../../../assets/captures/en/orders/handle-return/detail-requested.png)
 
 - **What happens next**: the buttons for the next step. They change with the status.
-- **Returned items**: each product with the **Requested** quantity, the **Received** quantity (0 until the parcel arrives), its **Unit price** and the **Refundable** amount.
+- **Returned items**: each product with the **Requested** quantity, the **Received** quantity, which stays at 0 until the parcel arrives, its **Unit price** and the **Refundable** amount.
 - **The customer request**: the **Reason** chosen, the **Expected** resolution and the **Comment**.
-- **Refundable amount**: the planned total. It uses the prices actually paid, taxes included, with the share of any discount (a promo code, for example) that applied to the returned products. **Postage included** tells you whether delivery costs are refunded too. **On the received quantities** stays at €0.00 until step 4, then the total recorded on the return is recalculated from what actually arrived.
+- **Refundable amount**: the planned total. It uses the prices actually paid, taxes included, with the share of any discount, a promo code for example, that applied to the returned products. **Postage included** tells you whether delivery costs are refunded too. **On the received quantities** stays at €0.00 until step 4, then the total recorded on the return is recalculated from what actually arrived.
 - **Customer**: the name and email address. **View the order** opens the original order.
 
 ## Step 3: answer the customer
@@ -135,9 +135,9 @@ When the customer's parcel arrives, open the accepted return.
 ![Return in the Accepted status](../../../../assets/captures/en/orders/handle-return/detail-accepted.png)
 
 1. Click **Record the reception**.
-2. In the **Received** column, check the quantity that arrived. It is prefilled with the requested quantity. Lower it if the customer sent back less; it cannot exceed the requested quantity.
+2. In the **Received** column, check the quantity that arrived. It is prefilled with the requested quantity. Lower it if the customer sent back less. It cannot exceed the requested quantity.
 3. In the **Condition** column, choose **Good condition** or **Damaged**.
-4. In the **Put back in stock** column, leave the box ticked if the product can be resold: it then rejoins your stock. Untick it otherwise.
+4. In the **Put back in stock** column, leave the box ticked if the product can be resold and has to go back in stock. Untick it otherwise, because choosing **Damaged** does not untick it.
 5. Click **Record the reception**.
 
 ![Page to record the reception of a return](../../../../assets/captures/en/orders/handle-return/reception.png)
@@ -168,7 +168,7 @@ If a customer tells you by phone that they are sending a parcel back, you can cr
 
 ![Window to open a return](../../../../assets/captures/en/orders/handle-return/open-return.png)
 
-The button only appears if a product is still returnable on the order. The customer's return deadline does not apply to you: you can open a return even if it has passed. The return then carries the mention **Opened by the merchant**.
+The button only appears if a product is still returnable on the order. The return deadline only applies to the customer, so you can open a return even if it has passed. The return carries the mention **Opened by the merchant**. It starts in the **Requested** status, so you still have to accept it.
 
 ## The result
 

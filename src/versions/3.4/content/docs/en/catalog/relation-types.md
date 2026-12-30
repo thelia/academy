@@ -1,5 +1,5 @@
 ---
-translatedFrom: '822a60770a8d'
+translatedFrom: '8904f9cac073'
 title: Create a product relation type
 description: Add an association block to product sheets (for example "Spare parts"), rename it, hide it or delete it.
 sidebar:
@@ -65,7 +65,7 @@ The **Product relation types management** page lists the types. A new installati
 
 ![Window for creating a relation type](../../../../assets/captures/en/catalog/relation-types/create.png)
 
-Check **Relating a product also relates it back** for products that go together: linking a coffee maker to a mug also links the mug to the coffee maker. Leave it unchecked for an accessory or a higher-end model: a case is the accessory of a phone, not the other way round.
+Check **Relating a product also relates it back** for products that go together. That way, linking a coffee maker to a mug also links the mug to the coffee maker. Leave it unchecked for an accessory or a higher-end model, because a case is the accessory of a phone, not the other way round.
 
 The code must differ from the other types' codes, and the title is required.
 
@@ -77,7 +77,7 @@ The code must differ from the other types' codes, and the title is required.
 
 ![Editing the Complementary products type](../../../../assets/captures/en/catalog/relation-types/edit.png)
 
-The **Code** is greyed out: it stays what it was at creation. The title and description are entered language by language: the language selector under the page title chooses the one you are editing. The title in the store's language cannot be emptied.
+The **Code** is grayed out, because it stays what it was at creation. The title and description are entered language by language. The language selector under the page title chooses the one you are editing. The title in the store's language cannot be emptied.
 
 ## Step 4: see the block on a product sheet
 
@@ -94,7 +94,7 @@ The block's title is the type's **Title**, and the sentence below it is its **De
 - **Hide**: click the check in the **Offered** column to uncheck it. The block disappears from product sheets and from the store, but the associations already entered are kept. Check it again to bring it back.
 - **Delete**: click the trash can on the row, then confirm in the **Delete relation type** window.
 
-The trash can does not appear for a type that still contains associations. In the list above, **Accessories** has only the pencil for two reasons: it contains associations, and it is a type the store always keeps. To delete another type, first remove its associations on each product, or hide it. The **Accessories** type can only be hidden.
+The trash can does not appear for a type that still contains associations. In the list above, **Accessories** has only the pencil for two reasons. It contains associations, and it is a type the store always keeps. To delete another type, first remove its associations on each product, or hide it. The **Accessories** type can only be hidden.
 
 ## The result
 

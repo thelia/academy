@@ -29,7 +29,7 @@ sources:
 
 Une étiquette est un mot-repère que vous collez sur la fiche d'un client, par exemple **VIP** pour vos meilleurs acheteurs ou **Revendeur** pour ceux qui achètent pour revendre. Elle sert à les retrouver ensuite dans la liste des clients.
 
-Les étiquettes sont des repères internes : elles n'apparaissent jamais sur la boutique, dans un e-mail, sur une facture, ni dans l'export de données remis au client.
+Les étiquettes sont des repères internes, qui n'apparaissent jamais sur la boutique, dans un e-mail, sur une facture, ni dans l'export de données remis au client.
 
 **Avant de commencer :** votre compte d'administrateur doit avoir le droit de gérer les étiquettes (menu **Configuration**) et celui de modifier les clients.
 
@@ -55,7 +55,7 @@ La page **Étiquettes clients** liste vos étiquettes avec leur numéro (**ID**)
 
 La case **Aucune couleur** est cochée au départ. Laissez-la cochée si la couleur ne vous sert pas.
 
-Deux étiquettes ne peuvent pas porter le même libellé, majuscules et accents ne comptant pas comme une différence : `vip` est refusée si `VIP` existe. La boutique l'indique par un message d'erreur. Les espaces en trop avant, après ou au milieu du libellé sont retirés.
+Deux étiquettes ne peuvent pas porter le même libellé, majuscules et accents ne comptant pas comme une différence. `vip` est donc refusée si `VIP` existe. La boutique l'indique par un message d'erreur. Les espaces en trop avant, après ou au milieu du libellé sont retirés.
 
 ## Étape 3 : poser une étiquette sur un client
 
@@ -69,7 +69,7 @@ Deux étiquettes ne peuvent pas porter le même libellé, majuscules et accents 
 
 ![Liste des étiquettes proposées dans la carte Étiquettes](../../../assets/captures/fr/customers/tag-customers/customer-picker.png)
 
-Pour retirer une étiquette d'un client, cliquez sur la croix à droite de son nom dans le champ, puis sur **Enregistrer**. Pour créer une étiquette sans passer par la page de configuration, tapez son nom dans le champ, cliquez sur l'entrée **Créer « nom »** qui apparaît, puis sur **Enregistrer** : l'étiquette est créée à l'enregistrement du client.
+Pour retirer une étiquette d'un client, cliquez sur la croix à droite de son nom dans le champ, puis sur **Enregistrer**. Pour créer une étiquette sans passer par la page de configuration, tapez son nom dans le champ, cliquez sur l'entrée **Créer « nom »** qui apparaît, puis sur **Enregistrer**, et l'étiquette est créée à l'enregistrement du client.
 
 ## Étape 4 : retrouver les clients d'une étiquette
 
@@ -77,7 +77,7 @@ Pour retirer une étiquette d'un client, cliquez sur la croix à droite de son n
 2. Cliquez sur la carte **Étiquettes clients**.
 3. Cliquez sur **Voir les clients** sur la ligne de l'étiquette.
 
-La liste des clients s'ouvre déjà filtrée : le filtre actif s'affiche sous la zone de recherche, par exemple **Étiquettes: VIP**. Pour d'autres filtres, voir [Retrouver un client](/customers/find-customer/).
+La liste des clients s'ouvre déjà filtrée. Le filtre actif s'affiche sous la zone de recherche, par exemple **Étiquettes: VIP**. Pour d'autres filtres, voir [Retrouver un client](/customers/find-customer/).
 
 ![Liste des clients filtrée sur l'étiquette VIP](../../../assets/captures/fr/customers/tag-customers/filter.png)
 
@@ -92,7 +92,7 @@ Pour regrouper deux étiquettes en une, par exemple parce que vous avez créé `
 
 1. Dans **Absorber dans**, choisissez l'étiquette à conserver.
 2. Cliquez sur **Continuer**.
-3. Lisez la page de confirmation : elle indique combien de clients porteront l'étiquette conservée.
+3. Lisez la page de confirmation, qui indique combien de clients porteront l'étiquette conservée.
 4. Cliquez sur **Fusionner**. L'étiquette de départ disparaît, ses clients portent l'autre.
 
 Pour supprimer une étiquette, cliquez sur la corbeille de sa ligne dans la liste, puis confirmez avec **Supprimer**. L'étiquette est retirée de tous les clients qui la portent, sans pouvoir être rétablie.

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '590aaba9144f'
+translatedFrom: '8fa1977edcd6'
 title: E-commerce glossary
 description: The meaning of e-commerce and back-office words, with a store example, the screen where you meet them and the tutorial that uses them.
 sidebar:
@@ -128,7 +128,7 @@ See [Read a customer page](/en/customers/read-customer/).
 
 ### Administrator profile
 
-An administrator profile is a set of rights: it says what a person can see and change in the back office.
+An administrator profile is a set of rights that says what a person can see and change in the back office.
 
 Example: the profile "Order manager" follows orders without touching the catalog.
 
@@ -158,7 +158,7 @@ See [Create an attribute (size, color)](/en/catalog/create-attribute/).
 
 ### Average basket
 
-The average basket is the average spend per order: revenue divided by the number of orders.
+The average basket is the average spend per order, that is revenue divided by the number of orders.
 
 Example: 3 orders of 50, 70 and 120 euros give an average basket of 80 euros.
 
@@ -178,7 +178,7 @@ See [Create a brand](/en/catalog/create-brand/).
 
 ### Cache
 
-The cache is a copy of pages and files that the store keeps aside to display faster. When a change does not show on the store, the old copy may still be displayed. Clearing the cache deletes it.
+The cache is a copy of pages and files that the store keeps aside to display faster. When a change does not show on the store, the old copy may still be displayed, and clearing the cache deletes it.
 
 Example: a change made to the theme by the person who looks after your site does not show on the store.
 
@@ -208,7 +208,7 @@ See [Set up the checkout steps](/en/settings/checkout-steps/).
 
 ### Combination
 
-A combination is a variant of a product that the customer can buy separately. It has its own price, stock and reference. It comes from crossing attributes: a size and a color give one combination.
+A combination is a variant of a product that the customer can buy separately. It has its own price, stock and reference. It comes from crossing attributes, for example a size and a color.
 
 Example: the armchair in gray and the armchair in black are two combinations of the same product.
 
@@ -218,7 +218,7 @@ See [Create the combinations of a product (sizes, colors)](/en/catalog/product-c
 
 ### Consent
 
-A consent is a box the customer ticks before paying, for example to accept your terms and conditions. A box can be required: the customer cannot order without ticking it. The store keeps a record of what was accepted, order by order.
+A consent is a box the customer ticks before paying, for example to accept your terms and conditions. A box can be required, and the customer cannot order without ticking it. The store keeps a record of what was accepted, order by order.
 
 Example: a box to accept the terms and conditions of sale.
 
@@ -268,7 +268,7 @@ See [Manage currencies](/en/settings/currencies/).
 
 ### Customer tag
 
-A tag is a marker word stuck on a customer page so you can find the customer later. It helps you find your way around the list.
+A tag is a marker word stuck on a customer page so you can find the customer again in the list.
 
 Example: **VIP** for your best buyers.
 
@@ -288,7 +288,7 @@ See [Manage customer titles](/en/customers/customer-titles/).
 
 ### Delivery slip
 
-The delivery slip is the document that goes with the parcel and lists the products it contains. The invoice, for its part, details the prices and taxes of the order.
+The delivery slip is the document that goes with the parcel and lists the products it contains. The invoice details the prices and taxes of the order.
 
 Example: you print it and slip it into the box.
 
@@ -308,7 +308,7 @@ See [Manage currencies](/en/settings/currencies/).
 
 ### Feature
 
-A feature is a fixed piece of information on a product page, which the customer reads without choosing it: material, weight, country of manufacture. Do not confuse it with an attribute, which the customer chooses.
+A feature is a fixed piece of information on a product page, which the customer reads without choosing it, such as material, weight or country of manufacture. Do not confuse it with an attribute, which the customer chooses.
 
 Example: **Material: beech** on a chair.
 
@@ -328,7 +328,7 @@ See [Enter the barcode of a combination](/en/catalog/product-gtin/).
 
 ### Guest checkout
 
-A guest order is placed by a customer who has not created a personal account. This customer is called a guest. A store setting decides whether this is allowed: never, always, or except for products that require an account.
+A guest order is placed by a customer who has not created a personal account. This customer is called a guest. A store setting allows these orders always, never, or only for products that do not require an account.
 
 Example: a ticket store accepts guests, a subscription store refuses them.
 
@@ -370,7 +370,7 @@ See [Optimize the search ranking of a product](/en/content/product-seo/).
 
 A module is an extension that adds a function to the store, for example a payment method or a carrier. You turn it on and off without touching the rest.
 
-Example: the cheque payment module.
+Example: the check payment module.
 
 In the back office: **Modules**, **Modules**.
 
@@ -388,7 +388,7 @@ See [Put a product online or offline](/en/catalog/publish-product/).
 
 ### Order status
 
-The status of an order says where it stands: to pay, paid, shipped. You change it as you process the order, and the customer sees it in their account.
+The status of an order says where it stands, for example to pay, paid or shipped. You change it as you process the order, and the customer sees it in their account.
 
 Example: an order goes from **Paid** to **Sent** when the parcel leaves.
 
@@ -448,7 +448,7 @@ See [Create a product template](/en/catalog/product-template/).
 
 ### Promotion stacking
 
-Stacking sets what happens when a customer is entitled to several promotions: they add up, the promotion stops the ones that follow, or it applies alone.
+Stacking sets what happens when a customer is entitled to several promotions. Either they add up, or the promotion stops the ones that follow, or it applies alone.
 
 Example: a 10% welcome code that does not add to the 20% sale.
 
@@ -498,7 +498,7 @@ See [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/).
 
 ### SEO
 
-SEO stands for search engine optimization: the settings that help search engines find and present your pages. They cover the address, the title and the description of the page.
+SEO stands for search engine optimization. These are the settings that help search engines find and present your pages. They cover the address, the title and the description of the page.
 
 Example: a product page that appears when someone searches for "beech armchair".
 
@@ -578,7 +578,7 @@ See [Set up VAT (taxes and tax rules)](/en/settings/tax-rules/).
 
 ### Virtual product
 
-A virtual product has nothing to ship: the customer gets it online after paying.
+A virtual product has nothing to ship, because the customer gets it online after paying.
 
 Example: a PDF guide.
 

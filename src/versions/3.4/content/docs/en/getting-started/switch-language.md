@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a95c41a6a43c'
+translatedFrom: '89dcca7e82b5'
 title: Change the back-office language
 description: Switch the admin interface to French, English, or another available language.
 sidebar:
@@ -31,9 +31,9 @@ sources:
   - thelia-modules/HookAdminHome:Controller/HomeController.php:118
 ---
 
-The back-office can be shown in several languages. Menus, buttons, and messages change. Your store content does not. This helps if you work with someone who reads another language, or if you prefer labels in your own.
+The back office can be shown in several languages. The menus, buttons and messages change, but your store content does not. This helps if you work with someone who reads another language, or if you prefer labels in your own.
 
-**Before you start:** you need to be logged in to the back-office (see [Take a tour of the back-office](/en/getting-started/back-office-tour/)).
+**Before you start:** you need to be logged in to the back office (see [Discover the back office](/en/getting-started/back-office-tour/)).
 
 ## Step 1: open the language menu
 
@@ -42,21 +42,21 @@ The back-office can be shown in several languages. Menus, buttons, and messages 
 
 ![Language list in the top bar](../../../../assets/captures/en/getting-started/switch-language/menu.png)
 
-In the demo, the list offers **Français**, **English**, **Castellano**, and **Italiano**. The current language is highlighted.
+In the demo, the list offers **Français**, **English**, **Castellano** and **Italiano**. The current language is highlighted.
 
 ## Step 2: choose the language
 
 1. Click the language you want, for example **Français**.
 2. The page reloads in that language.
 
-Thelia saves your choice in your account: the next time you log in, the back-office opens in that language. The choice applies to your account only. Other administrators keep their own.
+Thelia saves your choice in your account, and the next time you log in, the back office opens in that language. The choice applies to your account only, so the other administrators keep their language.
 
 ## What the change does not affect
 
 - **Your store**: the language your customers see does not change. It is set separately (see [Add a language to the store](/en/settings/languages/)).
 - **The text of your products and pages**: it stays in the language you wrote it in.
 
-Records (product, category, content) open in an editing language: the language in which you read and edit their text. It follows the interface language, and each visit to the dashboard sets it back to the interface language.
+Records (product, category, content) open in an editing language, that is, the language in which you read and edit their text. It follows the interface language, and each visit to the dashboard sets it back to the interface language.
 
 To write in another language, pick it with the language selector on the record. This choice holds for the next records you open, until you go back to the dashboard.
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '257829013130'
+translatedFrom: 'f23aaeafc6d5'
 title: Send a password reset link
 description: Send a customer who forgot their password an e-mail with a link to choose a new one.
 sidebar:
@@ -23,7 +23,7 @@ sources:
   - thelia-templates/email:I18n/fr_FR.php:58
   - thelia-templates/flexy:reset-password.html.twig:16
   - thelia-templates/flexy:reset-password.html.twig:25
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:518
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:516
 ---
 
 A customer has forgotten their password and writes or calls you. From their page, you send them an e-mail with a link. They open it and choose a new password themselves, without you ever needing to know it.
@@ -46,9 +46,9 @@ A confirmation message appears: **A password reset link was sent to** followed b
 
 The button does not appear in four cases:
 
-- the customer ordered without creating an account (the page then shows the **Ordered without creating an account** badge): there is no password to reset;
+- the customer ordered without creating an account (the page then shows the **Ordered without creating an account** badge), since there is no password to reset;
 - the customer has no e-mail address;
-- the customer has been anonymized: there is nobody left to write to;
+- the customer has been anonymized, so there is nobody left to write to;
 - your administrator profile does not have the right to edit customers.
 
 ## What the customer receives
@@ -65,7 +65,7 @@ An error message appears:
 
 - **A password reset link was already sent to this customer several times in the last hour.** Each customer can receive 3 links per hour. Wait, then try again.
 - **The password reset link could not be sent: check the mail settings of the shop.** The e-mail did not go out. The store's e-mail sending settings need checking.
-- **The form has expired. Reload the page and try again.** The page stayed open too long: reload it, then click the button again.
+- **The form has expired. Reload the page and try again.** The page stayed open too long. Reload it, then click the button again.
 
 ## Choose the password yourself
 

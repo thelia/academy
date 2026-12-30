@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c1038961de1e'
+translatedFrom: '2538e66e53cc'
 title: Edit or delete a product
 description: Open a product sheet to correct it, save without losing anything, or delete the product.
 sidebar:
   order: 70
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/edit-product
   - thelia-templates/default-twig:catalog/product/edit.html.twig:31
@@ -80,13 +80,13 @@ In **General**, you can change, among other things:
 - **Product title**: the name shown to customers, for example "Organic cotton T-shirt";
 - **Summary**: one or two sentences;
 - **Detailed description**: the full text;
-- **Conclusion**: a free text in addition to the description. The Flexy theme supplied (the store appearance installed with Thelia) does not show it on a product page;
+- **Conclusion**: a free text in addition to the description. The Flexy theme, the store appearance installed with Thelia, does not show it on a product page;
 - **This product is online**: untick to hide the product from customers (see [Put a product online or offline](/en/catalog/publish-product/));
-- **Default category**, **Product template** and **Brand / Supplier**: choose another value in the list. The template is the model that tells which attributes and features can be used on the sheet.
+- **Default category** and **Brand / Supplier**: choose another value in the list.
 
-The title, summary, description and conclusion are written language by language. The language being edited is the one of the flag to the right of the tabs (here EN): to correct the French text, click the flag, choose FR, then change the texts. The reference is the same in all languages.
+The title, summary, description and conclusion are written language by language. The language being edited is the one of the flag to the right of the tabs (here EN): to correct the French text, click the flag, choose **Français**, then change the texts. The reference is the same in all languages.
 
-If you change the **Product template**, a **Warning** message opens: some combinations of the product may be deleted and their prices have to be set again. Read it before you continue.
+The template is the model that tells which attributes and features can be used on the sheet. Change it in the **Attributes & Features** tab (see [Create a product template](/en/catalog/product-template/)). In the **General** tab, the **Product template** list opens a **Warning** message, but your choice is not saved there in this version.
 
 ## Step 4: save
 

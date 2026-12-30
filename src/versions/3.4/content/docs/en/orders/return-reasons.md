@@ -1,11 +1,11 @@
 ---
-translatedFrom: '06885cb14f48'
+translatedFrom: '5c193a773e3d'
 title: Define return reasons
 description: Choose the reasons your customers can give when they ask to send a product back, add new ones, translate them or remove them from the list.
 sidebar:
   order: 155
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/return-reasons
   - thelia-templates/default-twig:configuration/index.html.twig:53
@@ -36,7 +36,7 @@ sources:
   - thelia/thelia:setup/insert.sql:15994
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.php:93
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:58
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:463
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:460
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:65
 ---
 
@@ -88,7 +88,7 @@ The new reason goes last in the list. The title is saved in the language of the 
 
 ![Page to edit a return reason](../../../../assets/captures/en/orders/return-reasons/edit.png)
 
-Each customer sees the title in the language of their store: an English customer reads `Parcel damaged on arrival`, a French customer reads `Colis abîmé à l'arrivée`. Fill in the title in every language your store uses.
+Each customer sees the title in the language of their store. An English customer reads `Parcel damaged on arrival` and a French customer reads `Colis abîmé à l'arrivée`. Fill in the title in every language your store uses.
 
 The **Detailed description** field is for your own notes. The customer's form does not show it.
 

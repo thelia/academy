@@ -1,11 +1,11 @@
 ---
-translatedFrom: '62584a8e9b3c'
+translatedFrom: '18c9015ccc9f'
 title: Export your orders
 description: Download your orders, their order lines or your returns for a period, in a file you can open in a spreadsheet.
 sidebar:
   order: 75
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/export-orders
   - thelia-templates/default-twig:_side_nav.html.twig:283
@@ -69,7 +69,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:535
 ---
 
-An export puts your orders into a file. You open it in a spreadsheet (Excel, LibreOffice Calc) to add up totals, check a month, or send it to your accountant.
+An export puts your orders into a file. You open it in a spreadsheet, such as Excel or LibreOffice Calc, to add up totals, check a month, or send it to your accountant.
 
 **Before you start:** your profile must have the export permission, otherwise the **Export** entry does not appear in the menu. For accounting entries (sales journal, VAT), see [Export your sales for accounting](/en/orders/export-accounting/).
 
@@ -80,7 +80,7 @@ An export puts your orders into a file. You open it in a spreadsheet (Excel, Lib
 
 ![Tools menu, Export entry highlighted](../../../../assets/captures/en/orders/export-orders/menu.png)
 
-The **Available exports** page opens. It groups the exports in cards: customers, products, content, orders, modules, reports.
+The **Available exports** page opens. It groups the exports in the cards for customers, products, content, orders, modules and reports.
 
 ## Step 2: choose the export
 
@@ -95,7 +95,7 @@ The order exports are in the **Orders** card. Three of them help you follow your
 1. Find the row of the export you want.
 2. Click the download button on the right of the row.
 
-The number in front of each name depends on your installation.
+The names of the cards and of the exports, and their descriptions, appear in the default language of the shop. The number in front of each name depends on your installation.
 
 The other rows of the card:
 
@@ -108,11 +108,11 @@ The other rows of the card:
 1. In **Range date Start**, choose the year, then the month of the first month to export. Example: 2026 and 01.
 2. In **Range date End**, choose the year, then the month of the last month. This month is included in full. Example: 2026 and 12.
 3. In **File format**, choose **CSV (.csv)**. A spreadsheet can open it.
-4. In **Language**, keep the proposed language, or choose the language of the texts you want to read in the file (status, delivery method, country).
+4. In **Language**, keep the proposed language, or choose the language of the texts you want to read in the file, such as the status, the delivery method or the country.
 5. Leave **Compress the output** off to receive the file as it is. When it is on, the form offers an **Archive Format** and the file arrives in an archive.
 6. Click **Do this export**.
 
-Both dates are filled in with the current month: if you change nothing, you only export this month. The years offered go from the current year back five years.
+Both dates are filled in with the current month, so if you change nothing you only export this month. The years offered go from the current year back five years.
 
 The period applies to the order date. For **Returns**, it applies to the date of the return request.
 
@@ -132,7 +132,7 @@ The first row of the file gives the name of each column. These names are in Engl
 
 In a CSV file, columns are separated by commas. If your spreadsheet shows everything in a single column, use its text import function and choose the comma as the separator.
 
-The file contains your customers' names, addresses and phone numbers: keep it in a private place.
+The file contains your customers' names, addresses and phone numbers, so keep it in a private place.
 
 ### Full orders
 
@@ -154,7 +154,7 @@ Each order is written in its own currency, given in `currency`. Do not add up or
 
 ### Order lines
 
-One row per ordered item. The item's codes are those of the day of the order: a code corrected since then in the catalog does not change this file.
+One row per ordered item. The item's codes are those of the day of the order, so a code corrected since then in the catalog does not change this file.
 
 - `order_ref`, `date`, `invoice_ref`: the order, its date and its invoice number.
 - `line_type`: the type of line. `product` means a product.

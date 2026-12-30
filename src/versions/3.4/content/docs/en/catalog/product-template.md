@@ -1,11 +1,11 @@
 ---
-translatedFrom: '27033ac20f56'
+translatedFrom: '35d5d6a370e1'
 title: Create a product template
 description: Group the attributes and features of a type of product, then apply the template to a product.
 sidebar:
   order: 140
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-template
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -52,9 +52,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Action/Product.php:957
 ---
 
-A product template says which attributes (size, color) and which features (material, weight) apply to a type of product. For example, the **Clothing** template contains the **Size** attribute and the **Material** feature. A product can use these settings only if you give it a template.
+A product template groups the attributes and the features that apply to a type of product. Size and color are attributes, while material and weight are features. For example, the **Clothing** template contains the **Size** attribute and the **Material** feature. A product can use these settings only if you give it a template.
 
-**Before you start:** first create the attributes ([Create an attribute](/en/catalog/create-attribute/)) and the features ([Create a product feature](/en/catalog/create-feature/)) that the template will group.
+**Before you start:** first create the attributes (see [Create an attribute](/en/catalog/create-attribute/)) and the features (see [Create a product feature](/en/catalog/create-feature/)) that the template will group.
 
 ## Step 1: open the list of templates
 
@@ -110,13 +110,13 @@ A product created with the **Create a new product** window has no template until
 
 ![Attributes & Features tab of a product, template choice](../../../../assets/captures/en/catalog/product-template/product-tab.png)
 
-Under the template choice, the **Product attributes** and **Product features** blocks list what the template provides. This tab shows names in the default language of the shop: on the demo shop, it is English, hence **demo template**, **Colors** and **Material** on the screenshot.
+Under the template choice, the **Product attributes** and **Product features** blocks list what the template provides. This tab shows names in the default language of the shop. On the demo shop, it is English, hence **demo template**, **Colors** and **Material** on the screenshot.
 
 Changing the template of a product has effects, applied as soon as you click **Apply**:
 
 - the feature values that the new template does not contain are erased from the product;
 - the combinations that use an attribute missing from the new template are deleted;
-- **Do not use a product template** therefore erases the values of all the features of the current template and deletes the combinations that use one of its attributes. The last combination is never deleted: it loses its attributes and keeps its price and stock, which become those of the product.
+- **Do not use a product template** therefore erases the values of all the features of the current template and deletes the combinations that use one of its attributes. The last combination is never deleted. It loses its attributes and keeps its price and stock, which become those of the product.
 
 After changing a template, check the prices and stocks in the **Combinations** tab.
 

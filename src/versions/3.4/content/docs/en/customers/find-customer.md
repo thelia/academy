@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'cc8d50402f16'
+translatedFrom: '25bfb4460fb9'
 title: Find a customer
 description: Search for a customer by name, email or phone, or filter the customer list by purchases, registration date or country.
 sidebar:
   order: 5
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/find-customer
   - thelia-templates/default-twig:_side_nav.html.twig:47
@@ -35,8 +35,8 @@ The customer list gathers every account in your store. A search box and filters 
 
 ## Step 1: open the customer list
 
-1. In the left menu, click **Customers**. A submenu opens.
-2. In this submenu, click **Customers**.
+1. In the left menu, click **Customers**. The list opens.
+2. If a module has added screens to this menu, a submenu opens instead. In that case, click **Customers** in this submenu.
 
 ![The Customers submenu](../../../../assets/captures/en/customers/find-customer/menu.png)
 
@@ -51,7 +51,7 @@ The list shows 25 customers per page, the most recently registered first. The nu
 
 ![Searching for the word garcia](../../../../assets/captures/en/customers/find-customer/search.png)
 
-The search looks at the customer's **Reference** (their number, such as `CUS000000000010`), last name, first name, email address and phone. Part of a word is enough: `gar` finds Garcia. Use one word at a time: the full `Carla García` finds nothing, so type `Carla` or `García`.
+The search looks at the customer's **Reference** (their number, such as `CUS000000000010`), last name, first name, email address and phone. Part of a word is enough: `gar` finds Garcia. Use one word at a time. The full `Carla García` finds nothing, so type `Carla` or `García`.
 
 To search by phone, type at least 4 digits (the leading 0 does not count), with or without spaces: `0491 55` and `04 91 55 66 77` both find the same demo customer.
 
@@ -67,7 +67,7 @@ Three buttons at the top right of the list set up a ready-made view:
 
 ![The Top spenders shortcut](../../../../assets/captures/en/customers/find-customer/quick-filters.png)
 
-**Total spent** is the customer's revenue: the sum of their orders. Only paid orders, orders being processed and sent orders count. Cancelled, refunded and unpaid orders are left out. The number in the **Orders** column follows the same rule, so it can be lower than the total number of orders the customer placed.
+**Total spent** is the customer's revenue, that is the sum of their orders. Only paid orders, orders being processed and sent orders count. Cancelled, refunded and unpaid orders are left out. The number in the **Orders** column follows the same rule, so it can be lower than the total number of orders the customer placed.
 
 ## Step 4: narrow down with advanced filters
 
@@ -77,7 +77,7 @@ Three buttons at the top right of the list set up a ready-made view:
 
 ![The advanced filters panel](../../../../assets/captures/en/customers/find-customer/advanced.png)
 
-Filters combine: a customer must match every filter you set.
+Filters combine, and a customer must match every one you set.
 
 | Filter | What it does | Example |
 |---|---|---|
@@ -93,7 +93,7 @@ Filters combine: a customer must match every filter you set.
 | **Customer title** | **Mr.**, **Mrs**, and so on. | **Mrs** |
 | **Customer group** | The group the customer belongs to (see [Create customer groups](/en/customers/customer-groups/)). | **Default customer group** |
 
-**Phone**, dates and amounts work like the others: enter the value, then click **Apply**. For a field with two limits (**Total spent**, **Number of orders**), you can fill in only one of them: the empty limit is not applied.
+**Phone**, dates and amounts work like the others. Enter the value, then click **Apply**. For a field with two limits (**Total spent**, **Number of orders**), you can fill in only one of them: the empty limit is not applied.
 
 The **Tags** filter offers the tags you have created. It shows **No tag available** until you create one.
 
@@ -106,8 +106,8 @@ Each filter you set appears in the **Active filters** line, above the table. The
 1. Click a filter in this line to remove it alone.
 2. Click **Clear all** to remove every filter.
 
-To sort the table, click the title of a column that has arrows: **Reference**, **Customer**, **Group** or **Total spent**. A second click reverses the order. On a laptop screen, the table is often wider than the screen: scroll it to the right to see the last columns, such as the registration date. On a narrow screen, some columns (phone, last order, tags) are not shown.
+To sort the table, click the title of a column that has arrows: **Reference**, **Customer**, **Group**, **Total spent** or **Registered on**. A second click reverses the order. On a laptop screen, the table is often wider than the screen: scroll it to the right to see the last columns, such as the registration date. On a narrow screen, some columns (phone, last order, tags) are not shown.
 
 ## The result
 
-The table now shows only the customers you searched for. Click the **Reference** or the name of a customer to open their page: see [Read a customer page](/en/customers/read-customer/).
+The table now shows only the customers you searched for. Click the **Reference** or the name of a customer to open their page, see [Read a customer page](/en/customers/read-customer/).

@@ -4,7 +4,7 @@ description: Ajouter un compte client depuis le back-office, par exemple pour un
 sidebar:
   order: 12
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/create-customer
   - thelia-templates/default-twig:customer/list.html.twig
@@ -30,9 +30,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Pricing/CustomerPrice/CustomerDiscountRate.php:40
 ---
 
-Un client crée en général son compte lui-même sur la boutique. Vous pouvez aussi le faire à sa place : un client qui commande par téléphone, une vente en magasin, un compte pour un professionnel que vous connaissez déjà. Ce tutoriel montre comment ajouter un client, puis comment corriger ses informations.
+Un client crée en général son compte lui-même sur la boutique. Vous pouvez aussi le faire à sa place, par exemple pour un client qui commande par téléphone, une vente en magasin ou un professionnel que vous connaissez déjà. Ce tutoriel montre comment ajouter un client, puis comment corriger ses informations.
 
-**Avant de commencer :** il vous faut un accès au back-office avec le droit de créer des clients, et les informations du client : nom, adresse e-mail et adresse postale. Le mot de passe n'est pas à prévoir, la boutique en choisit un au hasard.
+**Avant de commencer :** il vous faut un accès au back-office avec le droit de créer des clients, et le nom, l'adresse e-mail et l'adresse postale du client. Le mot de passe n'est pas à prévoir, la boutique en choisit un au hasard.
 
 ## Étape 1 : ouvrir la fenêtre d'ajout
 
@@ -63,7 +63,7 @@ Ces trois champs sont facultatifs, à laisser vides pour un particulier.
 2. Dans **Numéro d'immatriculation de l'entreprise**, saisissez le numéro officiel de l'entreprise. En France, c'est le SIRET, 14 chiffres, par exemple `12345678200010`.
 3. Dans **Numéro de TVA**, saisissez le code du pays suivi du numéro national, par exemple `FR11123456782`.
 
-Pour une adresse en France, la boutique vérifie les numéros que vous saisissez : le SIRET doit compter 14 chiffres sans faute de frappe détectable, et le numéro de TVA doit contenir les 9 premiers chiffres du SIRET. Un numéro mal tapé est refusé à l'enregistrement. Les deux champs peuvent rester vides, même si l'écran les dit obligatoires dès qu'une société est remplie.
+Quand le champ **Société** est rempli et que l'adresse est en France, la boutique vérifie les numéros que vous saisissez : le SIRET doit compter 14 chiffres sans faute de frappe détectable, et le numéro de TVA doit contenir les 9 premiers chiffres du SIRET. Un numéro mal tapé est refusé à l'enregistrement. Les deux champs peuvent rester vides, même si l'écran les dit obligatoires dès qu'une société est remplie.
 
 ## Étape 4 : remplir l'adresse et le téléphone
 
@@ -75,7 +75,7 @@ C'est l'adresse par défaut du client. La boutique la propose en premier quand i
 2. Les deux **Complément d'adresse** sont facultatifs : bâtiment, étage, boîte postale.
 3. Dans **Code postal**, saisissez `69002`.
 4. Dans **Ville**, saisissez `Lyon`.
-5. Dans **Pays**, choisissez le pays, ici **France métropolitaine**. Le champ propose d'abord le premier pays de la liste (Afghanistan ici) : pensez à le changer.
+5. Dans **Pays**, choisissez le pays, ici **France métropolitaine**. Le champ propose d'abord le premier pays de la liste (Afghanistan ici), donc pensez à le changer.
 6. **État/région** est facultatif, utile pour les pays qui en ont (États-Unis, par exemple).
 7. Dans **Téléphone**, saisissez un numéro fixe, par exemple `0478112299`. Dans **Numéro de portable**, saisissez un mobile, par exemple `0612345678`. Les deux sont facultatifs.
 
@@ -83,10 +83,10 @@ C'est l'adresse par défaut du client. La boutique la propose en premier quand i
 
 ![Le bas de la fenêtre : langue, remise, revendeur et groupe de clients](../../../assets/captures/fr/customers/create-customer/window-bottom.png)
 
-Ces réglages sont facultatifs : si vous n'y touchez pas, le client est créé avec les valeurs par défaut.
+Ces réglages sont facultatifs. Si vous n'y touchez pas, le client est créé avec les valeurs par défaut.
 
 - **Langue préférée** : la langue dans laquelle la boutique et ses e-mails s'adressent au client. **Utiliser la valeur par défaut** reprend la langue principale de la boutique.
-- **Remise (%)** : un pourcentage de 0 à 100 retiré sur les prix que ce client voit, par exemple `5`. Elle s'ajoute à la remise de son groupe, voir [Créer des groupes de clients](/customers/customer-groups/).
+- **Remise (%)** : un pourcentage de 0 à 100 retiré sur les prix que ce client voit, par exemple `5`. Elle s'applique après la remise de son groupe, sur le prix déjà remisé, voir [Créer des groupes de clients](/customers/customer-groups/).
 - **Est un revendeur** : cochez la case pour noter que le client achète pour revendre. Elle enregistre l'information ; pour lui donner d'autres prix, utilisez la remise ou un groupe de clients.
 - **Groupe de clients** : le groupe auquel appartient le client. **Groupe par défaut** convient à un particulier.
 
@@ -102,7 +102,7 @@ Pour que le client puisse se connecter, envoyez-lui un lien pour choisir son mot
 
 ![La fiche du nouveau client Camille Fontaine, son titre entouré](../../../assets/captures/fr/customers/create-customer/created.png)
 
-La fiche s'ouvre sur **Modifier le client : Camille Fontaine**, suivi de sa référence (ici `CUS000000000012`, la boutique la donne toute seule). La vue d'ensemble affiche un chiffre d'affaires de 0,00 € et aucune commande : le client est tout neuf. Il est aussi dans la liste des clients, voir [Retrouver un client](/customers/find-customer/). Pour lire le reste de la fiche, voir [Lire la fiche d'un client](/customers/read-customer/).
+La fiche s'ouvre sur **Modifier le client : Camille Fontaine**, suivi de sa référence (ici `CUS000000000012`, que la boutique attribue toute seule). La vue d'ensemble affiche un chiffre d'affaires de 0,00 € et aucune commande, puisque le client est tout neuf. Il est aussi dans la liste des clients, voir [Retrouver un client](/customers/find-customer/). Pour lire le reste de la fiche, voir [Lire la fiche d'un client](/customers/read-customer/).
 
 ## Modifier un client
 
@@ -122,6 +122,6 @@ Par rapport à la fenêtre d'ajout, la fiche ajoute :
 
 Si vous changez l'adresse e-mail ou le mot de passe, la boutique envoie au client un e-mail qui l'informe que son compte a été modifié par votre équipe.
 
-Un client qui s'est inscrit lui-même sans donner d'adresse n'a pas les champs d'adresse sur sa fiche : un message l'indique, et l'adresse se crée dans la section **Adresses**, voir [Gérer les adresses d'un client](/customers/customer-addresses/).
+Un client qui s'est inscrit lui-même sans donner d'adresse n'a pas les champs d'adresse sur sa fiche. Un message l'indique, et l'adresse se crée dans la section **Adresses**, voir [Gérer les adresses d'un client](/customers/customer-addresses/).
 
-Le groupe de clients peut être grisé : un administrateur limité à certains points de vente n'a pas le droit de le changer.
+Le groupe de clients peut être grisé, car un administrateur limité à certains points de vente n'a pas le droit de le changer.

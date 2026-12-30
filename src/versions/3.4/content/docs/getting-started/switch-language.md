@@ -30,7 +30,7 @@ sources:
   - thelia-modules/HookAdminHome:Controller/HomeController.php:118
 ---
 
-Le back-office peut s'afficher en plusieurs langues : menus, boutons et messages changent, pas le contenu de votre boutique. C'est utile si vous travaillez avec quelqu'un qui lit une autre langue, ou si vous préférez les libellés dans la vôtre.
+Le back-office peut s'afficher en plusieurs langues. Les menus, les boutons et les messages changent, mais pas le contenu de votre boutique. C'est utile si vous travaillez avec quelqu'un qui lit une autre langue, ou si vous préférez les libellés dans la vôtre.
 
 **Avant de commencer :** il vous faut être connecté au back-office (voir [Découvrir le back-office](/getting-started/back-office-tour/)).
 
@@ -48,14 +48,14 @@ Dans la démo, la liste propose **Français**, **English**, **Castellano** et **
 1. Cliquez sur la langue voulue, par exemple **English**.
 2. La page se recharge dans cette langue.
 
-Thelia retient votre choix dans votre compte : à la prochaine connexion, le back-office s'ouvre dans cette langue. Le choix ne concerne que votre compte : les autres administrateurs gardent la leur.
+Thelia retient votre choix dans votre compte, et à la prochaine connexion le back-office s'ouvre dans cette langue. Le choix ne concerne que votre compte, donc les autres administrateurs gardent leur langue.
 
 ## Ce que le changement ne touche pas
 
 - **Votre boutique** : la langue que voient vos clients ne change pas. Elle se règle séparément (voir [Ajouter une langue à la boutique](/settings/languages/)).
 - **Les textes de vos produits et de vos pages** : ils restent écrits dans la langue où vous les avez saisis.
 
-Les fiches (produit, rubrique, contenu) s'affichent dans une langue de saisie : celle dans laquelle vous lisez et modifiez leurs textes. Elle prend la langue de l'interface, et chaque passage par le tableau de bord la remet sur la langue de l'interface.
+Les fiches (produit, rubrique, contenu) s'affichent dans une langue de saisie, c'est-à-dire celle dans laquelle vous lisez et modifiez leurs textes. Elle prend la langue de l'interface, et chaque passage par le tableau de bord la remet sur la langue de l'interface.
 
 Pour saisir dans une autre langue, choisissez-la avec le sélecteur de langue de la fiche. Ce choix vaut pour les fiches suivantes, jusqu'à votre prochain retour au tableau de bord.
 
@@ -65,7 +65,7 @@ Avant de modifier un texte, regardez le code de langue du sélecteur de la fiche
 
 La liste ne montre que les langues marquées **Actif** dans **Configuration**, section **Système**, **Langues et URLs**. Pour en ajouter ou en activer une, suivez [Ajouter une langue à la boutique](/settings/languages/).
 
-Une langue activée n'est pas forcément traduite en entier. L'espagnol et l'italien le sont moins que le français : les textes sans traduction s'affichent en anglais.
+Une langue activée n'est pas forcément traduite en entier. L'espagnol et l'italien le sont moins que le français. Les textes sans traduction s'affichent en anglais.
 
 ## Le résultat
 

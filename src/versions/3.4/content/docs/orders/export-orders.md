@@ -4,7 +4,7 @@ description: Télécharger vos commandes, leurs lignes d'articles ou vos retours
 sidebar:
   order: 75
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/export-orders
   - thelia-templates/default-twig:_side_nav.html.twig:283
@@ -68,7 +68,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Config/I18n/fr_FR.php:535
 ---
 
-Un export range vos commandes dans un fichier. Vous l'ouvrez dans un tableur (Excel, LibreOffice Calc) pour faire vos totaux, contrôler un mois ou le transmettre à votre comptable.
+Un export range vos commandes dans un fichier. Vous l'ouvrez dans un tableur, par exemple Excel ou LibreOffice Calc, pour faire vos totaux, contrôler un mois ou le transmettre à votre comptable.
 
 **Avant de commencer :** votre profil doit avoir le droit d'export, sinon l'entrée **Exporter** du menu n'apparaît pas. Pour les écritures comptables (journal des ventes, TVA), voir [Exporter les ventes pour la comptabilité](/orders/export-accounting/).
 
@@ -79,7 +79,7 @@ Un export range vos commandes dans un fichier. Vous l'ouvrez dans un tableur (Ex
 
 ![Menu Outils, entrée Exporter encadrée](../../../assets/captures/fr/orders/export-orders/menu.png)
 
-La page **Exports disponibles** s'ouvre. Elle range les exports par carte : clients, produits, contenu, commandes, modules, rapports.
+La page **Exports disponibles** s'ouvre. Elle range les exports dans les cartes des clients, des produits, du contenu, des commandes, des modules et des rapports.
 
 ## Étape 2 : choisir l'export
 
@@ -107,15 +107,15 @@ Les autres lignes de la carte :
 1. Dans **Date de début**, choisissez l'année, puis le mois du premier mois à exporter. Exemple : 2026 et 01.
 2. Dans **Date de fin**, choisissez l'année, puis le mois du dernier mois. Ce mois est compris en entier. Exemple : 2026 et 12.
 3. Dans **Format de fichier**, choisissez **CSV (.csv)**. Un tableur sait l'ouvrir.
-4. Dans **Langue**, gardez la langue proposée, ou choisissez celle des textes que vous voulez lire dans le fichier (statut, mode de livraison, pays).
-5. Laissez **Compresser la sortie** désactivé pour recevoir le fichier tel quel. Activé, le formulaire propose un **Format d'archive** et le fichier arrive dans une archive.
+4. Dans **Langue**, gardez la langue proposée, ou choisissez celle des textes que vous voulez lire dans le fichier, comme le statut, le mode de livraison ou le pays.
+5. Laissez **Compresser la sortie** désactivé pour recevoir le fichier tel quel. Si vous l'activez, le formulaire propose un **Format d'archive** et le fichier arrive dans une archive.
 6. Cliquez sur **Exporter**.
 
-Les deux dates sont préremplies avec le mois en cours : sans changement, vous n'exportez que ce mois. Les années proposées vont de l'année en cours à cinq ans en arrière.
+Les deux dates sont préremplies avec le mois en cours, donc sans changement vous n'exportez que ce mois. Les années proposées vont de l'année en cours à cinq ans en arrière.
 
 La période porte sur la date de la commande. Pour **Retours**, elle porte sur la date de la demande de retour.
 
-Les autres formats, JSON, XML et YAML, servent à échanger avec d'autres logiciels : un tableur ne les lit pas bien.
+Les autres formats, JSON, XML et YAML, servent à échanger avec d'autres logiciels. Un tableur ne les lit pas bien.
 
 ## Étape 4 : récupérer le fichier
 
@@ -123,7 +123,7 @@ Sur une boutique réglée comme à l'installation, le fichier se télécharge d�
 
 Si votre boutique traite les exports en tâche de fond, une page **Exporter :** suivie du nom de l'export s'ouvre à la place. Elle se recharge toute seule. Quand l'export est fini, un bouton **Télécharger** suivi du nom du fichier apparaît. Cette page est décrite à l'étape 7 de [Exporter les ventes pour la comptabilité](/orders/export-accounting/).
 
-Si aucune commande ne correspond à la période, aucun fichier n'est créé. Le formulaire se rouvre avec le message **No data found for your export.** (ce message n'est pas traduit). Élargissez les dates et recommencez.
+Si aucune commande ne correspond à la période, aucun fichier n'est créé. Le formulaire se rouvre avec le message **No data found for your export.** Ce message n'est pas traduit. Élargissez les dates et recommencez.
 
 ## Étape 5 : lire le fichier
 
@@ -131,11 +131,11 @@ La première ligne du fichier donne le nom de chaque colonne. Ces noms sont en a
 
 Dans un fichier CSV, les colonnes sont séparées par des virgules. Si votre tableur affiche tout dans une seule colonne, utilisez sa fonction d'import de texte et indiquez la virgule comme séparateur.
 
-Le fichier contient les noms, adresses et téléphones de vos clients : gardez-le dans un endroit privé.
+Le fichier contient les noms, adresses et téléphones de vos clients, donc gardez-le dans un endroit privé.
 
 ### Commandes complètes
 
-Une ligne par commande, les plus récentes d'abord. Toutes les commandes de la période y sont, payées ou non, annulées comprises : filtrez la colonne `status` dans le tableur pour ne garder que celles que vous voulez.
+Une ligne par commande, les plus récentes d'abord. Toutes les commandes de la période y sont, payées ou non, annulées comprises. Filtrez la colonne `status` dans le tableur pour ne garder que celles que vous voulez.
 
 - `ref`, `date`, `customer_ref`, `status`, `currency` : la référence de la commande (par exemple `ORD000000000009`), sa date et son heure, la référence du client, son statut (**Payée**, **Non payée**...) et la devise.
 - `total_excluding_taxes` : le total des articles hors taxes.
@@ -153,7 +153,7 @@ Chaque commande est écrite dans sa propre devise, indiquée dans `currency`. Ne
 
 ### Lignes de commande
 
-Une ligne par article commandé. Les codes de l'article sont ceux du jour de la commande : un code corrigé depuis dans le catalogue ne change pas ce fichier.
+Une ligne par article commandé. Les codes de l'article sont ceux du jour de la commande, donc un code corrigé depuis dans le catalogue ne change pas ce fichier.
 
 - `order_ref`, `date`, `invoice_ref` : la commande, sa date et son numéro de facture.
 - `line_type` : le type de ligne. `product` désigne un produit.
@@ -164,7 +164,7 @@ Une ligne par article commandé. Les codes de l'article sont ceux du jour de la 
 
 ### Retours
 
-Une ligne par produit retourné, les demandes les plus récentes d'abord. Les noms de colonnes suivent la langue choisie : en français, **Date**, **Commande**, **Produit**, **Déclinaison**, **Ref**, **Motif**, **Type**, **Échange souhaité**, **Validation** et **Commentaire**.
+Une ligne par produit retourné, les demandes les plus récentes d'abord. Les noms de colonnes suivent la langue choisie. En français, ce sont **Date**, **Commande**, **Produit**, **Déclinaison**, **Ref**, **Motif**, **Type**, **Échange souhaité**, **Validation** et **Commentaire**.
 
 - **Motif** : le motif choisi par le client, ou ses propres mots s'il n'en a choisi aucun.
 - **Type** : la solution demandée, `refund` (remboursement), `credit` (avoir) ou `exchange` (échange). **Échange souhaité** n'est rempli que pour un échange.

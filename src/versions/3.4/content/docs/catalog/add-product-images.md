@@ -4,7 +4,7 @@ description: Téléverser des photos sur une fiche produit, choisir leur ordre e
 sidebar:
   order: 40
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/add-product-images
   - thelia-templates/default-twig:catalog/product/edit.html.twig:71
@@ -28,18 +28,18 @@ sources:
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:194
   - thelia-templates/flexy:src/Service/ProductImageResolver.php:61
   - thelia-templates/flexy:components/Organisms/ProductCard/AbstractProductCard.php:43
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:550
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:577
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:730
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:975
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1025
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1161
   - thelia/thelia:core/lib/Thelia/Domain/Media/AltTextResolver.php:21
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:710
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1115
   - thelia-templates/default-twig:file/image-edit.html.twig:108
   - thelia-templates/default-twig:file/_list.html.twig:13
   - thelia-templates/default-twig:assets/controllers/bo-file-list_controller.js:259
   - thelia-templates/default-twig:translations/messages.fr_FR.php:712
 ---
 
-Les images sont les photos de votre produit : sans elles, le client ne voit que du texte. Ce tutoriel montre comment en ajouter, les classer et décrire chacune.
+Les images sont les photos de votre produit. Sans elles, le client ne voit que du texte. Ce tutoriel montre comment en ajouter, les classer et décrire chacune.
 
 **Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)) et un fichier image sur votre ordinateur. Pour entrer dans le back-office, voir [Découvrir le back-office](/getting-started/back-office-tour/).
 
@@ -78,7 +78,7 @@ Il n'existe pas de réglage « image principale ». Sur la boutique, la vignette
 
 ## Étape 4 : renseigner le texte alternatif
 
-Le texte alternatif décrit l'image avec des mots. Un lecteur d'écran (le logiciel qui lit la page à voix haute pour une personne malvoyante) le prononce à la place de la photo, sur la page du produit. S'il est vide, la boutique utilise le **Titre** de l'image, puis le nom du produit, sauf pour une image cochée **Image décorative** : son texte reste vide.
+Le texte alternatif décrit l'image avec des mots. Un lecteur d'écran, le logiciel qui lit la page à voix haute pour une personne malvoyante, le prononce à la place de la photo, sur la page du produit. S'il est vide, la boutique utilise le **Titre** de l'image, puis le nom du produit, sauf pour une image cochée **Image décorative**, dont le texte reste vide.
 
 Sous une image sans description, l'écran affiche **Pas de texte alternatif**.
 
@@ -90,14 +90,14 @@ Sous une image sans description, l'écran affiche **Pas de texte alternatif**.
 
 Pour une image qui ne fait que décorer, cochez **Image décorative** : le champ **Texte alternatif** se grise et la mention **Masqué pour une image décorative** s'affiche dessous. Sur la page du produit, le lecteur d'écran passera alors l'image sous silence. Cliquez ensuite sur **Enregistrer**.
 
-Chaque carte a son propre bouton **Enregistrer** : il n'enregistre que les champs de cette carte.
+Chaque carte a son propre bouton **Enregistrer**, qui n'enregistre que les champs de cette carte.
 
 ## Étape 5 : masquer ou supprimer une image
 
 En bas de chaque carte, deux boutons à icône :
 
-- l'œil masque l'image sans la supprimer : elle n'apparaît plus sur la boutique (survolez-le pour lire **Masquer**, ou **Afficher** si l'image est déjà masquée). Une image masquée porte le badge **Masqué** ;
-- la corbeille supprime l'image après une demande de confirmation (le message du navigateur : **Êtes-vous sûr ?**).
+- l'œil masque l'image sans la supprimer. Elle n'apparaît plus sur la boutique (survolez-le pour lire **Masquer**, ou **Afficher** si l'image est déjà masquée). Une image masquée porte le badge **Masqué** ;
+- la corbeille supprime l'image après que vous avez confirmé le message du navigateur, **Êtes-vous sûr ?**
 
 ## Le résultat
 

@@ -27,7 +27,7 @@ sources:
 
 Un menu est la liste de liens que vos visiteurs voient en haut et en bas de votre boutique, par exemple « Salon », « Contact » ou « Livraison ». Vous les ajoutez, les ordonnez et les rangez les uns sous les autres depuis le menu **CMS** du back-office.
 
-**Avant de commencer :** le module TheliaCMS doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**. Si vous voulez qu'une entrée mène à une page que vous avez créée, la page doit exister : voir [Composer ses pages à la souris](/content/cms-pages/).
+**Avant de commencer :** le module TheliaCMS doit être installé et activé, car il n'est pas livré avec une installation standard. Le menu de gauche affiche alors **CMS**. Si vous voulez qu'une entrée mène à une page que vous avez créée, la page doit exister : voir [Composer ses pages à la souris](/content/cms-pages/).
 
 ## Comprendre les deux menus fournis
 
@@ -35,13 +35,13 @@ Dans le menu de gauche, cliquez sur **CMS**, puis sur **Menus**. Deux menus exis
 
 ![La liste des menus](../../../assets/captures/fr/content/cms-menus/list.png)
 
-Chaque menu a un **Code**. Le code est le nom sous lequel le thème de la boutique appelle le menu. Le thème est l'habillage de votre boutique : sa mise en page, ses couleurs, son en-tête et son pied de page.
+Chaque menu a un **Code**. Le code est le nom sous lequel le thème de la boutique appelle le menu. Le thème est l'habillage de votre boutique, c'est-à-dire sa mise en page, ses couleurs, son en-tête et son pied de page.
 
 - Le menu de code `main` alimente l'en-tête de la boutique. Ses entrées s'ajoutent à la suite des catégories principales du catalogue.
 - Le menu de code `footer` alimente les liens du pied de page.
-- Tant qu'un menu n'a aucune entrée (colonne **Entrées**), la boutique affiche à sa place les liens qu'elle affichait avant : des dossiers et des contenus de la boutique. Dès la première entrée enregistrée, le menu prend leur place.
+- Tant qu'un menu n'a aucune entrée (colonne **Entrées**), la boutique affiche à sa place les dossiers et les contenus qu'elle affichait avant. Dès la première entrée enregistrée, le menu prend leur place.
 
-Vous pouvez créer d'autres menus. La boutique fournie n'en affiche que deux, `main` et `footer` ; un menu au code différent n'apparaît que si votre thème l'appelle par son code.
+Vous pouvez créer d'autres menus. La boutique fournie n'en affiche que deux, `main` et `footer`. Un menu au code différent n'apparaît que si votre thème l'appelle par son code.
 
 ## Étape 1 : créer un menu
 
@@ -55,7 +55,7 @@ Passez cette étape pour modifier `main` ou `footer`.
 
 ![Le formulaire de création d'un menu](../../../assets/captures/fr/content/cms-menus/new.png)
 
-Une fois le menu en service, ne changez plus son code : le thème ne le retrouverait plus. Son nom, lui, se change sans risque.
+Une fois le menu en service, ne changez plus son code, car le thème ne le retrouverait plus. Son nom, lui, se change sans risque.
 
 ## Étape 2 : ajouter une entrée
 
@@ -83,13 +83,13 @@ La liste de gauche affiche le texte du lien, son type et l'adresse qu'il ouvre.
 ## Étape 3 : ranger et ordonner les entrées
 
 1. Sur la ligne d'une entrée, cliquez sur la flèche vers le haut ou vers le bas pour la remonter ou la descendre.
-2. Ou glissez la poignée à gauche de la ligne pour la déplacer ; déposez-la sur le tiers droit d'une autre ligne pour la ranger dessous, ailleurs pour la placer à côté.
+2. Ou glissez la poignée à gauche de la ligne pour la déplacer. Déposez-la sur le tiers droit d'une autre ligne pour la ranger dessous, ou ailleurs pour la placer à côté.
 3. Pour ranger une entrée sous une autre avec le formulaire, cliquez sur **Modifier** sur sa ligne et choisissez l'entrée dans **Rangée sous**. Exemple : l'entrée « Nous écrire » rangée sous l'intitulé seul « Informations pratiques ».
 4. Cliquez sur **Enregistrer l’entrée**.
 
 Un menu descend sur trois niveaux au plus. L'entrée rangée sous une autre s'affiche avec une flèche `↳` devant son texte.
 
-Le pied de page de la boutique fournie n'affiche que les entrées du premier niveau de `footer` : n'y rangez pas d'entrée sous une autre.
+Le pied de page de la boutique fournie n'affiche que les entrées du premier niveau de `footer`, donc n'y rangez pas d'entrée sous une autre.
 
 ## Étape 4 : masquer ou retirer une entrée
 
@@ -100,12 +100,12 @@ Un bandeau jaune **Certaines entrées sont masquées sur votre site** apparaît 
 
 ## Étape 5 : donner un menu à chaque langue
 
-Par défaut, toutes les langues suivent le même menu : un changement s'applique à toutes. Si votre boutique est en plusieurs langues et que chacune doit avoir ses liens :
+Par défaut, toutes les langues suivent le même menu, donc un changement s'applique à toutes. Si votre boutique est en plusieurs langues et que chacune doit avoir ses liens :
 
 1. Ouvrez le menu et choisissez la langue dans le sélecteur de l'encadré **Entrées**.
 2. Cliquez sur **Donner à cette langue son propre menu**.
 
-Le menu propre de la langue démarre comme une copie du menu partagé. Le badge passe de **Menu partagé** à **Menu propre**, et ce que vous modifiez ensuite ne concerne que cette langue. Le bouton **Revenir au menu partagé** annule ce choix : après confirmation, le menu de cette langue est supprimé.
+Le menu propre de la langue démarre comme une copie du menu partagé. Le badge passe de **Menu partagé** à **Menu propre**, et ce que vous modifiez ensuite ne concerne que cette langue. Le bouton **Revenir au menu partagé** annule ce choix. Après confirmation, le menu de cette langue est supprimé.
 
 ## Le résultat
 

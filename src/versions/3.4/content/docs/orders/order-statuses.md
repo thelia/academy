@@ -4,7 +4,7 @@ description: Ajouter un statut de commande, régler sa couleur, choisir d'où et
 sidebar:
   order: 140
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/order-statuses
   - thelia-templates/default-twig:configuration/index.html.twig:44
@@ -65,7 +65,7 @@ sources:
   - thelia-templates/default-twig:src/Service/OrderStatus/OrderStatusTransitionsContextBuilder.php:42
 ---
 
-Un statut de commande dit où en est une commande : à payer, payée, expédiée. Thelia en fournit huit ; vous pouvez en ajouter d'autres, par exemple « Prêt pour le retrait » si vous remettez des colis en main propre, et régler ce qu'il se passe quand une commande y entre.
+Un statut de commande dit où en est une commande, par exemple payée ou expédiée. Thelia en fournit huit. Vous pouvez en ajouter d'autres, comme « Prêt pour le retrait » si vous remettez des colis en main propre, et régler ce qui se passe quand une commande y entre.
 
 **Avant de commencer :** il faut un compte qui a accès à la configuration. Pour changer le statut d'une commande, voyez [Faire avancer une commande](/orders/process-order/).
 
@@ -79,12 +79,12 @@ Un statut de commande dit où en est une commande : à payer, payée, expédiée
 Chaque ligne est un statut :
 
 - **Titre** : le nom affiché dans le back-office.
-- **Code** : le nom technique du statut, que Thelia et les modules utilisent pour le reconnaître (par exemple `paid`). Deux statuts ne peuvent pas avoir le même code.
+- **Code** : le nom technique du statut, que Thelia et les modules utilisent pour le reconnaître, par exemple `paid`. Deux statuts ne peuvent pas avoir le même code.
 - **Couleur** : la couleur de l'étiquette du statut, partout où le back-office l'affiche : liste des commandes, fiche d'une commande, fiche client, menu et tableau de bord.
 - **Commandes** : le nombre de commandes qui ont ce statut. Un clic sur ce nombre ouvre la liste de ces commandes.
 - **Position** : l'ordre dans lequel les statuts sont proposés, par exemple dans la liste déroulante d'une commande.
 
-Les six premiers statuts (de **Non payée** à **Remboursée**) sont protégés : ils n'ont pas de bouton de suppression et leur code ne change pas. Thelia s'appuie sur eux pour savoir si une commande est payée, expédiée ou annulée. **Partiellement expédiée** et **En attente de capture** sont des statuts ajoutés à l'installation : vous pouvez les supprimer.
+Les six premiers statuts (de **Non payée** à **Remboursée**) sont protégés, car Thelia s'appuie sur eux pour savoir si une commande est payée, expédiée ou annulée. Ils n'ont pas de bouton de suppression et leur code ne change pas. **Partiellement expédiée** et **En attente de capture** sont ajoutés à l'installation sans être protégés, donc vous pouvez les supprimer.
 
 ## Étape 2 : créer un statut
 
@@ -101,11 +101,11 @@ La couleur doit comporter exactement six chiffres ou lettres de a à f après le
 
 ### À quoi sert « Équivalent à »
 
-Thelia déclenche certaines opérations selon le sens du statut : une commande payée peut sortir du stock, une commande expédiée prévient le client. Il ne peut pas deviner le sens d'un statut que vous inventez. Ce champ le lui dit : **Équivalent à : Traitement** veut dire que les commandes de votre statut sont traitées comme des commandes en traitement.
+Thelia déclenche certaines opérations selon le sens du statut. Par exemple, les produits d'une commande payée peuvent sortir du stock, et le client est prévenu quand sa commande est expédiée. Thelia ne peut pas deviner le sens d'un statut que vous inventez, donc ce champ le lui dit. Si vous y choisissez **Traitement**, les commandes de votre statut sont traitées comme des commandes en traitement.
 
 Les choix sont **Non payée**, **Payée**, **Traitement**, **Envoyée**, **Annulée** et **Remboursé**. Si vous choisissez **Rien, ce statut se suffit à lui-même**, Thelia ne lui donne aucun des sens des six statuts de base.
 
-Exemple livré avec Thelia : **Partiellement expédiée** est équivalent à **Payée**, **En attente de capture** est équivalent à **Non payée**.
+Parmi les statuts livrés avec Thelia, **Partiellement expédiée** est équivalent à **Payée** et **En attente de capture** est équivalent à **Non payée**.
 
 ## Étape 3 : modifier un statut
 
@@ -115,14 +115,14 @@ Exemple livré avec Thelia : **Partiellement expédiée** est équivalent à **P
 
 ![Onglet Général d'un statut](../../../assets/captures/fr/orders/order-statuses/edit-general.png)
 
-- Le nom et les trois zones de texte (**Résumé**, **Description détaillée**, **Conclusion**) s'enregistrent par langue : le menu de langue, en haut à droite de l'onglet, choisit la langue que vous modifiez. Ces trois zones sont facultatives et aucun des thèmes livrés ne les affiche.
-- Sur un statut protégé, le champ **Équivalent à** n'existe pas, et le code saisi est ignoré : il garde son code d'origine.
+- Le nom et les trois zones de texte (**Résumé**, **Description détaillée**, **Conclusion**) s'enregistrent par langue. Le menu de langue, en haut à droite de l'onglet, choisit la langue que vous modifiez. Ces trois zones sont facultatives et aucun des thèmes livrés ne les affiche.
+- Sur un statut protégé, le champ **Équivalent à** n'existe pas, et le code saisi est ignoré, car le statut garde son code d'origine.
 
 ![Onglet Général d'un statut protégé](../../../assets/captures/fr/orders/order-statuses/edit-protected.png)
 
 ## Étape 4 : choisir où une commande peut aller
 
-Par défaut, une commande peut passer de n'importe quel statut à n'importe quel autre. L'onglet **Transitions** permet de limiter ces passages : une transition est un passage d'un statut à un autre.
+Par défaut, une commande peut passer de n'importe quel statut à n'importe quel autre. L'onglet **Transitions** permet de limiter ces passages. Une transition est un passage d'un statut à un autre.
 
 1. Ouvrez le statut, puis l'onglet **Transitions**.
 2. Cochez les statuts vers lesquels une commande de ce statut peut aller.
@@ -132,11 +132,11 @@ Tant que rien n'est coché, l'étiquette **Statut libre** s'affiche et la comman
 
 ![Transitions d'un statut libre](../../../assets/captures/fr/orders/order-statuses/transitions-free.png)
 
-Dès qu'une case est cochée, l'étiquette devient **Restreint** et seuls les statuts cochés restent possibles. Exemple : depuis un statut « Vérification antifraude », on n'autorise que **Payée** et **Annulée**.
+Dès qu'une case est cochée, l'étiquette devient **Restreint** et seuls les statuts cochés restent possibles. Par exemple, depuis un statut « Vérification antifraude », on n'autorise que **Payée** et **Annulée**.
 
 ![Transitions d'un statut restreint](../../../assets/captures/fr/orders/order-statuses/transitions-restricted.png)
 
-- La règle est appliquée partout où un statut peut changer : back-office, API (les logiciels reliés à votre boutique), modules de paiement et tâches planifiées (les traitements que la boutique lance seule). Pour libérer le statut, décochez toutes les cases, puis cliquez sur **Enregistrer les transitions**. Un statut qui a un **Équivalent à** suit aussi les transitions de ce statut de base : il ne redevient libre que si aucune case n'est cochée non plus sur ce statut de base.
+- La règle est appliquée partout où un statut peut changer : back-office, API (les logiciels reliés à votre boutique), modules de paiement et tâches planifiées (les traitements que la boutique lance seule). Pour libérer le statut, décochez toutes les cases, puis cliquez sur **Enregistrer les transitions**. Un statut qui a un **Équivalent à** suit aussi les transitions de ce statut de base. Il ne redevient libre que si aucune case n'est cochée non plus sur ce statut de base.
 - Autoriser un statut de base autorise aussi les statuts qui se déclarent équivalents à lui. Sur la capture, **Payée** est cochée et **Partiellement expédiée** l'est aussi, parce qu'elle est équivalente à **Payée**.
 - Si aucune transition ne mène à un statut et qu'aucun autre statut n'est libre, un avertissement **Aucune transition ne mène vers : …** s'affiche sur la liste et sur cet onglet. Aucune commande ne pourrait alors atteindre ce statut. Ajoutez une transition vers lui, ou laissez un statut libre.
 
@@ -173,7 +173,7 @@ Les actions possibles :
 
 Le champ **Message** liste les modèles d'e-mail par leur nom interne. Leur texte se modifie dans [Modifier le texte des e-mails envoyés aux clients](/settings/email-templates/).
 
-La colonne **Actif** active ou coupe une action sans la supprimer. Thelia livre quatre actions déjà créées, qui reproduisent ce qu'il fait de lui-même : numéroter la facture à l'entrée dans **Payée**, libérer les codes promo à l'entrée dans **Non payée**, **Annulée** et **Remboursée**. Elles sont inactives pour que rien ne se fasse en double : ne les activez pas sans raison.
+La colonne **Actif** active ou coupe une action sans la supprimer. Thelia livre quatre actions déjà créées, qui reproduisent ce qu'il fait de lui-même : numéroter la facture à l'entrée dans **Payée** et libérer les codes promo à l'entrée dans **Non payée**, **Annulée** et **Remboursée**. Elles sont inactives pour que rien ne se fasse en double. Ne les activez pas sans raison.
 
 Une action qui échoue (un e-mail qui ne part pas, par exemple) n'annule pas le changement de statut. L'échec s'affiche dans la colonne **Échecs** et dans le bloc **Derniers échecs** sous le tableau, et les actions suivantes s'exécutent quand même.
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '8677d2193097'
+translatedFrom: '246412acb4e4'
 title: Edit the highlights on your home page
 description: Choose the images, texts and buttons of the banner at the top of your shop, for computers and for phones.
 sidebar:
@@ -28,14 +28,14 @@ sources:
   - thelia-modules/HeaderHighlights:Hook/ConfigHook.php:83
   - thelia/thelia:core/lib/Thelia/Core/HttpFoundation/Session/Session.php:67
   - thelia-modules/HeaderHighlights:Config/schema.xml:18
-  - thelia-templates/flexy:base.html.twig:146
+  - thelia-templates/flexy:base.html.twig:138
   - thelia-modules/HeaderHighlights:I18n/backOffice/default/fr_FR.php:9
   - thelia-modules/HeaderHighlights:I18n/backOffice/default/fr_FR.php:10
 ---
 
 The home banner is the image area at the top of your shop, just under the menu. You use it to announce a new collection, a special offer or a category to feature. Each block combines an image, a text and a button that leads to a page of your shop.
 
-**Before you start:** the "Header highlights" module must be enabled (**Modules** menu), and you need an image on your computer in JPEG, PNG, GIF or WebP format.
+**Before you start:** the "Header highlights" module must be enabled (**Modules** menu), your profile must be allowed to edit this module, and you need an image on your computer in JPEG, PNG, GIF or WebP format.
 
 ## Step 1: open the highlights screen
 
@@ -60,9 +60,9 @@ In the frame of the block you want to show, fill in the fields. Thelia accepts t
 2. **Call to action**: the text written on the button, 50 characters at most. Example: `See the armchairs`. Without text, the button does not appear.
 3. **url**: the page the button leads to. You can enter the address of a page of your shop, for example `/armchairs.html`. Only the button leads to this page: the image is not clickable.
 4. **Catchphrase**: a short sentence under the title, 100 characters at most. Example: `Seats for the living room and the dining room`.
-5. **Image**: click **Choose File** and select your image.
+5. **Image**: click **Choose File** and select your image. Under the field, the screen recalls the recommended size, 780 x 480.
 
-The **Category** field saves a catalog category, but the Flexy theme supplied with Thelia does not use it: leaving it on **Choose a category** changes nothing in the display.
+The **Category** field is used when **url** stays empty. The button then leads to the chosen category, if it is visible. The button still appears only if **Call to action** is filled in.
 
 When an image has already been uploaded, a thumbnail appears in the block. Clicking it opens the full image in a new tab. To replace it, choose another file and save.
 
@@ -76,9 +76,7 @@ The button saves the three blocks of the tab at once. It only saves the tab on d
 
 The texts and the **url** are specific to each language, while the image is shared by all languages.
 
-The screen shows the blocks in the language of the shop you opened last in this browser, and in English if you have not opened it. A block then appears empty, with the message **No image uploaded** in place of the thumbnail, until something has been saved in that language. Your image is not lost.
-
-To see your blocks in French, first open your shop in French in the same browser, then come back to this screen.
+The screen shows and saves the texts in the language of your administration. In a language where nothing has been entered yet, the text fields are empty and the image is kept.
 
 ## Step 5: set the display on a phone
 
@@ -94,7 +92,7 @@ A block filled in only in the **Mobile** tab, with no image in **Desktop**, is n
 
 ## The result
 
-The banner appears at the top of the shop, under the menu. With the Flexy theme, it is shown on every page, not only on the home page: category pages, product pages, cart. If no block has an image, the banner is not shown.
+The banner appears at the top of the shop, under the menu. With the Flexy theme, it is shown on every page, including category pages, product pages and the cart. If no block has an image, the banner is not shown.
 
 ![The home page with the banner](../../../../assets/captures/en/marketing/header-highlights/home.png)
 

@@ -4,7 +4,7 @@ description: Créer un nouveau produit à partir d'un produit existant, avec ses
 sidebar:
   order: 80
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/clone-product
   - thelia-templates/default-twig:catalog/product/edit.html.twig:49
@@ -27,7 +27,7 @@ sources:
   - thelia/thelia:setup/thelia.sql:60
 ---
 
-Dupliquer un produit crée un nouveau produit identique à un produit existant. C'est utile quand vous vendez des articles proches, par exemple le même modèle dans une autre matière : vous ne retapez ni les textes, ni les combinaisons (les variantes vendues : une taille, une couleur), ni les images.
+Dupliquer un produit crée un nouveau produit identique à un produit existant. C'est utile quand vous vendez des articles proches, par exemple le même modèle dans une autre matière, car vous ne retapez ni les textes, ni les images, ni les combinaisons, c'est-à-dire les variantes vendues comme une taille ou une couleur.
 
 **Avant de commencer :** il faut un produit existant (voir [Créer un produit](/catalog/create-product/)). Le bouton de duplication se trouve sur la fiche du produit, pas dans la liste.
 
@@ -48,33 +48,33 @@ Une fenêtre **Cloner le produit** s'ouvre.
 1. Dans **Nouvelle référence produit (doit être unique)**, tapez le code du futur produit, par exemple `PROD030-COPIE`.
 2. Cliquez sur **Cloner le produit**.
 
-La référence est le code interne qui identifie un produit. Elle doit être différente de celle de tous les autres produits : si elle est déjà utilisée, la copie n'est pas créée et un message d'erreur s'affiche. Le champ ne peut pas rester vide.
+La référence est le code interne qui identifie un produit. Elle doit être différente de celle de tous les autres produits. Si elle est déjà utilisée, la copie n'est pas créée et un message d'erreur s'affiche. Le champ ne peut pas rester vide.
 
 Pour fermer la fenêtre sans rien créer, cliquez sur **Annuler**.
 
 ## Étape 3 : retrouver la copie
 
-Après la duplication, vous revenez à la liste des produits : la fiche de la copie ne s'ouvre pas toute seule.
+Après la duplication, vous revenez à la liste des produits. La fiche de la copie ne s'ouvre pas toute seule.
 
 1. Dans **Recherche**, tapez la référence choisie, par exemple `PROD030-COPIE`.
 2. Cliquez sur **Appliquer**.
 
 ![Le produit d'origine et sa copie dans la liste](../../../assets/captures/fr/catalog/clone-product/result.png)
 
-La copie garde le même titre que l'original, ici **Ron** : seule la référence les distingue. Elle est **hors ligne** : les clients ne la voient pas encore. Corrigez sa fiche (voir [Modifier ou supprimer un produit](/catalog/edit-product/)), puis mettez-la en ligne (voir [Mettre un produit en ligne ou hors ligne](/catalog/publish-product/)).
+La copie garde le même titre que l'original, ici **Ron**, donc seule la référence les distingue. Elle est **hors ligne**, donc les clients ne la voient pas encore. Corrigez sa fiche (voir [Modifier ou supprimer un produit](/catalog/edit-product/)), puis mettez-la en ligne (voir [Mettre un produit en ligne ou hors ligne](/catalog/publish-product/)).
 
 ## Ce qui est copié
 
 La copie reprend du produit d'origine :
 
 - le titre, le résumé, la description et la conclusion, dans toutes les langues ;
-- le titre et la description pour les moteurs de recherche (onglet **SEO**), mais pas l'adresse de la page sur la boutique : la copie reçoit sa propre adresse, créée automatiquement à partir du titre ;
+- le titre et la description pour les moteurs de recherche (onglet **SEO**), mais pas l'adresse de la page sur la boutique. La copie reçoit sa propre adresse, créée automatiquement à partir du titre ;
 - la catégorie par défaut et les catégories supplémentaires, la marque et le gabarit ;
 - le prix, la règle de taxe et le poids ;
 - les réglages de livraison propres au produit ;
 - les caractéristiques et les contenus associés ;
-- les produits associés ;
-- les images et les documents ;
+- les produits associés et, pour un pack, sa composition ;
+- les images, les documents et les vidéos ;
 - les combinaisons, avec leur prix, leur stock et leurs réglages.
 
 Le stock est copié tel quel : si le produit d'origine a 86 unités en tout, la copie en a 86 aussi. Corrigez-le avant la mise en ligne si ce n'est pas le cas.

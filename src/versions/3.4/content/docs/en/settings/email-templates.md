@@ -1,5 +1,5 @@
 ---
-translatedFrom: '58862a347b33'
+translatedFrom: '89a3f484ec07'
 title: Change the text of the e-mails sent to customers
 description: Change the subject and text of the store's automatic e-mails, preview them, then send yourself a test.
 sidebar:
@@ -44,9 +44,9 @@ sources:
   - thelia-modules/Cheque:Listener/SendPaymentConfirmationEmail.php:51
 ---
 
-Your store sends automatic e-mails: order confirmation, shipping notice, forgotten password. This tutorial shows how to change their subject and text so they sound like your store.
+Your store sends some e-mails on its own, such as the order confirmation, the shipping notice or the forgotten password. This tutorial shows how to change their subject and text so they sound like your store.
 
-**Before you start:** you need an administrator account. To receive a test, e-mail sending must work: see [Check that the store sends emails](/en/settings/mailing-test/).
+**Before you start:** you need an administrator account. To receive a test, e-mail sending must work. See [Check that the store sends emails](/en/settings/mailing-test/).
 
 ## Step 1: choose the message
 
@@ -72,7 +72,7 @@ A few useful messages:
 
 ## Step 2: choose the language
 
-A customer receives the e-mail in their own language. Each language therefore has its own subject and its own text.
+A customer receives the e-mail in their own language, so each language has its own subject and its own text.
 
 1. On the message page, open the language selector, to the right of the tabs.
 2. Choose the language to edit, for example **EN**.
@@ -86,7 +86,7 @@ The subject is the line shown in the customer's inbox before they open the messa
 ![Edit page of a mail message](../../../../assets/captures/en/settings/email-templates/edit.png)
 
 1. In **Mail subject**, edit the text, for example `Thank you for your order {{ order_ref }}`.
-2. Do not change **Message code**: the store finds the message by this code. The **Title** field only helps you spot the message in the list (it is what appears in the **Purpose** column). The customer does not see it.
+2. Do not change **Message code**, because the store finds the message by this code. The **Title** field only helps you spot the message, because it is what appears in the **Purpose** column of the list. The customer does not see it.
 
 If the message's text area is empty, as for the order confirmation (see step 4), do not save after changing only the subject. Saving removes the file that holds the message text, and the message stops being sent. Enter the text in step 4 as well before you save.
 
@@ -95,11 +95,11 @@ In the subject and in the text, items between double curly braces are replaced b
 - `{{ order_ref }}` becomes the order reference, for example `ORD000000000005`.
 - `{{ config("store_name") }}` becomes your store's name.
 
-Copy them exactly, with the braces and the spaces. The available variables depend on the message: reuse the ones the message already contains in its subject.
+Copy them exactly, with the braces and the spaces. The available variables depend on the message, so reuse the ones it already contains in its subject.
 
 ## Step 4: change the message text
 
-A message exists in two versions: an **HTML** version (formatting, colors, logo) and a plain **text** version, used by mail apps that do not show formatting.
+A message exists in two versions. The **HTML** version has formatting, colors and a logo. The **text** version is plain and serves mail apps that do not show formatting.
 
 For each version, the text comes from one of two places:
 

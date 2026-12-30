@@ -22,9 +22,9 @@ sources:
   - thelia-modules/CreditAccount:EventListener/OrderStatusListener.php:113
 ---
 
-Un geste commercial se matérialise en crédit : vous ajoutez une somme sur le compte du client, il la dépense sur sa prochaine commande. À l'inverse, vous pouvez retirer du crédit ajouté par erreur. Par exemple, 50 € de geste commercial après un retard de livraison.
+Un geste commercial prend la forme d'un crédit. Vous ajoutez une somme sur le compte du client, par exemple 50 € après un retard de livraison, et il la dépense sur sa prochaine commande. À l'inverse, vous pouvez retirer du crédit ajouté par erreur.
 
-**Avant de commencer :** le module **CreditAccount** doit être installé et activé (il n'est pas livré avec une installation standard). Lire le solde et l'historique d'un client demande le droit sur les clients. Écrire un mouvement demande un droit à part, `module.creditaccount.manual-credit`, que votre profil d'administrateur doit avoir : sans lui, le formulaire n'apparaît pas et le client n'est que lisible.
+**Avant de commencer :** le module **CreditAccount** doit être installé et activé, car il n'est pas livré avec une installation standard. Lire le solde et l'historique d'un client demande le droit sur les clients. Écrire un mouvement demande un droit à part, `module.creditaccount.manual-credit`, que votre profil d'administrateur doit avoir. Sans lui, le formulaire n'apparaît pas et vous pouvez seulement lire le compte.
 
 ## Étape 1 : ouvrir la fiche du client
 
@@ -51,7 +51,7 @@ Le message **The movement is written.** s'affiche. Un débit plus grand que le s
 
 ## Étape 3 : lire le journal
 
-Le solde est la somme des mouvements du **Journal** : un crédit et un débit sont des lignes, jamais une valeur écrite à part. Chaque ligne donne :
+Le solde est la somme des mouvements du **Journal**, où chaque crédit et chaque débit a sa ligne. Une ligne donne :
 
 - la **Date** et le type de mouvement, dans **Movement** ;
 - le **Montant**, en vert pour un crédit et en rouge pour un débit ;
@@ -59,13 +59,13 @@ Le solde est la somme des mouvements du **Journal** : un crédit et un débit so
 - la commande liée (**Order**), cliquable, quand le mouvement vient d'une commande ;
 - la date de fin (**Expires**) du crédit, si l'expiration est active.
 
-Quand la cagnotte est alimentée par les achats, ou dépensée à l'étape de paiement, le journal le dit aussi : un gain sur une commande, le gain repris si la commande est annulée ou remboursée, le crédit utilisé, le crédit rendu. Au-delà de la première page, des numéros de page apparaissent sous le tableau.
+Le journal montre aussi les gains sur les commandes, les gains repris quand une commande est annulée ou remboursée, le crédit utilisé à l'étape de paiement et le crédit rendu. Au-delà de la première page, des numéros de page apparaissent sous le tableau.
 
 <!-- capture: customer-credit-journal (journal avec le geste commercial, un gain sur commande et un crédit utilisé) -->
 
 ## Étape 4 : retrouver le mouvement chez le client
 
-Le client voit son crédit dans son compte, en bas de la page **Mon profil**, sous **Mon compte de fidélité** : son **Solde**, puis son **Historique** avec la date, le type, le motif et le montant. Un mouvement que vous avez écrit s'appelle **Ajustement par la boutique** (« Adjustment by the shop »), avec votre motif. Les motifs sont lus par le client : écrivez-les pour lui.
+Le client voit son crédit dans son compte, en bas de la page **Mon profil**, sous **Mon compte de fidélité** : son **Solde**, puis son **Historique** avec la date, le type, le motif et le montant. Un mouvement que vous avez écrit s'appelle **Ajustement par la boutique**, avec votre motif. Le client lit les motifs, donc écrivez-les pour lui.
 
 ## Le résultat
 

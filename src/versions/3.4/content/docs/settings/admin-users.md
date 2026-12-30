@@ -30,7 +30,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/Security/EventListener/AdminTwoFactorEnrolmentListener.php:83
 ---
 
-Chaque personne qui travaille dans la boutique doit avoir son propre compte administrateur : vous savez ainsi qui a fait quoi, et vous pouvez retirer un accès sans changer le mot de passe des autres. Ce tutoriel crée le compte de Camille Martin, une collaboratrice.
+Donnez son propre compte administrateur à chaque personne qui travaille dans la boutique. Vous saurez ainsi qui a fait quoi, et vous pourrez retirer un accès sans changer le mot de passe des autres. Ce tutoriel crée le compte de Camille Martin, une collaboratrice.
 
 **Avant de commencer :** vous avez un compte administrateur autorisé à gérer les administrateurs. Ayez sous la main l'adresse e-mail de la personne.
 
@@ -41,7 +41,7 @@ Chaque personne qui travaille dans la boutique doit avoir son propre compte admi
 
 ![Liste des administrateurs](../../../assets/captures/fr/settings/admin-users/list.png)
 
-Le tableau montre chaque compte : **Connexion** (l'identifiant), **Nom**, **E-mail**, **Profil** et **Vérification en deux étapes**. Cette dernière colonne indique si la personne a activé la double authentification.
+Pour chaque compte, le tableau montre l'identifiant dans la colonne **Connexion**, puis **Nom**, **E-mail**, **Profil** et **Vérification en deux étapes**. Cette dernière colonne indique si la personne a activé la double authentification.
 
 ## Étape 2 : remplir le formulaire
 
@@ -56,10 +56,10 @@ Exemple :
 - **E-mail** : `camille@ma-boutique.fr`.
 - **Prénom** : `Camille`.
 - **Nom** : `Martin`.
-- **Mot de passe** : un mot de passe de départ. Thelia exige au moins 4 caractères, choisissez-en davantage.
+- **Mot de passe** : un mot de passe de départ. Thelia n'exige que 4 caractères, mais choisissez-en davantage.
 - **Profil** : voir l'étape 3.
 
-Tous les champs marqués d'une étoile sont obligatoires ; **Profil** est facultatif. La **Connexion** et l'**E-mail** ne doivent pas déjà servir à un autre administrateur : sinon, Thelia refuse la création.
+Les champs marqués d'une étoile sont obligatoires, et **Profil** est facultatif. La **Connexion** et l'**E-mail** ne doivent pas déjà servir à un autre administrateur. Sinon, Thelia refuse la création.
 
 ## Étape 3 : choisir le profil
 
@@ -70,7 +70,7 @@ Le **Profil** décide à quelles parties du back-office la personne a accès.
 
 Seul un superadministrateur peut donner le profil **Superadministrateur**.
 
-Dans la démo, aucun profil n'existe encore : la liste ne propose que **Superadministrateur**. Une boutique réelle crée ses profils (par exemple un profil limité aux commandes) avant d'ajouter ses collaborateurs. Ne laissez pas **Superadministrateur** à quelqu'un qui n'en a pas besoin.
+Dans la démo, aucun profil n'existe encore, donc la liste ne propose que **Superadministrateur**. Dans votre boutique, ne laissez pas ce choix à quelqu'un qui n'a pas besoin de tous les droits. Créez d'abord un profil adapté, par exemple limité aux commandes (voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/)).
 
 ## Étape 4 : enregistrer et prévenir la personne
 
@@ -79,7 +79,7 @@ Dans la démo, aucun profil n'existe encore : la liste ne propose que **Superadm
 
 Elle se connecte comme décrit dans [Découvrir le back-office](/getting-started/back-office-tour/).
 
-Si votre boutique impose la double authentification, Camille est dirigée vers l'écran de mise en place à sa première visite du back-office, tant qu'elle ne l'a pas activée. Guidez-la avec [Activer la double authentification de son compte](/getting-started/two-factor/).
+Si votre boutique impose la double authentification, Camille arrive sur l'écran de mise en place dès sa première visite du back-office, et y revient tant qu'elle ne l'a pas activée. Guidez-la avec [Activer la double authentification de son compte](/getting-started/two-factor/).
 
 ## Le résultat
 

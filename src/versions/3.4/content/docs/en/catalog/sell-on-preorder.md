@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c7d8f1cb2584'
+translatedFrom: '0f2993e26513'
 title: Sell on preorder and follow your stock
 description: Choose what happens when a product runs out of stock, set a restock date, reserve the stock of carts and follow the preorders.
 sidebar:
   order: 310
 thelia: '3.4'
-verified: 2026-11-09
+verified: 2026-12-30
 sources:
   - capture:catalog/sell-on-preorder
   - thelia-templates/default-twig:catalog/product/edit.html.twig:68
@@ -57,7 +57,7 @@ sources:
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:39
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:55
   - thelia-templates/flexy:components/Organisms/PseSelector/Base.html.twig:58
-  - thelia-templates/flexy:components/Organisms/CartItem/Base.html.twig:73
+  - thelia-templates/flexy:components/Organisms/CartItem/Base.html.twig:74
   - thelia-templates/flexy:components/Organisms/CartItem/Base.html.twig:80
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.html.twig:15
   - thelia-templates/flexy:translations/messages.fr_FR.yaml:689
@@ -71,7 +71,7 @@ sources:
 
 By default, a product at zero stock can no longer be sold. You can instead keep selling it as a preorder, with a restock date, and keep the last item for the customer who put it in their cart.
 
-A preorder is a sale made before the stock arrives: the customer orders, and you deliver when the stock comes in. For example, the blue Stacy armchair is sold out and you expect 10 more at the beginning of March.
+A preorder is a sale made before the stock arrives. The customer orders, and you deliver when the stock comes in. For example, the blue Stacy armchair is sold out and you expect 10 more at the beginning of March.
 
 **Before you start:** the product exists and its stock is entered. See [Create a product](/en/catalog/create-product/) and [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/).
 
@@ -125,12 +125,12 @@ The checkout is the series of screens the customer goes through between the cart
 
 ## Step 4: get warned before you run out
 
-The store writes to you when the stock of a combination falls to a low level: the low stock threshold.
+The store writes to you when the stock of a combination falls to a low level, called the low stock threshold.
 
 1. In the **Stock** block of the store configuration, enter the threshold for the whole store in **Low stock threshold**, for example 5. This is the starting setting.
 2. For a combination that needs another threshold, enter it in its own **Low stock threshold** field (step 1). When it is left empty, the store threshold applies. The screen shows it in gray inside the field.
 
-The e-mail is sent when the stock goes from above the threshold to equal to or below it. It is sent once, not for every sale that follows. It gives the product, the combination reference, the remaining stock and the threshold.
+The e-mail is sent when the stock, which was above the threshold, reaches it or goes below it. It is not sent again for every sale that follows. It gives the product, the combination reference, the remaining stock and the threshold.
 
 It is sent to the addresses in the **Email addresses of notification recipients** field of the **Store info** screen.
 
@@ -151,7 +151,7 @@ The screen lists each combination sold below zero stock:
 - **Open orders**: the number of orders that contain a preorder of this combination and that are not shipped, canceled or refunded.
 - **Restock date**: the one you entered. The nearest dates come first, and the combinations with no restock date come last.
 
-**To order** is not the sum of the preorder lines: the first units of an order may have been served by the stock that was left.
+**To order** is not the sum of the preorder lines, because the first units of an order may have been served by the stock that was left.
 
 When you receive the stock, enter it in the combination's **Stock** field. The line leaves the screen as soon as the stock is no longer below zero.
 
@@ -169,4 +169,4 @@ The **Pre-order** tag shows as long as the next unit sold goes beyond the availa
 
 ## The result
 
-A combination at zero stock sells up to the limit you chose, with its restock date. The **Preorder follow-up** screen tells you what is left to order, and you receive an e-mail when the stock falls to the threshold.
+A combination at zero stock sells up to the limit you chose, with its restock date. The **Preorder follow-up** screen tells you what is left to order, and you receive an e-mail when the stock reaches the threshold.

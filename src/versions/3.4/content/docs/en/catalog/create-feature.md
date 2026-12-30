@@ -1,11 +1,11 @@
 ---
-translatedFrom: '7911767bb3a6'
+translatedFrom: 'f8f7e2245653'
 title: Create a product feature (material, weight)
 description: Define a piece of specification information, such as the material, and its possible values.
 sidebar:
   order: 130
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-feature
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -40,10 +40,10 @@ sources:
   - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1706
   - thelia-templates/flexy:product.html.twig:60
   - thelia-templates/flexy:product.html.twig:76
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:134
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:133
 ---
 
-A feature is a piece of information about a product that the customer reads without having to choose it: the material, the weight, the country of manufacture. This tutorial creates a feature and its possible values, which you then use to fill in the specification sheet of your products.
+A feature is a piece of information about a product that the customer reads without having to choose it, such as the material, the weight or the country of manufacture. This tutorial creates a feature and its possible values, which you then use to fill in the specification sheet of your products.
 
 **Before you start:** you need an administrator account. Do not confuse it with an [attribute](/en/catalog/create-attribute/): the customer chooses an attribute (size, color) before buying, whereas a feature only informs them.
 
@@ -61,7 +61,7 @@ A feature is a piece of information about a product that the customer reads with
 ![List of features, Add a new feature button](../../../../assets/captures/en/catalog/create-feature/list.png)
 
 2. In the **Create a new feature** window, type the name of the information in **Title**, for example `Material`. This field is required.
-3. The **Add to all product templates** checkbox has no effect for now: checked or not, the new feature is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 6). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
+3. The **Add to all product templates** checkbox has no effect for now: whether it is checked or not, the new feature is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 6). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
 4. Click **Create**.
 
 ![Create a new feature window, title Weight entered](../../../../assets/captures/en/catalog/create-feature/modal.png)
@@ -100,7 +100,7 @@ In the table:
 
 ## Step 5: edit the feature
 
-The title, the **Summary**, the **Detailed description** and the **Conclusion** (these last three fields are optional) are edited in the **General** block.
+The title, the **Summary**, the **Detailed description** and the **Conclusion** are edited in the **General** block. The last three are optional.
 
 1. Change the text you want.
 2. At the bottom of the page, click **Save** to stay on the page, or **Save and close** to go back to the list. **Close** leaves the page without saving.

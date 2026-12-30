@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'db7e45d73e6f'
+translatedFrom: '4f51386f8937'
 title: Reorder your categories
 description: Change the order in which your categories are shown and move them under another category.
 sidebar:
   order: 100
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/reorder-categories
   - thelia-templates/default-twig:catalog/category/list.html.twig:28
@@ -36,7 +36,7 @@ sources:
   - thelia-templates/flexy:category.html.twig:27
 ---
 
-The categories of your store follow an order, and a category can sit under another one. For example, put **Dining Room** before **Living Room** in the menu, or place **Armchairs** under **Living Room**. This tutorial shows both: changing the order, then changing the parent category.
+The categories of your store follow an order, and a category can sit under another one. For example, put **Dining Room** before **Living Room** in the menu, or place **Armchairs** under **Living Room**. This tutorial shows how to change the order, then how to change the parent category.
 
 **Before you start:** you need an administrator account allowed to edit categories, and at least two categories (see [Create a category](/en/catalog/create-category/)).
 
@@ -67,14 +67,16 @@ The tree view shows all the categories at once, with their sub-categories indent
 
 ![Category tree](../../../../assets/captures/en/catalog/reorder-categories/tree.png)
 
-Each row shows the name, the status (**Online** or **Offline**) and the position. The arrow at the left of a row folds or unfolds its sub-categories. The names appear in the default language of the store, whatever the language of the back office. The demonstration store in the screenshot is set to English: in your store, you will see your usual names.
+Each row shows the name, the status (**Online** or **Offline**) and the position. The arrow at the left of a row folds or unfolds its sub-categories. The names appear in the default language of the store, whatever the language of the back office. The demonstration store in the screenshot is set to English, while in your store you will see your usual names.
 
 ## Step 4: move a category under another one
 
 1. Hold the click on the category to move, for example **Armchairs**.
 2. Drop it on the category that must contain it, for example **Dining Room**.
 
-The page reloads: the category is now a sub-category of the one where you dropped it. To bring a sub-category back to the top level, use the category page instead (next section). The text on the screen mentions a root drop zone, but there is no visible place to drop the category.
+The page reloads: the category is now a sub-category of the one where you dropped it.
+
+To move a category that is already a sub-category, use the category page: in the tree, its parent category would be moved instead. To bring a sub-category back to the top level, use the category page instead (next section). The text on the screen mentions a root drop zone, but there is no visible place to drop the category.
 
 If the category does not move, the move was refused: a category cannot become its own sub-category, nor go into one of its own sub-categories. The screen then shows no message.
 

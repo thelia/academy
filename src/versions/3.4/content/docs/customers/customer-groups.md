@@ -47,7 +47,7 @@ Un groupe de clients réunit des clients qui achètent aux mêmes conditions. Pa
 
 **Avant de commencer :** il vous faut un compte administrateur qui a le droit de gérer les groupes de clients.
 
-Chaque client appartient à un seul groupe. Tant que vous n'avez rien créé, tout le monde est dans le **Groupe de clients par défaut** : les nouveaux comptes, et aussi les visiteurs qui n'ont pas de compte.
+Chaque client appartient à un seul groupe. Tant que vous n'avez rien créé, tout le monde est dans le **Groupe de clients par défaut**, les nouveaux comptes comme les visiteurs qui n'ont pas de compte.
 
 ## Étape 1 : ouvrir la liste des groupes
 
@@ -67,13 +67,13 @@ La liste donne pour chaque groupe sa **Remise**, ses **Prix** (**TTC** ou **HT**
 3. Dans **Titre**, saisissez le nom du groupe, par exemple Revendeurs.
 4. Dans **Description**, notez à qui il est destiné, si vous le souhaitez.
 5. Dans **Remise (%)**, saisissez la remise du groupe, par exemple 10. Laissez 0 pour un groupe sans remise.
-6. Pour un groupe de professionnels, décochez **Afficher les prix TTC à ce groupe** : ses membres verront les prix hors taxes.
+6. Pour un groupe de professionnels, décochez **Afficher les prix TTC à ce groupe**. Ses membres verront alors les prix hors taxes.
 7. Laissez **Groupe par défaut (nouveaux comptes et visiteurs)** décoché.
 8. Cliquez sur **Créer**.
 
 ![La fenêtre Créer un groupe de clients, remplie](../../../assets/captures/fr/customers/customer-groups/create.png)
 
-La remise va de 0 à 100. Elle s'applique au prix normal du produit, pas à son prix en promotion : le client paie le moins cher des deux.
+La remise va de 0 à 100. Elle s'applique au prix normal du produit, pas à son prix en promotion, et le client paie le moins cher des deux.
 
 La fiche du groupe s'ouvre. Les moyens de paiement et les catégories se règlent sur cette fiche, une fois le groupe créé.
 
@@ -86,13 +86,13 @@ La fiche reprend les champs de la création et en ajoute deux.
 - **Modules de paiement** : laissez la liste sans sélection pour que le groupe puisse payer de toutes les façons. Sélectionnez un ou plusieurs moyens pour le limiter à ceux-là, par exemple Cheque seul.
 - **Catégories** : laissez la liste sans sélection pour que le groupe voie tout le catalogue. Sélectionnez des catégories pour lui réserver celles-là et leurs sous-catégories, par exemple Salle à manger pour un restaurateur.
 
-Les deux listes ne sont pas des cases à cocher : cliquez sur une ligne pour la choisir, et tenez la touche Ctrl (Cmd sur Mac) en cliquant pour en choisir plusieurs. Le champ **Filtrer…** au-dessus de chaque liste aide à retrouver une ligne.
+Les deux listes ne sont pas des cases à cocher. Cliquez sur une ligne pour la choisir, et tenez la touche Ctrl (Cmd sur Mac) en cliquant pour en choisir plusieurs. Le champ **Filtrer…** au-dessus de chaque liste aide à retrouver une ligne.
 
-Ces listes ne concernent que ce groupe : les autres groupes gardent leurs propres réglages.
+Ces listes ne concernent que ce groupe, et les autres groupes gardent leurs propres réglages.
 
 Cliquez sur **Enregistrer** pour garder vos réglages.
 
-Le titre et la description se traduisent : changez de langue avec les boutons **Modifier en** (**FR**, **EN**…) en haut de la fiche, puis enregistrez dans chaque langue.
+Le titre et la description se traduisent. Changez de langue avec les boutons **Modifier en** (**FR**, **EN**…) en haut de la fiche, puis enregistrez dans chaque langue.
 
 ## Étape 4 : placer un client dans le groupe
 
@@ -103,11 +103,11 @@ Le titre et la description se traduisent : changez de langue avec les boutons **
 
 ![Le champ Groupe de clients de la fiche client](../../../assets/captures/fr/customers/customer-groups/customer.png)
 
-Le client a peut-être aussi une remise à lui, dans **Remise (%)** du même bloc. Elle s'applique après celle du groupe, sur le prix déjà remisé : un client à 5 % dans un groupe à 10 % paie 100 € × 0,90 × 0,95 = 85,50 €, et non 85,00 €.
+Le client a peut-être aussi une remise à lui, dans **Remise (%)** du même bloc. Elle s'applique après celle du groupe, sur le prix déjà remisé. Ainsi, un client à 5 % dans un groupe à 10 % paie 100 € × 0,90 × 0,95 = 85,50 €, et non 85,00 €.
 
 ## Étape 5 : donner un lien d'inscription
 
-Plutôt que de déplacer chaque client à la main, vous pouvez envoyer un lien d'inscription. Toute personne qui crée son compte par ce lien entre directement dans le groupe. Le lien ne sert qu'à créer un compte : un client qui en a déjà un se place dans le groupe à la main, comme à l'étape 4.
+Plutôt que de déplacer chaque client à la main, vous pouvez envoyer un lien d'inscription. Toute personne qui crée son compte par ce lien entre directement dans le groupe. Le lien ne sert qu'à créer un compte, donc un client qui en a déjà un se place dans le groupe à la main, comme à l'étape 4.
 
 1. En bas de la fiche du groupe, dans **Lien d'inscription**, cliquez sur **Ouvrir un lien d'inscription**.
 2. Cliquez sur **Copier**.
@@ -115,9 +115,9 @@ Plutôt que de déplacer chaque client à la main, vous pouvez envoyer un lien d
 
 ![Le bloc Lien d'inscription, lien ouvert](../../../assets/captures/fr/customers/customer-groups/registration.png)
 
-Personne ne valide les comptes créés par ce lien : ne le donnez qu'aux personnes concernées. S'il circule trop, cliquez sur **Régénérer** : un nouveau lien remplace l'ancien, qui ne fonctionne plus. **Fermer** supprime le lien.
+Personne ne valide les comptes créés par ce lien, donc ne le donnez qu'aux personnes concernées. S'il circule trop, cliquez sur **Régénérer**. Un nouveau lien remplace l'ancien, qui ne fonctionne plus. **Fermer** supprime le lien.
 
-Le groupe par défaut n'a pas de lien d'inscription : on y entre par le formulaire d'inscription habituel de la boutique.
+Le groupe par défaut n'a pas de lien d'inscription. On y entre par le formulaire d'inscription habituel de la boutique.
 
 ## Ce que voit le client en boutique
 
@@ -129,7 +129,7 @@ Greta Müller, membre du groupe Professionnels, se connecte et voit le même fau
 
 ![Le fauteuil Owen vu par un membre du groupe : 355,50 € HT](../../../assets/captures/fr/customers/customer-groups/member-price.png)
 
-Le panier, la commande, la facture et les e-mails de commande montrent eux aussi les montants hors taxes ; le total à payer reste affiché toutes taxes comprises. Chaque commande garde le groupe, la remise et l'affichage HT ou TTC du jour de l'achat : changer le groupe plus tard ne modifie pas une facture déjà émise.
+Le panier, la commande, la facture et les e-mails de commande montrent eux aussi les montants hors taxes, mais le total à payer reste affiché toutes taxes comprises. Chaque commande garde le groupe, la remise et l'affichage HT ou TTC du jour de l'achat, si bien que changer le groupe plus tard ne modifie pas une facture déjà émise.
 
 ## Le groupe ailleurs dans le back-office
 

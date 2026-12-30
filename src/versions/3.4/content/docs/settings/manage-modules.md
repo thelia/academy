@@ -4,7 +4,7 @@ description: Lire la liste des modules, en activer ou en désactiver un, ouvrir 
 sidebar:
   order: 130
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:settings/manage-modules
   - thelia-templates/default-twig:src/Controller/Module/ModuleController.php:73
@@ -52,7 +52,7 @@ Un module est une extension qui ajoute une fonction à votre boutique, par exemp
 
 ![Liste des modules et résumé du nombre de modules](../../../assets/captures/fr/settings/manage-modules/list.png)
 
-Sous le titre **Gestion des modules**, une ligne résume le nombre de modules : le total, les actifs et les inactifs. Sur le bac de démonstration, elle affiche « 15 modules · 14 actifs · 1 inactif ».
+Sous le titre **Gestion des modules**, une ligne compte les modules installés, actifs et inactifs. Sur la capture, elle affiche « 15 modules · 14 actifs · 1 inactif ».
 
 Chaque ligne de la liste montre :
 
@@ -68,7 +68,7 @@ La liste ne montre au départ que les modules actifs. Pour voir les autres, util
 ![Recherche, filtres par type et par état](../../../assets/captures/fr/settings/manage-modules/filters.png)
 
 - **Rechercher un module…** : tapez une partie du nom, du titre ou de la version.
-- **Trier** : **Nom (A→Z)**, **Plus récents** ou **Etat**.
+- **Trier** : **Nom (A→Z)**, **Plus récents** ou **État**.
 - **Tous**, **Livraison**, **Paiement**, **Classique** : le type du module. Un module de paiement permet de régler une commande, un module de livraison propose un mode de livraison, un module classique ajoute une autre fonction. Le nombre à côté de chaque bouton compte les modules qui correspondent aux autres filtres.
 - **Tous**, **Actif**, **Inactif** (à droite) : l'état du module. Cliquez sur **Inactif** pour voir ceux qui sont éteints.
 
@@ -81,13 +81,15 @@ La liste ne montre au départ que les modules actifs. Pour voir les autres, util
 
 ![Interrupteur d'un module actif](../../../assets/captures/fr/settings/manage-modules/toggle.png)
 
-Le clic agit tout de suite : aucune fenêtre ne demande de confirmation. La page se recharge avec le filtre **Actif** : un module que vous venez de désactiver n'y apparaît plus. Un interrupteur vert est un module actif, un interrupteur gris est un module inactif, par exemple **FreeOrder** sur la capture de l'étape précédente.
+Le clic agit tout de suite, sans fenêtre de confirmation. La page se recharge avec le filtre **Actif**, donc un module que vous venez de désactiver n'y apparaît plus. L'interrupteur est vert pour un module actif et gris pour un module inactif, comme **FreeOrder** sur la capture de l'étape précédente.
 
-Ce qui change dans la boutique : un module de paiement ou de livraison désactivé disparaît des choix proposés au client à la commande, car seuls les modules actifs sont listés. Thelia vide aussi son cache à chaque changement : le cache, ce sont les données que Thelia garde de côté pour afficher les pages plus vite.
+Dans la boutique, un module de paiement ou de livraison désactivé disparaît des choix proposés au client à la commande. Thelia vide aussi à chaque changement son cache, c'est-à-dire les données qu'il garde de côté pour afficher les pages plus vite.
 
-Un module obligatoire a un interrupteur bloqué : il ne peut pas être désactivé.
+Un compte limité par un profil a besoin du droit sur le module lui-même, en plus du droit sur les modules. Voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/).
 
-Thelia refuse aussi de désactiver un module dont un autre module actif dépend : désactivez d'abord ce dernier. Il refuse d'activer un module qui demande une version de Thelia plus récente ou un module qui manque. Le module garde alors son état.
+Un module obligatoire a un interrupteur bloqué et ne peut pas être désactivé.
+
+Thelia refuse aussi de désactiver un module dont un autre module actif dépend, donc désactivez d'abord cet autre module. Il refuse d'activer un module qui demande une version de Thelia plus récente ou un module qui manque. Dans tous ces cas, le module garde son état.
 
 Pour aller plus loin avec un moyen de paiement, voir [Activer un moyen de paiement](/payment-delivery/enable-payment/). Pour un mode de livraison, voir [Activer un mode de livraison et lui associer des zones](/payment-delivery/enable-delivery/).
 
@@ -106,7 +108,7 @@ La page **Configurer : Cheque - Cheque** s'ouvre.
 2. Dans **Ordre du chèque**, tapez le nom à inscrire sur les chèques, par exemple « Ma Boutique SARL ».
 3. Cliquez sur **Enregistrer**.
 
-Seul un module actif et qui a une page de réglages affiche l'engrenage. Pour les autres, le nom ouvre le formulaire d'informations du module (titre et descriptions).
+L'engrenage n'apparaît que pour un module actif qui a une page de réglages. Pour les autres, le nom ouvre le formulaire d'informations du module, avec son titre et ses descriptions.
 
 ## Étape 5 : installer un nouveau module
 
@@ -117,11 +119,15 @@ Seul un module actif et qui a une page de réglages affiche l'engrenage. Pour le
 
 ![Fenêtre d'installation d'un module](../../../assets/captures/fr/settings/manage-modules/install-open.png)
 
-La fenêtre n'accepte qu'un fichier `.zip`. L'archive doit contenir un seul dossier à sa racine, celui du module, par exemple `Cheque`. Si elle en contient plusieurs, ou si le module demande une version de Thelia plus récente, l'installation échoue et un message d'erreur s'affiche. Vérifiez le module avant de l'installer : il s'exécute sur votre boutique.
+Vérifiez le module avant de l'installer, car il s'exécute sur votre boutique.
+
+La fenêtre n'accepte qu'un fichier `.zip`, et l'archive doit contenir un seul dossier à sa racine, celui du module, par exemple `Cheque`. Si elle en contient plusieurs, ou si le module demande une version de Thelia plus récente, l'installation échoue et un message d'erreur s'affiche.
 
 Si le bouton **Installer un module** n'apparaît pas, l'installation par archive est désactivée sur votre site.
 
-Un nouveau module arrive inactif : cliquez sur **Inactif** pour le voir, puis activez-le avec son interrupteur. Si le module était déjà installé, la nouvelle version garde son état, actif ou inactif. Certains modules ne s'installent pas depuis cette page, mais par la personne qui gère techniquement votre site ; le bouton **Vérifier**, à côté, met alors la liste à jour.
+Un nouveau module arrive inactif. Cliquez sur **Inactif** pour le voir, puis activez-le avec son interrupteur. Si le module était déjà installé, la nouvelle version garde son état, actif ou inactif.
+
+Certains modules ne s'installent pas depuis cette page, mais par la personne qui gère techniquement votre site. Cliquez alors sur **Vérifier**, à côté de **Installer un module**, pour mettre la liste à jour.
 
 ## Le résultat
 

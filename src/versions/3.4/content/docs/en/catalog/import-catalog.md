@@ -1,5 +1,5 @@
 ---
-translatedFrom: '463d743a71c3'
+translatedFrom: '8f3ab6305f7e'
 title: Import your catalog from a CSV or Excel file
 description: Load several products at once from a spreadsheet, check the result with a simulation, then write it to the catalog.
 sidebar:
@@ -8,7 +8,7 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.4'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:catalog/import-catalog
   - thelia-modules/CsvImporter:Controller/Admin/ImportScreenController.php:482
@@ -39,15 +39,15 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Product/DTO/ProductWithPSECreateDTO.php:28
 ---
 
-You will add or update several products at once, from a spreadsheet file. This is useful when a supplier sends you its list of new items, or when you move over a catalog kept in a spreadsheet: ten products load in one go instead of ten product pages to fill in.
+You will add or update several products at once, from a spreadsheet file. This is useful when a supplier sends you its list of new items, or when you move over a catalog kept in a spreadsheet. Ten products then load in one go instead of ten product pages to fill in.
 
-**Before you start:** the **CSV Importer** module must be installed and enabled (see [Install, enable or disable a module](/en/settings/manage-modules/)). You also need your table: an Excel workbook (`.xlsx`) or a CSV file, that is, a table saved as text, which any spreadsheet can produce with **Save as**, CSV format.
+**Before you start:** the **CSV Importer** module must be installed and enabled (see [Install, enable or disable a module](/en/settings/manage-modules/)). You also need your table: an Excel workbook (`.xlsx`) or a CSV file, that is, a table saved as text, which any spreadsheet can produce with **Save as** by choosing the CSV format.
 
 This page describes version 2.1 of the module.
 
 ## Step 1: prepare the file
 
-The file holds one product per line. The first line gives the names of the columns. Here is an example with four products for a tableware shop, in CSV; in a workbook, each value goes in its own cell:
+The file holds one product per line. The first line gives the names of the columns. Here is an example with four products for a tableware shop, in CSV. In a workbook, each value goes in its own cell.
 
 ```csv
 Référence;Titre;Prix HT;Stock;Catégorie;Marque;Description
@@ -59,15 +59,15 @@ IMP-CAD-004;Cadre photo;prix à confirmer;10;Maison > Décoration;Luma;<p>Cadre 
 
 The rules to know:
 
-- **Reference** is the only required column. It identifies the product: a reference already in the shop updates that product, a new reference creates a product.
+- **Reference** is the only required column. It identifies the product, so a reference already in the shop updates that product and a new reference creates one.
 - To create a product, you also need a title, a category and a price.
 - The price is excluding tax. A comma or a point is accepted for the cents: `39,90` or `39.90`.
 - The category is written from the highest level to the lowest, separated by `>`: `Maison > Cuisine`. A category or a brand that does not exist yet is created by the import.
 - A column whose name starts with `C:` becomes a feature of the product, for example `C:Material` with the value `Cast iron`.
 - For a CSV file, the separator (semicolon, comma) and the encoding are recognized automatically.
-- In an Excel workbook, the first sheet is read. A formula gives its last saved result: a cell without one gets the file refused, and saving it again in the spreadsheet usually fixes that.
+- In an Excel workbook, the first sheet is read. A formula gives its last saved result. If a cell has none, the file is refused. Saving the file again in the spreadsheet usually fixes that.
 
-The last line of the example has an unreadable price on purpose: you will see below what the report does with it.
+The last line of the example has an unreadable price on purpose, and you will see below what the report does with it.
 
 ## Sizes or colors: combinations
 
@@ -80,10 +80,10 @@ CASQUE-M;CASQUE;Casque jet;72,90;6;Sport > Casques;M
 CASQUE-L;CASQUE;Casque jet;75,90;2;Sport > Casques;L
 ```
 
-- A column whose name starts with `D:` holds what tells the combinations apart: `D:Size`, `D:Color`. The attribute (here the size, **Taille**) and its values are created if they do not exist.
-- Another column, here **Modèle**, gives the reference shared by the product. In step 3, choose **Product reference** in its **Holds** list: this choice is not guessed. Without it, each line creates a separate product.
+- A column whose name starts with `D:` holds what tells the combinations apart: `D:Size`, `D:Color`. The attribute, here the size (**Taille**), and its values are created if they do not exist.
+- Another column, here **Modèle**, gives the reference shared by the product. In step 3, choose **Product reference** in its **Holds** list, because this choice is not guessed. Without it, each line creates a separate product.
 - Each combination to create needs a price. The first line of a product to create also needs a title and a category.
-- A product that already exists without combinations is not turned into a product with combinations: the line is refused with its reason.
+- A product that already exists without combinations is not turned into a product with combinations. The line is refused with its reason.
 - The values of an existing combination (its size, its color) are never rewritten. If the file gives other ones, the report says so.
 
 ## Step 2: send the file
@@ -99,11 +99,11 @@ The **Import a file** block appears.
 
 3. In **File (CSV, TSV, TXT or XLSX)**, click **Choose File** and pick your file. It can be 50 MB at most.
 4. Leave **Column mapping** on **New profile, guessed from the file** for a first import.
-5. In **Name of the new profile**, type a name that says something, for example `Maison Dorée supplier`. Left empty, the name of the file is used.
+5. In **Name of the new profile**, type a name that says something, for example `Maison Dorée supplier`. If you leave it empty, the name of the file is used.
 6. In **The import may**, keep **Create new products and update existing ones**. The other two choices limit the import: **Update existing products only** or **Create new products only**.
 7. Click **Upload and map the columns**.
 
-A profile remembers what each column stands for. Next month, when the same supplier sends a file of the same shape, choose its profile in **Column mapping**: you will have nothing to map again.
+A profile remembers what each column stands for. Next month, when the same supplier sends a file of the same shape, choose its profile in **Column mapping**, and you will have nothing to map again.
 
 The **Images archive (optional)** field takes a .zip file of the photos named in an image column. Without an archive, only images given by a web address are loaded.
 
@@ -118,7 +118,7 @@ The next page shows the **What each column holds** table. For each **Column of t
 3. Choose **Ignored** for a column you do not want to import, for example a column of internal notes.
 4. Click **Save and simulate**.
 
-A simulation is a dry run: it reads the whole file and works out what the import would do, without writing anything to the catalog.
+A simulation is a dry run that reads the whole file and works out what the import would do, without writing anything to the catalog.
 
 If the reference is not mapped to any column, the page shows **The column holding the reference is required** and the simulation does not start. The **Save the mapping** button keeps your choices without simulating.
 
@@ -146,16 +146,21 @@ The buttons above the table filter the report. Click **Failed (1)** to see only 
 
 ## Step 5: understand the refused lines
 
-A wrong line does not stop the import: it is refused with its reason, and the other lines go through. The most common reasons:
+A wrong line does not stop the import. It is refused with its reason, and the other lines go through. The most common reasons:
 
 - a price or a stock that is not a number;
 - a product to create without a title, a category or a price: **A product to create needs a value in:** followed by the missing fields;
 - an empty reference: **The reference is missing**;
 - a reference already seen earlier in the file: the line is **Skipped**, with **The reference was already processed at line** followed by the number.
 
+Two cases give a warning in the report instead of a refusal:
+
+- a stock written as "at least", for example `15+` or `>15`, is read as `15`;
+- an invalid barcode (EAN or GTIN) is set aside, and the product is created or updated without it.
+
 An empty cell never erases what an existing product already holds. To remove a value, do it in the product page.
 
-You can import the correct lines right away, then fix the file and run another import later. You can also fix the file first and start again from step 2: the products already imported will then show as **Unchanged**.
+You can import the correct lines right away, then fix the file and run another import later. You can also fix the file first and start again from step 2. The products already imported will then show as **Unchanged**.
 
 ## Step 6: import for real
 
@@ -164,7 +169,7 @@ Under the simulation counters, the **Import for real** block recalls what is goi
 1. Tick **I have read the report of this simulation**.
 2. Click **Import into the catalog**.
 
-The import runs in the background, like the simulation, then shows its own report. Each line is written separately: the refused line does not stop the other three from entering the catalog.
+The import runs in the background, like the simulation, then shows its own report. Each line is written separately, so the refused line does not stop the other three from entering the catalog.
 
 The real import is only possible from a finished simulation, and only once per simulation. The simulation must be less than 24 hours old, and the column mapping must not have changed since. Otherwise, the page asks you to simulate again.
 
@@ -172,15 +177,15 @@ The products created are online right away, visible on the shop. To prepare prod
 
 ## Texts in several languages and supplier files
 
-A profile can also adapt the file without you editing it. The screen does not offer these settings: ask your developer for them. They are saved once in the profile, and the screen keeps them when you change a column.
+A profile can also adapt the file without you editing it. The screen does not offer these settings, so ask your developer for them. They are saved once in the profile, and the screen keeps them when you change a column.
 
 - **Languages:** one title or description column per language of the shop, for example French and English.
 - **Rules:** multiply a purchase price to get the selling price, convert grams to kilos, replace `NR` with `Black`, leave a family of products out.
 - **File:** read another sheet of the workbook, or group combinations when the file has no shared reference.
 - **Combination offered first:** for example size M.
 
-With rules, the simulation shows their effect on the first lines: filter the report on **Information**.
+With rules, the simulation shows their effect on the first lines. To see it, filter the report on **Information**.
 
 ## The result
 
-The imported products appear in **Catalog**, in the categories given by the file. The **Catalog import** page keeps the **Recent imports** list: each simulation and each import appears there with its file, its **Status** and the number of lines processed, and a click on the number reopens the report.
+The imported products appear in **Catalog**, in the categories given by the file. The **Catalog import** page keeps the **Recent imports** list. Each simulation and each import appears there with its file, its **Status** and the number of lines processed, and a click on the number reopens the report.

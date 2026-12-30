@@ -35,9 +35,9 @@ sources:
 
 Une page libre est une page de votre site qui ne montre ni produit ni rubrique, par exemple **Livraison et retours** ou **À propos**. Vous l'écrivez une fois, elle a sa propre adresse, et vous la retrouvez dans le menu **Pages** du back-office.
 
-Pour une page de texte rangée dans un dossier (conditions de vente, mentions légales), voir [Rédiger un contenu](/content/create-content/).
+Pour une page de texte rangée dans un dossier, comme des conditions de vente ou des mentions légales, voir [Rédiger un contenu](/content/create-content/).
 
-**Avant de commencer :** le module **Page** doit être installé et activé (il n'est pas livré avec une installation standard ; voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Votre compte doit pouvoir modifier les pages. Les captures de cette page montrent la création de la page « Livraison et retours ».
+**Avant de commencer :** le module **Page** doit être installé et activé, car il n'est pas livré avec une installation standard. Voir [Installer, activer ou désactiver un module](/settings/manage-modules/). Votre compte doit pouvoir modifier les pages. Les captures de cette page montrent la création de la page « Livraison et retours ».
 
 ## Étape 1 : ouvrir la liste des pages
 
@@ -45,7 +45,7 @@ Pour une page de texte rangée dans un dossier (conditions de vente, mentions l�
 
 ![Entrée Pages du menu de gauche](../../../assets/captures/fr/content/manage-pages/menu.png)
 
-La liste affiche une ligne par page : son numéro, son **Titre**, son **Code**, son **Thelia Block** (le groupe de blocs affiché sur la page), son adresse, son **Étiquette**, et deux interrupteurs, **Visible** et **Page d'accueil**.
+La liste affiche une ligne par page : son numéro, son **Titre**, son **Code**, son **Thelia Block**, qui est le groupe de blocs affiché sur la page, son adresse, son **Étiquette**, et deux interrupteurs, **Visible** et **Page d'accueil**.
 
 ![Liste des pages](../../../assets/captures/fr/content/manage-pages/list.png)
 
@@ -89,7 +89,7 @@ Les champs **Titre de la page**, **Code de la page** et **Type de page** sont ce
 
 ## Étape 5 : choisir l'adresse et le référencement
 
-1. Ouvrez l'onglet **SEO**. SEO désigne le référencement : la façon dont les moteurs de recherche trouvent et présentent votre page.
+1. Ouvrez l'onglet **SEO**. SEO désigne le référencement, c'est-à-dire la façon dont les moteurs de recherche trouvent et présentent votre page.
 2. Dans **URL réécrite**, saisissez la fin de l'adresse de la page, par exemple `livraison-et-retours.html`. Elle sera visible à l'adresse `https://www.ma-boutique.fr/livraison-et-retours.html`. Ce champ est obligatoire.
 3. Dans **Titre de la page**, vérifiez le titre. Il remplace celui de l'onglet **Configuration** quand vous enregistrez.
 4. Dans **Méta titre**, saisissez le titre proposé aux moteurs de recherche, par exemple `Livraison et retours | Ma boutique`.
@@ -107,8 +107,8 @@ Les interrupteurs se trouvent dans la liste des pages. Ils s'appliquent tout de 
 ![Interrupteurs Visible et Page d'accueil de la liste](../../../assets/captures/fr/content/manage-pages/list-right.png)
 
 - **Visible** : cliquez sur le cercle pour montrer ou cacher la page. Une page cachée affiche une erreur « page introuvable » à qui tape son adresse.
-- **Page d'accueil** : cliquez sur l'étoile pour que cette page remplace l'accueil de votre site. Une seule page peut être la page d'accueil : en choisir une retire l'étoile de la précédente. Si la page d'accueil est cachée, le site affiche son accueil habituel.
-- L'icône crayon ouvre la fiche, l'icône corbeille supprime la page. La suppression est immédiate : Thelia ne demande aucune confirmation.
+- **Page d'accueil** : cliquez sur l'étoile pour que cette page remplace l'accueil de votre site. Une seule page peut être la page d'accueil, donc en choisir une retire l'étoile de la précédente. Si la page d'accueil est cachée, le site affiche son accueil habituel.
+- L'icône crayon ouvre la fiche, l'icône corbeille supprime la page. Une fenêtre vous demande de confirmer, car les sous-pages de la page sont supprimées avec elle.
 
 Le tableau déborde de l'écran sur les petites fenêtres : faites-le défiler vers la droite pour voir **Page d'accueil** et les actions.
 

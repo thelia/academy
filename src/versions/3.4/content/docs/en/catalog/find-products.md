@@ -1,11 +1,11 @@
 ---
-translatedFrom: '71ebcbe61020'
+translatedFrom: '6bd93939753c'
 title: Find a product in the list
 description: Search for a product by its title or reference, filter the list and sort it.
 sidebar:
   order: 60
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/find-products
   - thelia-templates/default-twig:catalog/product/list.html.twig:28
@@ -45,13 +45,13 @@ The product list can hold hundreds of rows. This tutorial shows how to find one 
 
 ![Search area of the product list](../../../../assets/captures/en/catalog/find-products/search.png)
 
-The list keeps the products whose title or reference (the internal code of the product, for example `PROD010`) contains what you typed. Examples on the demo: `sig` finds "Sigmund"; `PROD01` finds the products whose reference contains `PROD01`.
+The list keeps the products whose title or reference contains what you typed. The reference is the internal code of the product, for example `PROD010`. Examples on the demo: `sig` finds "Sigmund", and `PROD01` finds the products whose reference contains `PROD01`.
 
 The title is searched in the language of the back-office interface. If the interface is in English, a title that exists only in French is not found.
 
-The field also searches the product's combinations (the variants you sell: a size, a color):
+The field also searches the product's combinations, the variants you sell such as a size or a color:
 
-- by barcode, called GTIN (the number printed under the barcode). The number must be complete; spaces and dashes are ignored;
+- by barcode, called GTIN (the number printed under the barcode). The number must be complete. Spaces and dashes are ignored;
 - by manufacturer part number (the reference the manufacturer gives to its product), from its beginning.
 
 ## Step 2: choose a category
@@ -70,7 +70,7 @@ Only the products filed in this category stay on screen. Products of a subcatego
 
 ![Advanced filters of the product list](../../../../assets/captures/en/catalog/find-products/advanced.png)
 
-Filters add up: a product must match all the ones you set.
+Filters add up, so a product must match all the ones you set.
 
 - **Brand / Supplier**: the product's brand, for example **OFFUS** on the demo.
 - **Product template**: the template applied to the product. A template is a model that tells which attributes and features can be used on the product sheet.
@@ -80,7 +80,7 @@ Filters add up: a product must match all the ones you set.
 - **Bundle**: **Yes** keeps the bundles (see [Create a product bundle](/en/catalog/create-bundle/)), **No** keeps the other products. If this filter does not appear, your version of Thelia does not handle bundles.
 - **Price (excl. tax)**: a minimum and a maximum price, before tax. Fill in only one of the two to set a single limit. The price compared is the one of the product's default combination.
 - **Stock**: a minimum and a maximum stock. The stock compared is the total of all the product's combinations.
-- **Features**: a feature is a fixed piece of information on the product sheet, such as the material. Select one or more (hold Ctrl, or Cmd on a Mac) to keep the products that have at least one of them.
+- **Features**: a feature is a fixed piece of information on the product sheet, such as the material. Select one or more, holding Ctrl (Cmd on a Mac), to keep the products that have at least one of them.
 - **Attributes**: an attribute is what changes from one variant to another, such as the color. It works the same way as features.
 
 The number next to **Advanced filters** shows how many advanced filters are active.

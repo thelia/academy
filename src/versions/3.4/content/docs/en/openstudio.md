@@ -1,5 +1,5 @@
 ---
-translatedFrom: e9a65e067fee
+translatedFrom: '362d1c476df6'
 title: The publisher of Thelia
 description: OpenStudio develops and maintains Thelia, and supports the merchants who use it.
 ---
@@ -8,8 +8,8 @@ Thelia is developed and maintained by [OpenStudio](https://www.openstudio.fr). T
 
 ## Free software, on your own servers
 
-- Thelia is released under the free GPL v3 license. The code is public: you can read it and modify it.
-- The software costs nothing: no license fee.
+- Thelia is released under the free GPL v3 license. The code is public, so you can read it and modify it.
+- The software costs nothing, because there is no license fee to pay.
 - The store runs on the server of your choice. Your customer and order data stay with you.
 
 ## AI, with the provider you choose

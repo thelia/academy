@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'c20682fc1dbd'
+translatedFrom: '7aeddf93a7c9'
 title: Fill in a product's features
 description: Fill in a product's technical sheet (material, composition) from the Attributes & Features tab.
 sidebar:
   order: 150
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-features
   - thelia-templates/default-twig:catalog/product/edit.html.twig:66
@@ -49,7 +49,7 @@ A feature describes a product without the customer having to choose anything, fo
 
 ## Step 2: choose the product template
 
-Without a template, the tab shows no features: it first asks you to choose one. If the product already has one, go to step 3.
+Without a template, the tab shows no features and first asks you to choose one. If the product already has one, go to step 3.
 
 1. In **Current product template**, choose the template, for example `demo template`.
 2. Click **Apply**.
@@ -94,6 +94,6 @@ A feature left without a value is removed from the product.
 
 ## The result
 
-On the product page in the store, a **Features** section appears under the description. It is closed: the customer clicks it to open it. It lists each chosen value, one per row: with two materials ticked, the **Material** row appears twice, once per value. A product with no value at all has no such section.
+On the product page in the store, a **Features** section appears under the description. It is closed: the customer clicks it to open it. It lists each chosen value, one per row. With two materials ticked, the **Material** row appears twice, once per value. A product with no value at all has no such section.
 
 ![Features section open on a store product page](../../../../assets/captures/en/catalog/product-features/shop.png)

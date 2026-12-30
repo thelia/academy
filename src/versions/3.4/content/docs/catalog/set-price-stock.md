@@ -4,7 +4,7 @@ description: Modifier le prix hors taxes, le prix promo et la quantité en stock
 sidebar:
   order: 30
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/set-price-stock
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:70
@@ -53,9 +53,9 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3763
 ---
 
-Le prix et le stock d'un produit se règlent dans un seul onglet de la fiche. Ce tutoriel vous y conduit et vous dit où se trouve la TVA. Ces réglages décident de ce que le client paie et du moment où le produit n'est plus disponible.
+Le prix et le stock d'un produit se règlent dans un seul onglet de la fiche, où se trouve aussi le choix de la TVA. Ces réglages décident de ce que le client paie et du moment où le produit n'est plus disponible.
 
-**Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)). La taxe et la règle de taxe sont expliquées dans [Régler la TVA](/settings/tax-rules/) : ce tutoriel n'y revient pas.
+**Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)). La taxe et la règle de taxe sont expliquées dans [Régler la TVA](/settings/tax-rules/), et ce tutoriel n'y revient pas.
 
 ## Étape 1 : ouvrir l'onglet Combinaisons
 
@@ -79,10 +79,10 @@ Le tableau montre un bloc de trois lignes par combinaison. Le nom de la combinai
 
 1. Dans le bloc de la combinaison, cliquez dans le champ **Prix HT**, sur la deuxième ligne.
 2. Saisissez le nouveau prix, par exemple `950`, puis cliquez dans un autre champ : **Prix TTC** se remplit.
-3. Pour une promotion, cochez **En promo** sur la troisième ligne. Les champs **Prix promo HT** et **Prix promo TTC** se débloquent.
-4. Saisissez le prix réduit dans **Prix promo HT**, par exemple `899`.
+3. Pour une promotion, cochez **En promo** sur la troisième ligne. Les champs du prix promo se débloquent.
+4. Saisissez le prix réduit hors taxes dans la colonne **Prix HT** de la même ligne, par exemple `899`.
 
-Sans la case **En promo**, le client paie le **Prix HT**, pas le **Prix promo HT**. Une promotion programmée dans **Outils**, **Promotions** coche elle-même cette case.
+Sans la case **En promo**, le client paie le prix normal, pas le prix promo. Une promotion programmée dans **Outils**, **Promotions** coche elle-même cette case.
 
 Un prix HT est un prix hors taxes, c'est-à-dire avant l'ajout de la TVA. Un prix TTC est un prix toutes taxes comprises. Vous pouvez saisir l'un ou l'autre : l'autre se calcule avec la **Règle de taxe** du produit, affichée au-dessus du tableau. Seul le prix HT est enregistré.
 

@@ -1,11 +1,11 @@
 ---
-translatedFrom: '6e3e24043638'
+translatedFrom: 'bdbabd3f17d7'
 title: Add a video to a product
 description: Add a YouTube, Vimeo or Dailymotion video, or a video file, to a product page, order it with the photos and choose the accepted platforms.
 sidebar:
   order: 210
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-videos
   - thelia-templates/default-twig:catalog/product/edit.html.twig:451
@@ -56,15 +56,15 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/File/FileConfiguration.php:63
   - thelia/thelia:core/lib/Thelia/Domain/Media/Video/VideoProviderResolver.php:37
   - thelia/thelia:core/lib/Thelia/Domain/Media/Video/VideoProviderResolver.php:102
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:978
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:998
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:975
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:987
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1070
   - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1081
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1092
   - thelia-templates/flexy:components/Organisms/VideoPlayer/Base.html.twig:29
   - thelia-templates/flexy:components/Organisms/VideoPlayer/Base.html.twig:39
 ---
 
-A video shows your product in use: a folding bike folded in two minutes, for example. It is added to the product page, next to the photos.
+A video shows your product in use, for example a folding bike folded in two minutes. It is added to the product page, next to the photos.
 
 **Before you start:** you need an existing product (see [Create a product](/en/catalog/create-product/)) and either the address of a video already published on YouTube, Vimeo or Dailymotion, or a video file on your computer. For photos, see [Add images to a product](/en/catalog/add-product-images/).
 
@@ -89,9 +89,9 @@ A video comes from one of two sources. Fill in one or the other, never both.
 1. Open the video on the platform and copy the address from your browser's address bar.
 2. In **Video address**, paste it, for example `https://www.youtube.com/watch?v=Xk3pQ8mWz1A`.
 
-Thelia only keeps the identifier of the video, the part that tells it apart from the others (here `Xk3pQ8mWz1A`). The video is played from the platform.
+Thelia only keeps the identifier of the video, the part that tells it apart from the others, here `Xk3pQ8mWz1A`. The video is played from the platform.
 
-**Case 2: you have the file.** In **Or a video file**, click **Choose File** and choose an MP4, WebM or Ogg file (three video file formats that browsers can play). The store hosts it itself. It serves the file as it is, without changing its format: prepare it before uploading.
+**Case 2: you have the file.** In **Or a video file**, click **Choose File** and choose an MP4, WebM or Ogg file, three video formats that browsers can play. The store hosts it itself. It serves the file as it is, without changing its format, so prepare it before uploading.
 
 Both fields are marked **(optional)**, but one of them is required. Otherwise the form answers:
 
@@ -102,7 +102,7 @@ Both fields are marked **(optional)**, but one of them is required. Otherwise th
 ## Step 3: title, alternative text and going online
 
 1. In **Title**, enter the name of the video, for example `Folding the Urbain bike in 2 minutes`.
-2. In **Alternative text**, describe what the video shows, for example `Step-by-step demonstration of folding the Urbain bike`. This text is read aloud by the software of a visually impaired person (a screen reader). If left empty, the title is used.
+2. In **Alternative text**, describe what the video shows, for example `Step-by-step demonstration of folding the Urbain bike`. This text is read aloud by a screen reader, the software a visually impaired person uses. If left empty, the title is used.
 3. Leave **This video is online** ticked so that customers see it. Untick it to add the video without showing it for now.
 4. Click **Add a video**.
 

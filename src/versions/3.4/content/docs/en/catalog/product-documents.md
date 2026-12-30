@@ -1,11 +1,11 @@
 ---
-translatedFrom: '0fe4ba354b94'
+translatedFrom: '795018e5ea1c'
 title: Attach a document to a product
 description: Upload a file (PDF manual, technical sheet) to a product page, give it a title and choose whether it is online.
 sidebar:
   order: 200
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-documents
   - thelia-templates/default-twig:catalog/product/edit.html.twig:83
@@ -56,10 +56,10 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/File/Service/FileProcessorService.php:229
   - thelia/thelia:core/lib/Thelia/Core/Template/Loop/Document.php:79
   - thelia/thelia:core/lib/Thelia/Api/Resource/ProductDocument.php:85
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:978
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:975
 ---
 
-A document is a file you keep with a product: a PDF user manual, a technical sheet, a care guide. It stays attached to the product in the back office (the administration area of your store), and you find it again in the **Documents** tab of the product page.
+A document is a file you keep with a product, such as a PDF user manual, a technical sheet or a care guide. It stays attached to the product in the back office, the administration area of your store, and you find it again in the **Documents** tab of the product page.
 
 **Before you start:** you need an existing product (see [Create a product](/en/catalog/create-product/)) and the file on your computer, for example `aroma-kettle-manual.pdf`.
 
@@ -83,13 +83,13 @@ Sending a file from your computer to your store is called uploading.
 
 ![Document upload form](../../../../assets/captures/en/catalog/product-documents/upload-form.png)
 
-The field takes one file at a time: to attach three, repeat the three actions.
+The field takes one file at a time. To attach three, repeat the three actions.
 
 A check mark **✓** appears for two seconds, and the document card appears at the end of the list. If the upload fails, a red frame replaces the check mark for two seconds. It shows the raw reply of the server, for example `{"error":"…"}`: the reason for the refusal is the text between the quotation marks.
 
-By default, every file type is accepted (a PDF, for example), except those that a server or a browser could run: `.php`, `.exe`, `.html`, `.js` or `.xml`, among others.
+By default, every file type is accepted, a PDF for example, except those that a server or a browser could run: `.php`, `.exe`, `.html`, `.js` or `.xml`, among others.
 
-The name shown under the icon can differ from yours: Thelia adds a number before the extension, for example `aroma-kettle-manual-1.pdf`.
+The name shown under the icon can differ from yours, because Thelia adds a number before the extension, for example `aroma-kettle-manual-1.pdf`.
 
 ![List of a product's documents](../../../../assets/captures/en/catalog/product-documents/document-list.png)
 
@@ -131,11 +131,11 @@ Document cards cannot be moved with the mouse, despite the text **Added at the e
 
 The theme is the look of your store, what your customers see. The theme supplied with Thelia, Flexy, does not display documents on the product page. A document uploaded here therefore does not appear on your store by itself.
 
-Thelia makes the list of a product's documents available to themes: only a theme that uses it shows them.
+Thelia makes the list of a product's documents available to themes, but only a theme that uses it shows them.
 
 With the list Thelia gives them, these themes only receive the online documents by default. Ask the person who built your theme whether it displays them.
 
-An offline document has a second use: it can serve as the file to download for a product sold without physical delivery. In the **General** tab, tick **Virtual product (no physical shipping)**: the **Virtual document** field appears and only offers offline documents.
+An offline document has a second use: it can serve as the file to download for a product sold without physical delivery. In the **General** tab, tick **Virtual product (no physical shipping)**. The **Virtual document** field appears and only offers offline documents.
 
 If the product has several combinations (for example several sizes), this field does not offer a list: choose the document of each combination in the **Combinations** tab.
 

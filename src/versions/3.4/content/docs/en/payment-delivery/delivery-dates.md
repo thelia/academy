@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'edaae6a9b34b'
+translatedFrom: '03884b2ee12e'
 title: Offer a delivery day and time slot
 description: Let the customer choose the day, or a time range within a day, when they want to be delivered.
 sidebar:
   order: 100
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/delivery-dates
   - thelia-templates/default-twig:configuration/index.html.twig:39
@@ -38,7 +38,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Module/DeliveryDateAwareInterface.php
   - thelia-modules/CustomDelivery:CustomDelivery.php:91
   - thelia-templates/flexy:components/Organisms/DeliveryDatePicker/Base.html.twig
-  - thelia-templates/flexy:components/Organisms/Delivery/Base.html.twig:139
+  - thelia-templates/flexy:components/Organisms/Delivery/Base.html.twig:110
   - thelia-templates/flexy:components/Organisms/NextButton/Base.html.twig:38
   - thelia-templates/default-twig:order/detail.html.twig:726
 ---
@@ -77,7 +77,7 @@ The **What customers pick** block sets the calendar offered to the customer.
 4. To keep the shop's non-delivery days, leave **Same closed days as the shop** checked. To give this carrier its own days, uncheck it, then check the days it does not deliver, for example **Sunday**.
 5. Click **Save**.
 
-The last day cannot come before the first day: otherwise the page shows a refusal message and nothing is saved. If you uncheck **Same closed days as the shop** without checking any day, the carrier delivers every day of the week.
+The last day cannot come before the first day. Otherwise, the page shows a refusal message and nothing is saved. If you uncheck **Same closed days as the shop** without checking any day, the carrier delivers every day of the week.
 
 If the carrier no longer handles this type of date, the page says so and no date is offered to the customer.
 

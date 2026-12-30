@@ -1,11 +1,11 @@
 ---
-translatedFrom: '292a7ba330f5'
+translatedFrom: '5e2f7bd7027a'
 title: Update stock from a file
 description: Upload a spreadsheet file to change the stock quantity of several items at once, after a stocktake or a delivery.
 sidebar:
   order: 260
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/import-stock
   - thelia/thelia:core/lib/Thelia/Config/Resources/import.xml:18
@@ -51,19 +51,19 @@ sources:
   - thelia-templates/default-twig:tools/index.html.twig:33
 ---
 
-A spreadsheet file lets you change the stock of dozens of items in one go. It helps after a stocktake or when a delivery arrives: instead of opening each product page, you upload a list of "item, quantity".
+A spreadsheet file lets you change the stock of dozens of items in one go. It helps after a stocktake or when a delivery arrives. Instead of opening each product page, you upload a list of "item, quantity".
 
-**Before you start:** you need a spreadsheet program that can save a CSV file (a table saved as plain text) and an account allowed to run imports. Without that permission, the import page shows **You may see this import, not run it.**
+**Before you start:** you need a spreadsheet program that can save a CSV file (a table saved as plain text) and an account allowed to run imports. Without that permission, the import page shows **You may see this import, not run it.** An administrator limited to some sale units cannot run an import.
 
 ## What to know first
 
-Stock is counted per combination. A combination is a sellable variant of a product, for example the armchair in grey or in black. A product with no variants has a single combination. For details, see [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/).
+Stock is counted per combination. A combination is a sellable variant of a product, for example the armchair in gray or in black. A product with no variants has a single combination. For details, see [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/).
 
 In the file, each row names a combination by its identifier, a number unique to each combination. The import's error messages call it "product sale element id". It is the same number. The value in the file replaces the current stock. It is not added to it.
 
 ## Step 1: get the identifiers
 
-The numbers do not appear on product pages. The easiest way is to take them from an export of your prices: it lists every combination with its number.
+The numbers do not appear on product pages. The easiest way is to take them from an export of your prices, which lists every combination with its number.
 
 1. In the left menu, click **Tools**, then **Export**.
 2. In the **Products** group, on the **Product prices excluding taxes** row, click the arrow button in the **Actions** column.
@@ -94,7 +94,7 @@ id,stock
 14,8
 ```
 
-Here, combination 12 goes to 30 units, 13 to 0 (out of stock) and 14 to 8.
+Here, combination 12 goes to 30 units and 14 to 8. Combination 13 goes to 0, so it has no stock left.
 
 Rules for the file:
 
@@ -107,7 +107,7 @@ Rules for the file:
 - If the message says a column is missing although it is in the file, the file may start with an invisible character, the UTF-8 signature (called a BOM). Save it again as UTF-8 without signature, if your spreadsheet program offers it.
 - The form accepts other formats (see **Accepted formats** in step 3). This tutorial covers CSV only.
 
-Two optional columns exist: `ean` (the combination's barcode) and `mpn` (the reference given by the manufacturer). They are not needed to update stock. Add them only to correct them at the same time. An invalid barcode makes the row refused.
+Two optional columns exist: `ean` (the combination's barcode) and `mpn` (the reference given by the manufacturer). They are not needed to update stock. Add them only to correct them at the same time. An invalid barcode gets the row refused.
 
 The **Download a CSV template** button in the next step gives a file that contains only the row of column names: `id`, `stock`, `ean`, `mpn`.
 
@@ -128,7 +128,7 @@ The **Download a CSV template** button in the next step gives a file that contai
 
 The **Language** field has no effect on this import. Leave it as it is. The blue text lists the expected columns. The **Accepted formats** are written under the **File** field.
 
-The import starts right away. There is no simulation: whatever is valid is written to the stock as soon as you click.
+The import starts right away. There is no simulation, so whatever is valid is written to the stock as soon as you click.
 
 ## Step 4: read the report
 
@@ -152,11 +152,11 @@ id,stock
 
 - The **Done** badge means the import ran to the end.
 - **1 row(s) changed.** counts the rows written to the stock.
-- **Rows refused** lists each rejected row with its reason: **The product sale element id 999999 doesn't exist** (the number matches no combination) and **The value "plein" of the column stock is not a number (product sale element id 25)**.
+- **Rows refused** lists each rejected row with its reason: **The product sale element id 999999 doesn't exist**, when the number matches no combination, and **The value "plein" of the column stock is not a number (product sale element id 25)**.
 
-A refused row does not stop the others: the correct rows are written. Fix the refused rows in the file and upload them again on their own.
+A refused row does not stop the correct rows from being written. Fix the refused rows in the file and upload them again on their own.
 
-If the file itself is unusable (a missing column, for example), the whole import fails and the stock stays as it was. The reason appears in an error message on the form or, on the separate page, in red under the **Failed** badge. The **Back to the import** button on that page returns to the form.
+If the file itself is unusable, for example when a column is missing, the whole import fails and the stock stays as it was. The reason appears in an error message on the form or, on the separate page, in red under the **Failed** badge. The **Back to the import** button on that page returns to the form.
 
 ## The result
 

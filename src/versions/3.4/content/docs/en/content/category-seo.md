@@ -1,5 +1,5 @@
 ---
-translatedFrom: '8dc5c706f54e'
+translatedFrom: 'da021a2e0c08'
 title: Optimize the search ranking of a category
 description: Choose the address, title and description that search engines read on the page of a shop section.
 sidebar:
@@ -26,12 +26,12 @@ sources:
 
 A category is a section of the shop that groups products, for example **Chairs** or **Stools**. Like a product, it has a web address, a title and a description that search engines such as Google read to understand the page. You set them in the **SEO** tab of the category.
 
-**Before you start:** you need an existing category. The settings of a product are described in [Optimize the search ranking of a product](/en/content/product-seo/): the fields are the same.
+**Before you start:** you need an existing category. The fields are the same as on a product and are described in [Optimize the search ranking of a product](/en/content/product-seo/).
 
 ## Step 1: open the category
 
 1. In the menu, click **Catalog**, then **Categories**.
-2. If the category is inside another category, click the name of the latter to show its content. Here, **Chairs** is inside **Dining Room**.
+2. If the category is inside another category, click the name of that one to show its content. Here, **Chairs** is inside **Dining Room**.
 3. On the category row, in the **Actions** column, click the pencil button.
 
 ![List of the Dining Room categories, edit button of Chairs highlighted](../../../../assets/captures/en/content/category-seo/list.png)
@@ -54,7 +54,7 @@ The language selector **EN**, to the right of the tabs, shows the language of th
 
 What each field does:
 
-- **Rewritten URL**: the readable address of the page, without the domain name (the first part of the address, for example `www.my-store.com`). If you change it, the old address redirects to the new one: links already published keep working. An address already taken by another page of the shop is refused.
+- **Rewritten URL**: the readable address of the page, without the domain name `www.my-store.com` that comes before it. If you change it, the old address redirects to the new one, so links already published keep working. An address already taken by another page of the shop is refused.
 - **Page title**: the title read by search engines, also shown in the browser tab. If left empty, Thelia uses the template title if there is one, otherwise the category name.
 - **Meta description**: the page summary read by search engines. If left empty, Thelia uses the template description if there is one, otherwise the general description of the shop, which is the same for all pages without a summary.
 - **Meta keywords**: this field is saved, but the shop does not write it into the page. You can leave it empty.
@@ -65,7 +65,7 @@ What each field does:
 
 Thelia returns to the **SEO** tab. This button saves the four fields for the language shown.
 
-Under this button, the **SEOne** block (provided by the SEOne module, which is not part of a standard installation) offers the same advanced settings as on a product (the **No index** and **No follow** boxes, **H1**, **Canonical URL override**…). It has its own **Save** button. The **No index** and **No follow** boxes are explained in [Optimize the search ranking of a product](/en/content/product-seo/).
+Under this button, the **SEOne** block offers the same advanced settings as on a product, such as the **No index** and **No follow** boxes, **H1** or **Canonical URL override**. This block comes from the SEOne module, which is not part of a standard installation, and it has its own **Save** button. The **No index** and **No follow** boxes are explained in [Optimize the search ranking of a product](/en/content/product-seo/).
 
 ## The result
 

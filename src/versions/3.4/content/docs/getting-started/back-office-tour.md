@@ -26,7 +26,7 @@ sources:
 
 Le back-office est l'espace d'administration de votre boutique. C'est là que vous gérez les produits, les commandes et les clients. Ce tutoriel vous montre comment y entrer et comment lire la première page.
 
-**Avant de commencer :** il vous faut l'adresse de votre boutique et un compte administrateur (identifiant et mot de passe).
+**Avant de commencer :** il vous faut l'adresse de votre boutique, ainsi que l'identifiant et le mot de passe d'un compte administrateur.
 
 ## Étape 1 : se connecter
 
@@ -37,7 +37,7 @@ Le back-office est l'espace d'administration de votre boutique. C'est là que vo
 
 ![Écran de connexion du back-office](../../../assets/captures/fr/getting-started/back-office-tour/login.png)
 
-Mot de passe perdu : cliquez sur **Mot de passe oublié ?** sous le champ.
+Si vous avez perdu votre mot de passe, cliquez sur **Mot de passe oublié ?** sous le champ.
 
 ## Étape 2 : lire le tableau de bord
 
@@ -67,7 +67,7 @@ La barre du haut contient les outils disponibles sur toutes les pages :
 - le champ **Rechercher...** pour retrouver un produit, une rubrique, une marque, un contenu, un client ou une commande ;
 - la version de Thelia installée, à indiquer quand vous demandez de l'aide ;
 - la **langue de l'interface** : cliquez sur le drapeau pour passer le back-office dans une autre langue ;
-- l'œil : **Voir le site**, ouvre votre boutique dans un nouvel onglet ;
+- l'œil **Voir le site** ouvre votre boutique dans un nouvel onglet ;
 - le bouclier : **Sécurité du compte** ;
 - votre identifiant : **Modifier le profil** ;
 - l'icône rouge : **Se déconnecter**.

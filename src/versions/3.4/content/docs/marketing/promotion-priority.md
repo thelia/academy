@@ -4,7 +4,7 @@ description: Décider quelle promotion passe en premier, lesquelles se cumulent 
 sidebar:
   order: 75
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:marketing/promotion-priority
   - thelia-templates/default-twig:coupon/_stacking.html.twig:8
@@ -48,7 +48,7 @@ Chaque code promo (et chaque promotion automatique, qui s'applique sans code) po
 - **Cumul avec les autres promotions** : la promotion se cumule, arrête celles qui suivent, ou s'applique seule.
 - **Promotions incompatibles** : la liste des promotions avec lesquelles elle ne s'applique jamais.
 
-Une promotion mise de côté ne consomme pas son utilisation : si le code est limité à 100 utilisations, une commande où il a été écarté ne compte pas.
+Une promotion mise de côté ne consomme pas son utilisation. Si le code est limité à 100 utilisations, une commande où il a été écarté ne compte pas.
 
 ## Étape 1 : voir l'ordre des promotions
 
@@ -60,7 +60,9 @@ Une promotion mise de côté ne consomme pas son utilisation : si le code est li
 
 Ici, SOLDES20 (priorité 10) passe avant BIENVENUE10 (priorité 20). Les codes de la démo restent à 0.
 
-La colonne **Cumul** n'apparaît pas sur la capture : faites défiler le tableau vers la droite pour la voir. Elle indique **S'applique seule**, **Arrête les promotions suivantes** ou le nombre de promotions incompatibles, par exemple **1 incompatible(s)** sur la ligne de SOLDES20. Elle reste vide pour une promotion qui se cumule sans incompatibilité.
+Si la colonne **Priorité** ou **Cumul** est cachée, faites défiler le tableau vers la droite. Sur un écran étroit, ces colonnes sont repliées et le bouton au début d'une ligne les affiche.
+
+La colonne **Cumul** indique **S'applique seule**, **Arrête les promotions suivantes** ou le nombre de promotions incompatibles, par exemple **1 incompatible(s)** sur la ligne de SOLDES20. Elle reste vide pour une promotion qui se cumule sans incompatibilité.
 
 ## Étape 2 : choisir comment la promotion se cumule
 
@@ -78,12 +80,12 @@ Un code enregistré avant cette version s'ouvre sur **Se cumule avec les autres*
 
 ## Étape 3 : régler la priorité
 
-1. Dans le champ **Priorité**, saisissez un nombre entier. Exemple pour SOLDES20 : 10.
+1. Dans le champ **Priorité**, saisissez un nombre entier, par exemple 10 pour SOLDES20.
 2. Cliquez sur **Enregistrer**.
 
 ![Champ Priorité réglé à 10, avec l'aide La plus petite s'applique d'abord](../../../assets/captures/fr/marketing/promotion-priority/priority.png)
 
-Laissez des écarts entre vos priorités (10, 20, 30) : vous pourrez glisser une nouvelle promotion entre deux sans tout renuméroter. Un nombre négatif est accepté et passe avant 0.
+Laissez des écarts entre vos priorités (10, 20, 30) pour pouvoir glisser une nouvelle promotion entre deux sans tout renuméroter. Un nombre négatif est accepté et passe avant 0.
 
 ## Étape 4 : déclarer les promotions incompatibles
 
@@ -92,7 +94,7 @@ Laissez des écarts entre vos priorités (10, 20, 30) : vous pourrez glisser une
 3. Cliquez sur BIENVENUE10 pour le sélectionner. Pour en choisir plusieurs, maintenez la touche Ctrl (Cmd sur Mac) en cliquant.
 4. Cliquez sur **Enregistrer**.
 
-Le lien joue dans les deux sens : rouvrez BIENVENUE10, SOLDES20 y est déjà sélectionné. Vous n'avez pas à le déclarer une seconde fois.
+Le lien joue dans les deux sens. Quand vous rouvrez BIENVENUE10, SOLDES20 y est déjà sélectionné, sans que vous ayez à le déclarer une seconde fois.
 
 ![Liste Promotions incompatibles sur la fiche de BIENVENUE10, SOLDES20 sélectionné](../../../assets/captures/fr/marketing/promotion-priority/exclusions.png)
 
@@ -100,21 +102,23 @@ Pour retirer une incompatibilité, désélectionnez le code (Ctrl ou Cmd + clic)
 
 ## Ce que voit l'acheteur
 
-Un acheteur ajoute un fauteuil à son panier, saisit BIENVENUE10, puis SOLDES20. SOLDES20 a la plus petite priorité : la boutique l'examine en premier et le retient. BIENVENUE10 lui est incompatible : il est mis de côté.
+Un acheteur ajoute un fauteuil à son panier, saisit BIENVENUE10, puis SOLDES20. SOLDES20 a la plus petite priorité, donc la boutique l'examine en premier et le retient. BIENVENUE10 lui est incompatible et il est mis de côté.
 
 ![Récapitulatif du panier : SOLDES20 appliqué, message sur BIENVENUE10 mis de côté](../../../assets/captures/fr/marketing/promotion-priority/cart.png)
 
 Dans le récapitulatif du panier :
 
-- la ligne **Code promo** ne montre que le code appliqué, SOLDES20 ;
-- un encadré explique : « Le code BIENVENUE10 (Bienvenue : 10 % sur la première commande) ne se cumule pas avec la promotion « Soldes : 20 % sur tout le site », qui a été appliquée. » ;
-- la ligne de remise porte le titre de la promotion appliquée.
+- La ligne **Code promo** ne montre que le code appliqué, SOLDES20.
+- Un encadré explique « Le code BIENVENUE10 (Bienvenue : 10 % sur la première commande) ne se cumule pas avec la promotion « Soldes : 20 % sur tout le site », qui a été appliquée. »
+- La ligne de remise porte le titre de la promotion appliquée.
 
-Le résultat est le même si l'acheteur tape SOLDES20 en premier. Une promotion automatique mise de côté n'est jamais nommée à l'acheteur : il ne l'a pas demandée.
+Le résultat est le même si l'acheteur tape SOLDES20 en premier. L'acheteur ne voit jamais le nom d'une promotion automatique mise de côté, puisqu'il ne l'a pas demandée.
 
 ## Si vous mettez à jour votre boutique sans rien régler
 
 Toutes vos promotions existantes prennent la priorité 0 et aucune incompatibilité. Un panier sans code, ou avec un seul code, plus d'éventuelles promotions automatiques, garde la même remise qu'avant la mise à jour. Seul peut changer le panier qui contient plusieurs codes dont un non cumulable : la boutique examine désormais ces codes dans l'ordre de leur création, et non plus dans l'ordre où l'acheteur les a saisis.
+
+L'ordre décrit plus haut connaît une exception. Tant que les codes saisis et vos promotions automatiques sont tous à la priorité 0, sans arrêt des suivantes ni incompatibilité, une promotion automatique réglée sur **S'applique seule** remplace les codes et les promotions automatiques plus anciennes, comme avant la mise à jour. Dès que l'une de ces promotions a une autre priorité, l'ordre décide seul.
 
 ## Le résultat
 

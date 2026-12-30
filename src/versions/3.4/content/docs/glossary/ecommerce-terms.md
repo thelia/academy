@@ -113,7 +113,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/ReturnEligibilityChecker.php:50
 ---
 
-Le back-office est l'espace où vous gérez votre boutique : vous l'ouvrez en tapant l'adresse de votre boutique suivie de `/admin`. Cette page définit les mots qu'il emploie et que vous n'avez peut-être jamais eu à utiliser. Chaque entrée donne le sens du mot, un exemple de boutique, l'endroit où vous le lisez à l'écran et le tutoriel qui s'en sert.
+Le back-office est l'espace où vous gérez votre boutique. Vous l'ouvrez en tapant l'adresse de votre boutique suivie de `/admin`. Cette page définit les mots qu'il emploie et que vous n'avez peut-être jamais eu à utiliser. Chaque entrée donne le sens du mot, un exemple de boutique, l'endroit où vous le lisez à l'écran et le tutoriel qui s'en sert.
 
 ### API
 
@@ -147,7 +147,7 @@ Voir [Imprimer la facture et le bon de livraison](/orders/print-documents/).
 
 ### Cache
 
-Le cache est une copie de pages et de fichiers que la boutique garde de côté pour s'afficher plus vite. Quand une modification n'apparaît pas sur la boutique, l'ancienne copie est peut-être encore affichée : vider le cache la supprime.
+Le cache est une copie de pages et de fichiers que la boutique garde de côté pour s'afficher plus vite. Quand une modification n'apparaît pas sur la boutique, l'ancienne copie est peut-être encore affichée, et vider le cache la supprime.
 
 Exemple : une modification du thème faite par la personne qui s'occupe de votre site n'apparaît pas sur la boutique.
 
@@ -157,7 +157,7 @@ Voir [Vider le cache de la boutique](/settings/clear-cache/).
 
 ### Caractéristique
 
-Une caractéristique est une information fixe de la fiche d'un produit, que le client lit sans la choisir : matière, poids, pays de fabrication. À ne pas confondre avec la déclinaison, que le client choisit.
+Une caractéristique est une information fixe de la fiche d'un produit, que le client lit sans la choisir, comme la matière, le poids ou le pays de fabrication. À ne pas confondre avec la déclinaison, que le client choisit.
 
 Exemple : **Matière : hêtre** sur une chaise.
 
@@ -197,7 +197,7 @@ Voir [Créer un code promo](/marketing/create-coupon/).
 
 ### Combinaison
 
-Une combinaison est une variante d'un produit que le client peut acheter séparément. Elle a son propre prix, son propre stock et sa propre référence. Elle naît du croisement des déclinaisons : une taille et une couleur donnent une combinaison.
+Une combinaison est une variante d'un produit que le client peut acheter séparément. Elle a son propre prix, son propre stock et sa propre référence. Elle naît du croisement des déclinaisons, par exemple d'une taille et d'une couleur.
 
 Exemple : le fauteuil en gris et le fauteuil en noir sont deux combinaisons du même produit.
 
@@ -207,7 +207,7 @@ Voir [Créer les combinaisons d'un produit](/catalog/product-combinations/).
 
 ### Commande sans compte (invité)
 
-Une commande sans compte est passée par un client qui n'a pas créé d'espace personnel. On l'appelle un invité. Un réglage de la boutique décide si c'est permis : jamais, toujours, ou sauf pour les produits qui exigent un compte.
+Une commande sans compte est passée par un client qui n'a pas créé d'espace personnel. On l'appelle un invité. Un réglage de la boutique permet ces commandes toujours, jamais, ou seulement pour les produits qui n'exigent pas de compte.
 
 Exemple : une boutique de vente de billets accepte les invités, une boutique d'abonnements les refuse.
 
@@ -217,7 +217,7 @@ Voir [Retrouver un client](/customers/find-customer/).
 
 ### Consentement
 
-Un consentement est une case que le client coche avant de payer, par exemple pour accepter vos conditions générales de vente. Une case peut être obligatoire : le client ne peut alors pas commander sans la cocher. La boutique garde la trace de ce qui a été accepté, commande par commande.
+Un consentement est une case que le client coche avant de payer, par exemple pour accepter vos conditions générales de vente. Une case peut être obligatoire, et le client ne peut alors pas commander sans la cocher. La boutique garde la trace de ce qui a été accepté, commande par commande.
 
 Exemple : une case à cocher pour accepter les conditions générales de vente.
 
@@ -227,7 +227,7 @@ Voir [Afficher les conditions générales au paiement](/settings/checkout-consen
 
 ### Cumul des promotions
 
-Le cumul règle ce qui se passe quand un client a droit à plusieurs promotions : elles s'additionnent, la promotion arrête celles qui suivent, ou elle s'applique seule.
+Le cumul règle ce qui se passe quand un client a droit à plusieurs promotions. Soit elles s'additionnent, soit la promotion arrête celles qui suivent, soit elle s'applique seule.
 
 Exemple : un code de bienvenue de 10 % qui ne s'ajoute pas aux soldes de 20 %.
 
@@ -277,7 +277,7 @@ Voir [Mettre un produit en ligne ou hors ligne](/catalog/publish-product/).
 
 ### Étiquette client
 
-Une étiquette est un mot-repère collé sur la fiche d'un client pour le retrouver ensuite. Elle sert à vous repérer dans la liste.
+Une étiquette est un mot-repère collé sur la fiche d'un client pour le retrouver ensuite dans la liste.
 
 Exemple : **VIP** pour vos meilleurs acheteurs.
 
@@ -337,7 +337,7 @@ Voir [Installer, activer ou désactiver un module](/settings/manage-modules/).
 
 ### HT et TTC
 
-HT veut dire hors taxes : le prix avant la TVA. TTC veut dire toutes taxes comprises : le prix que le client paie.
+HT veut dire hors taxes et désigne le prix avant la TVA. TTC veut dire toutes taxes comprises et désigne le prix que le client paie.
 
 Exemple : un fauteuil à 100 euros HT coûte 120 euros TTC avec une TVA à 20 %.
 
@@ -397,7 +397,7 @@ Voir [Lire la fiche d'un client](/customers/read-customer/).
 
 ### Panier moyen
 
-Le panier moyen est la dépense moyenne d'une commande : le chiffre d'affaires divisé par le nombre de commandes.
+Le panier moyen est la dépense moyenne d'une commande, soit le chiffre d'affaires divisé par le nombre de commandes.
 
 Exemple : 3 commandes de 50, 70 et 120 euros donnent un panier moyen de 80 euros.
 
@@ -427,7 +427,7 @@ Voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/)
 
 ### Produit virtuel
 
-Un produit virtuel n'a rien à expédier : le client le récupère en ligne après avoir payé.
+Un produit virtuel n'a rien à expédier, car le client le récupère en ligne après avoir payé.
 
 Exemple : un guide en PDF.
 
@@ -437,7 +437,7 @@ Voir [Vendre un produit téléchargeable](/catalog/sell-virtual-product/).
 
 ### Profil d'administration
 
-Un profil d'administration est un jeu de droits : il dit ce qu'une personne peut voir et modifier dans le back-office.
+Un profil d'administration est un jeu de droits qui dit ce qu'une personne peut voir et modifier dans le back-office.
 
 Exemple : le profil « Gestionnaire de commandes » suit les commandes sans toucher au catalogue.
 
@@ -487,7 +487,7 @@ Voir [Activer les retours produits](/orders/enable-returns/).
 
 ### SEO
 
-SEO veut dire référencement : les réglages qui aident les moteurs de recherche à trouver et à présenter vos pages. Ils portent sur l'adresse, le titre et la description de la page.
+SEO veut dire référencement. Ce sont les réglages qui aident les moteurs de recherche à trouver et à présenter vos pages. Ils portent sur l'adresse, le titre et la description de la page.
 
 Exemple : une fiche de produit qui apparaît quand quelqu'un cherche « fauteuil en hêtre ».
 
@@ -497,7 +497,7 @@ Voir [Optimiser le référencement d'un produit](/content/product-seo/).
 
 ### Statut de commande
 
-Le statut d'une commande dit où elle en est : à payer, payée, expédiée. Vous le changez au fil du traitement, et le client le voit dans son compte.
+Le statut d'une commande dit où elle en est, par exemple à payer, payée ou expédiée. Vous le changez au fil du traitement, et le client le voit dans son compte.
 
 Exemple : une commande passe de **Payée** à **Envoyée** quand le colis part.
 

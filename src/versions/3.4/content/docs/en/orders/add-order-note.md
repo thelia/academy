@@ -1,11 +1,11 @@
 ---
-translatedFrom: '3f16bf1c9c33'
+translatedFrom: '0f6a2d29b125'
 title: Add a note to an order
 description: Write a note on an order, for yourself or for the customer, and correct it afterwards.
 sidebar:
   order: 46
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/add-order-note
   - thelia-templates/default-twig:order/_history_card.html.twig:23
@@ -27,16 +27,16 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2558
   - thelia-templates/flexy:account-order.html.twig:71
   - thelia-templates/flexy:components/Organisms/OrderNotes/Block.html.twig:3
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:542
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:537
 ---
 
-A note is a message you write by hand on an order. It keeps a record: "the customer called, they want delivery on Thursday". You can also write it for the customer, who will read it in their account.
+A note is a message you write by hand on an order. It keeps a record, such as "the customer called, they want delivery on Thursday". You can also write it for the customer, who will read it in their account.
 
-**Before you start:** open the order (see [Read an order's details](/en/orders/read-order/)). Your profile must be allowed to edit orders: without that right, the note form does not appear.
+**Before you start:** open the order (see [Read an order's details](/en/orders/read-order/)). Your profile must be allowed to edit orders, otherwise the note form does not appear.
 
 ## Step 1: write the note
 
-Notes are in the **History** block, at the bottom of the order page. This block also lists, line by line, what happened to the order: status change, address correction, shipment. The number at the top right of the block counts all the lines.
+Notes are in the **History** block, at the bottom of the order page. This block also lists, line by line, what happened to the order, such as a status change, an address correction or a shipment. The number at the top right of the block counts all the lines.
 
 ![Form to add a note](../../../../assets/captures/en/orders/add-order-note/form.png)
 
@@ -48,7 +48,7 @@ A note can hold up to 2,000 characters. The field cannot stay empty. A note made
 
 ## Step 2: choose who can read it
 
-By default, the note is internal: only the shop administrators see it.
+By default, the note is internal, so only the shop administrators see it.
 
 For the customer to read it, tick **Visible to the customer**. Then write as you would to a customer, for example: `Your order ships Thursday morning.`
 
@@ -56,13 +56,13 @@ For the customer to read it, tick **Visible to the customer**. Then write as you
 
 A note visible to the customer appears in their account, on the order page, under the title **Messages from the shop**.
 
-The other history lines (statuses, addresses, emails) are not shown to the customer. A note does not send them an email: they read it if they open their order.
+The other history lines (statuses, addresses, emails) are not shown to the customer. A note does not send them an email, so they only see it when they open their order.
 
 ## Step 3: save
 
 1. Click **Add the note**.
 
-The page reloads, the message **The note has been added.** appears and the note is at the top of the list, newest first. Each line shows the date and the login of the administrator who wrote it. A note visible to the customer carries the **Visible to the customer** tag.
+The page reloads, the message **The note has been added.** appears and the note is at the top of the list, because the newest lines come first. Each line shows the date and the login of the administrator who wrote it. A note visible to the customer carries the **Visible to the customer** tag.
 
 ![History with an internal note and a note visible to the customer](../../../../assets/captures/en/orders/add-order-note/timeline.png)
 
@@ -70,14 +70,14 @@ The history shows 10 lines per page. If there are more, pagination links appear 
 
 ## Edit a note
 
-Under each of your notes, an **Edit the note** link opens a window where you change the text and the **Visible to the customer** box, then click **Save**.
+Under each of your notes, an **Edit the note** link opens a window. Change the text or the **Visible to the customer** box there, then click **Save**.
 
 ![Window to edit a note](../../../../assets/captures/en/orders/add-order-note/edit.png)
 
-The change replaces the text: it does not create a second line. A few rules limit it:
+The change replaces the text and does not create a second line. A few rules limit it:
 
 - only the administrator who wrote the note can edit it;
-- on an order that is **Canceled** or **Refunded**, the **Edit the note** link disappears: the notes already written can no longer be edited. If the order was canceled or refunded after you opened the page, saving is refused with the message **This order is settled: its notes can no longer be edited.** You can still add a note.
+- on an order that is **Canceled** or **Refunded**, the **Edit the note** link disappears, because the notes already written can no longer be edited. If the order was canceled or refunded after you opened the page, saving is refused with the message **This order is settled: its notes can no longer be edited.** You can still add a note.
 
 There is no button to delete a note.
 

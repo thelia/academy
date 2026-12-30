@@ -4,7 +4,7 @@ description: Dire quelle règle de taxe s'applique au prix de la livraison, pour
 sidebar:
   order: 80
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/postage-tax
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -33,7 +33,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/PostageTaxBreakdownCalculator.php:218
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/PostageTaxBreakdownCalculator.php:73
   - thelia/thelia:core/lib/Thelia/Model/OrderPostage.php:88
-  - thelia-modules/CustomDelivery:CustomDelivery.php:473
+  - thelia-modules/CustomDelivery:CustomDelivery.php:236
   - thelia-modules/CustomDelivery:Form/ConfigurationForm.php:126
 ---
 
@@ -43,7 +43,7 @@ Les frais de port sont le prix de la livraison. Comme les produits, ils peuvent 
 
 ## Ce qui se passe sans réglage
 
-Tant qu'aucune règle n'est choisie, et avec le choix par défaut de l'étape 3, le port est facturé sans TVA : le prix de livraison est le prix affiché. C'est le cas sur la boutique de démonstration, où aucune règle n'est choisie.
+Tant qu'aucune règle n'est choisie, et avec le choix par défaut de l'étape 3, le port est facturé sans TVA, donc le prix de livraison est le prix affiché. C'est le cas sur la boutique de démonstration, où aucune règle n'est choisie.
 
 Chaque mode de livraison est fourni par un module de livraison, par exemple **Livraison Personnalisée**. Pour un mode de livraison, la règle retenue est la première trouvée dans cet ordre :
 
@@ -81,7 +81,7 @@ Le tableau liste les modules de livraison activés. S'il n'y en a aucun, il affi
 
 Si une ligne porte le message **Ce module possède sa propre règle de taxe pour le port, qui a la priorité.**, votre choix dans ce tableau n'est pas pris en compte pour ce module. Si le lien **Configurer** apparaît à la fin du message, cliquez dessus pour ouvrir les réglages du module.
 
-Le module **Livraison Personnalisée** a aussi sa propre liste de règles de taxe, dans sa page de configuration. Si une règle y est choisie, elle passe avant ce tableau et l'étape 1, mais le tableau ne l'indique pas.
+Le module **Livraison Personnalisée** a aussi sa propre liste de règles de taxe, dans sa page de configuration. Si une règle y est choisie, elle passe avant ce tableau et l'étape 1. Avec **Pas de taxe**, son port reste sans TVA quoi que vous choisissiez ici. Le tableau n'indique ni l'un ni l'autre.
 
 ## Étape 3 : choisir comment la taxe se répartit sur un panier mixte
 
@@ -104,7 +104,7 @@ Exemple : un panier contient 80 € hors taxes de produits à 20 % et 20 € hor
 - Avec **Répartie sur les marchandises**, 8 € de port sont taxés à 20 % et 2 € à 5,5 %.
 - Avec **Taux le plus élevé du panier**, les 10 € sont taxés à 20 %.
 
-Les deux dernières options changent la TVA que la boutique déclare sur les paniers mixtes. Un message orange le rappelle : elles valent pour les commandes passées à partir de maintenant, et rien n'est recalculé sur les commandes existantes. Demandez conseil à votre comptable avant de les activer.
+Les deux dernières options changent la TVA que la boutique déclare sur les paniers mixtes. Un message orange rappelle qu'elles valent pour les commandes passées à partir de maintenant, et rien n'est recalculé sur les commandes existantes. Demandez conseil à votre comptable avant de les activer.
 
 ## Le résultat
 

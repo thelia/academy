@@ -4,7 +4,7 @@ description: Ajouter une vidéo YouTube, Vimeo, Dailymotion ou un fichier vidéo
 sidebar:
   order: 210
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-videos
   - thelia-templates/default-twig:catalog/product/edit.html.twig:451
@@ -55,15 +55,15 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/File/FileConfiguration.php:63
   - thelia/thelia:core/lib/Thelia/Domain/Media/Video/VideoProviderResolver.php:37
   - thelia/thelia:core/lib/Thelia/Domain/Media/Video/VideoProviderResolver.php:102
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:978
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:998
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:975
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:987
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1070
   - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1081
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:1092
   - thelia-templates/flexy:components/Organisms/VideoPlayer/Base.html.twig:29
   - thelia-templates/flexy:components/Organisms/VideoPlayer/Base.html.twig:39
 ---
 
-Une vidéo montre votre produit en situation : un vélo pliant qu'on plie en deux minutes, par exemple. Elle s'ajoute à la fiche du produit, à côté des photos.
+Une vidéo montre votre produit en situation, par exemple un vélo pliant qu'on plie en deux minutes. Elle s'ajoute à la fiche du produit, à côté des photos.
 
 **Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)) et soit l'adresse d'une vidéo déjà publiée sur YouTube, Vimeo ou Dailymotion, soit un fichier vidéo sur votre ordinateur. Pour les photos, voir [Ajouter des images à un produit](/catalog/add-product-images/).
 
@@ -88,9 +88,9 @@ Une vidéo vient de deux sources possibles. Remplissez l'une ou l'autre, jamais 
 1. Ouvrez la vidéo sur la plateforme et copiez l'adresse dans la barre de votre navigateur.
 2. Dans **Adresse de la vidéo**, collez-la, par exemple `https://www.youtube.com/watch?v=Xk3pQ8mWz1A`.
 
-Thelia ne garde que l'identifiant de la vidéo, la partie qui la distingue des autres (ici `Xk3pQ8mWz1A`). La vidéo est lue depuis la plateforme.
+Thelia ne garde que l'identifiant de la vidéo, la partie qui la distingue des autres, ici `Xk3pQ8mWz1A`. La vidéo est lue depuis la plateforme.
 
-**Cas 2 : vous avez le fichier.** Dans **Ou un fichier vidéo**, cliquez sur **Choisir un fichier** et choisissez un fichier MP4, WebM ou Ogg (trois formats de fichier vidéo que les navigateurs savent lire). La boutique l'héberge elle-même. Elle le diffuse tel quel, sans en changer le format : préparez-le avant l'envoi.
+**Cas 2 : vous avez le fichier.** Dans **Ou un fichier vidéo**, cliquez sur **Choisir un fichier** et choisissez un fichier MP4, WebM ou Ogg, trois formats vidéo que les navigateurs savent lire. La boutique l'héberge elle-même. Elle le diffuse tel quel, sans en changer le format, donc préparez-le avant l'envoi.
 
 Les deux champs sont marqués **(facultatif)**, mais il en faut un. Sinon, le formulaire répond :
 
@@ -101,7 +101,7 @@ Les deux champs sont marqués **(facultatif)**, mais il en faut un. Sinon, le fo
 ## Étape 3 : titre, texte alternatif et mise en ligne
 
 1. Dans **Titre**, saisissez le nom de la vidéo, par exemple `Plier le vélo Urbain en 2 minutes`.
-2. Dans **Texte alternatif**, décrivez ce que montre la vidéo, par exemple `Démonstration du pliage du vélo Urbain, étape par étape`. Ce texte est lu à voix haute par le logiciel d'une personne malvoyante (un lecteur d'écran). Laissé vide, le titre est utilisé.
+2. Dans **Texte alternatif**, décrivez ce que montre la vidéo, par exemple `Démonstration du pliage du vélo Urbain, étape par étape`. Ce texte est lu à voix haute par un lecteur d'écran, le logiciel qu'utilise une personne malvoyante. Laissé vide, le titre est utilisé.
 3. Laissez cochée **Cette vidéo est en ligne** pour que les clients la voient. Décochez-la pour l'ajouter sans la montrer pour l'instant.
 4. Cliquez sur **Ajouter une vidéo**.
 

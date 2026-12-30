@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a5465d89be81'
+translatedFrom: '3e30f3c4ea1a'
 title: Read the dashboard statistics
 description: Know what each figure on the home page counts, over which period and with which orders.
 sidebar:
@@ -118,11 +118,11 @@ Further down, the **Sales statistics** block does not follow the period buttons.
 - **Orders**: paid orders created during the period.
 - **Average cart**: **Sales excluding shipping** divided by **Orders**.
 
-The amounts in this block and the **Revenue** card use the same statuses, but not the same date: order creation for the card, invoice date for the block. An order placed on October 31 and paid on November 1 therefore counts in October on the card and in November in the block.
+The amounts in this block and the **Revenue** card use the same statuses, but not the same date. The card takes the creation date of the order, while the block takes the invoice date. An order placed on October 31 and paid on November 1 therefore counts in October on the card and in November in the block.
 
 ## Step 6: read the month chart
 
-At the very bottom, the **Dashboard** card plots one month at a time, day by day. Choose the month in the field next to the calendar: the chart updates. The figures are kept for 10 minutes. The refresh button only recalculates them on the second click: the first one still shows the old figures.
+At the very bottom, the **Dashboard** card plots one month at a time, day by day. Choose the month in the field next to the calendar, and the chart updates. The figures are kept for 10 minutes. The refresh button only recalculates them on the second click, because the first one still shows the old figures.
 
 Changing the month also replaces the figures in the **This month** tab of the **Sales statistics** block with those of the chosen month.
 
@@ -132,10 +132,10 @@ Each button shows or hides its curve. When the page loads, only **Sales** is sho
 
 - **Sales**: the day's sales, calculated like **Overall sales** (paid orders, invoice date).
 - **New customers**: accounts created that day.
-- **Orders**: orders whose invoice date falls on that day, whatever their current status. An order that was never paid has no invoice date: it is not counted.
+- **Orders**: orders whose invoice date falls on that day, whatever their current status. An order that was never paid has no invoice date, so it is not counted.
 - **First orders**: orders placed that day by a customer who had never ordered before.
-- **Aborted orders**: orders with status number 5 and an invoice date that falls on that day. In a default installation, that status is **Canceled**. The curve therefore counts orders canceled after being paid, not visitors who did not order: an order canceled without ever being paid does not appear.
+- **Aborted orders**: orders with status number 5 and an invoice date that falls on that day. In a default installation, that status is **Canceled**. The curve therefore counts orders canceled after being paid, not visitors who did not order. An order canceled without ever being paid does not appear.
 
 ## The result
 
-You know which order goes into which figure: the sales amounts count only paid orders, while the **Orders** card and **Top selling products** count the others too. If two blocks disagree, first compare the period and the date they use.
+You know which order goes into which figure. The sales amounts count only paid orders, while the **Orders** card and **Top selling products** count the others too. If two blocks disagree, first compare the period and the date they use.

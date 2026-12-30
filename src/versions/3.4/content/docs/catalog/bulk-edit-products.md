@@ -4,7 +4,7 @@ description: Cocher plusieurs produits dans la liste pour changer leur catégori
 sidebar:
   order: 90
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/bulk-edit-products
   - thelia-templates/default-twig:catalog/product/list.html.twig:222
@@ -61,11 +61,11 @@ La page affiche 25 produits au plus, et la case d'en-tête ne coche que ceux de 
 2. Choisissez l'une des actions :
    - **Mettre en ligne** et **Mettre hors ligne** s'appliquent tout de suite, sans demande de confirmation ;
    - **Supprimer** demande de confirmer, et la suppression ne se rattrape pas ;
-   - **Modifier** ouvre une fenêtre pour changer plusieurs choses à la fois : c'est l'étape suivante.
+   - **Modifier** ouvre une fenêtre pour changer plusieurs choses à la fois (voir l'étape 4).
 
 ## Étape 4 : remplir la fenêtre
 
-La fenêtre **Modifier les produits sélectionnés** rappelle les produits concernés (leurs références). Un champ laissé sur **Inchangé** garde la valeur actuelle de chaque produit : remplissez seulement ce que vous voulez changer.
+La fenêtre **Modifier les produits sélectionnés** rappelle les produits concernés (leurs références). Un champ laissé sur **Inchangé** garde la valeur actuelle de chaque produit, donc remplissez seulement ce que vous voulez changer.
 
 ![Fenêtre Modifier les produits sélectionnés](../../../assets/captures/fr/catalog/bulk-edit-products/modal.png)
 
@@ -74,7 +74,7 @@ La fenêtre **Modifier les produits sélectionnés** rappelle les produits conce
 3. **Gabarit du produit** : le modèle qui décide quelles déclinaisons et quelles caractéristiques s'appliquent au produit (voir [Créer un gabarit de produit](/catalog/product-template/)). **Aucun gabarit** retire le gabarit.
 4. **Marque / Fournisseur** : le fabricant du produit, par exemple **MILAN** (voir [Créer une marque](/catalog/create-brand/)). **Aucune marque** retire la marque.
 
-Attention au gabarit : changer le gabarit de produits qui ont déjà des caractéristiques ou des combinaisons efface celles que le nouveau gabarit ne contient pas. Les combinaisons sont les variantes d'un produit, par exemple une taille ou une couleur (voir [Créer les combinaisons d'un produit](/catalog/product-combinations/)). Vérifiez le gabarit sur un seul produit avant de l'appliquer à beaucoup.
+Attention au gabarit. Changer le gabarit de produits qui ont déjà des caractéristiques ou des combinaisons efface celles que le nouveau gabarit ne contient pas. Les combinaisons sont les variantes d'un produit, par exemple une taille ou une couleur (voir [Créer les combinaisons d'un produit](/catalog/product-combinations/)). Vérifiez le gabarit sur un seul produit avant de l'appliquer à beaucoup.
 
 Plus bas dans la fenêtre, d'autres listes ajoutent des éléments à tous les produits cochés, ou les en retirent. Pour choisir plusieurs lignes dans une liste, maintenez la touche Ctrl (Cmd sur Mac) en cliquant.
 
@@ -82,7 +82,7 @@ Plus bas dans la fenêtre, d'autres listes ajoutent des éléments à tous les p
 
 1. **Ajouter des catégories supplémentaires** et **Retirer des catégories supplémentaires** : rangent les produits dans d'autres catégories, ou les en sortent.
 2. **Ajouter des contenus associés** et **Retirer des contenus associés** : rattachent aux produits des pages d'information de la boutique, par exemple **Entretien du bois** ou **Garantie**.
-3. **Type de relation** : choisissez d'abord le type de lien entre produits, par exemple **Accessoires**. Cette liste ne change rien seule : elle précise dans quel bloc de la fiche produit vont les deux listes suivantes.
+3. **Type de relation** : choisissez d'abord le type de lien entre produits, par exemple **Accessoires**. Cette liste ne change rien seule. Elle précise dans quel bloc de la fiche produit vont les deux listes suivantes.
 4. **Ajouter des produits liés** et **Retirer des produits liés** : ajoutent ou retirent des produits proposés avec les produits cochés (voir [Associer des produits entre eux](/catalog/related-products/)). Un produit n'est jamais lié à lui-même.
 
 ## Étape 5 : appliquer

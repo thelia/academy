@@ -4,7 +4,7 @@ description: Créer un code que vos clients saisissent dans leur panier pour obt
 sidebar:
   order: 10
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/create-coupon
   - thelia-templates/default-twig:coupon/edit.html.twig:48
@@ -35,14 +35,14 @@ sources:
 
 Un code promo est un mot, par exemple `PRINTEMPS15`, que votre client saisit dans son panier pour obtenir une remise. Vous créez ici le code, la remise qu'il donne, sa durée de validité et le nombre de fois qu'il peut servir.
 
-**Avant de commencer :** il vous faut un compte administrateur et une idée de la remise : un pourcentage (15 % du panier) ou un montant fixe (5 € de moins).
+**Avant de commencer :** il vous faut un compte administrateur et une idée de la remise, soit un pourcentage (15 % du panier), soit un montant fixe (5 € de moins).
 
 ## Étape 1 : ouvrir la liste des codes promo
 
 1. Dans le menu à gauche, cliquez sur **Outils**.
 2. Cliquez sur **Codes promo**.
 
-La liste montre les codes déjà créés, avec leur type et leur priorité. Le tableau est plus large que la page : faites-le défiler vers la droite pour voir les dernières colonnes (état, dates, jours restants, utilisations restantes).
+La liste montre les codes déjà créés, avec leur type et leur priorité. Le tableau est plus large que la page : faites-le défiler vers la droite pour voir les dernières colonnes (état, dates, jours restants, utilisations restantes). Sur un écran étroit, une partie des colonnes est repliée. Cliquez sur le bouton au début d'une ligne pour les afficher.
 
 ![Liste des codes promo](../../../assets/captures/fr/marketing/create-coupon/list.png)
 
@@ -55,7 +55,7 @@ En haut du formulaire, **Comment cette promotion se déclenche-t-elle ?** propos
 ![Les deux modes de déclenchement](../../../assets/captures/fr/marketing/create-coupon/mode.png)
 
 - **Avec un code** : le client saisit le code dans son panier. C'est le cas de ce tutoriel.
-- **Automatique** : la remise s'applique seule quand le panier remplit les conditions, sans code. Les conditions se règlent après l'enregistrement (voir [Limiter un code promo par des conditions](/marketing/coupon-conditions/)).
+- **Automatique** : la remise s'applique seule quand le panier remplit les conditions, sans code. Les conditions se règlent après l'enregistrement, comme l'explique [Limiter un code promo par des conditions](/marketing/coupon-conditions/).
 
 1. Laissez **Avec un code** coché.
 
@@ -80,8 +80,8 @@ Les autres types de la liste limitent la remise à des produits, des catégories
 Dans la colonne de gauche :
 
 1. Laissez **Activé** coché : un code décoché est refusé au panier.
-2. **S'applique aux produits en promotion** : décoché, la remise ignore les produits déjà soldés ou en promotion dans le panier ; coché, elle les compte aussi.
-3. **Cumul avec les autres promotions**, **Priorité** et **Promotions incompatibles** règlent ce qui se passe quand le client a plusieurs promotions. Gardez les valeurs par défaut pour un premier code ; le détail est dans [Choisir l'ordre et le cumul des promotions](/marketing/promotion-priority/).
+2. **S'applique aux produits en promotion** : décochée, la case fait ignorer à la remise les produits déjà soldés ou en promotion dans le panier. Cochée, la remise les compte aussi.
+3. **Cumul avec les autres promotions**, **Priorité** et **Promotions incompatibles** règlent ce qui se passe quand le client a plusieurs promotions. Gardez les valeurs par défaut pour un premier code. Le détail est dans [Choisir l'ordre et le cumul des promotions](/marketing/promotion-priority/).
 
 ## Étape 5 : fixer les dates et les limites d'utilisation
 
@@ -95,7 +95,7 @@ Dans la colonne de gauche :
 6. Pour limiter les utilisations, décochez **Nombre d'utilisations illimité**.
 7. Dans **Nombre maximum d'utilisations**, saisissez le plafond, par exemple `100`.
 8. Choisissez comment il se compte :
-   - **Par client** : chaque client peut utiliser le code 100 fois ;
+   - **Par client** : chaque client peut utiliser le code 100 fois.
    - **Global** : le code peut servir 100 fois au total, tous clients confondus.
 
 Un code limité n'est accepté que pour un client connecté à son compte, car le compte sert à compter les utilisations.
@@ -111,7 +111,7 @@ Ce réglage s'ajoute au type de remise : un code peut retirer 15 % du panier et 
 ## Étape 7 : enregistrer
 
 1. Cliquez sur **Enregistrer** pour rester sur la page, ou sur **Enregistrer et fermer** pour revenir à la liste.
-2. Les champs marqués d'une étoile (**Code promo**, **Type de code promo**, **Titre**, **Date de fin de validité**) sont obligatoires : le formulaire ne part pas tant qu'ils sont vides.
+2. Les champs marqués d'une étoile (**Code promo**, **Type de code promo**, **Titre**, **Date de fin de validité**) sont obligatoires et le formulaire ne part pas tant qu'ils sont vides.
 
 Après **Enregistrer**, la page s'ouvre en modification et affiche en dessous le bloc **Conditions d'utilisation**. Sans condition, le code vaut pour tous les paniers.
 

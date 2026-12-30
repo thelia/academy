@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'df3e6add234c'
+translatedFrom: 'c33c1b57ba40'
 title: Read a customer page
 description: Open a customer page to see what they bought, their addresses and their current cart.
 sidebar:
   order: 10
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/read-customer
   - thelia-templates/default-twig:customer/edit.html.twig:34
@@ -40,7 +40,7 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2493
 ---
 
-A customer page gathers on one screen what the store knows about the customer: contact details, orders, addresses and cart. It helps, for example, when a customer phones about an order: you see right away what they bought and at which address.
+A customer page gathers on one screen what the store knows about the customer: contact details, orders, addresses and cart. It helps, for example, when a customer phones about an order. You see right away what they bought and at which address.
 
 **Before you start:** you need an administrator account that is allowed to view customers. Without the right to view orders, the page shows neither the purchase figures nor the list of orders.
 
@@ -72,14 +72,14 @@ Six tiles sum up the customer. Hover over the small **i** of a tile to read its 
 
 | Tile | What it shows |
 |---|---|
-| **Total spent** | The customer's revenue: the sum of their orders. |
+| **Total spent** | The customer's revenue, that is the sum of their orders. |
 | **Orders** | The number of counted orders. A note such as **1 more left out** tells how many orders are not counted. |
 | **Average basket** | The total spent divided by the number of counted orders. The average basket is the average spend per order. |
 | **First order** | The date of the first counted order. **Never** if the customer has none. |
 | **Last order** | The date of the last counted order. |
 | **Customer since** | The age of the account (days, months or years), with its creation date below. **Less than a day** for an account created today. |
 
-Only paid orders, orders being processed and sent orders are counted. Cancelled, refunded and unpaid orders are left out: this is the same rule as on the dashboard.
+Only paid orders, orders being processed and sent orders are counted. Cancelled, refunded and unpaid orders are left out, as on the dashboard.
 
 ## Step 4: read the contact details
 
@@ -115,25 +115,24 @@ The **Orders** section lists the customer's orders, from the most recent to the 
 
 ![A customer's orders](../../../../assets/captures/en/customers/read-customer/orders.png)
 
-The order statuses in this list (**Not paid**, **Paid**, **Sent**) appear in the store's default language, whatever the language of the back office.
-
 ## Step 7: read the carts
 
-A cart is the selection of products a customer has set aside before ordering. The **Carts** section is collapsed: click its title to open it.
+A cart is the selection of products a customer has set aside before ordering. The **Carts** section is collapsed, so click its title to open it.
 
 ![A customer's carts](../../../../assets/captures/en/customers/read-customer/carts.png)
 
 - **Cart in progress**: the cart the customer used in the last 24 hours, with the date of its last activity and the total excluding tax (**excl. tax**, that is without VAT). Click a product name to open its page. A free or discounted product carries the mark **Offered** or **Promo**.
 - **Abandoned carts**: the carts the customer did not turn into an order and has not touched for more than 24 hours.
 
-The store deletes carts without an order after a number of days (60 by default, the duration shown at the bottom of the section): an older cart can no longer be displayed.
+The store deletes carts without an order after a number of days (60 by default, the duration shown at the bottom of the section). An older cart can no longer be displayed.
 
 ## Step 8: spot the other sections
 
-Other sections complete the page, depending on your account's rights. **Payment methods** and **Subscriptions** sit between the addresses and the orders; **Personal data** is the last section of the page.
+Other sections complete the page, depending on your account's rights. **Payment methods** and **Subscriptions** sit between the addresses and the orders. The **Returns** section, present when returns are enabled and your account can see them, comes after the orders, and **Personal data** is the last section of the page.
 
 - **Payment methods**: the payment methods the customer saved in your store, for example a card. On the demo, the section shows **This customer has no saved payment method.**
 - **Subscriptions**: the customer's subscriptions.
+- **Returns**: the customer's return requests, loaded when you open the section.
 - **Personal data**: downloading the customer's data and anonymizing it, see [Export or anonymize a customer's data (GDPR)](/en/customers/personal-data/).
 
 ![The saved payment methods](../../../../assets/captures/en/customers/read-customer/payment-methods.png)

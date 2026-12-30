@@ -4,7 +4,7 @@ description: Chercher un client par son nom, son e-mail ou son téléphone, ou f
 sidebar:
   order: 5
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/find-customer
   - thelia-templates/default-twig:_side_nav.html.twig:47
@@ -34,8 +34,8 @@ La liste des clients rassemble tous les comptes de votre boutique. Une recherche
 
 ## Étape 1 : ouvrir la liste des clients
 
-1. Dans le menu à gauche, cliquez sur **Clients**. Un sous-menu s'ouvre.
-2. Dans ce sous-menu, cliquez sur **Clients**.
+1. Dans le menu à gauche, cliquez sur **Clients**. La liste s'ouvre.
+2. Si un module a ajouté des écrans à ce menu, un sous-menu s'ouvre à la place. Cliquez alors sur **Clients** dans ce sous-menu.
 
 ![Le sous-menu Clients](../../../assets/captures/fr/customers/find-customer/menu.png)
 
@@ -50,7 +50,7 @@ La liste affiche 25 clients par page, les plus récemment inscrits en premier. L
 
 ![Recherche du mot garcia](../../../assets/captures/fr/customers/find-customer/search.png)
 
-La recherche porte sur la **Référence** du client (son numéro, du type `CUS000000000010`), son nom, son prénom, son adresse e-mail et son téléphone. Un morceau de mot suffit : `gar` trouve Garcia. Un seul mot à la fois : `Carla García` en entier ne donne rien, tapez `Carla` ou `García`.
+La recherche porte sur la **Référence** du client (son numéro, du type `CUS000000000010`), son nom, son prénom, son adresse e-mail et son téléphone. Un morceau de mot suffit : `gar` trouve Garcia. Cherchez un seul mot à la fois. `Carla García` en entier ne donne rien, tapez `Carla` ou `García`.
 
 Pour chercher par téléphone, tapez au moins 4 chiffres (le 0 du début ne compte pas), avec ou sans espaces : `0491 55` et `04 91 55 66 77` trouvent tous deux le même client de la démo.
 
@@ -66,7 +66,7 @@ Trois boutons en haut à droite de la liste préparent une vue toute faite :
 
 ![Le raccourci Plus gros acheteurs](../../../assets/captures/fr/customers/find-customer/quick-filters.png)
 
-Le **CA client** est le chiffre d'affaires du client : la somme de ses commandes. Seules les commandes payées, en cours de traitement et envoyées comptent. Les commandes annulées, remboursées ou impayées sont laissées de côté. Le nombre de la colonne **Commandes** suit la même règle : il peut être plus bas que le nombre total de commandes passées par le client.
+Le **CA client** est le chiffre d'affaires du client, c'est-à-dire la somme de ses commandes. Seules les commandes payées, en cours de traitement et envoyées comptent. Les commandes annulées, remboursées ou impayées sont laissées de côté. Le nombre de la colonne **Commandes** suit la même règle, donc il peut être plus bas que le nombre total de commandes passées par le client.
 
 ## Étape 4 : affiner avec les filtres avancés
 
@@ -76,7 +76,7 @@ Le **CA client** est le chiffre d'affaires du client : la somme de ses commandes
 
 ![Le panneau des filtres avancés](../../../assets/captures/fr/customers/find-customer/advanced.png)
 
-Les filtres se combinent : un client doit répondre à tous ceux que vous réglez.
+Les filtres se combinent, et un client doit répondre à tous ceux que vous réglez.
 
 | Filtre | Ce qu'il fait | Exemple |
 |---|---|---|
@@ -92,7 +92,7 @@ Les filtres se combinent : un client doit répondre à tous ceux que vous régle
 | **Civilité** | **M.**, **Mme**, etc. | **Mme** |
 | **Groupe de clients** | Le groupe auquel appartient le client (voir [Créer des groupes de clients](/customers/customer-groups/)). | **Groupe de clients par défaut** |
 
-Le **Téléphone**, les dates et les montants se règlent comme les autres : saisissez la valeur, puis **Appliquer**. Pour un champ à deux bornes (**CA client**, **Nombre de commandes**), vous pouvez remplir une seule des deux : la limite vide n'est pas appliquée.
+Le **Téléphone**, les dates et les montants se règlent comme les autres. Saisissez la valeur, puis **Appliquer**. Pour un champ à deux bornes (**CA client**, **Nombre de commandes**), vous pouvez remplir une seule des deux : la limite vide n'est pas appliquée.
 
 Le filtre **Étiquettes** propose les étiquettes que vous avez créées. Il affiche **Aucune étiquette disponible** tant que vous n'en avez pas.
 
@@ -105,8 +105,8 @@ Chaque filtre posé apparaît dans la ligne **Filtres actifs**, au-dessus du tab
 1. Cliquez sur un filtre de cette ligne pour le retirer seul.
 2. Cliquez sur **Tout effacer** pour retirer tous les filtres.
 
-Pour trier le tableau, cliquez sur le titre d'une colonne qui porte des flèches : **Référence**, **Client**, **Groupe** ou **CA client**. Un second clic inverse l'ordre. Sur un écran d'ordinateur portable, le tableau est souvent plus large que l'écran : faites-le défiler vers la droite pour voir les dernières colonnes, comme la date d'inscription. Sur un écran étroit, certaines colonnes (téléphone, dernière commande, étiquettes) ne s'affichent pas.
+Pour trier le tableau, cliquez sur le titre d'une colonne qui porte des flèches : **Référence**, **Client**, **Groupe**, **CA client** ou **Inscrit le**. Un second clic inverse l'ordre. Sur un écran d'ordinateur portable, le tableau est souvent plus large que l'écran : faites-le défiler vers la droite pour voir les dernières colonnes, comme la date d'inscription. Sur un écran étroit, certaines colonnes (téléphone, dernière commande, étiquettes) ne s'affichent pas.
 
 ## Le résultat
 
-Le tableau n'affiche plus que les clients cherchés. Cliquez sur la **Référence** ou sur le nom d'un client pour ouvrir sa fiche : voir [Lire la fiche d'un client](/customers/read-customer/).
+Le tableau n'affiche plus que les clients cherchés. Cliquez sur la **Référence** ou sur le nom d'un client pour ouvrir sa fiche, voir [Lire la fiche d'un client](/customers/read-customer/).

@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'dd48a00b4847'
+translatedFrom: 'acf4758e289c'
 title: Export your catalog
 description: Download the prices, search engine information or texts of your products in a file, to open in a spreadsheet.
 sidebar:
   order: 280
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/export-products
   - thelia-templates/default-twig:_side_nav.html.twig:284
@@ -35,9 +35,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/AbstractExport.php:237
 ---
 
-Exporting means saving information from the store in a file that you open on your computer, for example in a spreadsheet (Excel, LibreOffice Calc). It is useful for reading all your prices at once, sending them to your accountant or checking the texts of your product pages.
+Exporting means saving information from the store in a file that you open on your computer, for example in a spreadsheet such as Excel or LibreOffice Calc. It is useful for reading all your prices at once, sending them to your accountant or checking the texts of your product pages.
 
-**Before you start:** you need an administrator account allowed to export. No data is changed: an export only reads the catalog.
+**Before you start:** you need an administrator account allowed to export. No data is changed, because an export only reads the catalog.
 
 ## What you can export
 
@@ -46,11 +46,11 @@ Four exports concern products. Their names follow the store's default language. 
 ![The product exports](../../../../assets/captures/en/catalog/export-products/list.png)
 
 - **Product prices excluding taxes**: one row per product combination (a combination is a variant, for example a color). Columns: `id`, `product_id`, `product_title`, `attributes`, `ean`, `mpn`, `price`, `promo_price`, `currency`, `promo`. Prices are before tax. `ean` and `mpn` are product identification codes (barcode and manufacturer reference). `promo` tells whether the combination is on promotion. Note: in this export, each combination is repeated once for each language the product is translated into, with its title in that language. It is also repeated once per currency and once per characteristic (for example color and size) if it has several.
-- **Product prices including taxes**: one row per combination, with prices including all taxes. The columns are the same, except that `product_title` is called `title` here, and there are two more columns, `tax_id` and `tax_title`, which give the product's tax rule.
+- **Product prices including taxes**: one row per combination, with prices including all taxes. A combination is also repeated there once per currency and once per characteristic. The columns are the same, except that `product_title` is called `title` here, and there are two more columns, `tax_id` and `tax_title`, which give the product's tax rule.
 - **Product SEO information**: one row per product page address, all languages together, old addresses included. A product translated into French and English, whose address has never changed, therefore takes two rows, which differ only by the `url` column. Columns: `id`, `ref`, `product_title`, `visible`, `url`, `page_title`, `meta_description`, `meta_keywords`. SEO is what lets search engines find your pages: page title, description shown in the results and page address.
 - **Product I18n information**: one row per product, with `ref`, `product_title`, `product_chapo`, `product_description` and `product_postscriptum`. Texts are given without formatting. The chapo is the short introduction text of the page, the postscriptum is the text placed after the description.
 
-For customers, orders or content, open the other categories of the same list: this page covers products only.
+For customers, orders or content, open the other categories of the same list. This page covers products only.
 
 ## Step 1: open the list of exports
 
@@ -69,8 +69,8 @@ Click the download button at the right of the row of the export you want, for ex
 
 ![Export form](../../../../assets/captures/en/catalog/export-products/form.png)
 
-1. In **File format**, choose the type of file. **CSV (.csv)** is the usual choice: a spreadsheet opens it directly. Columns are separated by commas and the first row holds the column names. The list also offers **JSON**, **XML** and **YAML**, formats meant for other software.
-2. In **Language**, choose the language of the texts in the file (titles, descriptions). The store's default language is already chosen.
+1. In **File format**, choose the type of file. **CSV (.csv)** is the usual choice, because a spreadsheet opens it directly. Columns are separated by commas and the first row holds the column names. The list also offers **JSON**, **XML** and **YAML**, formats meant for other software.
+2. In **Language**, choose the language of the texts in the file, such as titles and descriptions. The store's default language is already chosen.
 3. To receive an archive instead of the file alone, turn on **Compress the output**. The **Archive Format** field appears.
 
 ![Export form with compression turned on](../../../../assets/captures/en/catalog/export-products/compress.png)
@@ -88,7 +88,7 @@ The boxes to attach images and documents to the archive appear only for exports 
 
 To follow exports and other tasks, see [Follow background jobs](/en/settings/background-jobs/).
 
-If the file is no longer available, the tracking page tells you: run the export again.
+If the file is no longer available, the tracking page tells you. In that case, run the export again.
 
 ## The result
 

@@ -29,12 +29,12 @@ sources:
   - thelia-templates/pdf:invoice.html.twig:245
   - thelia-templates/email:order_confirmation.html.twig:72
   - thelia-templates/flexy:components/Organisms/GiftWrapping/Base.html.twig
-  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:131
+  - thelia-templates/flexy:components/Organisms/Payment/Base.html.twig:120
 ---
 
 Un emballage cadeau est un service que le client ajoute à sa commande pour qu'elle arrive emballée, par exemple « Papier kraft et ruban ». Vous le proposez gratuitement ou avec un prix, et le client peut y joindre un petit message pour la personne qui recevra le colis.
 
-**Avant de commencer :** il vous faut un compte administrateur qui a accès à la configuration. Tant qu'aucun emballage n'est actif, le parcours d'achat reste celui d'avant : rien ne s'affiche chez le client.
+**Avant de commencer :** il vous faut un compte administrateur qui a accès à la configuration. Tant qu'aucun emballage n'est actif, le parcours d'achat reste celui d'avant et rien ne s'affiche chez le client.
 
 ## Étape 1 : ouvrir la liste des emballages
 

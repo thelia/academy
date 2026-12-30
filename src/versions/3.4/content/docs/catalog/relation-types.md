@@ -64,7 +64,7 @@ La page **Gestion des types de relation entre produits** liste les types. Une in
 
 ![Fenêtre de création d'un type de relation](../../../assets/captures/fr/catalog/relation-types/create.png)
 
-Cochez **Lier un produit le lie aussi en retour** pour des produits qui vont ensemble : relier une cafetière à un mug relie aussi le mug à la cafetière. Laissez-le décoché pour un accessoire ou un modèle supérieur : une housse est l'accessoire d'un téléphone, pas l'inverse.
+Cochez **Lier un produit le lie aussi en retour** pour des produits qui vont ensemble. Ainsi, relier une cafetière à un mug relie aussi le mug à la cafetière. Laissez-le décoché pour un accessoire ou un modèle supérieur, car une housse est l'accessoire d'un téléphone, pas l'inverse.
 
 Le code doit être différent de celui des autres types, et le titre est obligatoire.
 
@@ -76,7 +76,7 @@ Le code doit être différent de celui des autres types, et le titre est obligat
 
 ![Modification du type Produits complémentaires](../../../assets/captures/fr/catalog/relation-types/edit.png)
 
-Le **Code** est grisé : il reste celui de la création. Le titre et la description se saisissent langue par langue : le sélecteur de langue sous le titre de la page choisit celle que vous modifiez. Le titre de la langue de la boutique ne peut pas être vidé.
+Le **Code** est grisé, car il reste celui de la création. Le titre et la description se saisissent langue par langue. Le sélecteur de langue sous le titre de la page choisit celle que vous modifiez. Le titre de la langue de la boutique ne peut pas être vidé.
 
 ## Étape 4 : voir le bloc sur une fiche produit
 
@@ -93,7 +93,7 @@ Le titre du bloc est le **Titre** du type, et la phrase en dessous est sa **Desc
 - **Masquer** : cliquez sur la coche de la colonne **Proposé** pour la décocher. Le bloc disparaît des fiches produit et de la boutique, mais les associations déjà saisies sont gardées. Recochez pour le faire revenir.
 - **Supprimer** : cliquez sur la corbeille de la ligne, puis confirmez dans la fenêtre **Supprimer le type de relation**.
 
-La corbeille n'apparaît pas pour un type qui contient encore des associations. Dans la liste ci-dessus, **Accessoires** n'a que le crayon pour deux raisons : il contient des associations, et c'est un type que la boutique garde toujours. Pour supprimer un autre type, retirez d'abord ses associations sur chaque produit, ou masquez-le. Le type **Accessoires** peut seulement être masqué.
+La corbeille n'apparaît pas pour un type qui contient encore des associations. Dans la liste ci-dessus, **Accessoires** n'a que le crayon pour deux raisons. Il contient des associations, et c'est un type que la boutique garde toujours. Pour supprimer un autre type, retirez d'abord ses associations sur chaque produit, ou masquez-le. Le type **Accessoires** peut seulement être masqué.
 
 ## Le résultat
 

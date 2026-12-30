@@ -4,7 +4,7 @@ description: Définir un choix proposé au client, comme la taille ou la couleur
 sidebar:
   order: 120
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-attribute
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -61,7 +61,7 @@ La page s'intitule **Gestion des déclinaisons**. Son fil d'Ariane, la ligne de 
 ![Liste des déclinaisons, bouton Ajouter une déclinaison](../../../assets/captures/fr/catalog/create-attribute/list.png)
 
 2. Dans la fenêtre **Créer une nouvelle déclinaison**, saisissez dans **Titre** le nom du choix, par exemple `Taille`. Ce champ est obligatoire.
-3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : cochée ou non, la nouvelle déclinaison est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 5). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
+3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : qu'elle soit cochée ou non, la nouvelle déclinaison est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 5). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
 4. Cliquez sur **Créer**.
 
 ![Fenêtre Créer une nouvelle déclinaison, titre Taille saisi](../../../assets/captures/fr/catalog/create-attribute/modal.png)
@@ -85,13 +85,13 @@ La page se recharge et la valeur apparaît dans le tableau. Recommencez pour `M`
 
 Dans le tableau des valeurs :
 
-- pour corriger une valeur, cliquez dans son champ, changez le texte, puis appuyez sur Entrée ou cliquez ailleurs : la modification est enregistrée tout de suite. Une valeur ne peut pas être laissée vide ;
+- pour corriger une valeur, cliquez dans son champ, changez le texte, puis appuyez sur Entrée ou cliquez ailleurs. La modification est enregistrée tout de suite. Une valeur ne peut pas être laissée vide ;
 - pour changer l'ordre, glissez la ligne par la poignée à gauche de la ligne (une info-bulle indique « Glisser pour réordonner ») ;
 - pour retirer une valeur, cliquez sur la corbeille de sa ligne, puis confirmez la question **Supprimer cette valeur ?**.
 
 ## Étape 4 : renommer la déclinaison
 
-Le titre, le **Résumé**, la **Description détaillée** et la **Conclusion** (ces trois champs sont facultatifs) se modifient dans le bloc **Général**.
+Le titre, le **Résumé**, la **Description détaillée** et la **Conclusion** se modifient dans le bloc **Général**. Les trois derniers sont facultatifs.
 
 1. Changez le texte voulu.
 2. Cliquez sur **Enregistrer** pour rester sur la page, ou sur **Enregistrer et fermer** pour revenir à la liste. **Fermer** quitte la page sans enregistrer.

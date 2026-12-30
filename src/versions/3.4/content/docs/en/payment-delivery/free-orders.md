@@ -1,11 +1,11 @@
 ---
-translatedFrom: '8120cf05f9c6'
+translatedFrom: 'dac820c7149b'
 title: Understand how 0 euro orders are paid
 description: Learn what happens when a promo code covers the whole order, and why the FreeOrder module must stay active.
 sidebar:
   order: 30
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:payment-delivery/free-orders
   - thelia-modules/FreeOrder:FreeOrder.php:27
@@ -28,7 +28,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Subscription/EventListener/SubscriptionPaymentOptionsListener.php:25
   - thelia-templates/flexy:checkout-confirm.html.twig:13
   - thelia-templates/flexy:checkout-confirm.html.twig:14
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:280
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:279
+  - thelia-modules/WireTransfer:WireTransfer.php:86
 ---
 
 A 0 euro order is an order the customer has nothing to pay for, for example when a promo code covers all the items and shipping is free. A module, that is an extension of Thelia, handles it: **FreeOrder**. This page explains what it does and what you need to check.
@@ -51,13 +52,14 @@ For the promo code type **Remove X percent to total cart**, the percentage appli
 Each payment method decides for itself whether it is offered, depending on the amount. The store only shows those that answer yes.
 
 - **Cheque** answers yes only if the total is above 0.
+- **WireTransfer**, the bank transfer, answers yes only if the total is above 0 and your bank details are entered.
 - **FreeOrder** answers yes only if the total is exactly 0.
 
 In the demo store, the customer of a 0 euro order is therefore offered **FreeOrder** alone, titled "There's nothing to pay for this order". No payment screen appears: the order goes straight on to the confirmation page.
 
 ## What FreeOrder does with the order
 
-As soon as the order is placed, FreeOrder sets it to **Paid**. You have nothing to collect or confirm: the order reaches your list already paid. For what comes next, see [Move an order forward (change its status)](/en/orders/process-order/). On the confirmation page of the Flexy theme, the customer reads "Your payment has been confirmed" for a paid order.
+As soon as the order is placed, FreeOrder sets it to **Paid**. You have nothing to collect or confirm, because the order reaches your list already paid. For what comes next, see [Move an order forward (change its status)](/en/orders/process-order/). On the confirmation page of the Flexy theme, the customer reads "Your payment has been confirmed" for a paid order.
 
 ## Step 1: check that FreeOrder is active
 
@@ -67,13 +69,13 @@ As soon as the order is placed, FreeOrder sets it to **Paid**. You have nothing 
 
 ![The FreeOrder row in the list of payment methods](../../../../assets/captures/en/payment-delivery/free-orders/free-order-module.png)
 
-The row has no gear icon: the module has no settings. That is why this page has no other step.
+The row has no gear icon, because the module has no settings. That is why this page has no other step.
 
-In the demo store, if FreeOrder is switched off, no payment method is offered for a 0 euro order, since **Cheque** refuses it: the customer cannot complete it. Keep it active as long as you hand out promo codes that can cover everything. To activate it, follow [Enable a payment method](/en/payment-delivery/enable-payment/).
+In the demo store, if FreeOrder is switched off, no payment method is offered for a 0 euro order, since **Cheque** refuses it. The customer therefore cannot complete it. Keep it active as long as you hand out promo codes that can cover everything. To activate it, follow [Enable a payment method](/en/payment-delivery/enable-payment/).
 
 ## Subscriptions
 
-A cart that contains a subscription cannot be paid with FreeOrder, even at 0 euro: the store needs a payment method that can collect the later instalments (see [Follow and manage subscriptions](/en/orders/follow-subscriptions/)).
+A cart that contains a subscription cannot be paid with FreeOrder, even at 0 euro, because the store needs a payment method that can collect the later instalments (see [Follow and manage subscriptions](/en/orders/follow-subscriptions/)).
 
 ## The result
 

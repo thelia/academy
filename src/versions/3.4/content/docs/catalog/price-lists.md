@@ -4,7 +4,7 @@ description: Donner à un groupe de clients ou à un client ses propres prix, lu
 sidebar:
   order: 330
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:_side_nav.html.twig:156
   - thelia-templates/default-twig:pricing/price-list/list.html.twig
@@ -29,13 +29,13 @@ sources:
   - thelia/thelia:CHANGELOG.md:118
 ---
 
-Une grille tarifaire donne à un groupe de clients, ou à un client précis, des prix négociés. Un assortiment réserve une partie du catalogue à ceux qui y ont droit. C'est utile pour vendre à des professionnels : chacun voit son catalogue à ses tarifs.
+Une grille tarifaire donne à un groupe de clients, ou à un client précis, des prix négociés. Un assortiment réserve une partie du catalogue à ceux qui y ont droit. C'est utile pour vendre à des professionnels, puisque chacun voit son catalogue à ses tarifs.
 
 Exemple : une grille « Revendeurs » avec le produit A à 50 € et le produit B à 60 €, affectée au groupe des revendeurs.
 
-**Avant de commencer :** les produits et leurs combinaisons existent, avec une référence (voir [Créer un produit](/catalog/create-product/)). Les groupes de clients existent (voir [Créer des groupes de clients](/customers/customer-groups/)). Une boutique mise à jour ne change pas tant que vous ne créez ni grille, ni règle d'assortiment, et que l'affichage des prix reste sur **Visible**.
+**Avant de commencer :** les produits et leurs combinaisons existent, avec une référence (voir [Créer un produit](/catalog/create-product/)). Les groupes de clients existent (voir [Créer des groupes de clients](/customers/customer-groups/)). Une boutique mise à jour ne change pas tant que vous ne créez ni grille, ni règle d'assortiment, et que l'affichage des prix reste sur **Visible**. Un administrateur limité à certains points de vente consulte les grilles et les règles d'assortiment sans pouvoir les modifier.
 
-Une combinaison est une variante du produit, par exemple une contenance.
+Une combinaison est une variante du produit, par exemple une contenance. Certains écrans l'appellent « déclinaison ».
 
 ## Comment la boutique choisit un prix
 
@@ -58,7 +58,7 @@ Exemple : une grille de groupe (priorité 30) donne 50 pour A et 60 pour B. Une 
 9. Laissez **Actif** coché. Une grille désactivée ne s'applique à personne.
 10. Cliquez sur **Créer**.
 
-Une grille dans une autre devise que celle de la navigation du client ne tarife rien.
+Une grille ne tarife rien quand le client navigue dans une autre devise que celle de la grille.
 
 ### Grille exclusive
 
@@ -69,7 +69,7 @@ Avec une grille exclusive, le client ne peut acheter que les combinaisons qu'ell
 Une ligne donne, pour une combinaison et une quantité minimale, un prix ou une remise.
 
 1. Ouvrez la grille, puis l'onglet **Lignes**.
-2. Dans **Ajouter une ligne**, saisissez la référence de la combinaison dans **Référence de la combinaison**, par exemple `TSHIRT-M`.
+2. Dans **Ajouter une ligne**, saisissez la référence de la combinaison dans **Référence de la déclinaison**, par exemple `TSHIRT-M`.
 3. Dans **Quantité minimale**, saisissez un entier, `1` ou plus.
 4. Saisissez soit un **Prix (HT)**, soit une **Remise (%)** sur le prix catalogue. Jamais les deux.
 5. Cliquez sur le bouton d'ajout.
@@ -118,7 +118,7 @@ Les règles se lisent ainsi :
 
 Un produit fermé n'apparaît ni dans les listes, ni dans la recherche, ni dans le plan du site. Son adresse affiche une page introuvable. Il ne peut pas être ajouté au panier.
 
-Pour savoir combien de produits il reste à un groupe ou à un client, utilisez le bloc **Produits restant visibles** de la même page, puis **Compter**.
+Pour savoir combien de produits il reste à un groupe ou à un client, utilisez le bloc **Produits restant visibles** de la même page, puis **Nombre**.
 
 ## Étape 5 : choisir qui voit les prix
 
@@ -152,7 +152,7 @@ Le tableau donne, pour chaque combinaison : le prix retenu (hors taxes), sa **So
 
 ## Ce que cette fonction ne fait pas
 
-- Une grille ne s'affecte pas à une société : seulement à un groupe ou à un client.
+- Une grille ne s'affecte pas à une société, seulement à un groupe ou à un client.
 - La commande rapide sans panier et les listes d'achat choisissent le palier d'après la quantité saisie seule.
 - Une ligne de panier garde la trace d'une grille supprimée jusqu'à ce que le panier soit utilisé ou purgé.
 

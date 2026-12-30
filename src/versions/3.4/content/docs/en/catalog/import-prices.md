@@ -1,11 +1,11 @@
 ---
-translatedFrom: '0b928f5d4c5d'
+translatedFrom: '6abff198c6c6'
 title: Update prices from a file
 description: Upload a spreadsheet file to change the prices excluding taxes, and optionally the promo prices, of several items at once.
 sidebar:
   order: 270
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/import-prices
   - capture:catalog/import-stock
@@ -33,13 +33,13 @@ sources:
   - thelia-templates/default-twig:src/Controller/ImportController.php:67
 ---
 
-A spreadsheet file lets you change the price of dozens of items in one go. It helps when a supplier raises its rates or for sales: instead of opening each product page, you upload a list of "item, new price".
+A spreadsheet file lets you change the price of dozens of items in one go. It helps when a supplier raises its rates or for sales. Instead of opening each product page, you upload a list of "item, new price".
 
-**Before you start:** you need a spreadsheet program that can save as CSV (a table saved as plain text), an account allowed to run imports and the numbers of the combinations to change. You get these numbers through an export, described in [Update stock from a file](/en/catalog/import-stock/) (step 1). The file is uploaded the same way: the upload steps and how to read the report are detailed there, and this page covers only what changes for prices.
+**Before you start:** you need a spreadsheet program that can save as CSV (a table saved as plain text), an account allowed to run imports and the numbers of the combinations to change. You get these numbers through an export, described in [Update stock from a file](/en/catalog/import-stock/) (step 1). That stock tutorial also details how to upload the file and read the report, which work the same way. Here you will only find what changes for prices. An administrator limited to some sale units cannot run an import.
 
 ## What to know first
 
-- A price belongs to a combination, that is, a sellable variant of a product (the armchair in grey or in black). Each row of the file names a combination by its number. The import's error messages call it "product sale element id".
+- A price belongs to a combination, that is, a sellable variant of a product, such as the armchair in gray or in black. Each row of the file names a combination by its number. The import's error messages call it "product sale element id".
 - The price in the file is a price excluding taxes, that is, before VAT is added. To go from a price with tax to a price excluding tax, see [Set the price, VAT and stock of a product](/en/catalog/set-price-stock/).
 - The price in the file replaces the current price.
 - There is no simulation and no undo. Keep the export file from before the change: it holds the old prices and lets you send them back.
@@ -125,7 +125,7 @@ id,price
 - **The product sale element id 999999 doesn't exist**: the number matches no combination.
 - **The value "on request" of the column price is not a number (product sale element id 24)**: the price must be a number.
 
-A refused row does not stop the others: the correct rows are written. Fix the refused rows and upload them again on their own. If the file is unusable (a missing column, for example), the whole import fails and the prices stay as they were.
+A refused row does not stop the correct rows from being written. Fix the refused rows and upload them again on their own. If the file is unusable, for example when a column is missing, the whole import fails and the prices stay as they were.
 
 ## The result
 

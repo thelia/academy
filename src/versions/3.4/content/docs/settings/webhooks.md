@@ -60,9 +60,9 @@ sources:
   - thelia-templates/default-twig:src/Controller/Customer/CustomerController.php:286
 ---
 
-Un webhook est un message que votre boutique envoie toute seule à un autre outil quand quelque chose se passe. Par exemple : dès qu'une commande est payée, votre logiciel de gestion en est prévenu et prépare l'expédition, sans que vous exportiez quoi que ce soit.
+Un webhook est un message que votre boutique envoie toute seule à un autre outil quand quelque chose se passe. Par exemple, dès qu'une commande est payée, votre logiciel de gestion en est prévenu et prépare l'expédition, sans que vous exportiez quoi que ce soit.
 
-**Avant de commencer :** il vous faut l'adresse web que l'autre outil met à disposition pour recevoir ces messages (son éditeur ou son développeur vous la donne). Cette adresse doit commencer par `https://` et être publique. Il vous faut aussi un compte administrateur autorisé à gérer les webhooks.
+**Avant de commencer :** il vous faut l'adresse web à laquelle l'autre outil reçoit ces messages. Demandez-la à son éditeur ou à son développeur. Elle doit commencer par `https://` et être publique. Il vous faut aussi un compte administrateur autorisé à gérer les webhooks.
 
 ## Étape 1 : ouvrir la page
 
@@ -71,7 +71,7 @@ Un webhook est un message que votre boutique envoie toute seule à un autre outi
 
 ![Le groupe Système de la page Configuration, avec la carte Webhooks encadrée](../../../assets/captures/fr/settings/webhooks/menu.png)
 
-Chaque ligne de la liste est un abonnement : un événement (ou plusieurs) à surveiller, et l'adresse de l'outil à prévenir.
+Chaque ligne de la liste est un abonnement, qui associe un ou plusieurs événements à surveiller à l'adresse de l'outil à prévenir.
 
 ![La liste des abonnements, avec le bouton Ajouter un abonnement encadré](../../../assets/captures/fr/settings/webhooks/list.png)
 
@@ -104,18 +104,18 @@ Le **Contenu de la requête** a deux choix :
 - **Objet complet, tel que l'API d'administration le montre** : le message contient la fiche de l'objet concerné (commande, client, produit…), avec les informations que l'API d'administration en donne. L'API est la porte d'entrée par laquelle d'autres logiciels lisent les données de la boutique.
 - **Identifiants seuls** : en plus du nom de l'événement et de sa date, le message ne contient que le numéro interne de l'objet concerné.
 
-Une adresse en `http://` est refusée. Une adresse interne (`localhost`, un nom qui finit par `.local`, `.lan` ou `.internal`, une adresse de réseau privé) l'est aussi : la boutique n'envoie qu'à des adresses publiques.
+Une adresse en `http://` est refusée. Une adresse interne (`localhost`, un nom qui finit par `.local`, `.lan` ou `.internal`, une adresse de réseau privé) l'est aussi, car la boutique n'envoie qu'à des adresses publiques.
 
 ## Étape 3 : copier le secret
 
-Après **Créer**, la page de l'abonnement s'ouvre avec un bandeau jaune : **Copiez ce secret maintenant : il n'est affiché qu'une seule fois.**
+Après **Créer**, la page de l'abonnement s'ouvre avec un bandeau jaune qui dit **Copiez ce secret maintenant : il n'est affiché qu'une seule fois.**
 
-1. Cliquez dans le champ du bandeau : le texte se sélectionne.
+1. Cliquez dans le champ du bandeau pour sélectionner le texte.
 2. Copiez-le et transmettez-le à la personne qui configure l'autre outil.
 
-Le secret est une clé partagée. Chaque message est signé avec elle : l'autre outil refait le calcul et vérifie que le message vient bien de votre boutique.
+Le secret est une clé partagée, avec laquelle votre boutique signe chaque message. L'autre outil refait le calcul et vérifie ainsi que le message vient bien de votre boutique.
 
-Le bandeau ne s'affiche qu'une fois : il disparaît dès que vous rechargez ou quittez la page. Si vous perdez le secret, cliquez sur **Générer un nouveau secret** sur la page de l'abonnement, puis confirmez. L'ancien cesse de fonctionner tout de suite : donnez le nouveau à l'autre outil.
+Le bandeau ne s'affiche qu'une fois et disparaît dès que vous rechargez ou quittez la page. Si vous perdez le secret, cliquez sur **Générer un nouveau secret** sur la page de l'abonnement, puis confirmez. L'ancien cesse de fonctionner tout de suite, donc transmettez aussitôt le nouveau à la personne qui gère l'autre outil.
 
 Pour le développeur de l'autre outil : chaque requête est un envoi `POST` au format JSON. Elle porte trois en-têtes, `X-Thelia-Webhook-Id`, `X-Thelia-Webhook-Timestamp` et `X-Thelia-Webhook-Signature`. La signature est `v1=` suivi du calcul HMAC SHA-256 de `<horodatage>.<corps de la requête>` avec le secret.
 
@@ -126,9 +126,11 @@ Pour le développeur de l'autre outil : chaque requête est un envoi `POST` au f
 
 ![La page d'un abonnement, avec les boutons Générer un nouveau secret, Envoyer une requête d'essai et Voir les envois encadrés](../../../assets/captures/fr/settings/webhooks/edit.png)
 
-Un message vert **Le destinataire a répondu 200 : la configuration fonctionne.** confirme que l'autre outil a bien reçu la requête (le chiffre est la réponse de l'outil : tout nombre de 200 à 299 compte comme une réussite).
+Un message vert **Le destinataire a répondu 200 : la configuration fonctionne.** confirme que l'autre outil a bien reçu la requête. Le chiffre est la réponse de l'outil, et tout nombre de 200 à 299 compte comme une réussite.
 
-Sinon, la page affiche en rouge **Le destinataire a répondu 404. La requête d'essai est dans le journal des envois.** (avec le nombre reçu à la place de 404) ou **Le destinataire n'a pas répondu. La requête d'essai est dans le journal des envois.** Après plusieurs essais d'affilée, la page répond **Trop de requêtes d'essai à la suite. Réessayez dans quelques minutes.**
+Sinon, la page affiche en rouge le nombre reçu, par exemple **Le destinataire a répondu 404. La requête d'essai est dans le journal des envois.**, ou **Le destinataire n'a pas répondu. La requête d'essai est dans le journal des envois.**
+
+Après plusieurs essais d'affilée, la page répond **Trop de requêtes d'essai à la suite. Réessayez dans quelques minutes.**
 
 ## Étape 5 : lire le journal des envois
 
@@ -136,7 +138,7 @@ Dans la carte **Journal des envois**, cliquez sur **Voir les envois**. Le bouton
 
 ![Le journal des envois d'un abonnement](../../../assets/captures/fr/settings/webhooks/deliveries.png)
 
-Chaque ligne est un message envoyé. Les colonnes **Date**, **Abonnement** et **Événement** disent quand, à qui et pourquoi. **Code HTTP** est le chiffre de réponse de l'autre outil (un tiret s'il n'a pas répondu), **Tentatives** le nombre d'essais et **Durée** le temps pris. L'**État** prend une de ces valeurs :
+Chaque ligne est un message, et les colonnes **Date**, **Abonnement** et **Événement** disent quand, à qui et pourquoi il est envoyé. **Code HTTP** est le chiffre de réponse de l'autre outil, ou un tiret s'il n'a pas répondu. **Tentatives** donne le nombre d'essais et **Durée** le temps pris. L'**État** prend une de ces valeurs :
 
 - **En attente** : le message n'est pas encore parti.
 - **Réussi** : l'autre outil a répondu par un code de 200 à 299.
@@ -155,14 +157,14 @@ Pour renvoyer un message en échec, cliquez sur **Rejouer cet envoi**. Le même 
 
 Quand la boutique a une file de tâches, un message en échec est réessayé quatre fois, après 1 minute, 5 minutes, 30 minutes puis 2 heures. Si le cinquième essai échoue, l'abonnement passe à l'état **En erreur** : il ne reçoit plus rien, et la colonne **Cause de l'erreur** de la liste en donne la raison. Cette raison s'affiche en anglais, par exemple `Delivery … failed after 5 attempts.` (l'envoi a échoué après 5 essais).
 
-1. Corrigez la cause : adresse de l'autre outil, outil éteint.
+1. Corrigez la cause, par exemple l'adresse de l'autre outil, ou faites-le rallumer s'il est éteint.
 2. Ouvrez l'abonnement avec **Modifier**. Le bandeau rouge **Cet abonnement est en erreur et ne reçoit plus rien.** rappelle la situation.
 3. Dans **État**, choisissez **Actif**.
 4. Cliquez sur **Enregistrer**.
 
-Le message qui a causé l'erreur est **En échec** : rejouez-le depuis le journal. Les messages dont le tour d'envoi arrive pendant que l'abonnement est en erreur passent à **Non envoyé** : ils ne peuvent pas être rejoués. Ceux dont le tour arrive après la réactivation partent normalement. Ce qui se passe dans la boutique pendant l'erreur ne crée aucun message pour cet abonnement.
+Le message qui a causé l'erreur est **En échec**, et vous pouvez alors le rejouer depuis le journal. Les messages dont le tour d'envoi est arrivé pendant l'erreur sont passés à **Non envoyé** et ne peuvent pas être rejoués, mais ceux dont le tour arrive après la réactivation partent normalement. Ce qui s'est passé dans la boutique pendant l'erreur n'a créé aucun message pour cet abonnement.
 
-Pour mettre un abonnement en pause sans le supprimer, choisissez **Inactif** dans **État**. Pour le supprimer, cliquez sur la corbeille de sa ligne dans la liste et confirmez : son journal d'envois est supprimé avec lui.
+Pour mettre un abonnement en pause sans le supprimer, choisissez **Inactif** dans **État**. Pour le supprimer, cliquez sur la corbeille de sa ligne dans la liste et confirmez. Son journal d'envois est supprimé avec lui.
 
 ## Le résultat
 

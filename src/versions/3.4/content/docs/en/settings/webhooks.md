@@ -1,5 +1,5 @@
 ---
-translatedFrom: '671850a6a494'
+translatedFrom: '5929406b36d5'
 title: Notify another tool with a webhook
 description: Have another piece of software (management, accounting, logistics) notified automatically when an order is paid or a customer signs up.
 sidebar:
@@ -63,7 +63,7 @@ sources:
 
 A webhook is a message your store sends on its own to another tool when something happens. For example, as soon as an order is paid, your management software is told and prepares the shipment, with no export on your side.
 
-**Before you start:** you need the web address the other tool provides to receive these messages (its publisher or its developer gives it to you). This address must start with `https://` and be public. You also need an administrator account allowed to manage webhooks.
+**Before you start:** you need the web address where the other tool receives these messages. Ask its publisher or its developer for it. It must start with `https://` and be public. You also need an administrator account allowed to manage webhooks.
 
 ## Step 1: open the page
 
@@ -72,7 +72,7 @@ A webhook is a message your store sends on its own to another tool when somethin
 
 ![The System section of the Configuration page, with the Webhooks card outlined](../../../../assets/captures/en/settings/webhooks/menu.png)
 
-Each row of the list is a subscription: one or several events to watch, and the address of the tool to notify.
+Each row of the list is a subscription, which links one or several events to watch to the address of the tool to notify.
 
 ![The list of subscriptions, with the Add a subscription button outlined](../../../../assets/captures/en/settings/webhooks/list.png)
 
@@ -105,18 +105,18 @@ Events starting with `cms_` (page published or unpublished, form submitted) come
 - **Full object, as the admin API shows it**: the message contains the record of the object concerned (order, customer, product…), with the information the admin API gives about it. The API is the entry point through which other software reads the store's data.
 - **Identifiers only**: besides the event name and its date, the message only contains the internal number of the object concerned.
 
-An address starting with `http://` is refused. So is an internal address (`localhost`, a name ending in `.local`, `.lan` or `.internal`, a private network address): the store only sends to public addresses.
+An address starting with `http://` is refused. So is an internal address (`localhost`, a name ending in `.local`, `.lan` or `.internal`, a private network address), because the store only sends to public addresses.
 
 ## Step 3: copy the secret
 
-After **Create**, the subscription page opens with a yellow banner: **Copy this secret now: it is shown only once.**
+After **Create**, the subscription page opens with a yellow banner that says **Copy this secret now: it is shown only once.**
 
-1. Click in the banner's field: the text is selected.
+1. Click in the banner's field to select the text.
 2. Copy it and pass it to the person who sets up the other tool.
 
-The secret is a shared key. Each message is signed with it: the other tool redoes the calculation and checks that the message really comes from your store.
+The secret is a shared key, with which your store signs each message. The other tool redoes the calculation and so checks that the message really comes from your store.
 
-The banner is shown once: it disappears as soon as you reload or leave the page. If you lose the secret, click **Generate a new secret** on the subscription page, then confirm. The old one stops working at once: give the new one to the other tool.
+The banner is shown once and disappears as soon as you reload or leave the page. If you lose the secret, click **Generate a new secret** on the subscription page, then confirm. The old one stops working at once, so pass the new one right away to the person who manages the other tool.
 
 For the developer of the other tool: each request is a `POST` in JSON format. It carries three headers, `X-Thelia-Webhook-Id`, `X-Thelia-Webhook-Timestamp` and `X-Thelia-Webhook-Signature`. The signature is `v1=` followed by the HMAC SHA-256 of `<timestamp>.<request body>` computed with the secret.
 
@@ -127,9 +127,11 @@ For the developer of the other tool: each request is a `POST` in JSON format. It
 
 ![The page of a subscription, with the Generate a new secret, Send a test request and See the deliveries buttons outlined](../../../../assets/captures/en/settings/webhooks/edit.png)
 
-A green message **The receiver answered 200: the configuration works.** confirms that the other tool received the request (the number is the tool's answer: any number from 200 to 299 counts as a success).
+A green message **The receiver answered 200: the configuration works.** confirms that the other tool received the request. The number is the tool's answer, and any number from 200 to 299 counts as a success.
 
-Otherwise the page shows in red **The receiver answered 404. The test request is in the delivery log.** (with the number received in place of 404) or **The receiver did not answer. The test request is in the delivery log.** After several tests in a row, the page answers **Too many test requests in a row. Try again in a few minutes.**
+Otherwise the page shows in red the number received, for example **The receiver answered 404. The test request is in the delivery log.**, or **The receiver did not answer. The test request is in the delivery log.**
+
+After several tests in a row, the page answers **Too many test requests in a row. Try again in a few minutes.**
 
 ## Step 5: read the delivery log
 
@@ -137,7 +139,7 @@ In the **Delivery log** card, click **See the deliveries**. The **Delivery log**
 
 ![The delivery log of a subscription](../../../../assets/captures/en/settings/webhooks/deliveries.png)
 
-Each row is a message sent. The **Date**, **Subscription** and **Event** columns tell you when, to whom and why. **HTTP code** is the number the other tool answered with (a dash if it did not answer), **Attempts** the number of tries and **Duration** the time taken. The **Status** takes one of these values:
+Each row is a message, and the **Date**, **Subscription** and **Event** columns tell you when, to whom and why it is sent. **HTTP code** is the number the other tool answered with, or a dash if it did not answer. **Attempts** gives the number of tries and **Duration** the time taken. The **Status** takes one of these values:
 
 - **Pending**: the message has not gone out yet.
 - **Succeeded**: the other tool answered with a code from 200 to 299.
@@ -156,14 +158,14 @@ To send a failed message again, click **Replay this delivery**. The same message
 
 When the store has a job queue, a failed message is retried four times, after 1 minute, 5 minutes, 30 minutes, then 2 hours. If the fifth try fails, the subscription moves to **In error**: it receives nothing any more, and the **Failure** column of the list gives the reason. This reason is shown in English, for example `Delivery … failed after 5 attempts.`
 
-1. Fix the cause: the other tool's address, or the tool being switched off.
+1. Fix the cause, for example the other tool's address, or have the tool switched back on.
 2. Open the subscription with **Edit**. The red banner **This subscription is in error and receives nothing.** reminds you of the situation.
 3. In **Status**, choose **Active**.
 4. Click **Save**.
 
-The message that caused the error is **Failed**: replay it from the log. Messages whose turn to be sent comes while the subscription is in error move to **Not sent**: they cannot be replayed. Those whose turn comes after reactivation go out normally. What happens in the store during the error creates no message for this subscription.
+The message that caused the error is **Failed**, and you can now replay it from the log. Messages whose turn came during the error moved to **Not sent** and cannot be replayed, but those whose turn comes after reactivation go out normally. What happened in the store during the error created no message for this subscription.
 
-To pause a subscription without deleting it, choose **Inactive** in **Status**. To delete it, click the trash can on its row in the list and confirm: its delivery log is deleted with it.
+To pause a subscription without deleting it, choose **Inactive** in **Status**. To delete it, click the trash can on its row in the list and confirm. Its delivery log is deleted with it.
 
 ## The result
 

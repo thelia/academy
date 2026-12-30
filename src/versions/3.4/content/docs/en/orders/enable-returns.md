@@ -5,7 +5,7 @@ description: Let your customers request a product return from their account, and
 sidebar:
   order: 150
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/enable-returns
   - thelia/thelia:setup/insert.sql:95
@@ -27,8 +27,8 @@ sources:
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.html.twig:15
   - thelia-templates/flexy:components/Organisms/OrderReturn/Block.php:74
   - thelia-templates/flexy:src/AccountMenu/OrderReturnsAccountMenuItemProvider.php:38
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:457
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:459
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:454
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:456
 ---
 
 A return is a request from a customer who sends back a product they already bought, for example shoes that are too small. This feature is off after installation. This tutorial turns it on: your customers get a request button and you get the screens to handle those requests.

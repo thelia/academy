@@ -1,11 +1,11 @@
 ---
-translatedFrom: '60caec8f5193'
+translatedFrom: '66e3426d721e'
 title: Create or edit a customer by hand
 description: Add a customer account from the back office, for example for a phone or in-store sale, then correct their information later.
 sidebar:
   order: 12
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:customers/create-customer
   - thelia-templates/default-twig:customer/list.html.twig
@@ -31,9 +31,9 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Pricing/CustomerPrice/CustomerDiscountRate.php:40
 ---
 
-A customer usually creates their own account on the store. You can also do it for them: a customer who orders by phone, a sale in a shop, an account for a business you already know. This tutorial shows how to add a customer, then how to correct their information.
+A customer usually creates their own account on the store. You can also do it for them, for example for a customer who orders by phone, a sale in a shop or a business you already know. This tutorial shows how to add a customer, then how to correct their information.
 
-**Before you start:** you need back-office access with the right to create customers, and the customer's details: name, email address and postal address. You do not need a password: the store picks a random one.
+**Before you start:** you need back-office access with the right to create customers, and the customer's name, email address and postal address. You do not need a password, because the store picks a random one.
 
 ## Step 1: open the add window
 
@@ -64,7 +64,9 @@ These three fields are optional. Leave them empty for an individual.
 2. In **Company registration number**, type the company's official number. In France, this is the SIRET, 14 digits, for example `12345678200010`.
 3. In **VAT number**, type the country code followed by the national number, for example `FR11123456782`.
 
-For an address in France, the store checks the numbers you type: the SIRET must have 14 digits with no detectable typing mistake, and the VAT number must contain the first 9 digits of the SIRET. A badly typed number is refused when you save. Both fields can stay empty, even though the screen says they are required as soon as a company is filled in.
+When the **Company** field is filled in and the address is in France, the store checks the numbers you type: the SIRET must have 14 digits with no detectable typing mistake, and the VAT number must contain the first 9 digits of the SIRET. A badly typed number is refused when you save.
+
+Both fields can stay empty, even though the screen says they are required as soon as a company is filled in.
 
 ## Step 4: fill in the address and phone
 
@@ -76,7 +78,7 @@ This is the customer's default address. The store offers it first when they orde
 2. The two **Address line** fields (2 and 3) are optional: building, floor, PO box.
 3. In **Zip code**, type `69002`.
 4. In **City**, type `Lyon`.
-5. In **Country**, choose the country, here **France metropolitan**. The field first offers the first country of the list (Afghanistan here): remember to change it.
+5. In **Country**, choose the country, here **France metropolitan**. The field first offers the first country of the list (Afghanistan here), so remember to change it.
 6. **State** is optional, useful for countries that have them (the United States, for example).
 7. In **Phone**, type a landline number, for example `0478112299`. In **Cellphone**, type a mobile number, for example `0612345678`. Both are optional.
 
@@ -84,11 +86,11 @@ This is the customer's default address. The store offers it first when they orde
 
 ![The bottom of the window: language, discount, reseller and customer group](../../../../assets/captures/en/customers/create-customer/window-bottom.png)
 
-These settings are optional: if you leave them alone, the customer is created with the default values.
+These settings are optional. If you leave them alone, the customer is created with the default values.
 
 - **Preferred language**: the language the store and its emails use with the customer. **Use default** takes the store's main language.
-- **Discount (%)**: a percentage from 0 to 100 taken off the prices this customer sees, for example `5`. It adds to the discount of their group, see [Create customer groups](/en/customers/customer-groups/).
-- **Is a reseller**: tick the box to note that the customer buys to resell. It records the information only; to give them other prices, use the discount or a customer group.
+- **Discount (%)**: a percentage from 0 to 100 taken off the prices this customer sees, for example `5`. It applies after the discount of their group, on the price that is already reduced, see [Create customer groups](/en/customers/customer-groups/).
+- **Is a reseller**: tick the box to note that the customer buys to resell. It only records the information. To give them other prices, use the discount or a customer group.
 - **Customer group**: the group the customer belongs to. **Default group** suits an individual.
 
 ## Step 6: save
@@ -103,7 +105,7 @@ For the customer to be able to log in, send them a link to choose their password
 
 ![The page of the new customer Camille Fontaine, its title circled](../../../../assets/captures/en/customers/create-customer/created.png)
 
-The page opens on **Edit customer: Camille Fontaine**, followed by the reference (here `CUS000000000012`, which the store assigns by itself). The overview shows revenue of €0.00 and no orders: the customer is brand new. They are also in the customer list, see [Find a customer](/en/customers/find-customer/). To read the rest of the page, see [Read a customer page](/en/customers/read-customer/).
+The page opens on **Edit customer: Camille Fontaine**, followed by the reference (here `CUS000000000012`, which the store assigns by itself). The overview shows revenue of €0.00 and no orders, since the customer is brand new. They are also in the customer list, see [Find a customer](/en/customers/find-customer/). To read the rest of the page, see [Read a customer page](/en/customers/read-customer/).
 
 ## Edit a customer
 
@@ -123,6 +125,6 @@ Compared with the add window, the page adds:
 
 If you change the email address or the password, the store sends the customer an email telling them that your team modified their account.
 
-A customer who signed up on their own without giving an address does not have the address fields on their page: a message says so, and the address is created in the **Addresses** section, see [Manage a customer's addresses](/en/customers/customer-addresses/).
+A customer who signed up on their own without giving an address does not have the address fields on their page. A message says so, and the address is created in the **Addresses** section, see [Manage a customer's addresses](/en/customers/customer-addresses/).
 
-The customer group can be greyed out: an administrator limited to certain points of sale is not allowed to change it.
+The customer group can be greyed out: an administrator limited to certain sale units is not allowed to change it.

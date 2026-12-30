@@ -41,7 +41,7 @@ La catégorie **Clients** contient deux exports (elle s'appelle **Customers** si
 - **Clients** : une ligne par client. Colonnes : `ref` (la référence du client), `title` (sa civilité), `first_name` (son prénom), `last_name` (son nom), `email`, `discount` (sa remise), `customer_group` et `customer_group_title` (son groupe de clients), `is_registered_to_newsletter` (un numéro si son e-mail figure dans la liste de la newsletter, vide sinon ; un abonné qui s'est désinscrit garde son numéro dans cette colonne), `sign_up_date` (sa date d'inscription), puis son adresse par défaut : `company` (la société), `address1`, `address2`, `address3` (les lignes de l'adresse), `zipcode` (le code postal), `city` (la ville), `country` (le pays), `phone` et `cellphone` (les téléphones fixe et portable). Seule l'adresse par défaut est exportée, pas les autres adresses du client. Le mot de passe n'est pas exporté.
 - **Mailing** : une ligne par abonné à la newsletter qui ne s'est pas désinscrit. Colonnes : `Identifier`, `Email`, `FirstName`, `LastName`, `Locale` (la langue de l'abonné).
 
-L'export **Clients** reprend tous les comptes de la boutique, y compris ceux qui ont été anonymisés (voir [Exporter ou anonymiser les données d'un client](/customers/personal-data/)) : leur nom y vaut `anonymous` et leur e-mail se termine par `anonymous.invalid`.
+L'export **Clients** reprend tous les comptes de la boutique, y compris ceux qui ont été [anonymisés](/customers/personal-data/). Leur nom y vaut `anonymous` et leur e-mail se termine par `anonymous.invalid`.
 
 ## Étape 1 : ouvrir la liste des exports
 
@@ -72,7 +72,7 @@ Le numéro devant le nom est celui de l'export. Les noms et les descriptions sui
 ## Étape 4 : lancer l'export
 
 1. Cliquez sur **Exporter**.
-2. Récupérez le fichier. Tout dépend d'un réglage technique de votre boutique, la file d'attente : quand elle est en place, les tâches longues sont faites en arrière-plan, sans bloquer votre écran. Sans file d'attente, le téléchargement démarre tout de suite. Avec une file d'attente, une page de suivi s'ouvre, puis propose un bouton **Télécharger** suivi du nom du fichier. Pour suivre les exports en cours, voir [Suivre les tâches en arrière-plan](/settings/background-jobs/).
+2. Récupérez le fichier. Tout dépend d'un réglage technique de votre boutique, la file d'attente. Quand elle est en place, les tâches longues sont faites en arrière-plan, sans bloquer votre écran. Sans file d'attente, le téléchargement démarre tout de suite. Avec une file d'attente, une page de suivi s'ouvre, puis propose un bouton **Télécharger** suivi du nom du fichier. Pour suivre les exports en cours, voir [Suivre les tâches en arrière-plan](/settings/background-jobs/).
 
 ## Le résultat
 

@@ -4,8 +4,10 @@ description: Ajouter, modifier, choisir l'adresse par défaut ou supprimer une a
 sidebar:
   order: 14
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
+  - thelia-templates/default-twig:src/Controller/Customer/AddressVatVerificationController.php
+  - thelia-modules/SiretManagement:Service/VatNumberVerifier.php
   - capture:customers/customer-addresses
   - thelia-templates/default-twig:customer/edit.html.twig:277
   - thelia-templates/default-twig:customer/edit.html.twig:284
@@ -58,7 +60,7 @@ Le tableau a trois colonnes : **Libellé** (le nom que vous donnez à l'adresse,
 
 Les champs suivis d'une étoile (*) sont obligatoires : **Libellé de l'adresse**, **Titre**, **Prénom**, **Nom**, **Adresse**, **Code postal**, **Ville** et **Pays**. Les autres sont facultatifs :
 
-- **Société** : pour une adresse professionnelle. Dès que vous la remplissez, la fenêtre indique que le **Numéro d'immatriculation de l'entreprise** (en France, le SIRET, 14 chiffres) et le **Numéro de TVA** (le code du pays suivi du numéro national) deviennent obligatoires.
+- **Société** : pour une adresse professionnelle. Dès que vous la remplissez, la fenêtre indique que le **Numéro d'immatriculation de l'entreprise** (en France, le SIRET, 14 chiffres) et le **Numéro de TVA** (le code du pays suivi du numéro national) deviennent obligatoires. La boutique enregistre pourtant l'adresse quand ils restent vides.
 - **Complément d'adresse** et **Complément d'adresse (suite)** : bâtiment, étage, digicode.
 - **État/région**, **Téléphone** et **Numéro de portable**.
 
@@ -74,14 +76,24 @@ Si le client n'avait aucune adresse, la première que vous ajoutez devient son a
 
 Vous revenez ensuite sur la fiche du client.
 
+### Vérifier le numéro de TVA
+
+La boutique contrôle seulement l'écriture du numéro. Pour savoir s'il existe, il faut un module de vérification, comme SiretManagement, qui interroge le service européen VIES. Quand ce module est activé, la page **Modifier l'adresse** d'une adresse qui porte un numéro de TVA affiche le bouton **Revérifier le numéro de TVA**.
+
+Cliquez dessus. La boutique répond que le numéro est confirmé, qu'il est refusé, ou que le service n'a pas pu répondre. Dans ce dernier cas, rien ne change.
+
+La page indique la date de la dernière vérification, valable 90 jours par défaut.
+
+Une vérification réussie ne retire la TVA d'une commande que si le réglage **Exonération de TVA intracommunautaire** des [informations de la boutique](/getting-started/store-info/) l'autorise, pour une facturation dans un autre État de l'Union européenne. Avec ce réglage, la vérification se fait aussi toute seule quand l'adresse est enregistrée ou choisie comme adresse de facturation.
+
 ## Étape 4 : choisir l'adresse par défaut
+
+Dans les versions 3.4 publiées, le bouton de confirmation des étapes 4 et 5 ne change rien, car la fenêtre n'envoie pas l'adresse choisie. En attendant la version 3.5, le client peut changer son adresse par défaut ou supprimer une adresse lui-même, depuis son compte sur la boutique. Les écrans se présentent ainsi :
 
 1. Dans la section **Adresses**, cliquez sur l'étoile de l'adresse à mettre en avant.
 2. Dans la fenêtre qui s'ouvre, cliquez sur **Définir par défaut**. Son titre et sa question s'affichent en anglais (**Set as default address**, **Set this address as the default address for this customer?**) : la traduction française manque.
 
 ![Fenêtre de confirmation du changement d'adresse par défaut](../../../assets/captures/fr/customers/customer-addresses/set-default.png)
-
-Le badge **Défaut** passe sur cette adresse et disparaît de l'ancienne.
 
 ## Étape 5 : supprimer une adresse
 
@@ -90,7 +102,7 @@ Le badge **Défaut** passe sur cette adresse et disparaît de l'ancienne.
 
 ![Fenêtre de confirmation de suppression d'une adresse](../../../assets/captures/fr/customers/customer-addresses/delete.png)
 
-L'adresse par défaut ne peut pas être supprimée : la corbeille s'affiche sur sa ligne, mais un clic n'efface rien et aucun message n'explique pourquoi. Pour supprimer cette adresse, choisissez d'abord une autre adresse par défaut (étape 4).
+L'adresse par défaut ne se supprime pas, même si la corbeille s'affiche sur sa ligne. Il faut d'abord choisir une autre adresse par défaut.
 
 ## Le résultat
 

@@ -4,7 +4,7 @@ description: Envoyer un fichier (notice PDF, fiche technique) sur une fiche prod
 sidebar:
   order: 200
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/product-documents
   - thelia-templates/default-twig:catalog/product/edit.html.twig:83
@@ -55,10 +55,10 @@ sources:
   - thelia/thelia:core/lib/Thelia/Core/File/Service/FileProcessorService.php:229
   - thelia/thelia:core/lib/Thelia/Core/Template/Loop/Document.php:79
   - thelia/thelia:core/lib/Thelia/Api/Resource/ProductDocument.php:85
-  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:978
+  - thelia-templates/flexy:components/Layouts/ProductDetails/Base.php:975
 ---
 
-Un document est un fichier que vous rangez avec un produit : une notice d'utilisation en PDF, une fiche technique, un guide d'entretien. Il reste attaché au produit dans le back-office (l'espace d'administration de la boutique), et vous le retrouvez dans l'onglet **Documents** de sa fiche.
+Un document est un fichier que vous rangez avec un produit, comme une notice d'utilisation en PDF, une fiche technique ou un guide d'entretien. Il reste attaché au produit dans le back-office, l'espace d'administration de la boutique, et vous le retrouvez dans l'onglet **Documents** de sa fiche.
 
 **Avant de commencer :** il vous faut un produit existant (voir [Créer un produit](/catalog/create-product/)) et le fichier sur votre ordinateur, par exemple `notice-bouilloire-aroma.pdf`.
 
@@ -84,9 +84,9 @@ Envoyer un fichier de votre ordinateur vers la boutique s'appelle téléverser.
 
 Le champ prend un seul fichier à la fois : pour en joindre trois, recommencez les trois actions. Une coche **✓** s'affiche deux secondes, et la carte du document apparaît à la fin de la liste. Si l'envoi échoue, un cadre rouge prend la place de la coche pendant deux secondes. Il montre la réponse brute du serveur, par exemple `{"error":"…"}` : la raison du refus est le texte entre guillemets.
 
-Par défaut, tous les types de fichier passent (un PDF, par exemple), sauf ceux qu'un serveur ou un navigateur pourrait exécuter : `.php`, `.exe`, `.html`, `.js` ou `.xml`, entre autres.
+Par défaut, tous les types de fichier passent, un PDF par exemple, sauf ceux qu'un serveur ou un navigateur pourrait exécuter : `.php`, `.exe`, `.html`, `.js` ou `.xml`, entre autres.
 
-Le nom affiché sous l'icône peut différer du vôtre : Thelia ajoute un numéro avant l'extension, par exemple `notice-bouilloire-aroma-1.pdf`.
+Le nom affiché sous l'icône peut différer du vôtre, car Thelia ajoute un numéro avant l'extension, par exemple `notice-bouilloire-aroma-1.pdf`.
 
 ![Liste des documents d'un produit](../../../assets/captures/fr/catalog/product-documents/document-list.png)
 
@@ -126,13 +126,13 @@ Les cartes de documents ne se déplacent pas à la souris, malgré le texte **Aj
 
 ## Où le client retrouve le document
 
-Le thème est l'habillage de votre boutique, ce que voient vos clients. Le thème fourni avec Thelia, Flexy, n'affiche pas les documents sur la fiche du produit. Un document envoyé ici n'apparaît donc pas tout seul sur votre boutique. Thelia met la liste des documents d'un produit à disposition des thèmes : seul un thème qui l'utilise les montre.
+Le thème est l'habillage de votre boutique, ce que voient vos clients. Le thème fourni avec Thelia, Flexy, n'affiche pas les documents sur la fiche du produit. Un document envoyé ici n'apparaît donc pas tout seul sur votre boutique. Thelia met la liste des documents d'un produit à disposition des thèmes, mais seul un thème qui l'utilise les montre.
 
 Avec la liste que Thelia leur fournit, ces thèmes ne reçoivent par défaut que les documents en ligne. Demandez à la personne qui a réalisé votre thème s'il les affiche.
 
-Un document hors ligne a un second usage : il peut servir de fichier à télécharger pour un produit vendu sans livraison physique. Dans l'onglet **Général**, cochez **Produit virtuel (pas d'expédition physique)** : le champ **Document virtuel** apparaît et ne propose que les documents hors ligne.
+Un document hors ligne a un second usage : il peut servir de fichier à télécharger pour un produit vendu sans livraison physique. Dans l'onglet **Général**, cochez **Produit virtuel (pas d'expédition physique)**. Le champ **Document virtuel** apparaît et ne propose que les documents hors ligne.
 
-Si le produit a plusieurs déclinaisons (par exemple plusieurs tailles), ce champ ne propose pas de liste : choisissez le document de chaque déclinaison dans l'onglet **Déclinaisons**.
+Si le produit a plusieurs combinaisons (par exemple plusieurs tailles), ce champ ne propose pas de liste : choisissez le document de chaque combinaison dans l'onglet **Combinaisons**.
 
 ## Le résultat
 

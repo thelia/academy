@@ -7,7 +7,7 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.4'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:catalog/import-catalog
   - thelia-modules/CsvImporter:Controller/Admin/ImportScreenController.php:482
@@ -38,15 +38,15 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Product/DTO/ProductWithPSECreateDTO.php:28
 ---
 
-Vous allez ajouter ou mettre à jour plusieurs produits d'un coup, à partir d'un fichier de tableur. C'est utile quand un fournisseur vous envoie sa liste de nouveautés, ou quand vous reprenez un catalogue tenu dans un tableur : dix produits se chargent en une fois au lieu de dix fiches à remplir.
+Vous allez ajouter ou mettre à jour plusieurs produits d'un coup, à partir d'un fichier de tableur. C'est utile quand un fournisseur vous envoie sa liste de nouveautés, ou quand vous reprenez un catalogue tenu dans un tableur. Dix produits se chargent alors en une fois, au lieu de dix fiches à remplir.
 
-**Avant de commencer :** le module **CSV Importer** doit être installé et activé (voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Il vous faut aussi votre tableau : un classeur Excel (`.xlsx`) ou un fichier CSV, c'est-à-dire un tableau enregistré en texte, que tout tableur sait produire avec **Enregistrer sous**, format CSV.
+**Avant de commencer :** le module **CSV Importer** doit être installé et activé (voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Il vous faut aussi votre tableau : un classeur Excel (`.xlsx`) ou un fichier CSV, c'est-à-dire un tableau enregistré en texte, que tout tableur sait produire avec **Enregistrer sous** en choisissant le format CSV.
 
 Cette page décrit la version 2.1 du module.
 
 ## Étape 1 : préparer le fichier
 
-Le fichier contient un produit par ligne. La première ligne donne le nom des colonnes. Voici un exemple de quatre produits pour une boutique d'arts de la table, au format CSV ; dans un classeur, chaque valeur va dans sa cellule :
+Le fichier contient un produit par ligne. La première ligne donne le nom des colonnes. Voici un exemple de quatre produits pour une boutique d'arts de la table, au format CSV. Dans un classeur, chaque valeur va dans sa cellule.
 
 ```csv
 Référence;Titre;Prix HT;Stock;Catégorie;Marque;Description
@@ -58,15 +58,15 @@ IMP-CAD-004;Cadre photo;prix à confirmer;10;Maison > Décoration;Luma;<p>Cadre 
 
 Les règles à connaître :
 
-- **Référence** est la seule colonne obligatoire. Elle identifie le produit : une référence déjà présente dans la boutique met ce produit à jour, une référence nouvelle crée un produit.
+- **Référence** est la seule colonne obligatoire. Elle identifie le produit, donc une référence déjà présente dans la boutique met ce produit à jour et une référence nouvelle en crée un.
 - Pour créer un produit, il faut aussi un titre, une catégorie et un prix.
 - Le prix est hors taxes. La virgule ou le point sont acceptés pour les centimes : `39,90` ou `39.90`.
 - La catégorie s'écrit du niveau le plus haut au plus bas, séparés par `>` : `Maison > Cuisine`. Une catégorie ou une marque qui n'existe pas encore est créée par l'import.
 - Une colonne dont le nom commence par `C:` devient une caractéristique du produit, par exemple `C:Matière` avec la valeur `Fonte`.
 - Pour un fichier CSV, le séparateur (point-virgule, virgule) et l'encodage sont reconnus seuls.
-- Dans un classeur Excel, c'est la première feuille qui est lue. Une formule donne son dernier résultat enregistré : une cellule sans résultat fait refuser le fichier, et un nouvel enregistrement dans le tableur règle le plus souvent le problème.
+- Dans un classeur Excel, c'est la première feuille qui est lue. Une formule donne son dernier résultat enregistré. Une cellule sans résultat fait refuser le fichier, et un nouvel enregistrement dans le tableur règle le plus souvent le problème.
 
-La dernière ligne de l'exemple a volontairement un prix illisible : vous verrez plus bas ce qu'en fait le rapport.
+La dernière ligne de l'exemple a volontairement un prix illisible, et vous verrez plus bas ce qu'en fait le rapport.
 
 ## Des tailles ou des couleurs : les déclinaisons
 
@@ -79,10 +79,10 @@ CASQUE-M;CASQUE;Casque jet;72,90;6;Sport > Casques;M
 CASQUE-L;CASQUE;Casque jet;75,90;2;Sport > Casques;L
 ```
 
-- Une colonne dont le nom commence par `D:` porte ce qui distingue les déclinaisons : `D:Taille`, `D:Couleur`. L'attribut (ici la taille) et ses valeurs sont créés s'ils n'existent pas.
-- Une autre colonne, ici **Modèle**, donne la référence commune du produit. À l'étape 3, choisissez **Référence du produit** dans sa liste **Contient** : ce choix n'est pas deviné. Sans lui, chaque ligne crée un produit à part.
+- Une colonne dont le nom commence par `D:` porte ce qui distingue les déclinaisons : `D:Taille`, `D:Couleur`. L'attribut, ici la taille, et ses valeurs sont créés s'ils n'existent pas.
+- Une autre colonne, ici **Modèle**, donne la référence commune du produit. À l'étape 3, choisissez **Référence du produit** dans sa liste **Contient**, car ce choix n'est pas deviné. Sans lui, chaque ligne crée un produit à part.
 - Chaque déclinaison à créer demande un prix. La première ligne d'un produit à créer demande aussi un titre et une catégorie.
-- Un produit qui existe déjà sans déclinaison n'est pas transformé en produit à déclinaisons : la ligne est refusée avec son motif.
+- Un produit qui existe déjà sans déclinaison n'est pas transformé en produit à déclinaisons. La ligne est refusée avec son motif.
 - La combinaison d'une déclinaison existante (sa taille, sa couleur) n'est jamais réécrite. Si le fichier en donne une autre, le rapport le signale.
 
 ## Étape 2 : envoyer le fichier
@@ -98,11 +98,11 @@ Le bloc **Importer un fichier** s'affiche.
 
 3. Dans **Fichier (CSV, TSV, TXT ou XLSX)**, cliquez sur **Choisir un fichier** et choisissez votre fichier. Il fait 50 Mo au plus.
 4. Laissez **Correspondance des colonnes** sur **Nouveau profil, deviné d'après le fichier** pour un premier import.
-5. Dans **Nom du nouveau profil**, tapez un nom qui parle, par exemple `Fournisseur Maison Dorée`. Laissé vide, le nom du fichier est utilisé.
+5. Dans **Nom du nouveau profil**, tapez un nom qui parle, par exemple `Fournisseur Maison Dorée`. Si vous le laissez vide, le nom du fichier est utilisé.
 6. Dans **L'import peut**, gardez **Créer les nouveaux produits et mettre à jour les existants**. Les deux autres choix limitent l'import : **Mettre à jour les produits existants seulement** ou **Créer les nouveaux produits seulement**.
 7. Cliquez sur **Envoyer et associer les colonnes**.
 
-Un profil retient à quoi correspond chaque colonne. Le mois suivant, quand le même fournisseur envoie un fichier de même forme, choisissez son profil dans **Correspondance des colonnes** : vous n'aurez rien à réassocier.
+Un profil retient à quoi correspond chaque colonne. Le mois suivant, quand le même fournisseur envoie un fichier de même forme, choisissez son profil dans **Correspondance des colonnes**, et vous n'aurez rien à réassocier.
 
 Le champ **Archive d'images (facultative)** reçoit un fichier .zip des photos nommées dans une colonne image. Sans archive, seules les images données par une adresse web sont chargées.
 
@@ -117,7 +117,7 @@ La page suivante montre le tableau **Ce que contient chaque colonne**. Pour chaq
 3. Choisissez **Ignorée** pour une colonne que vous ne voulez pas importer, par exemple une colonne de notes internes.
 4. Cliquez sur **Enregistrer et simuler**.
 
-Une simulation est un essai à blanc : elle lit tout le fichier et calcule ce que l'import ferait, sans rien écrire dans le catalogue.
+Une simulation est un essai à blanc qui lit tout le fichier et calcule ce que l'import ferait, sans rien écrire dans le catalogue.
 
 Si la référence n'est associée à aucune colonne, la page affiche **La colonne qui porte la référence est obligatoire** et la simulation ne part pas. Le bouton **Enregistrer la correspondance** garde vos choix sans simuler.
 
@@ -145,16 +145,21 @@ Les boutons au-dessus du tableau filtrent le rapport. Cliquez sur **Échec (1)**
 
 ## Étape 5 : comprendre les lignes refusées
 
-Une ligne fausse n'arrête pas l'import : elle est refusée avec son motif, et les autres lignes passent. Les motifs les plus courants :
+Une ligne fausse n'arrête pas l'import. Elle est refusée avec son motif, et les autres lignes passent. Les motifs les plus courants :
 
 - un prix ou un stock qui n'est pas un nombre ;
 - un produit à créer sans titre, sans catégorie ou sans prix : **Un produit à créer demande une valeur dans :** suivi des champs manquants ;
 - une référence vide : **La référence est absente** ;
 - une référence déjà vue plus haut dans le fichier : la ligne est **Ignoré**, avec **La référence a déjà été traitée à la ligne** suivi du numéro.
 
+Deux cas donnent un avertissement au rapport plutôt qu'un refus :
+
+- un stock écrit « au moins », par exemple `15+` ou `>15`, est lu `15` ;
+- un code-barres (EAN ou GTIN) invalide est écarté, et le produit est créé ou mis à jour sans lui.
+
 Une cellule vide n'efface jamais ce que contient déjà un produit existant. Pour retirer une valeur, faites-le dans la fiche du produit.
 
-Vous pouvez importer tout de suite les lignes correctes, puis corriger le fichier et refaire un import plus tard. Vous pouvez aussi corriger d'abord le fichier et repartir de l'étape 2 : les produits déjà importés apparaîtront alors en **Inchangé**.
+Vous pouvez importer tout de suite les lignes correctes, puis corriger le fichier et refaire un import plus tard. Vous pouvez aussi corriger d'abord le fichier et repartir de l'étape 2. Les produits déjà importés apparaîtront alors en **Inchangé**.
 
 ## Étape 6 : importer pour de vrai
 
@@ -163,7 +168,7 @@ Sous les compteurs de la simulation, le bloc **Importer pour de vrai** rappelle 
 1. Cochez **J'ai lu le rapport de cette simulation**.
 2. Cliquez sur **Importer dans le catalogue**.
 
-L'import tourne en arrière-plan, comme la simulation, puis affiche son propre rapport. Chaque ligne s'écrit à part : la ligne refusée n'empêche pas les trois autres d'entrer dans le catalogue.
+L'import tourne en arrière-plan, comme la simulation, puis affiche son propre rapport. Chaque ligne s'écrit à part, donc la ligne refusée n'empêche pas les trois autres d'entrer dans le catalogue.
 
 L'import réel n'est possible que depuis une simulation terminée, et une seule fois par simulation. La simulation doit dater de moins de 24 heures, et la correspondance des colonnes ne doit pas avoir changé depuis. Sinon, la page vous demande de simuler à nouveau.
 
@@ -171,15 +176,15 @@ Les produits créés sont en ligne tout de suite, visibles sur la boutique. Pour
 
 ## Textes en plusieurs langues et fichiers de fournisseur
 
-Un profil peut aussi adapter le fichier sans que vous le retouchiez. L'écran ne propose pas ces réglages : demandez-les à votre développeur. Il les enregistre une fois dans le profil, et l'écran les garde quand vous changez une colonne.
+Un profil peut aussi adapter le fichier sans que vous le retouchiez. L'écran ne propose pas ces réglages, donc demandez-les à votre développeur. Il les enregistre une fois dans le profil, et l'écran les garde quand vous changez une colonne.
 
 - **Langues :** une colonne de titre ou de description par langue de la boutique, par exemple le français et l'anglais.
 - **Règles :** multiplier un prix d'achat pour obtenir le prix de vente, convertir des grammes en kilos, remplacer `NR` par `Noir`, écarter une famille de produits.
 - **Fichier :** lire une autre feuille du classeur, ou regrouper des déclinaisons quand le fichier n'a pas de référence commune.
 - **Déclinaison proposée d'abord :** par exemple la taille M.
 
-Avec des règles, la simulation montre leur effet sur les premières lignes : filtrez le rapport sur **Information**.
+Avec des règles, la simulation montre leur effet sur les premières lignes. Pour le voir, filtrez le rapport sur **Information**.
 
 ## Le résultat
 
-Les produits importés apparaissent dans **Catalogue**, dans les catégories données par le fichier. La page **Import du catalogue** garde la liste **Imports récents** : chaque simulation et chaque import y figurent avec leur fichier, leur **Statut** et le nombre de lignes traitées, et un clic sur le numéro rouvre le rapport.
+Les produits importés apparaissent dans **Catalogue**, dans les catégories données par le fichier. La page **Import du catalogue** garde la liste **Imports récents**. Chaque simulation et chaque import y figurent avec leur fichier, leur **Statut** et le nombre de lignes traitées, et un clic sur le numéro rouvre le rapport.

@@ -1,11 +1,11 @@
 ---
-translatedFrom: '189713ba8dc9'
+translatedFrom: '6131e94235f9'
 title: Set the price, VAT and stock of a product
 description: Change a product's price before tax, sale price and stock quantity, and see where VAT is set.
 sidebar:
   order: 30
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:catalog/set-price-stock
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:70
@@ -54,9 +54,9 @@ sources:
   - thelia-templates/default-twig:translations/messages.fr_FR.php:3763
 ---
 
-A product's price and stock are set in a single tab of its page. This tutorial takes you there and shows where the VAT is. These settings decide what the customer pays and when the product is no longer available.
+A product's price and stock are set in a single tab of its page, where you also choose the VAT. These settings decide what the customer pays and when the product is no longer available.
 
-**Before you start:** you need an existing product (see [Create a product](/en/catalog/create-product/)). Taxes and tax rules are explained in [Set up VAT](/en/settings/tax-rules/): this tutorial does not cover them again.
+**Before you start:** you need an existing product (see [Create a product](/en/catalog/create-product/)). Taxes and tax rules are explained in [Set up VAT](/en/settings/tax-rules/), and this tutorial does not cover them again.
 
 ## Step 1: open the Combinations tab
 
@@ -80,10 +80,10 @@ The table shows a block of three lines per combination. The combination's name i
 
 1. In the combination's block, click in the **Price excl. taxes** field, on the second line.
 2. Enter the new price, for example `950`, then click in another field: **Price incl. taxes** fills in.
-3. For a sale, tick **On promotion** on the third line. The **Sale price excluding taxes** and **Sale price including taxes** fields unlock.
-4. Enter the reduced price in **Sale price excluding taxes**, for example `899`.
+3. For a sale, tick **On promotion** on the third line. The sale price fields unlock.
+4. Enter the reduced price excluding tax in the **Price excl. taxes** column of the same line, for example `899`.
 
-Without the **On promotion** box, the customer pays the **Price excl. taxes**, not the **Sale price excluding taxes**. A sale scheduled in **Tools**, **Sales** ticks this box itself.
+Without the **On promotion** box, the customer pays the normal price, not the sale price. A sale scheduled in **Tools**, **Sales** ticks this box itself.
 
 A price excl. tax is a price before VAT is added. A price incl. tax is a price with all taxes included. You can enter either one: the other is calculated with the product's **Tax rule**, shown above the table. Only the price excl. tax is saved.
 

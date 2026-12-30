@@ -33,11 +33,11 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/LowStockThreshold.php:61
 ---
 
-Un paramètre de configuration est un réglage technique de la boutique, enregistré sous la forme d'un nom et d'une valeur. Par exemple, `low_stock_threshold` vaut `5` : une déclinaison (une variante d'un produit, par exemple une taille) est signalée en stock faible quand son stock tombe à 5 ou moins, sauf si vous lui avez donné son propre seuil sur la fiche du produit.
+Un paramètre de configuration est un réglage technique de la boutique, enregistré sous la forme d'un nom et d'une valeur. Par exemple, `low_stock_threshold` vaut `5`, donc une déclinaison est signalée en stock faible quand son stock tombe à 5 ou moins, sauf si vous lui avez donné son propre seuil sur la fiche du produit. Une déclinaison est une variante d'un produit, par exemple une taille.
 
 Cette page montre où lire ces réglages et comment en changer un.
 
-**Avant de commencer :** il vous faut un compte administrateur. Beaucoup de réglages ont un écran dédié, plus clair, comme **Informations de la boutique** (voir [Renseigner les informations de sa boutique](/getting-started/store-info/)). Ne passez par cette page que si le réglage n'existe pas ailleurs. Le seuil de stock pris en exemple ici se règle aussi dans **Informations de la boutique**, champ **Seuil de stock bas**.
+**Avant de commencer :** il vous faut un compte administrateur. Beaucoup de réglages ont un écran dédié, plus clair, donc ne passez par cette page que si le vôtre n'existe pas ailleurs. Le seuil pris en exemple ici se règle aussi dans **Informations de la boutique**, champ **Seuil de stock bas** (voir [Renseigner les informations de sa boutique](/getting-started/store-info/)).
 
 ## Étape 1 : ouvrir la liste des paramètres
 
@@ -52,18 +52,18 @@ Le tableau a trois colonnes :
 - **Nom** : le nom technique du paramètre, par exemple `low_stock_threshold`.
 - **Valeur** : le réglage actuel.
 
-Cliquez sur **Nom** ou **Valeur** en haut de la colonne pour trier la liste. Certains paramètres n'apparaissent pas : la case **Masqué dans la liste** est cochée sur leur fiche (voir l'étape 4).
+Cliquez sur **Nom** ou **Valeur** en haut de la colonne pour trier la liste. Certains paramètres n'y apparaissent pas, parce que la case **Masqué dans la liste** est cochée sur leur fiche (voir l'étape 4).
 
 ## Étape 2 : changer une valeur dans la liste
 
 1. Repérez la ligne du paramètre grâce à sa colonne **Objet**.
 2. Cliquez dans la case de la colonne **Valeur** et saisissez la nouvelle valeur, par exemple `10` à la place de `5` pour `low_stock_threshold`.
-3. Si vous changez d'avis avant d'enregistrer, cliquez sur la flèche circulaire à droite de la case : elle remet la valeur d'origine.
+3. Si vous changez d'avis avant d'enregistrer, cliquez sur la flèche circulaire à droite de la case, qui remet la valeur d'origine.
 4. En bas de la page, cliquez sur **Enregistrer les valeurs**.
 
 ![Valeur d'un paramètre modifiée dans la liste](../../../assets/captures/fr/settings/system-variables/inline.png)
 
-Le bouton **Enregistrer les valeurs** enregistre toutes les lignes de la page en une fois : relisez celles que vous avez touchées avant de cliquer.
+Le bouton **Enregistrer les valeurs** enregistre toutes les lignes de la page en une fois, donc relisez celles que vous avez touchées avant de cliquer.
 
 Les valeurs sont des textes bruts. Beaucoup de paramètres attendent `1` pour oui et `0` pour non, ou un nombre. Souvent, la colonne **Objet** donne la forme attendue et ce qui se passe si la valeur est invalide, par exemple « 5 si invalide » pour le seuil de stock.
 
@@ -71,8 +71,8 @@ Les valeurs sont des textes bruts. Beaucoup de paramètres attendent `1` pour ou
 
 Certaines lignes n'ont pas de case dans la colonne **Valeur** :
 
-- Une pastille **.env** devant la valeur signifie que la valeur est imposée par un fichier `.env`, un fichier de réglages du serveur (l'infobulle dit : « Cette variable est remplacée dans un fichier .env. »). Le back-office ne peut pas la changer : la ligne n'a ni bouton de modification ni bouton de suppression. Il faut demander à la personne qui gère le serveur.
-- Une valeur affichée seule, sans case, appartient à un paramètre protégé. Il ne peut pas être supprimé (pas de bouton corbeille) ; sa valeur ne se change pas dans la liste, mais par le bouton en forme de crayon (étape 4).
+- Une pastille **.env** devant la valeur signifie que la valeur est imposée par un fichier `.env`, un fichier de réglages du serveur, comme le rappelle l'infobulle. La ligne n'a donc ni bouton de modification ni bouton de suppression. Pour la changer, adressez-vous à la personne qui gère le serveur.
+- Une valeur affichée seule, sans case, appartient à un paramètre protégé, qui ne peut pas être supprimé. Sa valeur ne se change pas dans la liste, mais par le bouton en forme de crayon (étape 4).
 
 ![Ligne dont la valeur vient d'un fichier .env](../../../assets/captures/fr/settings/system-variables/env.png)
 
@@ -96,7 +96,7 @@ Cliquez sur **Annuler** pour fermer la fenêtre sans rien changer.
 
 ## Étape 5 : ajouter ou supprimer un paramètre
 
-- **Ajouter :** cliquez sur **Ajouter une nouvelle variable**, renseignez **Nom**, **Objet** et **Valeur**, puis cliquez sur **Ajouter cette variable**. Un paramètre que vous créez n'a d'effet que si un module ou le thème de la boutique le lit par son nom : n'en créez un que sur la demande de celui qui l'a développé.
+- **Ajouter :** cliquez sur **Ajouter une nouvelle variable**, renseignez **Nom**, **Objet** et **Valeur**, puis cliquez sur **Ajouter cette variable**. Un paramètre que vous créez n'a d'effet que si un module ou le thème de la boutique le lit par son nom, donc n'en créez un que sur la demande de celui qui l'a développé.
 - **Supprimer :** cliquez sur le bouton en forme de corbeille de la ligne et confirmez. Ne supprimez que les paramètres que vous avez créés vous-même.
 
 ## Le résultat

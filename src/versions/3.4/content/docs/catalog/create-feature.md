@@ -4,7 +4,7 @@ description: Définir une information de fiche technique, comme la matière, et 
 sidebar:
   order: 130
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:catalog/create-feature
   - thelia-templates/default-twig:configuration/index.html.twig:17
@@ -39,10 +39,10 @@ sources:
   - thelia-templates/default-twig:src/Controller/Catalog/ProductAdvancedController.php:1706
   - thelia-templates/flexy:product.html.twig:60
   - thelia-templates/flexy:product.html.twig:76
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:134
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:133
 ---
 
-Une caractéristique est une information sur un produit que le client lit, sans avoir à la choisir : la matière, le poids, le pays de fabrication. Ce tutoriel crée une caractéristique et ses valeurs possibles, qui serviront à remplir la fiche technique de vos produits.
+Une caractéristique est une information sur un produit que le client lit sans avoir à la choisir, comme la matière, le poids ou le pays de fabrication. Ce tutoriel crée une caractéristique et ses valeurs possibles, qui serviront à remplir la fiche technique de vos produits.
 
 **Avant de commencer :** il vous faut un compte administrateur. Ne confondez pas avec une [déclinaison](/catalog/create-attribute/) : le client choisit une déclinaison (taille, couleur) avant d'acheter, alors qu'une caractéristique le renseigne seulement.
 
@@ -62,7 +62,7 @@ La page s'intitule **Gestion des caractéristiques**.
 ![Liste des caractéristiques, bouton Ajouter une caractéristique](../../../assets/captures/fr/catalog/create-feature/list.png)
 
 2. Dans la fenêtre **Créer une nouvelle caractéristique**, saisissez dans **Titre** le nom de l'information, par exemple `Matière`. Ce champ est obligatoire.
-3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : cochée ou non, la nouvelle caractéristique est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 6). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
+3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : qu'elle soit cochée ou non, la nouvelle caractéristique est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 6). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
 4. Cliquez sur **Créer**.
 
 ![Fenêtre Créer une nouvelle caractéristique, titre Poids saisi](../../../assets/captures/fr/catalog/create-feature/modal.png)
@@ -101,7 +101,7 @@ Dans le tableau :
 
 ## Étape 5 : modifier la caractéristique
 
-Le titre, le **Résumé**, la **Description détaillée** et la **Conclusion** (ces trois champs sont facultatifs) se modifient dans le bloc **Général**.
+Le titre, le **Résumé**, la **Description détaillée** et la **Conclusion** se modifient dans le bloc **Général**. Les trois derniers sont facultatifs.
 
 1. Changez le texte voulu.
 2. En bas de la page, cliquez sur **Enregistrer** pour rester sur la page, ou sur **Enregistrer et fermer** pour revenir à la liste. **Fermer** quitte la page sans enregistrer.

@@ -4,7 +4,7 @@ description: Écrire une note sur une commande, pour vous ou pour le client, et 
 sidebar:
   order: 46
 thelia: '3.4'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/add-order-note
   - thelia-templates/default-twig:order/_history_card.html.twig:23
@@ -26,16 +26,16 @@ sources:
   - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2558
   - thelia-templates/flexy:account-order.html.twig:71
   - thelia-templates/flexy:components/Organisms/OrderNotes/Block.html.twig:3
-  - thelia-templates/flexy:translations/messages.fr_FR.yaml:542
+  - thelia-templates/flexy:translations/messages.fr_FR.yaml:537
 ---
 
-Une note est un message écrit à la main sur une commande. Elle sert à garder une trace : « le client a appelé, il veut être livré jeudi ». Vous pouvez aussi l'écrire pour le client, qui la lira dans son compte.
+Une note est un message écrit à la main sur une commande. Elle sert à garder une trace, comme « le client a appelé, il veut être livré jeudi ». Vous pouvez aussi l'écrire pour le client, qui la lira dans son compte.
 
-**Avant de commencer :** ouvrez la commande concernée (voir [Lire le détail d'une commande](/orders/read-order/)). Il faut que votre profil puisse modifier les commandes : sans ce droit, le formulaire de note n'apparaît pas.
+**Avant de commencer :** ouvrez la commande concernée (voir [Lire le détail d'une commande](/orders/read-order/)). Il faut que votre profil puisse modifier les commandes, sinon le formulaire de note n'apparaît pas.
 
 ## Étape 1 : écrire la note
 
-Les notes se trouvent dans le bloc **Historique**, en bas de la fiche. Ce bloc liste aussi, ligne par ligne, ce qui est arrivé à la commande : changement de statut, correction d'adresse, expédition. Le nombre en haut à droite du bloc compte toutes les lignes.
+Les notes se trouvent dans le bloc **Historique**, en bas de la fiche. Ce bloc liste aussi, ligne par ligne, ce qui est arrivé à la commande, comme un changement de statut, une correction d'adresse ou une expédition. Le nombre en haut à droite du bloc compte toutes les lignes.
 
 ![Formulaire d'ajout d'une note](../../../assets/captures/fr/orders/add-order-note/form.png)
 
@@ -43,11 +43,11 @@ Les notes se trouvent dans le bloc **Historique**, en bas de la fiche. Ce bloc l
 2. Cliquez dans le champ **Ajouter une note**.
 3. Tapez votre message, par exemple : `Le client a appelé : il sera absent mardi, livraison à reporter à jeudi.`
 
-Une note contient 2 000 caractères au plus. Le champ ne peut pas rester vide ; une note faite seulement d'espaces est refusée avec le message **Une note ne peut pas être vide.**
+Une note contient 2 000 caractères au plus. Le champ ne peut pas rester vide et une note faite seulement d'espaces est refusée avec le message **Une note ne peut pas être vide.**
 
 ## Étape 2 : choisir qui peut la lire
 
-Par défaut, la note est interne : seuls les administrateurs de la boutique la voient.
+Par défaut, la note est interne, donc seuls les administrateurs de la boutique la voient.
 
 Pour que le client la lise, cochez **Visible par le client**. Écrivez alors comme à un client, par exemple : `Votre commande part jeudi matin.`
 
@@ -55,13 +55,13 @@ Pour que le client la lise, cochez **Visible par le client**. Écrivez alors com
 
 Une note visible par le client apparaît dans son compte, sur la page de la commande, sous le titre **Messages de la boutique**.
 
-Les autres lignes de l'historique (statuts, adresses, e-mails) ne sont pas montrées au client. Une note ne lui envoie pas d'e-mail : il la lit s'il ouvre sa commande.
+Les autres lignes de l'historique (statuts, adresses, e-mails) ne sont pas montrées au client. Une note ne lui envoie pas d'e-mail, donc il ne la voit qu'en ouvrant sa commande.
 
 ## Étape 3 : enregistrer
 
 1. Cliquez sur **Ajouter la note**.
 
-La page se recharge, le message **La note a été ajoutée.** s'affiche et la note est en haut de la liste, la plus récente d'abord. Chaque ligne montre la date et l'identifiant de l'administrateur qui l'a écrite. Une note visible par le client porte l'étiquette **Visible par le client**.
+La page se recharge, le message **La note a été ajoutée.** s'affiche et la note apparaît en haut de la liste, car les lignes les plus récentes viennent en premier. Chaque ligne montre la date et l'identifiant de l'administrateur qui l'a écrite. Une note visible par le client porte l'étiquette **Visible par le client**.
 
 ![Historique avec une note interne et une note visible par le client](../../../assets/captures/fr/orders/add-order-note/timeline.png)
 
@@ -69,14 +69,14 @@ L'historique affiche 10 lignes par page. S'il y en a davantage, des liens de pag
 
 ## Corriger une note
 
-Sous chacune de vos notes, un lien **Modifier la note** ouvre une fenêtre où vous changez le texte et la case **Visible par le client**, puis cliquez sur **Enregistrer**.
+Sous chacune de vos notes, un lien **Modifier la note** ouvre une fenêtre. Changez-y le texte ou la case **Visible par le client**, puis cliquez sur **Enregistrer**.
 
 ![Fenêtre de modification d'une note](../../../assets/captures/fr/orders/add-order-note/edit.png)
 
-La modification remplace le texte : elle ne crée pas de seconde ligne. Des règles la limitent :
+La modification remplace le texte, sans créer de seconde ligne. Des règles la limitent :
 
 - seul l'administrateur qui a écrit la note peut la modifier ;
-- sur une commande **Annulée** ou **Remboursée**, le lien **Modifier la note** disparaît : les notes déjà écrites ne peuvent plus être modifiées. Si la commande a été annulée ou remboursée après l'ouverture de la page, l'enregistrement est refusé avec le message **Cette commande est soldée : ses notes ne sont plus modifiables.** Vous pouvez encore y ajouter une note.
+- sur une commande **Annulée** ou **Remboursée**, le lien **Modifier la note** disparaît, car les notes déjà écrites ne peuvent plus être modifiées. Si la commande a été annulée ou remboursée après l'ouverture de la page, l'enregistrement est refusé avec le message **Cette commande est soldée : ses notes ne sont plus modifiables.** Vous pouvez encore y ajouter une note.
 
 Il n'existe pas de bouton pour supprimer une note.
 
