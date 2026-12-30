@@ -1,5 +1,5 @@
 ---
-translatedFrom: '13d6b1ee7cf6'
+translatedFrom: 'c771b626f364'
 title: Warn of a restock or a price drop
 description: Set up the alerts customers ask for on the product page, and the low stock alerts for you.
 sidebar:
@@ -31,9 +31,9 @@ Below the choice of variant, the **Alerts on this variant** block appears. A cus
 ## Step 1: set up stock alerts
 
 1. In the menu, click **Customers**, then **Stock and price alerts**.
-2. To receive an e-mail yourself when stock runs low, keep **Enabled products stock alert** and **Notify Customers when products are available again** ticked. They are ticked at installation. Despite its label, the second box controls your e-mail, not the customers'.
+2. To receive an e-mail yourself when stock runs low, keep **Enabled products stock alert** and **Email the administrators when the stock of a product reaches the threshold** ticked. They are ticked at installation.
 3. Under **Threshold**, enter the quantity, for example `3`.
-4. Under **Email Address**, enter the recipients, separated by commas without spaces. At least one is required, even though the screen marks the field as optional.
+4. Under **Email Address**, enter the recipients, separated by commas. At least one is required, even though the screen marks the field as optional.
 5. Click **Save**.
 
 ![Stock alert settings](../../../../assets/captures/en/catalog/stock-alerts/settings.png)

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '2b19ed82ec6d'
+translatedFrom: '066b33a241bf'
 title: Create an attribute (size, color)
 description: Define a choice offered to the customer, such as size or color, and the list of its values.
 sidebar:
@@ -62,7 +62,7 @@ The page is titled **Attributes management**. Its breadcrumb, the line of links 
 ![List of attributes, Add a new attribute button](../../../../assets/captures/en/catalog/create-attribute/list.png)
 
 2. In the **Create a new attribute** window, type the name of the choice in **Title**, for example `Size`. This field is required.
-3. The **Add to all product templates** checkbox has no effect for now: whether it is checked or not, the new attribute is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 5). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
+3. Check **Add to all product templates** to add the new attribute to every template that already exists. Leave the box unchecked to choose the templates afterwards (see step 5). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
 4. Click **Create**.
 
 ![Create a new attribute window, title Size entered](../../../../assets/captures/en/catalog/create-attribute/modal.png)

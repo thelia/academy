@@ -1,5 +1,5 @@
 ---
-translatedFrom: '1b1b2f3f9700'
+translatedFrom: '0f2f9429ea13'
 title: Create a product feature (material, weight)
 description: Define a piece of specification information, such as the material, and its possible values.
 sidebar:
@@ -61,7 +61,7 @@ A feature is a piece of information about a product that the customer reads with
 ![List of features, Add a new feature button](../../../../assets/captures/en/catalog/create-feature/list.png)
 
 2. In the **Create a new feature** window, type the name of the information in **Title**, for example `Material`. This field is required.
-3. The **Add to all product templates** checkbox has no effect for now: whether it is checked or not, the new feature is added to every template that already exists. To keep it in some templates only, remove it from the others afterwards (see step 6). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
+3. Check **Add to all product templates** to add the new feature to every template that already exists. Leave the box unchecked to choose the templates afterwards (see step 6). A template is the list of attributes and features that a type of product uses, see [Create a product template](/en/catalog/product-template/).
 4. Click **Create**.
 
 ![Create a new feature window, title Weight entered](../../../../assets/captures/en/catalog/create-feature/modal.png)
