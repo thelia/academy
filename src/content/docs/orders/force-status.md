@@ -4,7 +4,7 @@ description: Changer le statut d'une commande vers un statut que les transitions
 sidebar:
   order: 145
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/force-status
   - thelia-templates/default-twig:order/detail.html.twig:38
@@ -55,7 +55,7 @@ Si le statut que vous voulez n'est pas dans la liste, passez à l'étape suivant
 ## Étape 2 : ouvrir le bloc de forçage
 
 1. Cliquez sur l'onglet **Facturation et livraison**.
-2. Dans le bloc **Gestion de la commande**, cliquez sur **Forcer un statut hors des transitions autorisées** : la ligne s'ouvre et montre une liste et un bouton.
+2. Dans le bloc **Gestion de la commande**, cliquez sur **Forcer un statut hors des transitions autorisées**. La ligne s'ouvre et montre une liste et un bouton.
 
 ![Bloc de forçage d'un statut](../../../assets/captures/fr/orders/force-status/force-block.png)
 
@@ -64,7 +64,7 @@ Cette ligne n'apparaît que si les deux conditions suivantes sont réunies :
 - le statut actuel a des transitions limitées, donc des statuts que la liste du haut ne propose pas ;
 - votre profil a le droit de forcer un statut. Ce droit est la ligne `admin.order.status-force` de l'onglet **Ressources** d'un profil d'administration, colonne **UPDATE** (voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/)).
 
-Sur une commande dont le statut est libre, il n'y a rien à forcer : tous les statuts sont déjà proposés en haut de page.
+Sur une commande dont le statut est libre, il n'y a rien à forcer, car tous les statuts sont déjà proposés en haut de page.
 
 ## Étape 3 : forcer le statut
 
@@ -78,8 +78,8 @@ Le message sous la liste prévient : **Le graphe des transitions est contourné 
 ## Ce que fait le forçage
 
 - Il lève la règle des transitions, pour cette commande et ce changement. Les transitions du statut ne sont pas modifiées.
-- Le reste du changement se passe comme un changement normal : historique de la commande, stock, e-mail d'expédition, numéro de facture. Ces effets sont décrits dans [Faire avancer une commande](/orders/process-order/).
-- Forcer vers **Payée** marque la commande comme payée, que l'argent soit arrivé ou non. Le forçage lève aussi le refus que Thelia oppose à un passage vers un statut payé quand la commande comptait sur une carte cadeau ou un avoir qui n'a pas été débité. Vérifiez le paiement avant.
+- Le reste du changement se passe comme pour un changement normal, avec les mêmes effets sur l'historique de la commande, le stock, l'e-mail d'expédition et le numéro de facture. Ces effets sont décrits dans [Faire avancer une commande](/orders/process-order/).
+- Forcer vers **Payée** marque la commande comme payée, que l'argent soit arrivé ou non. D'habitude, Thelia refuse un statut payé à une commande qui comptait sur une carte cadeau ou un avoir qui n'a pas été débité. Le forçage lève aussi ce refus. Vérifiez le paiement avant.
 
 ## Retrouver les forçages
 

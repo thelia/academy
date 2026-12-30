@@ -1,11 +1,11 @@
 ---
-translatedFrom: '2be1767b9f63'
+translatedFrom: '230cad6fa3a1'
 title: Handle a customer return
 description: Read a return request, accept or refuse it, note the arrival of the parcel and close the file, or open a return yourself.
 sidebar:
   order: 160
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/handle-return
   - thelia-templates/default-twig:src/Controller/Order/OrderReturnController.php:79
@@ -66,7 +66,7 @@ sources:
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:75
 ---
 
-A return is a request from a customer who is sending back a product they already received. This tutorial follows one request from start to finish: you read it, you answer yes or no, you note that the parcel arrived, then you close the file.
+A return is a request from a customer who is sending back a product they already received. This tutorial follows one request from start to finish. You read it, you answer yes or no, you note that the parcel arrived, then you close the file.
 
 **Before you start:** returns must be turned on, see [Turn on product returns](/en/orders/enable-returns/). To complete the reasons offered to the customer, see [Define return reasons](/en/orders/return-reasons/). A request arrives when a customer clicks **Request a return** on their order page, or when you open it yourself (step 6).
 
@@ -79,8 +79,8 @@ In the left menu, click **Orders**, then **Returns**.
 Each line is a request:
 
 - **Order**: the order reference, then the return reference (it starts with `RET`) and the date of the request.
-- **Customer**, **Products** and **Reason**: who sends back what, and why.
-- **Expected resolution**: what the customer wants. The three possible choices are **Refund**, **Credit note** (credit to spend in your store) and **Exchange**.
+- **Customer**, **Products** and **Reason**: who sends back what and why.
+- **Expected resolution**: what the customer wants. The three possible choices are **Refund**, **Credit note**, meaning credit to spend in your store, and **Exchange**.
 - **Status**: where the request stands, see the table below.
 - **Refundable**: the amount the return represents, taxes included.
 
@@ -100,9 +100,11 @@ To find a request, type a return or order reference, a name or an email address 
 | **Received** | The parcel has arrived. | **Mark as settled** |
 | **Refused**, **Settled**, **Expired** | The file is closed. | Nothing: no more buttons |
 
-Only these transitions exist: you cannot skip a status, or go back after a final one.
+Only these transitions exist, so you cannot skip a status or go back after a final one.
 
-A request left at **Requested** without an answer expires by itself after 30 days. The customer receives an e-mail and can ask to return the items again, if the return period allows it. You set the number of days in [Turn on product returns](/en/orders/enable-returns/).
+A request left at **Requested** without an answer can expire by itself. A shop installed with 3.5 does it after 30 days. An updated shop does not until you set a delay.
+
+When it expires, the customer receives an e-mail and can ask to return the items again, if the return period allows it. You set the number of days in [Turn on product returns](/en/orders/enable-returns/).
 
 ## Step 2: read the request
 
@@ -111,9 +113,9 @@ Click the eye icon at the right of the line.
 ![Return in the Requested status](../../../../assets/captures/en/orders/handle-return/detail-requested.png)
 
 - **What happens next**: the buttons for the next step. They change with the status.
-- **Returned items**: each product with the **Requested** quantity, the **Received** quantity (0 until the parcel arrives), its **Unit price** and the **Refundable** amount.
+- **Returned items**: each product with the **Requested** quantity, the **Received** quantity, which stays at 0 until the parcel arrives, its **Unit price** and the **Refundable** amount.
 - **The customer request**: the **Reason** chosen, the **Expected** resolution and the **Comment**.
-- **Refundable amount**: the planned total. It uses the prices actually paid, taxes included, with the share of any discount (a promo code, for example) that applied to the returned products. **Postage included** tells you whether delivery costs are refunded too. **On the received quantities** stays at €0.00 until step 4, then the total recorded on the return is recalculated from what actually arrived.
+- **Refundable amount**: the planned total. It uses the prices actually paid, taxes included, with the share of any discount, a promo code for example, that applied to the returned products. **Postage included** tells you whether delivery costs are refunded too. **On the received quantities** stays at €0.00 until step 4, then the total recorded on the return is recalculated from what actually arrived.
 - **Customer**: the name and email address. **View the order** opens the original order.
 
 ## Step 3: answer the customer
@@ -137,22 +139,22 @@ When the customer's parcel arrives, open the accepted return.
 ![Return in the Accepted status](../../../../assets/captures/en/orders/handle-return/detail-accepted.png)
 
 1. Click **Record the reception**.
-2. In the **Received** column, check the quantity that arrived. It is prefilled with the requested quantity. Lower it if the customer sent back less; it cannot exceed the requested quantity.
+2. In the **Received** column, check the quantity that arrived. It is prefilled with the requested quantity. Lower it if the customer sent back less. It cannot exceed the requested quantity.
 3. In the **Condition** column, choose **Good condition** or **Damaged**.
-4. In the **Put back in stock** column, leave the box ticked if the product can be resold: it then rejoins your stock. Untick it otherwise.
+4. In the **Put back in stock** column, leave the box ticked if the product can be resold and has to go back in stock. Untick it otherwise, because choosing **Damaged** does not untick it.
 5. Click **Record the reception**.
 
 ![Page to record the reception of a return](../../../../assets/captures/en/orders/handle-return/reception.png)
 
 The return moves to **Received** and the refundable amount is recalculated on the received quantities.
 
-The **Put back in stock** box is ticked by default. A store setting, `order_return_restock_mode`, can lock it: set to `auto`, everything received goes back into stock; set to `never`, nothing does. A message at the top of the page says so. You find this setting in **Configuration**, on the **Returns** card, as described in [Turn on product returns](/en/orders/enable-returns/).
+The **Put back in stock** box is ticked by default. A store setting, `order_return_restock_mode`, can lock it. Set to `auto`, everything received goes back into stock, and set to `never`, nothing does. A message at the top of the page says so. You find this setting in **Configuration**, on the **Returns** card, as described in [Turn on product returns](/en/orders/enable-returns/).
 
 If the parcel never arrives, click **Mark as expired** from the accepted return. The file is closed.
 
 ## Step 5: refund and close the file
 
-On a return in the **Received** status, the **Mark as settled** button moves the return to **Settled** and informs the customer. It does not refund anything: it records that you are done. Make the refund first, from the order, as described in [Refund an order's payment](/en/orders/refund-order-payment/). If the customer asked for a credit note, see [Grant a credit note and let customers spend it](/en/orders/pay-with-credit-notes/).
+On a return in the **Received** status, the **Mark as settled** button moves the return to **Settled** and informs the customer. It does not refund anything and only records that you are done. Make the refund first, from the order, as described in [Refund an order's payment](/en/orders/refund-order-payment/). If the customer asked for a credit note, see [Grant a credit note and let customers spend it](/en/orders/pay-with-credit-notes/).
 
 ## Step 6: open a return yourself
 
@@ -170,7 +172,7 @@ If a customer tells you by phone that they are sending a parcel back, you can cr
 
 ![Window to open a return](../../../../assets/captures/en/orders/handle-return/open-return.png)
 
-The button only appears if a product is still returnable on the order. The customer's return deadline does not apply to you: you can open a return even if it has passed. The return then carries the mention **Opened by the merchant**.
+The button only appears if a product is still returnable on the order. The return deadline only applies to the customer, so you can open a return even if it has passed. The return carries the mention **Opened by the merchant**. It starts in the **Requested** status, so you still have to accept it.
 
 ## The result
 

@@ -4,7 +4,7 @@ description: Changer le statut d'une commande, par exemple de Payée à Envoyée
 sidebar:
   order: 30
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/process-order
   - thelia-templates/default-twig:order/detail.html.twig:38-58
@@ -36,7 +36,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Shipping/Service/OrderShipmentManager.php:230
 ---
 
-Le statut d'une commande dit où elle en est : à payer, payée, en préparation, expédiée. Vous le changez à la main au fil du traitement, pour que vous et votre client sachiez où en est la commande.
+Le statut d'une commande dit où elle en est, par exemple à payer, payée, en préparation ou expédiée. Vous le changez à la main au fil du traitement, pour que vous et votre client sachiez où en est la commande.
 
 **Avant de commencer :** il faut au moins une commande dans la boutique. Pour la retrouver, voyez [Suivre ses commandes](/orders/list-orders/).
 
@@ -57,7 +57,7 @@ Le statut se change en haut de la page, sous la référence de la commande.
 2. Ouvrez la liste déroulante. Elle affiche d'abord le statut actuel (ici **Payée**), puis les statuts que vous pouvez choisir.
 3. Cliquez sur le statut voulu, par exemple **Traitement** pour dire que vous préparez le colis.
 
-Les statuts livrés avec Thelia sont **Non payée**, **Payée**, **Traitement**, **Envoyée**, **Annulée**, **Remboursé**, **Partiellement expédiée** et **En attente de capture**. Ce dernier sert quand le prestataire de paiement a autorisé le paiement sans l'encaisser encore : c'est un module de paiement qui y place la commande.
+Les statuts livrés avec Thelia sont **Non payée**, **Payée**, **Traitement**, **Envoyée**, **Annulée**, **Remboursée**, **Partiellement expédiée** et **En attente de capture**. Ce dernier sert quand le prestataire de paiement a autorisé le paiement sans l'encaisser encore. C'est un module de paiement qui y place la commande.
 
 ## Étape 3 : enregistrer le changement
 
@@ -69,13 +69,21 @@ Si le colis part, le tutoriel [Expédier une commande et saisir le suivi du coli
 
 ## Étape 4 : vérifier dans l'historique
 
-Plus bas sur la page, le bloc d'historique garde une ligne par événement de la commande, dont chaque changement de statut. Sur la première capture, il est vide : **Rien n'a encore été enregistré sur cette commande.**
+Plus bas sur la page, le bloc d'historique garde une ligne par événement de la commande, dont chaque changement de statut. Sur la première capture, il est vide et affiche **Rien n'a encore été enregistré sur cette commande.**
 
 ![Historique d'une commande](../../../assets/captures/fr/orders/process-order/history.png)
 
-La seconde capture montre une autre commande, ORD000000000005, expédiée pour l'exemple : le changement de statut y apparaît sur la ligne **Statut : Traitement → Envoyée**, avec l'auteur et la date.
+La seconde capture montre une autre commande, ORD000000000005, expédiée pour l'exemple. Le changement de statut y apparaît sur la ligne **Statut : Traitement → Envoyée**, avec l'auteur et la date.
 
 ![Historique d'une commande expédiée](../../../assets/captures/fr/orders/process-order/history-shipped.png)
+
+## Changer le statut de plusieurs commandes
+
+1. Dans la liste des commandes, cochez les commandes voulues. Une barre apparaît au-dessus de la liste.
+2. Dans la liste **Passer les commandes sélectionnées en**, choisissez le statut.
+3. Cliquez sur **Appliquer**, dans cette barre.
+
+Une commande dont le statut actuel n'autorise pas ce passage est ignorée, et un message donne sa référence.
 
 ## Quels statuts sont proposés
 
@@ -84,9 +92,9 @@ Selon la configuration de la boutique, la liste ne propose pas toujours tous les
 - Tant qu'aucun passage n'est réglé depuis le statut actuel, la commande peut aller vers n'importe quel statut.
 - Dès qu'au moins un passage est réglé depuis ce statut, seuls les statuts autorisés sont listés. Une ligne sous la liste l'indique : **Seuls les statuts autorisés depuis le statut actuel sont proposés.**
 - Si aucun passage n'est autorisé, la liste et le bouton sont grisés et la ligne indique : **Aucune transition n'est autorisée depuis le statut actuel.**
-- **Annulée** n'est pas proposé quand le paiement est autorisé mais pas encore encaissé et que votre profil n'a pas le droit de capturer les paiements : annuler libérerait l'autorisation chez le prestataire. Il ne l'est pas non plus quand le prestataire n'accepte qu'un encaissement et que celui-ci attend encore sa réponse.
+- **Annulée** n'est pas proposé quand le paiement est autorisé mais pas encore encaissé et que votre profil n'a pas le droit de capturer les paiements, car annuler libérerait l'autorisation chez le prestataire. Il ne l'est pas non plus quand le prestataire n'accepte qu'un encaissement et que celui-ci attend encore sa réponse.
 
-Ce réglage n'est pas décrit ici : si un statut dont vous avez besoin manque, demandez à la personne qui administre la boutique.
+Ces passages se règlent statut par statut, voir [Personnaliser les statuts de commande](/orders/order-statuses/). Si vous n'avez pas accès à la configuration, demandez à la personne qui administre la boutique.
 
 ## Ce que déclenche le changement
 

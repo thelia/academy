@@ -4,7 +4,7 @@ description: Choisir les raisons que vos clients peuvent donner quand ils demand
 sidebar:
   order: 155
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/return-reasons
   - thelia-templates/default-twig:configuration/index.html.twig:77
@@ -39,7 +39,7 @@ sources:
   - thelia-templates/flexy:components/Forms/OrderReturn/Request.html.twig:65
 ---
 
-Un motif de retour est la raison que le client choisit dans la liste quand il demande à vous renvoyer un produit, par exemple « Produit défectueux » ou « Taille inadaptée ». Ce choix figure sur chaque demande : vous savez ainsi pourquoi on vous renvoie vos articles.
+Un motif de retour est la raison que le client choisit dans la liste quand il demande à vous renvoyer un produit, par exemple « Produit défectueux » ou « Taille inadaptée ». Ce choix figure sur chaque demande, et vous savez ainsi pourquoi on vous renvoie vos articles.
 
 **Avant de commencer :** les retours doivent être activés, voir [Activer les retours produits](/orders/enable-returns/). Tant qu'ils sont éteints, la carte **Motifs de retour** n'apparaît pas et l'adresse de la liste affiche une page introuvable.
 
@@ -76,7 +76,7 @@ Pour changer l'ordre, faites glisser une ligne avec la poignée à gauche, puis 
 
 ![Fenêtre de création d'un motif de retour](../../../assets/captures/fr/orders/return-reasons/create.png)
 
-Le nouveau motif se place en dernier dans la liste. Le titre est enregistré dans la langue du back-office que vous utilisez à ce moment : pensez à le traduire à l'étape suivante.
+Le nouveau motif se place en dernier dans la liste. Le titre est enregistré dans la langue du back-office que vous utilisez à ce moment, donc pensez à le traduire à l'étape suivante.
 
 ## Étape 4 : modifier ou traduire un motif
 
@@ -87,14 +87,14 @@ Le nouveau motif se place en dernier dans la liste. Le titre est enregistré dan
 
 ![Page de modification d'un motif de retour](../../../assets/captures/fr/orders/return-reasons/edit.png)
 
-Chaque client voit le titre dans la langue de sa boutique : un client en anglais lit `Parcel damaged on arrival`, un client en français lit `Colis abîmé à l'arrivée`. Remplissez donc le titre dans chaque langue de votre boutique.
+Chaque client voit le titre dans la langue de sa boutique. Un client en anglais lit `Parcel damaged on arrival` et un client en français lit `Colis abîmé à l'arrivée`. Remplissez donc le titre dans chaque langue de votre boutique.
 
 Le champ **Description détaillée** sert à vos notes. Le formulaire du client ne l'affiche pas.
 
 ## Étape 5 : retirer un motif
 
 - Pour le cacher sans le perdre, ouvrez-le, décochez **Proposé au client**, puis cliquez sur **Enregistrer**. Les demandes déjà faites le gardent, et vous pouvez le recocher plus tard.
-- Pour le supprimer, cliquez sur l'icône corbeille de la colonne **Actions** et confirmez. Les retours qui l'avaient choisi gardent son libellé : ils ne perdent pas leur motif.
+- Pour le supprimer, cliquez sur l'icône corbeille de la colonne **Actions** et confirmez. Les retours qui l'avaient choisi gardent son libellé et ne perdent donc pas leur motif.
 
 ## Le résultat
 

@@ -1,11 +1,11 @@
 ---
-translatedFrom: '2a103c98daa0'
+translatedFrom: '558d2aeacaac'
 title: Ship an order and enter the tracking number
 description: Record that a parcel has left with its tracking number, and know what the customer receives.
 sidebar:
   order: 40
 thelia: '3.5.0'
-verified: 2026-10-30
+verified: 2026-12-30
 sources:
   - capture:orders/ship-order
   - thelia-templates/default-twig:order/_shipments_tab.html.twig:103-163
@@ -38,6 +38,7 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Order/Service/OrderTrackingUrlResolver.php:207
   - thelia-templates/default-twig:src/Controller/Configuration/ShippingZoneController.php:150
   - thelia-templates/default-twig:configuration/shipping-zone/edit.html.twig:66
+  - thelia-templates/email:order_shipped.html.twig
 ---
 
 A shipment is one parcel leaving your premises, with its carrier and tracking number. You record it so that the order moves to **Sent** and your customer knows the parcel is on its way.
@@ -59,7 +60,7 @@ The **New shipment** block lists the products still to ship.
 
 ![New shipment form](../../../../assets/captures/en/orders/ship-order/new-shipment.png)
 
-1. Read the **Left to ship** column: it is the quantity still to send for each product.
+1. Read the **Left to ship** column, which gives the quantity still to send for each product.
 2. In **Quantity in this shipment**, keep the suggested quantity if everything leaves in the same parcel.
 3. To send in several parcels, enter a smaller quantity. A line left at zero stays to ship.
 
@@ -72,16 +73,16 @@ The field does not accept more than the remaining quantity.
 3. Leave the **Leaves now** box ticked if the parcel leaves today. Untick it to only prepare the parcel.
 4. Click **Create the shipment**.
 
-The tracking number is optional, 100 characters at most. Without a number, the shipment is recorded and the line shows **No tracking number**.
+The tracking number is optional, 100 characters at most. Without a number, the shipment is still recorded and the line shows **No tracking number**.
 
 ## Step 4: ship a prepared parcel
 
-If you unticked **Leaves now**, the parcel is a **Draft**: it has not left yet. When it leaves:
+If you unticked **Leaves now**, the parcel is a **Draft**, because it has not left yet. When it leaves:
 
 1. In the **Shipments** tab, find the parcel's line.
 2. Click **Ship**.
 
-The **Cancel** button on that line drops the draft: its products go back to **Left to ship**.
+The **Cancel** button on that line drops the draft, and its products go back to **Left to ship**.
 
 ## What changes for the order
 
@@ -96,12 +97,14 @@ When the order enters the **Sent** status, the customer receives a shipping e-ma
 
 - the order number;
 - the carrier, if known;
-- the tracking number of the first parcel, if one was entered;
+- the tracking number, if one was entered;
 - a tracking link, if there is a number and the carrier provides one.
+
+When the order left in several parcels, the e-mail lists them one by one, with their carrier, number and link.
 
 The tracking link needs a number and a tracking address. The delivery module builds the address itself or, otherwise, you enter it for that delivery method in **Delivery modes per zone**, in the **Tracking address** field, with `%ID%` in place of the number. Without an address, the customer receives the number without a link.
 
-This e-mail goes out when the order moves to **Sent**. It is not sent again if you correct the tracking number afterwards. To not send it, untick **Send the customer an email when their order is shipped** in [Store information](/en/getting-started/store-info/). This turns off Thelia's e-mail, not the one a delivery module might send on its own.
+This e-mail goes out when the order moves to **Sent**. It is not sent again if you correct the tracking number afterwards. To not send it, untick **Send the customer an email when their order is shipped** in [Store information](/en/getting-started/store-info/). This turns off Thelia's e-mail, but not the one a delivery module might send on its own.
 
 ## Correct the tracking number later
 
@@ -118,6 +121,6 @@ The new number is also copied to the order's first parcel.
 
 The order is **Sent** and the **Shipments** tab lists the parcel with its carrier and tracking number. A parcel that has left is marked **Shipped** with its date. When a tracking link exists, the number is clickable.
 
-The screenshot shows another order, ORD000000000005, shipped for this example with the number `6A12345678901`: its parcel is **Shipped**, with **Custom Delivery** as the carrier.
+The screenshot shows another order, ORD000000000005, shipped for this example with the number `6A12345678901`. Its parcel is **Shipped**, with **Custom Delivery** as the carrier.
 
 ![Shipped parcel with its tracking number](../../../../assets/captures/en/orders/ship-order/shipped.png)

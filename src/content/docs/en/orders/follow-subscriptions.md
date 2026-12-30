@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'f6e93362cbf4'
+translatedFrom: '11d65093564d'
 title: Follow and manage subscriptions
 description: Find the subscriptions of the shop, read their installments and history, then pause, resume, reactivate or cancel them.
 sidebar:
   order: 90
 thelia: '3.5.0'
-verified: 2026-11-16
+verified: 2026-12-30
 sources:
   - capture:orders/follow-subscriptions
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:234
@@ -23,17 +23,24 @@ sources:
   - thelia/thelia:core/lib/Thelia/Domain/Subscription/SubscriptionLifecycle.php:79
   - thelia/thelia:core/lib/Thelia/Domain/Subscription/SubscriptionRetryPolicy.php:28
   - thelia/thelia:core/lib/Thelia/Domain/Subscription/Enum/SubscriptionStatus.php:33
+  - thelia/thelia:core/lib/Thelia/Domain/Subscription/SubscriptionInstallmentBiller.php:169
+  - thelia/thelia:core/lib/Thelia/Domain/Subscription/EventListener/SubscriptionNotificationListener.php:103
+  - thelia/thelia:core/lib/Thelia/Scheduler/TheliaSchedule.php:112
 ---
 
-Each subscription a customer takes has its own sheet: state, next installment, orders already billed, history. It lets you act when a charge fails or when a customer asks.
+Each subscription a customer takes has its own sheet, with its state, next installment, the orders already billed and its history. It lets you act when a charge fails or when a customer asks.
 
-**Before you start:** plans exist on a product (see [Sell a product by subscription](/en/catalog/sell-by-subscription/)) and at least one customer has subscribed. Your profile needs the **Subscriptions** right (code `admin.subscription` in the resource list of a profile). The right is granted profile by profile: an existing profile does not have it until it is given.
+**Before you start:** plans exist on a product (see [Sell a product by subscription](/en/catalog/sell-by-subscription/)) and at least one customer has subscribed. Your profile needs the **Subscriptions** right, whose code is `admin.subscription` in the resource list of a profile. The right is granted profile by profile, and an existing profile does not have it until it is given.
 
 ## How the shop charges
 
 Each installment is an ordinary order, with its own reference, invoice and e-mail. The shop places it and charges it by itself on the planned date, to the payment method the customer stored.
 
-If a charge is declined, the shop tries again after 2 days, up to 3 declined charges. Then the subscription becomes **Suspended** and nothing is charged until someone acts. A developer can change these two values.
+If a charge is declined, the shop tries again after 2 days, up to 3 declined charges. Then the subscription becomes **Suspended**, the order of the installment is cancelled and nothing is charged until someone acts. A developer can change these two values.
+
+The customer receives an e-mail when a charge is declined and will be tried again, when the subscription is suspended and when it is cancelled. The shop receives one at the suspension.
+
+The charges are made by a [scheduled task](/en/settings/scheduled-tasks/) on your server, every 15 minutes at installation. Ask your developer to check that it runs.
 
 ## Step 1: open the list
 
@@ -67,7 +74,7 @@ Open a subscription. The sheet gathers:
 - **Terms taken with the subscription**: period, price, quantity, number of installments and commitment, as the customer took them;
 - **Dates**: current period, next billing and, for a declined payment, the next retry;
 - **Installments**: each installment with its date, state, order, the number of charges tried and the last error;
-- **History**: each change of state, with who made it: the customer, an administrator or the shop.
+- **History**: each change of state and its author, who is the customer, an administrator or the shop.
 
 ![Sheet of a subscription with a failed payment, action buttons outlined](../../../../assets/captures/en/orders/follow-subscriptions/detail.png)
 
@@ -78,16 +85,16 @@ The buttons at the top of the sheet depend on the state of the subscription. You
 | Button | When | Effect |
 |---|---|---|
 | **Pause** | Active subscription whose plan allows a pause | Nothing is charged during the pause. |
-| **Resume** | Paused subscription | Billed again at the end of the current period. If it is already over, the installment is charged at once. |
-| **Reactivate** | Suspended subscription or one whose payment failed | The failed installment is charged again now. The subscription becomes active when the charge is paid. |
-| **Cancel the subscription** | Subscription that is neither cancelled nor ended | The customer is served until the end of the paid period, or of the commitment, then the subscription ends. |
+| **Resume** | Paused subscription | Billed again at the end of the current period. If it is already over, the installment is charged at the next run of the scheduled task. |
+| **Reactivate** | Suspended subscription or one whose payment failed | The failed installment is charged again now. The subscription becomes active when the charge is paid. After a suspension, a new period starts that day. |
+| **Cancel the subscription** | Subscription that is neither cancelled nor ended | The customer is served until the end of the paid period, or of the commitment, then the subscription ends. The installments left in the commitment are still charged. |
 
 1. Click the button you need.
 2. Read the confirmation window, then confirm.
 
 ![Confirmation window of the cancellation](../../../../assets/captures/en/orders/follow-subscriptions/cancel.png)
 
-A cancellation is final. An action the state refuses comes back with a message and changes nothing.
+A cancellation is final. If the state of the subscription does not allow an action, a message says so and nothing changes.
 
 ## The result
 

@@ -1,11 +1,11 @@
 ---
-translatedFrom: '111c914da48d'
+translatedFrom: '91a8f98efdcf'
 title: Refund an order's payment
 description: Give a customer back all or part of what they paid from the order page, or record a refund made by cheque or bank transfer.
 sidebar:
   order: 85
 thelia: '3.5'
-verified: 2026-11-27
+verified: 2026-12-30
 sources:
   - thelia/thelia:CHANGELOG.md:53
   - thelia/thelia:CHANGELOG.md:55
@@ -44,9 +44,9 @@ This page shows how to give money back to a customer from their order page, with
 
 1. In the left-hand menu, click **Orders**, then open the order.
 2. In the right-hand column, find the **Payment** card.
-3. Read **Refunded** and **Left to refund**: the total already given back and what can still be given back.
+3. Read **Refunded** and **Left to refund**, which are the total already given back and what can still be given back.
 
-What is left to refund is what was collected, minus what was already refunded. It is read in the payment journal (see [Follow an order's payments](/en/orders/payment-journal/)), not in the order total.
+What is left to refund is what was collected, minus what was already refunded. It is read in the payment journal (see [Follow an order's payments](/en/orders/payment-journal/)), not in the order total. An order paid before the update to 3.4 has no journal, so no refund button appears on it.
 
 ## Step 2: refund through the provider
 
@@ -59,13 +59,13 @@ When the payment module can refund, the button is called **Refund**.
 5. Write a **Comment (optional)** of 255 characters at most if you need one.
 6. Click **Refund now**.
 
-The shop refuses a zero amount, a negative amount, or one above what is left to refund. Some providers give a payment back in full only, as long as it has not yet been passed on to the bank. The window says so (**For now the provider gives this payment back in full only.**) and the amount cannot be edited.
+The shop refuses a zero amount, a negative amount, or one above what is left to refund. Some providers give a payment back in full only, as long as it has not yet been passed on to the bank. The window then shows **For now the provider gives this payment back in full only.** and the amount cannot be edited.
 
-If you click twice, only one refund goes out: the button locks when you submit. The shop also refuses to refund the same amount twice within a minute.
+If you click twice, only one refund goes out, because the button locks when you submit. The shop also refuses to refund the same amount twice within a minute.
 
 ## Step 3: record a refund made another way
 
-When the payment module cannot refund, for example for a payment by cheque or bank transfer, the button is called **Record a refund**.
+When the payment module cannot refund, for example for a payment by cheque or bank transfer, the button is called **Record a refund**. This is also the case for [Stripe](/en/payment-delivery/stripe-payment/) and [PayPal](/en/payment-delivery/paypal-payment/).
 
 1. First make the refund by whatever means you choose (bank transfer, new cheque).
 2. Click **Record a refund**. A warning reminds you that no money is sent.
@@ -76,7 +76,7 @@ The journal line is called **Refund made outside the provider**. It counts in th
 
 ## Step 4: grant the right to refund
 
-Refunding is a right of its own, **Order payment refund**. After the update to 3.5, no profile has it: only the super-administrator can refund. Add this right, with create access, to the profiles that need to refund.
+Refunding is a right of its own, **Order payment refund**. After the update to 3.5, no profile has it, and only the super-administrator can refund. Add this right, with create access, to the profiles that need to refund.
 
 Without this right, an administrator sees the totals but not the button, and the request is refused.
 
@@ -84,7 +84,7 @@ Without this right, an administrator sees the totals but not the button, and the
 
 - **Refund accepted.** A message shows the amount, and the provider's reference if there is one. For a refund recorded by hand, the message gives the amount alone. The line appears in the journal.
 - **Partial refund.** The order stays **Paid**. **Left to refund** goes down by the amount given back.
-- **Everything collected given back.** A **Paid** order becomes **Refunded**. If an action that emails the customer is set on that status, it runs as it does for any status change.
+- **Everything collected given back.** A paid, processing or sent order becomes **Refunded**. The items not shipped yet then go back in stock. Those already sent go back when you record the reception of their return. If an action that emails the customer is set on that status, it runs as it does for any status change. An order partly paid by a gift card or a credit note keeps its status.
 - **Provider refusal or no answer.** No success message appears. The journal line is **Failed** or **Pending**, and the order does not change.
 
 ## The result

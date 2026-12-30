@@ -1,11 +1,11 @@
 ---
-translatedFrom: '54e4327f9171'
+translatedFrom: 'ab00a2dc3901'
 title: Read the searches made on your shop
 description: See what your visitors type into the shop search, spot the searches that find nothing, create a synonym or a redirection, export the report and adjust the log.
 sidebar:
   order: 120
 thelia: '3.5'
-verified: 2026-12-04
+verified: 2026-12-30
 sources:
   - capture:orders/read-search-report
   - thelia-templates/default-twig:configuration/index.html.twig:134
@@ -55,15 +55,17 @@ sources:
   - thelia/thelia:setup/update/sql/3.5.0.sql:789
   - thelia-templates/flexy:components/Layouts/Subheader/Search.php:41
   - thelia-templates/flexy:src/Service/ProductSearch.php:133
+  - thelia-templates/default-twig:configuration/search_synonym/list.html.twig
+  - thelia-templates/default-twig:configuration/search_redirect/list.html.twig
 ---
 
-The search log keeps track of what your visitors type into the shop search. It tells you what they look for and, above all, what they look for without finding it: a "rug" you do not sell, or a "couch" you sell under the name "sofa".
+The search log keeps track of what your visitors type into the shop search. It tells you what they look for and, above all, what they look for without finding it, like a "rug" you do not sell, or a "couch" you sell under the name "sofa".
 
 **Before you start:** you need the right to read the search log (`admin.search.log`). Without it, the menu entries and the dashboard card do not appear. The log only holds the searches made since it was put into service, nothing about earlier searches. It counts the searches a visitor submits with the search of the Flexy theme. The suggestions shown while the visitor is still typing are not counted.
 
 ## Step 1: glance at the dashboard
 
-1. In the left menu, click **Dashboard**.
+1. In the left menu, click **Home**. The **Dashboard** opens.
 2. Find the **Searches of the last 7 days** card.
 
 ![Searches of the last 7 days card, with the link to the searches without results outlined](../../../../assets/captures/en/orders/read-search-report/dashboard.png)
@@ -90,7 +92,7 @@ The **Search report** screen opens with two tabs: **Searched terms** and **Searc
 
 ![Period buttons outlined](../../../../assets/captures/en/orders/read-search-report/period.png)
 
-The language filter and the term filter apply to both tabs. If you see nothing, check them: the screen says so with **No search of the period matches this language or this term.**
+The language filter and the term filter apply to both tabs. When they leave no term, the screen shows **No search of the period matches this language or this term.**
 
 ## Step 4: read the searched terms
 
@@ -112,12 +114,12 @@ Two reading precautions, also given under the table:
 - **Added to cart** is a minimum. A search made before the visit had a session, the first one of a new visitor for instance, is never linked to an addition to the cart.
 - A term that was not searched over the period is not listed.
 
-If the previous period goes back further than the time the log keeps its searches, the **Trend** column has no figure: the screen writes **No trend: the previous period goes back further than the search log keeps its searches.**
+If the previous period goes back further than the time the log keeps its searches, the **Trend** column has no figure. The screen writes **No trend: the previous period goes back further than the search log keeps its searches.**
 
 ## Step 5: find what your visitors look for without finding it
 
 1. Click the **Searches without results** tab.
-2. Read the list: the terms most often without results are at the top.
+2. Read the list, which starts with the terms most often without results.
 
 ![Table of the searches without results, with the action buttons](../../../../assets/captures/en/orders/read-search-report/without-results.png)
 
@@ -130,12 +132,12 @@ A search without results is not always a gap in your catalog. It often shows a w
 There are two buttons at the end of the row, in the **Actions** column. Hold the mouse over them to read their name.
 
 - **Create a synonym**: tell the search that this word means the same as another. For "canape", for example, the equivalent terms "canapé" or "sofa".
-- **Create a redirection**: send those who type this word to a page of the shop. For "tapis", for example, the closest category.
+- **Create a redirection**: send those who type this word to a page of the shop. For "rug", for example, the closest category.
 
 These buttons need the right to create in the configuration.
 
 1. Click the button you want.
-2. In the **New synonyms** window (or **New redirection**), the **Term** is already filled in, with its **Language**. Complete the form: for a synonym, one equivalent term per line in **Equivalent terms**.
+2. In the **New synonyms** window (or **New redirection**), the **Term** is already filled in, with its **Language**. Complete the form. For a synonym, enter one equivalent term per line in **Equivalent terms**.
 3. Click **Create**.
 
 ![New synonyms window, term already filled in, Create button outlined](../../../../assets/captures/en/orders/read-search-report/synonym.png)
@@ -148,6 +150,14 @@ With the **Both directions** box ticked, searching for one of the equivalent ter
 2. Click **Export**.
 
 You receive a CSV file of the tab displayed, with the same filters, on all the rows and not only on the page displayed. It opens in a spreadsheet. The language is written there as a code, for example `en_US`.
+
+## Manage the list of synonyms and redirections
+
+The synonyms and redirections already created are in **Configuration**, **Search** group, under **Search synonyms** and **Search redirections**. Each screen has one list per language.
+
+- Edit or delete a row with the buttons at the end of the row.
+- Create an entry without going through the report with **Add a synonym** or **Add a redirection**.
+- Add many at once with **Import**, from a CSV file of 1 MB at most, separated by semicolons.
 
 ## Adjust the log
 
@@ -165,11 +175,11 @@ Three settings are in **Configuration**, **Technical** group, on the **Configura
 
 ## What the log does not keep
 
-The log notes neither the visitor, nor their address, nor their account: only the term, the language, the number of products found and the date. A visitor can still type personal data by mistake. A search that contains an e-mail address, a phone number, a bank card number or an IBAN is not written.
+The log notes neither the visitor, nor their address, nor their account. It only notes the term, the language, the number of products found and the date. A visitor can still type personal data by mistake. A search that contains an e-mail address, a phone number, a bank card number or an IBAN is not written.
 
-The filter has two limits: a foreign phone number written without its country code, and a card number stuck to its security code, are not recognised. Remember to note the retention time in your register of personal data processing.
+The filter has two limits. It recognizes neither a foreign phone number written without its country code nor a card number stuck to its security code. Remember to note the retention time in your register of personal data processing.
 
-The log keeps no more than 30 searches per minute for the same visitor address: a person or a robot that runs hundreds of searches does not fill the report.
+The log keeps no more than 30 searches per minute for the same visitor address, so a person or a robot that runs hundreds of searches does not fill the report.
 
 ## The result
 

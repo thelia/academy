@@ -1,11 +1,11 @@
 ---
-translatedFrom: '1685f6985184'
+translatedFrom: 'cec3e0aae985'
 title: Force a status outside the allowed transitions
 description: Change an order to a status that the transitions you set do not allow, and find the trace of that forced change.
 sidebar:
   order: 145
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:orders/force-status
   - thelia-templates/default-twig:order/detail.html.twig:38
@@ -56,7 +56,7 @@ If the status you want is not in the list, go to the next step. For a normal cha
 ## Step 2: open the force block
 
 1. Click the **Invoice and Delivery** tab.
-2. In the **Order management** block, click **Force a status outside the allowed transitions**: the line opens and shows a list and a button.
+2. In the **Order management** block, click **Force a status outside the allowed transitions**. The line opens and shows a list and a button.
 
 ![Block for forcing a status](../../../../assets/captures/en/orders/force-status/force-block.png)
 
@@ -65,7 +65,7 @@ This line appears only if both of the following conditions are met:
 - the current status has limited transitions, so there are statuses that the list at the top does not offer;
 - your profile is allowed to force a status. This right is the `admin.order.status-force` row in the **Resources** tab of an administrator profile, **UPDATE** column (see [Limit access with an administrator profile](/en/settings/admin-profiles/)).
 
-On an order whose status is free, there is nothing to force: every status is already offered at the top of the page.
+On an order whose status is free, there is nothing to force, because every status is already offered at the top of the page.
 
 ## Step 3: force the status
 
@@ -79,8 +79,8 @@ The message under the list warns: **The transition graph is bypassed for this or
 ## What forcing does
 
 - It lifts the transition rule, for this order and this change. The status transitions themselves are not modified.
-- The rest of the change happens as in a normal change: order history, stock, shipping e-mail, invoice number. These effects are described in [Move an order forward](/en/orders/process-order/).
-- Forcing to **Paid** marks the order as paid, whether or not the money has arrived. Forcing also lifts the refusal Thelia raises when an order moves to a paid status while it relied on a gift card or a credit note that has not been debited. Check the payment first.
+- The rest of the change happens as in a normal change, with the same effects on the order history, the stock, the shipping e-mail and the invoice number. These effects are described in [Move an order forward](/en/orders/process-order/).
+- Forcing to **Paid** marks the order as paid, whether or not the money has arrived. Thelia normally refuses to move an order to a paid status when the order relied on a gift card or a credit note that has not been debited. Forcing lifts that refusal too. Check the payment first.
 
 ## Find the forced changes
 

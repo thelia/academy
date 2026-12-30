@@ -4,7 +4,7 @@ description: Faire envoyer un export par e-mail, à jour et à l'heure choisis, 
 sidebar:
   order: 70
 thelia: '3.5.0'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - capture:orders/schedule-email-reports
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:367
@@ -62,6 +62,8 @@ sources:
   - thelia/thelia:core/lib/Thelia/Config/Resources/parameters/messenger.php:53
   - thelia/thelia:core/lib/Thelia/Command/ReportSendDueCommand.php:169
   - thelia/thelia:setup/update/sql/3.4.0.sql:858
+  - thelia/thelia:core/lib/Thelia/Domain/DataTransfer/Export/MailableReportInterface.php
+  - thelia-templates/default-twig:assets/controllers/bo-report-period_controller.js
 ---
 
 Un rapport programmé est un export que la boutique lance et envoie par e-mail toute seule, par exemple le lundi matin. Vous recevez les ventes de la semaine sans ouvrir le back-office.
@@ -75,9 +77,9 @@ Un export est un fichier de données de votre boutique, comme la liste des comma
 1. Dans le menu de gauche, cliquez sur **Statistiques**.
 2. Cliquez sur **Rapports programmés**.
 
-![Menu Outils, avec Rapports programmés sous Exporter](../../../assets/captures/fr/orders/schedule-email-reports/menu.png)
+![Menu du back-office, avec l'entrée Rapports programmés](../../../assets/captures/fr/orders/schedule-email-reports/menu.png)
 
-L'écran liste vos rapports. Une ligne par rapport : son nom, l'export, le rythme et le nombre de destinataires. Le tableau défile vers la droite : les colonnes **Actif**, **Dernier envoi** et **Nouvelles tentatives en attente** s'y trouvent aussi.
+L'écran liste vos rapports, un par ligne, avec le nom, l'export, le rythme et le nombre de destinataires. Faites défiler le tableau vers la droite pour voir les colonnes **Actif**, **Dernier envoi** et **Nouvelles tentatives en attente**.
 
 ![Liste des rapports programmés, avec le bouton Nouveau rapport encadré](../../../assets/captures/fr/orders/schedule-email-reports/list.png)
 
@@ -86,13 +88,13 @@ Sur une ligne, l'interrupteur de la colonne **Actif** arrête ou relance un rapp
 ## Étape 2 : créer le rapport
 
 1. Cliquez sur **Nouveau rapport**.
-2. Dans **Nom du rapport**, saisissez par exemple `Chiffre d’affaires du mois`. Ce nom sert d'objet à l'e-mail.
+2. Dans **Nom du rapport**, saisissez par exemple `Chiffre d'affaires du mois`. Ce nom sert d'objet à l'e-mail.
 3. Dans **Export**, choisissez l'export à envoyer, par exemple **Commandes complètes**.
 4. Dans **Période couverte**, choisissez ce que le rapport contient, par exemple **Le mois précédent**.
 
 ![Formulaire d'un nouveau rapport, rempli pour un envoi le 1er de chaque mois à 08:00](../../../assets/captures/fr/orders/schedule-email-reports/form.png)
 
-La période est relative au jour d'envoi. Cinq choix :
+La période est relative au jour d'envoi. Cinq choix sont proposés :
 
 - **Hier**
 - **Les 7 derniers jours**
@@ -100,7 +102,7 @@ La période est relative au jour d'envoi. Cinq choix :
 - **Le mois précédent**
 - **Le mois en cours (jusqu'à hier)**
 
-Certains exports n'ont pas de plage de dates : l'écran les liste sous le champ, avec **Sans plage de dates**. Ils envoient toujours toutes leurs données, quelle que soit la période.
+Certains exports n'ont pas de plage de dates. L'écran les liste sous le champ, avec **Sans plage de dates**. Quand vous choisissez un de ces exports, le champ **Période couverte** disparaît, car la période ne s'y applique pas.
 
 ## Étape 3 : choisir le rythme
 
@@ -110,7 +112,7 @@ Certains exports n'ont pas de plage de dates : l'écran les liste sous le champ,
 4. Dans **Envoyé à partir de**, choisissez l'heure, par exemple 08:00. C'est l'heure du serveur.
 5. Dans **Langue du courriel et du fichier**, choisissez la langue, par exemple **Français**.
 
-Le rapport ne part pas à l'heure pile : il part au premier passage du planificateur après cette heure (voir l'étape 7). Le planificateur de la boutique passe toutes les 15 minutes par défaut.
+Le rapport part au premier passage du planificateur après cette heure, donc pas à l'heure pile (voir l'étape 7). Le planificateur de la boutique passe toutes les 15 minutes par défaut.
 
 ## Étape 4 : choisir les destinataires
 
@@ -122,14 +124,14 @@ Le rapport ne part pas à l'heure pile : il part au premier passage du planifica
 
 ![Destinataires : un administrateur coché, une autre adresse saisie et la confirmation cochée](../../../assets/captures/fr/orders/schedule-email-reports/recipients.png)
 
-Un rapport contient les chiffres de vente : n'envoyez-le qu'aux personnes qui peuvent les lire. Il faut au moins un destinataire. Une adresse mal écrite est signalée avant l'enregistrement.
+Un rapport contient les chiffres de vente, donc n'envoyez-le qu'aux personnes qui peuvent les lire. Il faut au moins un destinataire. Une adresse mal écrite est signalée avant l'enregistrement.
 
 ## Étape 5 : envoyer le rapport tout de suite
 
 Pour vérifier le contenu sans attendre l'heure prévue :
 
 1. Dans la liste, cliquez sur le bouton en forme d'enveloppe de la ligne du rapport.
-2. Lisez la fenêtre **Envoyer le rapport maintenant** : le rapport part sur sa période habituelle, à tous ses destinataires.
+2. Lisez la fenêtre **Envoyer le rapport maintenant**. Le rapport part sur sa période habituelle, à tous ses destinataires.
 3. Cliquez sur **Envoyer maintenant**.
 
 ![Fenêtre Envoyer le rapport maintenant](../../../assets/captures/fr/orders/schedule-email-reports/send-now.png)
@@ -140,34 +142,34 @@ L'écran affiche ensuite combien de destinataires l'ont reçu, combien ont écho
 
 L'objet de l'e-mail est le nom du rapport, suivi des dates de la période. Le texte rappelle la période et l'export. Le fichier CSV suit, joint ou en lien (étape suivante).
 
-Pour deux exports, l'e-mail s'ouvre sur des chiffres clés :
+Pour certains exports, l'e-mail s'ouvre sur des chiffres clés. C'est le cas des ventes par catégorie, par produit et par client, du journal des ventes, du récapitulatif des taxes, du surstock, des cohortes, de la valeur vie et des segments de clients, et de ces deux exports :
 
 - **Commandes complètes** : **Commandes**, **Commandes payées**, **Chiffre d'affaires TTC** et **Panier moyen**. Le panier moyen est le chiffre d'affaires divisé par le nombre de commandes payées.
 - **Entonnoir de conversion** : **Paniers créés**, **Commandes créées**, **Commandes payées** et **Commandes payées sur commandes créées**.
 
-Les autres exports n'ont pas de chiffres clés : l'e-mail porte le fichier seul. Quand la période ne contient aucune donnée, l'e-mail le dit et ne joint aucun fichier.
+Pour les autres exports, l'e-mail ne donne aucun chiffre clé, seulement le fichier. Quand la période ne contient aucune donnée, l'e-mail le dit et ne joint aucun fichier.
 
 ## Étape 6 : régler la remise du fichier
 
-Un fichier trop gros ne passe pas toujours en pièce jointe. La boutique l'envoie alors sous forme de lien de téléchargement.
+Un fichier trop gros ne passe pas toujours en pièce jointe, donc la boutique l'envoie sous forme de lien de téléchargement.
 
 ![Carte Remise du fichier, avec 5 Mo et 3 jours](../../../assets/captures/fr/orders/schedule-email-reports/delivery.png)
 
 1. Dans **Taille maximale d'un fichier envoyé en pièce jointe (Mo)**, saisissez la taille limite, par exemple 5. Au-delà, le fichier part en lien. Avec 0, tous les rapports partent en lien. La valeur maximale est 100.
-2. Dans **Durée de vie d'un lien de téléchargement (jours)**, saisissez la durée, par exemple 3. Elle va de 1 à 14 jours. Passé ce délai, le lien ne marche plus : l'e-mail indique la date d'expiration.
+2. Dans **Durée de vie d'un lien de téléchargement (jours)**, saisissez la durée, par exemple 3. Elle va de 1 à 14 jours. Passé ce délai, le lien ne marche plus. L'e-mail indique la date d'expiration.
 3. Cliquez sur **Enregistrer** sous ces deux champs.
 
 Les réglages de départ sont 5 Mo et 3 jours. Ils valent pour tous les rapports.
 
 ## Étape 7 : faire partir les rapports automatiquement
 
-Les rapports ne partent pas d'eux-mêmes : le serveur doit lancer régulièrement la recherche des rapports à envoyer. La carte **Comment les rapports partent** indique ce qu'il faut régler. Transmettez-la à la personne qui gère votre serveur.
+Les rapports ne partent pas d'eux-mêmes, car le serveur doit lancer régulièrement la recherche des rapports à envoyer. La carte **Comment les rapports partent** indique ce qu'il faut régler. Transmettez-la à la personne qui gère votre serveur.
 
 ![Carte Comment les rapports partent, avec le planificateur et la crontab](../../../assets/captures/fr/orders/schedule-email-reports/scheduling.png)
 
-Deux façons, au choix :
+Il y a deux façons de faire, au choix :
 
-- **Le planificateur de la boutique.** Il cherche les rapports à envoyer selon l'expression affichée, `*/15 * * * *` au départ (toutes les 15 minutes). Il ne tourne que tant que le worker de la boutique tourne : la commande est affichée sur la carte.
+- **Le planificateur de la boutique.** Il cherche les rapports à envoyer selon l'expression affichée, `*/15 * * * *` au départ (toutes les 15 minutes). Il ne tourne que tant que le worker de la boutique tourne. La commande est affichée sur la carte.
 - **La crontab du serveur.** La carte affiche aussi **Crontab du serveur** et la ligne à ajouter à la crontab si le worker ne tourne pas.
 
 Si le module WebScheduler est actif, la carte propose à la place **Tâche WebScheduler**. Le bouton **Préparer la tâche WebScheduler** crée la tâche, et la carte donne l'adresse à appeler depuis les tâches planifiées de l'hébergeur.
