@@ -1,11 +1,11 @@
 ---
-translatedFrom: '34580d757b15'
+translatedFrom: 'cfa4be68a5a4'
 title: Order from a supplier and receive the goods
 description: Prepare a purchase order, send it to the supplier by e-mail, note its confirmation, then receive the goods to bring your stock up to date.
 sidebar:
   order: 200
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:purchasing/order-from-supplier
   - thelia-templates/default-twig:purchasing/supplier-order/list.html.twig:50
@@ -56,7 +56,7 @@ For example, you order 4 blue Nigel sofas from Maison Dupont, and they arrive in
 
 ![New supplier order window, with the supplier chosen](../../../../assets/captures/en/purchasing/order-from-supplier/create.png)
 
-The order is written in the currency of the supplier. It has a reference and the **Draft** state: nothing is sent yet. The **To order** screen also creates these drafts for you (see [Know what to order](/en/purchasing/know-what-to-order/)).
+The order is written in the currency of the supplier. It has a reference and the **Draft** state: nothing is sent yet. The **To order** screen also creates these drafts for you (see [Know what to order](/en/purchasing/know-what-to-order/)). The shop can also create them at each sale, as the same page explains.
 
 ## Step 2: add the articles
 
@@ -66,9 +66,9 @@ The order is written in the currency of the supplier. It has a reference and the
 
 ![Draft order, with the article search field highlighted](../../../../assets/captures/en/purchasing/order-from-supplier/draft.png)
 
-The supplier reference and the price come from the link of the combination. The quantity is raised to the minimum of the supplier, then rounded up to its pack: if you ask for 3 pieces from a supplier that sells by 2, the row carries 4.
+The supplier reference and the price come from the link of the combination. The quantity is raised to the minimum of the supplier, then rounded up to its pack. If you ask for 3 pieces from a supplier that sells by 2, the row carries 4.
 
-Under the rows, the total excluding taxes updates. When the supplier has a minimum order, a message warns you that you are under it: the order can still be sent. With a free shipping threshold, the screen shows what is left to reach it.
+Under the rows, the total excluding taxes updates. When the supplier has a minimum order, a message warns you that you are under it, but the order can still be sent. With a free shipping threshold, the screen shows what is left to reach it.
 
 ## Step 3: send the purchase order
 
@@ -80,13 +80,15 @@ Under the rows, the total excluding taxes updates. When the supplier has a minim
 
 ![Send the purchase order window](../../../../assets/captures/en/purchasing/order-from-supplier/send.png)
 
-The purchase order goes as a PDF to the supplier's **Order e-mail** address. The order moves to **Sent**, with its sending date, and the expected arrival date is computed: the lead time of the supplier, not counting its closures.
+The purchase order goes as a PDF to the supplier's **Order e-mail** address. The order moves to **Sent**, with its sending date, and the expected arrival date of each row is computed. The shop takes the own lead time of the row, else the one of the supplier, else the default lead time of the shop. The closure days of the supplier are not counted.
 
-Without an order e-mail, sending is refused: add it on the supplier sheet. If you placed the order another way (phone, supplier portal), click **Mark as sent**: the order changes state without sending any e-mail.
+If you entered and saved a date in **Expected on** before sending, all the rows take that date instead.
+
+Without an order e-mail, sending is refused and you need to add it on the supplier sheet. If you placed the order another way (phone, supplier portal), click **Mark as sent**. The order changes state without sending any e-mail.
 
 ## Step 4: note the supplier's confirmation
 
-When the supplier confirms, note its quantities and dates: the shop uses them to know what is coming and when.
+When the supplier confirms, note its quantities and dates, because the shop uses them to know what is coming and when.
 
 1. In the **Confirmation of the supplier** block, click **Show**.
 2. Fill in the **Date of the acknowledgement** and the **Reference of the acknowledgement**.
@@ -95,12 +97,12 @@ When the supplier confirms, note its quantities and dates: the shop uses them to
 
 ![Confirmation of the supplier block opened, with the confirmed date of a row](../../../../assets/captures/en/purchasing/order-from-supplier/confirmation.png)
 
-A row expects the confirmed quantity, or the ordered one when nothing is confirmed, minus what is already received. Its arrival date is the confirmed date, and the row carries the **Confirmed** tag.
+A row expects the confirmed quantity, or the ordered one when nothing is confirmed, minus what is already received. Its arrival date is the confirmed date. When this date differs from the planned one, the row carries the **Confirmed** tag.
 
 ## Step 5: receive the goods
 
 1. Open the order in **Supplier orders**.
-2. In the **Reception** block, type on each row what arrived in **Received now**. You can also scan an EAN code: each scan adds one piece to the row.
+2. In the **Reception** block, type on each row what arrived in **Received now**. You can also scan an EAN code, and each scan adds one piece to the row.
 3. Click **Receive**.
 
 If everything arrived, click **Receive everything**.
@@ -119,11 +121,11 @@ For example, you have 100 pieces at €3.00 and you receive 10 at €4.50. The c
 
 The box only appears with the right to change purchase prices.
 
-The stock of the combinations goes up by what you typed. You can type more than expected: the surplus is accepted. Each reception is dated and signed in the **Receptions** block.
+The stock of the combinations goes up by what you typed. You can type more than expected, because the surplus is accepted. Each reception is dated and signed in the **Receptions** block.
 
 ![Receptions block: date, person, rows and state](../../../../assets/captures/en/purchasing/order-from-supplier/received.png)
 
-To undo a typing mistake, click **Cancel the last reception**: it takes the added stock back out, even if it has been sold since, and puts the order back in the state it was in. The cost from before the reception comes back too, unless it has changed since.
+To undo a typing mistake, click **Cancel the last reception**. It takes the added stock back out, even if it has been sold since, and puts the order back in the state it was in. The cost from before the reception comes back too, unless it has changed since.
 
 ## Step 6: follow the state of the order
 
@@ -132,7 +134,7 @@ The order goes through these states, which you can filter in the list of orders:
 - **Draft**: being prepared, nothing is sent.
 - **Sent**: sent to the supplier, nothing is received.
 - **Partially received**: part of it arrived, the rest is expected.
-- **Received**: everything that was ordered, or confirmed, arrived.
+- **Fully received**: everything that was ordered, or confirmed, arrived.
 - **Closed**: a partially received order whose remainder you gave up.
 - **Cancelled**: given up before anything was received.
 
@@ -144,7 +146,7 @@ An order whose expected date has passed carries the **Late** tag. The **Late onl
 
 ## Tell your customers when the stock is back
 
-If customers ordered on preorder (see [Sell on preorder and follow your stock](/en/catalog/sell-on-preorder/)), the restock date they see can follow your supplier orders. In the header of the order, the **Update the restock date of the preorder articles** box is ticked by default: the restock date of the combinations of the order becomes the nearest expected arrival date among your sent orders.
+If customers ordered on preorder (see [Sell on preorder and follow your stock](/en/catalog/sell-on-preorder/)), the restock date they see can follow your supplier orders. In the header of the order, the **Update the restock date of the preorder articles** box is ticked by default. The restock date of the combinations of the order becomes the nearest expected arrival date among your sent orders.
 
 On a product sheet, the **Suppliers** tab shows what is on its way in **Expected from the supplier orders**.
 

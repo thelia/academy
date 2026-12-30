@@ -1,10 +1,10 @@
 ---
 title: Lancer une promotion sur des produits
-description: Baisser le prix d'une sélection de produits d'un pourcentage ou d'un montant, pour une période donnée, sans toucher aux fiches produit.
+description: Préparer des soldes ou une promotion en baissant le prix d'une sélection de produits, pour une période donnée, sans toucher aux fiches produit.
 sidebar:
   order: 40
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/create-sale
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:306
@@ -32,9 +32,10 @@ sources:
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.php:195
   - thelia-templates/flexy:components/Organisms/ProductCard/Base.php:103
   - thelia/thelia:core/lib/Thelia/Api/EventListener/EffectivePriceListener.php:135
+  - thelia/thelia:core/lib/Thelia/Action/Sale.php:623
 ---
 
-Une promotion baisse le prix d'une sélection de produits pendant une période, par exemple 20 % de moins sur toutes les chaises en janvier. Le prix de départ reste intact sur chaque fiche produit : la promotion le remplace tant qu'elle est active, puis le rend quand elle s'arrête.
+Une promotion baisse le prix d'une sélection de produits pendant une période, par exemple 20 % de moins sur toutes les chaises en janvier. Le prix de départ reste intact sur chaque fiche produit : la promotion le remplace tant qu'elle est active, puis le rend quand elle s'arrête. C'est la page à suivre pour préparer vos soldes.
 
 **Avant de commencer :** il vous faut un compte administrateur et savoir quels produits (ou quelles catégories) sont concernés, de combien baisse le prix et pendant combien de temps.
 
@@ -43,7 +44,7 @@ Une promotion baisse le prix d'une sélection de produits pendant une période, 
 1. Dans le menu à gauche, cliquez sur **Prix et promotions**.
 2. Cliquez sur **Promotions**.
 
-La liste montre les promotions déjà créées : leur **Titre**, leur **Libellé**, les dates, le **Type de remise**, le nombre de **Produits** concernés et leur **État**. Sur un écran étroit, les colonnes **Libellé**, dates, **Type de remise** et **Produits** sont repliées. Cliquez sur le bouton au début d'une ligne pour les afficher. La colonne **État** reste toujours visible.
+La liste montre les promotions déjà créées, avec leur **Titre**, leur **Libellé**, les dates, le **Type de remise**, le nombre de **Produits** concernés et leur **État**. Sur un écran étroit, les colonnes **Libellé**, dates, **Type de remise** et **Produits** sont repliées. Cliquez sur le bouton au début d'une ligne pour les afficher. La colonne **État** reste toujours visible.
 
 ![Liste des promotions, bouton Nouvelle promotion encadré](../../../assets/captures/fr/marketing/create-sale/list.png)
 
@@ -57,7 +58,7 @@ La liste montre les promotions déjà créées : leur **Titre**, leur **Libellé
 2. Dans **Libellé de la promotion**, saisissez le court texte affiché sur les produits remisés, par exemple `-20 %`. Ce champ est facultatif.
 3. Cliquez sur **Créer et configurer**.
 
-La promotion existe maintenant, mais elle est désactivée et ne concerne aucun produit : rien ne change encore dans la boutique. Le formulaire de réglage s'ouvre.
+La promotion existe maintenant, mais elle est désactivée et ne concerne aucun produit, donc rien ne change encore dans la boutique. Le formulaire de réglage s'ouvre.
 
 ## Étape 3 : présenter la promotion
 
@@ -72,7 +73,7 @@ Chaque langue de la boutique a ses propres textes. Pour traduire la promotion, c
 
 ## Étape 4 : choisir les produits
 
-Le bloc **Produits concernés par cette promotion** fonctionne par catégorie : vous choisissez des catégories, Thelia en liste les produits, puis vous retirez ceux que vous voulez exclure.
+Le bloc **Produits concernés par cette promotion** fonctionne par catégorie. Vous choisissez des catégories, Thelia en liste les produits, puis vous retirez ceux que vous voulez exclure.
 
 ![Bloc Produits concernés, produits de la catégorie Chaises chargés](../../../assets/captures/fr/marketing/create-sale/products.png)
 
@@ -93,16 +94,18 @@ Une valeur de déclinaison est un choix proposé pour un produit, par exemple la
 
 ![Fenêtre Valeurs de déclinaison d'un produit](../../../assets/captures/fr/marketing/create-sale/attributes.png)
 
-Ce choix ne part qu'avec le formulaire : il compte quand vous cliquez ensuite sur **Enregistrer** en haut de la page (étape 7).
+Ce choix ne part qu'avec le formulaire. Il compte quand vous cliquez ensuite sur **Enregistrer** en haut de la page (étape 7).
 
 ## Étape 5 : régler la remise
 
 ![Bloc Remise : pourcentage, 20 dans chaque devise](../../../assets/captures/fr/marketing/create-sale/discount.png)
 
 1. Dans **Type de remise**, choisissez **Pourcentage** (20 enlève 20 % du prix) ou **Montant fixe** (20 enlève 20 euros).
-2. Sous **Valeur de la remise par devise**, saisissez la remise pour chaque devise de la boutique : une ligne par devise, ici **EUR**, **USD** et **GBP**. Pour un pourcentage, saisissez le même nombre partout, par exemple `20`. Pour un montant fixe, saisissez chaque montant dans sa devise.
+2. Sous **Valeur de la remise par devise**, saisissez la remise pour chaque devise de la boutique, une ligne par devise, ici **EUR**, **USD** et **GBP**. Pour un pourcentage, saisissez le même nombre partout, par exemple `20`. Pour un montant fixe, saisissez chaque montant dans sa devise.
 
 La remise se calcule sur le prix taxes comprises. Un produit à 50 € avec 20 % de remise passe à 40 €. Avec un montant fixe, le prix ne descend jamais sous zéro.
+
+Deux promotions publiques actives sur le même produit ne se cumulent pas, car chaque remise part du prix normal de la fiche. La dernière activée ou enregistrée l'emporte.
 
 ## Étape 6 : fixer la période
 
@@ -114,7 +117,7 @@ La remise se calcule sur le prix taxes comprises. Un produit à 50 € avec 20 %
 
 Les deux dates sont facultatives. Une promotion sans date reste active tant que vous ne la désactivez pas vous-même.
 
-**Afficher les prix initiaux des produits sur le front-office** est coché par défaut. Le front-office est la boutique que voient vos clients. Avec le thème Flexy, la boutique montre l'ancien prix barré à côté du nouveau, avec un badge de remise. Dans la version 3.5.0, le thème Flexy ne tient pas compte de cette case : l'ancien prix reste barré même si vous la décochez.
+**Afficher les prix initiaux des produits sur le front-office** est coché par défaut. Le front-office est la boutique que voient vos clients. Avec le thème Flexy, la boutique montre l'ancien prix barré à côté du nouveau, avec un badge de remise. Décochez la case pour ne pas montrer l'ancien prix.
 
 ## Étape 7 : enregistrer et activer
 
@@ -123,19 +126,19 @@ Les deux dates sont facultatives. Une promotion sans date reste active tant que 
 
 Une promotion activée à la main applique ses nouveaux prix dès l'enregistrement, même si la date de début est dans le futur.
 
-Pour qu'elle suive ses dates, remplissez la date de début et la date de fin, puis laissez **Activer cette promotion** décoché. Un contrôle compare alors les dates à l'heure du jour : il active les promotions dont la période est en cours et désactive celles dont la fin est passée. Il n'active jamais une promotion à laquelle il manque une des deux dates.
+Pour qu'elle suive ses dates, remplissez la date de début et la date de fin, puis laissez **Activer cette promotion** décoché. Un contrôle compare alors les dates à l'heure du jour. Il active les promotions dont la période est en cours et désactive celles dont la fin est passée, mais il n'active jamais une promotion à laquelle il manque une des deux dates.
 
 Deux façons de lancer ce contrôle :
 
-- le bouton **Vérifier l'activation**, au-dessus de la liste, le lance tout de suite ;
-- une tâche planifiée de la boutique le lance chaque minute, mais seulement si le programme qui exécute les tâches planifiées de votre boutique est démarré. Demandez à la personne qui gère votre hébergement s'il l'est.
+- Le bouton **Vérifier l'activation**, au-dessus de la liste, le lance tout de suite.
+- Une [tâche planifiée](/settings/scheduled-tasks/) de la boutique le lance chaque minute, mais seulement si le programme qui exécute les tâches planifiées de votre boutique est démarré. Demandez à la personne qui gère votre hébergement s'il l'est.
 
 Attention : ce contrôle réactive aussi une promotion que vous avez désactivée à la main si la date du jour est dans sa période. Pour couper une promotion en cours, mettez sa date de fin à un moment passé.
 
 ## Gérer la promotion ensuite
 
 - Cliquez sur **Actif** ou **Inactif** dans la colonne **État** pour passer la promotion de l'un à l'autre. Les prix des produits suivent immédiatement.
-- **Réinitialiser le statut**, au-dessus de la liste, désactive toutes les promotions d'un coup et rend leur prix normal à tous les produits concernés.
+- **Réinitialiser le statut**, au-dessus de la liste, désactive toutes les promotions d'un coup et rend leur prix normal à tous les produits concernés. Il retire aussi les prix promotionnels que vous avez saisis à la main sur des fiches produit.
 - Dans la colonne **Actions**, le menu à trois points propose **Convertir en règle de prix catalogue** (voir [Appliquer une règle de prix sur une partie du catalogue](/marketing/catalog-price-rules/)).
 
 Pour réserver la promotion à certains clients ou afficher un compte à rebours, voir [Réserver une promotion à certains clients](/marketing/private-sale/). Pour offrir une remise par code, voir [Créer un code promo](/marketing/create-coupon/).

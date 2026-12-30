@@ -4,7 +4,7 @@ description: Noter chez qui vous achetez, avec ses coordonnées, son délai et s
 sidebar:
   order: 100
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:purchasing/create-suppliers
   - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:312
@@ -42,7 +42,7 @@ Un fournisseur est l'entreprise chez qui vous achetez vos produits. Vous le note
 
 Une combinaison est une variante du produit, par exemple une couleur. Dans cette page, vous créez Maison Dupont, l'atelier qui fabrique le canapé Nigel, et vous lui rattachez les six couleurs du canapé.
 
-**Avant de commencer :** les produits existent (voir [Créer un produit](/catalog/create-product/)). Si le menu **Achats** manque, votre profil n'a pas le droit sur les fournisseurs : voir [Créer un profil d'administration](/settings/admin-profiles/).
+**Avant de commencer :** les produits existent (voir [Créer un produit](/catalog/create-product/)). Si le menu **Achats** manque, votre profil n'a pas le droit sur les fournisseurs. Voir [Créer un profil d'administration](/settings/admin-profiles/).
 
 ## Étape 1 : ouvrir la liste des fournisseurs
 
@@ -62,25 +62,25 @@ Tant que vous n'avez aucun fournisseur, le menu **Achats** ne propose que **Four
 
 ![Fenêtre Créer un fournisseur, avec le nom saisi](../../../assets/captures/fr/purchasing/create-suppliers/create.png)
 
-La fiche du fournisseur s'ouvre. Vous pouvez vous arrêter là : le nom suffit.
+La fiche du fournisseur s'ouvre. Vous pouvez vous arrêter là, car le nom suffit.
 
 ## Étape 3 : remplir sa fiche
 
 Les blocs **Coordonnées** et **Conditions d'achat** sont repliés tant qu'ils sont vides. Cliquez sur leur titre pour les ouvrir.
 
-1. Dans **Coordonnées**, saisissez l'**E-mail de commande** : les bons de commande partent à cette adresse. Complétez le téléphone et l'adresse si vous le souhaitez.
+1. Dans **Coordonnées**, saisissez l'**E-mail de commande**, l'adresse à laquelle partent les bons de commande. Complétez le téléphone et l'adresse si vous le souhaitez.
 2. Dans **Conditions d'achat**, saisissez le **Délai (jours)**, par exemple 10. Ce sont les jours entre l'envoi d'une commande et sa livraison.
-3. Renseignez au besoin le **Minimum de commande (HT)**, le **Franco à partir de (HT)** (le montant à partir duquel le fournisseur ne facture pas le port) et les **Conditions de paiement**, par exemple 30 jours fin de mois.
+3. Renseignez au besoin le **Minimum de commande (HT)**, le **Franco à partir de (HT)** et les **Conditions de paiement**, par exemple 30 jours fin de mois. Le franco est le montant à partir duquel le fournisseur ne facture pas le port.
 4. Dans **Note**, écrivez ce que vous voulez garder en tête. Cette note n'est jamais envoyée au fournisseur.
 5. Cliquez sur **Enregistrer**.
 
 ![Fiche du fournisseur : coordonnées, conditions d'achat et note](../../../assets/captures/fr/purchasing/create-suppliers/details.png)
 
-Si vous changez **Devise de ses prix** après avoir saisi des prix, les montants ne sont pas convertis : 100 reste 100, mais dans l'autre devise.
+Si vous changez **Devise de ses prix** après avoir saisi des prix, les montants ne sont pas convertis. Un prix de 100 reste 100, mais dans l'autre devise.
 
 Le champ **Commandes créées à la vente** sert à l'option « Vendre et commander au fournisseur », expliquée dans [Savoir quoi commander](/purchasing/know-what-to-order/).
 
-À droite de la fiche, le bloc **Contacts** garde les personnes à qui vous écrivez : saisissez le nom, le rôle, l'e-mail et le téléphone, puis cliquez sur **Ajouter**.
+À droite de la fiche, le bloc **Contacts** garde les personnes à qui vous écrivez. Saisissez le nom, le rôle, l'e-mail et le téléphone, puis cliquez sur **Ajouter**.
 
 ## Étape 4 : noter ses fermetures
 
@@ -102,19 +102,21 @@ La prochaine fermeture s'affiche en haut de la fiche et sur les écrans où vous
 4. Saisissez le **Prix d'achat HT**, par exemple 380.
 5. Si le fournisseur vend par lots, saisissez le **Conditionnement** (par 2, par 6) et le **Minimum** de pièces par commande.
 6. Cliquez sur le bouton **Rattacher** de la ligne.
-7. Sur la ligne créée, cliquez sur le bouton **Recopier cette ligne sur toutes les déclinaisons du produit**.
+7. Sur la ligne créée, cliquez sur le bouton **Recopier cette ligne sur toutes les combinaisons du produit**.
 
 ![Onglet Fournisseurs d'un produit, avec la ligne de Maison Dupont recopiée sur chaque couleur](../../../assets/captures/fr/purchasing/create-suppliers/product-tab.png)
 
 Les six couleurs portent maintenant la même ligne. Corrigez celles qui diffèrent, puis cliquez sur le bouton d'enregistrement de la ligne.
 
-Le **Délai propre (jours)** d'une ligne l'emporte sur celui du fournisseur. Sans l'un ni l'autre, l'écran indique **Délai inconnu**. Cochez **Ne plus commander** pour ne plus commander cette combinaison à ce fournisseur : la boutique propose alors le fournisseur suivant, ou aucun.
+Le **Délai propre (jours)** d'une ligne l'emporte sur celui du fournisseur. Sans l'un ni l'autre, l'onglet indique **Délai inconnu**. L'écran **À commander** compte alors le délai par défaut de la boutique, 7 jours au départ, et le marque **(estimé)**.
+
+Cochez **Ne plus commander** pour ne plus commander cette combinaison à ce fournisseur. La boutique propose alors le fournisseur suivant, ou aucun.
 
 Pour créer un fournisseur sans quitter le produit, cliquez sur **Nouveau fournisseur** en haut de l'onglet.
 
 ## Plusieurs fournisseurs pour une combinaison
 
-Une combinaison peut avoir plusieurs fournisseurs. Le premier rattaché est **Principal** : c'est chez lui que la boutique propose de commander. Pour changer, cliquez sur **Rendre principal** sur la ligne d'un autre fournisseur. Si vous retirez le fournisseur principal, le suivant le devient.
+Une combinaison peut avoir plusieurs fournisseurs. Le premier rattaché est **Principal**, et c'est chez lui que la boutique propose de commander. Pour changer, cliquez sur **Rendre principal** sur la ligne d'un autre fournisseur. Si vous retirez le fournisseur principal, le suivant le devient.
 
 ## Mettre à jour un tarif par fichier
 
@@ -128,13 +130,13 @@ Il faut le droit de voir les prix d'achat pour exporter ce fichier. Le lien n'ap
 
 ## Désactiver un fournisseur
 
-Un fournisseur qui a déjà des commandes ne se supprime pas : ses commandes gardent leur fournisseur.
+Un fournisseur qui a déjà des commandes ne se supprime pas, car ses commandes gardent leur fournisseur.
 
 1. Ouvrez sa fiche.
 2. Cliquez sur **Désactiver**.
 
-Un fournisseur désactivé garde ses rattachements, mais n'est plus proposé nulle part : ses combinaisons se commandent alors chez le fournisseur rattaché suivant. **Activer** le remet en service.
+Un fournisseur désactivé garde ses rattachements, mais n'est plus proposé nulle part. Ses combinaisons se commandent alors chez le fournisseur rattaché suivant. **Activer** le remet en service.
 
 ## Le résultat
 
-Vos fournisseurs sont dans **Achats**, **Fournisseurs**, et chaque combinaison sait chez qui elle s'achète, sous quelle référence, à quel prix et en combien de jours. Ces informations restent dans l'administration : vos clients ne les voient pas.
+Vos fournisseurs sont dans **Achats**, **Fournisseurs**, et chaque combinaison sait chez qui elle s'achète, sous quelle référence, à quel prix et en combien de jours. Ces informations restent dans l'administration et vos clients ne les voient pas.

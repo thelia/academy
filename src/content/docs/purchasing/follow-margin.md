@@ -4,7 +4,7 @@ description: Lire la marge d'une combinaison, d'une commande et d'une période, 
 sidebar:
   order: 400
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:purchasing/follow-margin
   - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:302
@@ -34,20 +34,20 @@ La marge est ce qu'il vous reste d'une vente une fois le produit payé à votre 
 
 Par exemple, le canapé Nigel vous coûte 380 € HT et se vend 638 € HT.
 
-**Avant de commencer :** vos fournisseurs et leurs prix d'achat sont saisis. Voir [Créer ses fournisseurs et les rattacher à ses produits](/purchasing/create-suppliers/). Les prix d'achat et les marges ne s'affichent qu'aux profils qui ont le droit correspondant : voir [Créer un profil d'administration](/settings/admin-profiles/).
+**Avant de commencer :** vos fournisseurs et leurs prix d'achat sont saisis. Voir [Créer ses fournisseurs et les rattacher à ses produits](/purchasing/create-suppliers/). Les prix d'achat et les marges ne s'affichent qu'aux profils qui ont le droit correspondant (voir [Créer un profil d'administration](/settings/admin-profiles/)).
 
 ## Ce que la boutique appelle marge
 
 Tout est hors taxes (HT), dans la devise de la boutique.
 
-- Le **coût** d'une combinaison est son prix d'achat. À défaut, c'est le prix chez son fournisseur principal, converti dans la devise de la boutique si besoin. La réception d'une commande fournisseur peut recalculer le prix d'achat en coût moyen : voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/). Sans prix d'achat ni prix fournisseur, le coût est inconnu et aucune marge n'est calculée : la boutique ne prend jamais un coût inconnu pour un coût de zéro.
+- Le **coût** d'une combinaison est son prix d'achat. À défaut, c'est le prix chez son fournisseur principal, converti dans la devise de la boutique si besoin. La réception d'une commande fournisseur peut recalculer le prix d'achat en coût moyen, comme l'explique [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/). Sans prix d'achat ni prix fournisseur, le coût est inconnu et aucune marge n'est calculée. La boutique ne prend jamais un coût inconnu pour un coût de zéro.
 - La **marge** est le prix moins le coût : 638 € moins 380 € donnent 258 €.
 - Le **taux de marque** est la marge divisée par le prix : 258 sur 638 donnent 40,44 %.
 - Le **coefficient** est le prix divisé par le coût : 638 sur 380 donnent 1,68.
 
 ## Étape 1 : lire la marge d'une combinaison
 
-1. Ouvrez le produit, par exemple Nigel, puis cliquez sur l'onglet **Combinaisons**.
+1. Ouvrez le produit, par exemple Nigel, puis cliquez sur l'onglet **Prix et stock**.
 2. Regardez sous le prix d'une combinaison.
 
 ![Prix d'une combinaison, avec dessous la marge, le taux de marque et le coefficient](../../../assets/captures/fr/purchasing/follow-margin/product-margin.png)
@@ -64,9 +64,9 @@ Sous le prix, le sélecteur et le champ **Depuis le coût** calculent le prix à
 
 ![Champ Depuis le coût : taux de marque de 40 % saisi, le prix se recalcule](../../../assets/captures/fr/purchasing/follow-margin/price-from-cost.png)
 
-Avec un coût de 380 € et un taux de marque de 40 %, le prix est de 633,33 € : le coût divisé par 0,6. Avec un coefficient de 1,8, il serait de 684 € : le coût multiplié par 1,8. Le prix est arrondi au centime.
+Avec un coût de 380 € et un taux de marque de 40 %, le prix est de 633,33 €, soit le coût divisé par 0,6. Avec un coefficient de 1,8, il serait de 684 €, soit le coût multiplié par 1,8. Le prix est arrondi au centime.
 
-Si le prix saisi est sous le coût, l'écran affiche **Prix sous le coût. La revente à perte est encadrée par la loi en France.** Le prix s'enregistre quand même : l'écran avertit, sans bloquer.
+Si le prix saisi est sous le coût, l'écran affiche **Prix sous le coût. La revente à perte est encadrée par la loi en France.** Le prix s'enregistre quand même, car l'écran avertit sans bloquer.
 
 ## Étape 3 : fixer les prix de plusieurs produits d'un coup
 
@@ -86,7 +86,9 @@ Un aperçu s'affiche avec, pour chaque combinaison, le **Coût HT**, le **Prix a
 7. Relisez l'aperçu. Une colonne **Attention** signale les prix qui passent sous le coût.
 8. Cliquez sur **Appliquer** avec le nombre de prix, par exemple **Appliquer 6 prix**.
 
-Seuls les prix dans la devise de la boutique changent, et les prix promo ne sont jamais touchés. Une combinaison dont le coût est inconnu est laissée de côté : elle est listée à part dans l'aperçu. Les prix s'écrivent tous ensemble : si l'un est refusé, aucun ne change.
+Seuls les prix dans la devise de la boutique changent, et les prix promotionnels ne sont jamais touchés. Une combinaison dont le coût est inconnu ou égal à zéro est laissée de côté, comme un pack dont le prix est calculé depuis ses composants. L'aperçu les liste à part avec la raison.
+
+Les prix s'écrivent tous ensemble, et si l'un est refusé, aucun ne change.
 
 ## Étape 4 : lire la marge d'une commande
 
@@ -94,7 +96,7 @@ Sur la page d'une commande, le bloc **Marge** donne ce que la commande vous a ra
 
 ![Bloc Marge d'une commande : produits HT, coût, marge, taux de marque et coefficient](../../../assets/captures/fr/purchasing/follow-margin/order-margin.png)
 
-Le bloc compte les produits, remises déduites, sans les frais de port, et retire ce qui a été remboursé. Le coût est celui qui était en vigueur quand la commande a été passée, pas celui d'aujourd'hui : changer un prix d'achat ne modifie pas les marges passées.
+Le bloc compte les produits, remises déduites, sans les frais de port, et retire ce qui a été remboursé. Le coût est celui qui était en vigueur quand la commande a été passée, pas celui d'aujourd'hui. Changer un prix d'achat ne modifie donc pas les marges passées.
 
 Une ligne sans coût connu est exclue de la marge et comptée à part, avec un message du type **1 ligne(s) sans coût connu, exclue(s) de la marge**. Si aucune ligne n'a de coût, le bloc indique **Coût inconnu : aucune marge ne peut être calculée pour cette commande.** Pour une commande non payée, le bloc précise **Commande non payée : marge indicative**.
 
@@ -106,7 +108,7 @@ Une ligne sans coût connu est exclue de la marge et comptée à part, avec un m
 
 ![Rapport Marges : marge, taux de marque et chiffre d'affaires, par catégorie](../../../assets/captures/fr/purchasing/follow-margin/report.png)
 
-En haut, la **Marge HT**, le **Taux de marque** et le **Chiffre d'affaires HT avec coût connu**. Le **Chiffre d'affaires sans coût connu** montre la part des ventes dont la marge n'est pas calculable : plus il est petit, plus le rapport est fiable. Le tableau donne, par ligne, la quantité, le chiffre d'affaires, le coût, la marge, le taux de marque et le coefficient.
+En haut s'affichent la **Marge HT**, le **Taux de marque** et le **Chiffre d'affaires HT avec coût connu**. Le **Chiffre d'affaires sans coût connu** montre la part des ventes dont la marge n'est pas calculable, et plus il est petit, plus le rapport est fiable. Le tableau donne, par ligne, la quantité, le chiffre d'affaires, le coût, la marge, le taux de marque et le coefficient.
 
 Seules les commandes payées comptent. Le bouton **Exporter** télécharge les marges de la période en fichier CSV.
 

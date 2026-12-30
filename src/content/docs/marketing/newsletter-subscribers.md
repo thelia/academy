@@ -4,7 +4,7 @@ description: Voir la liste des personnes inscrites à votre newsletter, la tél�
 sidebar:
   order: 80
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:marketing/newsletter-subscribers
   - thelia-templates/default-twig:newsletter/list.html.twig:20
@@ -67,15 +67,15 @@ L'export crée un fichier au format CSV, que vous ouvrez dans un tableur (Excel,
 
 ![Bouton Exporter en CSV](../../../assets/captures/fr/marketing/newsletter-subscribers/export.png)
 
-Le fichier contient une ligne par inscription, avec les colonnes `email`, `firstname`, `lastname`, `locale` et `created_at`. Les titres de colonnes sont en anglais. Les valeurs sont séparées par des virgules : si votre tableur affiche tout dans une seule colonne ou déforme les accents, utilisez sa fonction d'importation de texte et choisissez la virgule comme séparateur et l'encodage UTF-8.
+Le fichier contient une ligne par inscription, avec les colonnes `email`, `firstname`, `lastname`, `locale` et `created_at`. Les titres de colonnes sont en anglais. Les valeurs sont séparées par des virgules. Si votre tableur affiche tout dans une seule colonne ou déforme les accents, utilisez sa fonction d'importation de texte et choisissez la virgule comme séparateur et l'encodage UTF-8.
 
-Attention : le fichier contient aussi les personnes qui se sont désabonnées, alors que la liste à l'écran les masque. Le fichier n'a pas de colonne qui les distingue. Ne l'utilisez pas tel quel pour un envoi sans avoir retiré ces personnes de votre côté.
+Les personnes qui se sont désabonnées ne figurent pas dans le fichier.
 
 ## Étape 4 : retirer un abonné
 
 1. Sur la ligne de la personne, cliquez sur le bouton rouge en forme de corbeille. Son nom au survol est **Se désabonner**.
 
-Il n'y a pas de question de confirmation : le clic suffit. La personne disparaît de la liste, mais Thelia garde sa fiche, marquée comme désabonnée.
+Le clic suffit, sans question de confirmation. La personne disparaît de la liste, mais Thelia garde sa fiche, marquée comme désabonnée.
 
 ## Étape 5 : arrêter ou reprendre les inscriptions
 
@@ -85,9 +85,9 @@ En haut de la page, une phrase indique l'état : **L'inscription à la newslette
 
 Ce que change le bouton **Désactiver l'inscription à la newsletter** :
 
-- la case « J'accepte de recevoir des offres promotionnelles par le biais de la newsletter. » disparaît du formulaire de création de compte de la boutique ;
-- une nouvelle demande d'inscription n'est pas enregistrée ;
-- les abonnés déjà inscrits sont conservés.
+- La case « J'accepte de recevoir des offres promotionnelles par le biais de la newsletter. » disparaît du formulaire de création de compte de la boutique.
+- Une nouvelle demande d'inscription n'est pas enregistrée.
+- Les abonnés déjà inscrits sont conservés.
 
 La page affiche alors l'avertissement « La boutique ne propose plus l'inscription à la newsletter. Les abonnés existants sont conservés. » Le bouton devient **Activer l'inscription à la newsletter** pour revenir en arrière.
 

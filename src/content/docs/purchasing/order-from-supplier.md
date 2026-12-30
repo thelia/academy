@@ -4,7 +4,7 @@ description: Préparer un bon de commande, l'envoyer au fournisseur par e-mail, 
 sidebar:
   order: 200
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:purchasing/order-from-supplier
   - thelia-templates/default-twig:purchasing/supplier-order/list.html.twig:50
@@ -59,7 +59,7 @@ Par exemple, vous commandez 4 canapés Nigel bleus à Maison Dupont, et ils arri
 
 ![Fenêtre Nouvelle commande fournisseur, avec le fournisseur choisi](../../../assets/captures/fr/purchasing/order-from-supplier/create.png)
 
-La commande est rédigée dans la devise du fournisseur. Elle porte une référence et l'état **Brouillon** : rien n'est encore envoyé. L'écran **À commander** crée aussi ces brouillons pour vous (voir [Savoir quoi commander](/purchasing/know-what-to-order/)).
+La commande est rédigée dans la devise du fournisseur. Elle porte une référence et l'état **Brouillon** : rien n'est encore envoyé. L'écran **À commander** crée aussi ces brouillons pour vous (voir [Savoir quoi commander](/purchasing/know-what-to-order/)). La boutique peut aussi en créer à chaque vente, comme l'explique la même page.
 
 ## Étape 2 : ajouter les articles
 
@@ -69,9 +69,9 @@ La commande est rédigée dans la devise du fournisseur. Elle porte une référe
 
 ![Commande en brouillon, avec le champ d'ajout d'article encadré](../../../assets/captures/fr/purchasing/order-from-supplier/draft.png)
 
-La référence fournisseur et le prix viennent du rattachement de la combinaison. La quantité est portée au minimum du fournisseur, puis arrondie à son conditionnement : si vous demandez 3 pièces à un fournisseur qui vend par 2, la ligne porte 4.
+La référence fournisseur et le prix viennent du rattachement de la combinaison. La quantité est portée au minimum du fournisseur, puis arrondie à son conditionnement. Si vous demandez 3 pièces à un fournisseur qui vend par 2, la ligne porte 4.
 
-Sous les lignes, le total hors taxes se met à jour. Quand le fournisseur a un minimum de commande, un message vous prévient que vous êtes dessous : la commande peut tout de même partir. Avec un franco, l'écran indique ce qu'il reste pour l'atteindre.
+Sous les lignes, le total hors taxes se met à jour. Quand le fournisseur a un minimum de commande, un message vous prévient que vous êtes dessous, mais la commande peut tout de même partir. Avec un franco, l'écran indique ce qu'il reste pour l'atteindre.
 
 ## Étape 3 : envoyer le bon de commande
 
@@ -83,13 +83,15 @@ Sous les lignes, le total hors taxes se met à jour. Quand le fournisseur a un m
 
 ![Fenêtre Envoyer le bon de commande](../../../assets/captures/fr/purchasing/order-from-supplier/send.png)
 
-Le bon de commande part en PDF à l'adresse **E-mail de commande** du fournisseur. La commande passe à **Envoyée**, avec sa date d'envoi, et la date d'arrivée attendue se calcule : le délai du fournisseur, sans compter ses fermetures.
+Le bon de commande part en PDF à l'adresse **E-mail de commande** du fournisseur. La commande passe à **Envoyée**, avec sa date d'envoi, et la date d'arrivée attendue de chaque ligne se calcule. La boutique prend le délai propre de la ligne, sinon celui du fournisseur, sinon le délai par défaut de la boutique. Les jours de fermeture du fournisseur ne comptent pas.
 
-Sans e-mail de commande, l'envoi est refusé : ajoutez-le sur la fiche du fournisseur. Si vous avez passé la commande autrement (téléphone, portail du fournisseur), cliquez sur **Marquer comme envoyée** : la commande change d'état sans envoyer d'e-mail.
+Si vous avez saisi et enregistré une date dans **Attendue le** avant l'envoi, toutes les lignes prennent cette date à la place.
+
+Sans e-mail de commande, l'envoi est refusé et il faut l'ajouter sur la fiche du fournisseur. Si vous avez passé la commande autrement (téléphone, portail du fournisseur), cliquez sur **Marquer comme envoyée**. La commande change alors d'état sans envoyer d'e-mail.
 
 ## Étape 4 : noter la confirmation du fournisseur
 
-Quand le fournisseur confirme, notez ses quantités et ses dates : la boutique s'en sert pour savoir ce qui arrive et quand.
+Quand le fournisseur confirme, notez ses quantités et ses dates, car la boutique s'en sert pour savoir ce qui arrive et quand.
 
 1. Dans le bloc **Confirmation du fournisseur**, cliquez sur **Afficher**.
 2. Saisissez la **Date de l'accusé** et la **Référence de l'accusé**.
@@ -98,12 +100,12 @@ Quand le fournisseur confirme, notez ses quantités et ses dates : la boutique s
 
 ![Bloc Confirmation du fournisseur déplié, avec la date confirmée d'une ligne](../../../assets/captures/fr/purchasing/order-from-supplier/confirmation.png)
 
-Une ligne attend la quantité confirmée, ou commandée quand rien n'est confirmé, moins ce qui est déjà reçu. Sa date d'arrivée est la date confirmée, et la ligne porte le repère **Confirmé**.
+Une ligne attend la quantité confirmée, ou commandée quand rien n'est confirmé, moins ce qui est déjà reçu. Sa date d'arrivée est la date confirmée. Quand cette date diffère de la date prévue, la ligne porte le repère **Confirmé**.
 
 ## Étape 5 : réceptionner la marchandise
 
 1. Ouvrez la commande dans **Commandes fournisseur**.
-2. Dans le bloc **Réception**, saisissez sur chaque ligne ce qui est arrivé dans **Reçu maintenant**. Vous pouvez aussi scanner un code EAN : chaque scan ajoute une pièce à la ligne.
+2. Dans le bloc **Réception**, saisissez sur chaque ligne ce qui est arrivé dans **Reçu maintenant**. Vous pouvez aussi scanner un code EAN, et chaque scan ajoute une pièce à la ligne.
 3. Cliquez sur **Réceptionner**.
 
 Si tout est arrivé, cliquez sur **Tout reçu**.
@@ -122,11 +124,11 @@ Par exemple, vous avez 100 pièces à 3,00 € et vous en recevez 10 à 4,50 €
 
 La case n'apparaît qu'avec le droit de modifier les prix d'achat.
 
-Le stock des combinaisons augmente de ce que vous avez saisi. Vous pouvez saisir plus que prévu : le surplus est accepté. Chaque réception est datée et signée dans le bloc **Réceptions**.
+Le stock des combinaisons augmente de ce que vous avez saisi. Vous pouvez saisir plus que prévu, car le surplus est accepté. Chaque réception est datée et signée dans le bloc **Réceptions**.
 
 ![Bloc Réceptions : date, personne, lignes et état](../../../assets/captures/fr/purchasing/order-from-supplier/received.png)
 
-Pour défaire une erreur de saisie, cliquez sur **Annuler la dernière réception** : elle retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant. Le coût d'avant la réception revient aussi, sauf s'il a changé entre-temps.
+Pour défaire une erreur de saisie, cliquez sur **Annuler la dernière réception**. Elle retire le stock ajouté, même s'il a été vendu depuis, et remet la commande dans son état d'avant. Le coût d'avant la réception revient aussi, sauf s'il a changé entre-temps.
 
 ## Étape 6 : suivre l'état de la commande
 
@@ -135,7 +137,7 @@ La commande suit ces états, que la liste des commandes permet de filtrer :
 - **Brouillon** : en préparation, rien n'est envoyé.
 - **Envoyée** : envoyée au fournisseur, rien n'est reçu.
 - **Partiellement reçue** : une partie est arrivée, le reste est attendu.
-- **Reçu** : tout ce qui était commandé, ou confirmé, est arrivé.
+- **Entièrement reçue** : tout ce qui était commandé, ou confirmé, est arrivé.
 - **Soldée** : une commande partiellement reçue dont vous avez abandonné le reste.
 - **Annulée** : abandonnée avant toute réception.
 
