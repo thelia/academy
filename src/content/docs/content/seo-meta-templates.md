@@ -7,11 +7,11 @@ sidebar:
     text: Module
     variant: note
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:content/seo-meta-templates
   - thelia-templates/default-twig:src/Service/Module/ModuleListPresenter.php:135
-  - thelia-templates/default-twig:module/list.html.twig:173
+  - thelia-templates/default-twig:module/list.html.twig:178
   - thelia-modules/SEOne:templates/backOffice/default-twig/SEOne/module_configuration.html.twig:2
   - thelia-modules/SEOne:templates/backOffice/default-twig/SEOne/module_configuration.html.twig:41
   - thelia-modules/SEOne:templates/backOffice/default-twig/SEOne/module_configuration.html.twig:147
@@ -35,16 +35,16 @@ sources:
   - thelia-modules/SEOne:Service/MetaTemplate/Resolver/FolderVariableResolver.php:36
   - thelia-modules/SEOne:Service/SeoDefaultModels/ProductSEO.php:86
   - thelia-modules/SEOne:Service/SeoDefaultModels/ProductSEO.php:103
-  - thelia-modules/SEOne:I18n/fr_FR.php:27
-  - thelia-modules/SEOne:I18n/fr_FR.php:41
+  - thelia-modules/SEOne:I18n/fr_FR.php:38
+  - thelia-modules/SEOne:I18n/fr_FR.php:52
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:132
 ---
 
 Chaque page de la boutique a un titre et une description, appelés balises meta, que les moteurs de recherche, comme Google, lisent. Les écrire page par page est long sur un grand catalogue. Un gabarit est une phrase modèle, par exemple « nom du produit | catégorie | nom de la boutique », que Thelia remplit avec les données de chaque page.
 
-**Avant de commencer :** le module **SEOne** doit être installé et activé (il n'est pas livré avec une installation standard ; voir [Installer, activer ou désactiver un module](/settings/manage-modules/)). Pour régler un produit seul, voir [Optimiser le référencement d'un produit](/content/product-seo/).
+**Avant de commencer :** le module **SEOne** doit être installé et activé, car il n'est pas livré avec une installation standard. Voir [Installer, activer ou désactiver un module](/settings/manage-modules/). Pour régler un produit seul, voir [Optimiser le référencement d'un produit](/content/product-seo/).
 
-Un gabarit ne remplace jamais ce que vous avez saisi à la main : il ne sert que lorsque le **Titre de la page** ou la **Méta description** de la fiche est vide.
+Un gabarit ne remplace jamais ce que vous avez saisi à la main. Il ne sert que lorsque le **Titre de la page** ou la **Méta description** de la fiche est vide.
 
 ## Étape 1 : ouvrir les réglages de SEOne
 
@@ -59,13 +59,13 @@ La page de réglages de SEOne s'ouvre. Elle contient plusieurs cartes. La carte 
 
 - **Longueur maximale du titre** : 60 caractères par défaut. Thelia coupe, à la fin d'un mot, le titre produit par un gabarit qui dépasse cette longueur.
 - **Longueur maximale de la description** : 160 caractères par défaut. Même principe.
-- Les quatre sections **Catégories**, **Contenus**, **Dossiers** et **Produits** ont chacune leurs gabarits. Cliquez sur le nom d'une section pour l'ouvrir. Un contenu est une page d'information (conditions de vente, à propos), un dossier regroupe des contenus : voir [Rédiger un contenu](/content/create-content/) et [Créer un dossier](/content/create-folder/).
+- Les quatre sections **Catégories**, **Contenus**, **Dossiers** et **Produits** ont chacune leurs gabarits. Cliquez sur le nom d'une section pour l'ouvrir. Un contenu est une page d'information, comme des conditions de vente ou une page « à propos », et un dossier regroupe des contenus. Voir [Rédiger un contenu](/content/create-content/) et [Créer un dossier](/content/create-folder/).
 
 Les deux longueurs acceptent un nombre de 10 à 500.
 
 ## Étape 2 : choisir les variables
 
-Une variable est un mot entouré de signes pourcent, comme `%title%`. Thelia la remplace par la valeur de la page. Ouvrez la section **Produits** : un tableau donne, pour une fiche d'exemple, la valeur de chaque variable.
+Une variable est un mot entouré de signes pourcent, comme `%title%`. Thelia la remplace par la valeur de la page. Ouvrez la section **Produits**. Un tableau donne, pour une fiche d'exemple, la valeur de chaque variable.
 
 ![Section Produits : variables, gabarits remplis et compteurs](../../../assets/captures/fr/content/seo-meta-templates/product.png)
 
@@ -77,7 +77,7 @@ Pour les produits :
 - `%ref%` : la référence du produit.
 - `%brand%` : la marque.
 - `%category_title%` : la catégorie par défaut du produit.
-- `%taxed_price%` et `%untaxed_price%` : le prix avec taxes et le prix hors taxes de la combinaison par défaut (voir [Créer les combinaisons d'un produit](/catalog/product-combinations/)), dans la devise du visiteur. Ils restent vides si le prix n'est pas affiché au visiteur.
+- `%taxed_price%` et `%untaxed_price%` : le prix avec taxes et le prix hors taxes de la combinaison par défaut, dans la devise du visiteur. Ils restent vides si le prix n'est pas affiché au visiteur. Voir [Créer les combinaisons d'un produit](/catalog/product-combinations/).
 - `%store_name%` : le nom de votre boutique.
 
 Les autres sections ont leurs propres variables :
@@ -91,7 +91,7 @@ Les autres sections ont leurs propres variables :
 ## Étape 3 : écrire les gabarits
 
 1. Dans la section **Produits**, cliquez dans le champ **Titre**.
-2. Tapez le gabarit, par exemple `%title% | %category_title% | %store_name%`. Pour insérer une variable sans la taper, cliquez sur son bouton sous le champ : elle s'ajoute dans le champ.
+2. Tapez le gabarit, par exemple `%title% | %category_title% | %store_name%`. Pour insérer une variable sans la taper, cliquez sur son bouton sous le champ, et elle s'y ajoute.
 3. Cliquez dans le champ **Description**.
 4. Tapez le gabarit, par exemple `%title% (réf. %ref%) à %taxed_price%. %chapo%`.
 
@@ -100,7 +100,7 @@ Sous chaque champ, un compteur indique la longueur du gabarit lui-même, par exe
 Trois règles s'appliquent :
 
 - Une variable inconnue est refusée à l'enregistrement, avec la liste des variables permises.
-- Une variable vide disparaît, ainsi que le séparateur (`|`, `-`, virgule) qui la suivait ou la précédait : un produit sans catégorie ne donne pas « Banc | | Thelia ».
+- Une variable vide disparaît, ainsi que le séparateur (`|`, `-`, virgule) qui la suivait ou la précédait. Ainsi, un produit sans catégorie ne donne pas « Banc | | Thelia ».
 - Un texte plus long que la longueur maximale est coupé à la fin d'un mot.
 
 ## Étape 4 : vérifier avec l'aperçu
@@ -112,30 +112,30 @@ L'aperçu applique vos gabarits à la fiche de votre choix, sans rien enregistre
 
 ![Aperçu du titre et de la description du banc en pin massif](../../../assets/captures/fr/content/seo-meta-templates/preview.png)
 
-Le résultat montre le titre et la description obtenus, avec leur longueur. Ici le **Résumé** du banc est vide : la description s'arrête après le prix, sans espace ni ponctuation en trop. Une variable inconnue est signalée sous le résultat et retirée du texte.
+Le résultat montre le titre et la description obtenus, avec leur longueur. Ici le **Résumé** du banc est vide, donc la description s'arrête après le prix, sans espace ni ponctuation en trop. Une variable inconnue est signalée sous le résultat et retirée du texte.
 
 ## Étape 5 : enregistrer
 
-1. En bas de la carte **Gabarits de balises meta**, cliquez sur **Save**. Ce bouton s'affiche en anglais, même dans un back-office en français.
+1. En bas de la carte **Gabarits de balises meta**, cliquez sur **Enregistrer**.
 
 Les gabarits sont enregistrés pour la langue affichée, indiquée par le sélecteur **FR** en haut à droite de la carte. Pour la boutique en anglais, changez de langue dans ce sélecteur, puis écrivez les gabarits anglais et enregistrez de nouveau. Les deux longueurs maximales valent pour toutes les langues.
 
 ## Étape 6 : régler le nom et la description de la boutique (facultatif)
 
-La carte **Configuration boutique**, plus haut sur la même page, sert de dernier recours. Elle a son propre bouton **Save** : enregistrer l'une des cartes n'enregistre pas l'autre.
+La carte **Configuration boutique**, plus haut sur la même page, sert de dernier recours. Elle a son propre bouton **Enregistrer**, donc enregistrer l'une des cartes n'enregistre pas l'autre.
 
 ![Carte Configuration boutique](../../../assets/captures/fr/content/seo-meta-templates/store.png)
 
-- **Nom du magasin** : la valeur de `%store_name%` dans les gabarits. Vide, Thelia prend le nom de la boutique enregistré dans sa configuration.
-- **Description du magasin** : la description utilisée par une page qui n'a ni description saisie, ni gabarit.
+- **Nom de la boutique** : la valeur de `%store_name%` dans les gabarits. Vide, Thelia prend le nom saisi dans la page **Informations de la boutique** de **Configuration**.
+- **Description de la boutique** : la description utilisée par une page qui n'a ni description saisie, ni gabarit.
 
-## Ce que voit une page
+## Ce qu'affiche une page
 
 Pour le titre comme pour la description, Thelia choisit dans cet ordre :
 
 1. Ce que vous avez saisi dans la fiche (**Titre de la page**, **Méta description**).
 2. Le gabarit de la section, s'il existe et donne un résultat non vide.
-3. Pour le titre, le nom de la fiche, puis le nom de la boutique. Pour la description, la **Description du magasin** ou, à défaut, la description générale de la boutique.
+3. Pour le titre, le nom de la fiche, puis le nom de la boutique. Pour la description, la **Description de la boutique** ou, à défaut, la description générale de la boutique.
 
 Dans l'onglet **SEO** d'une fiche, un encadré en haut du bloc SEOne indique ce que le gabarit produirait si le champ était vide.
 

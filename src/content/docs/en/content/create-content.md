@@ -1,26 +1,27 @@
 ---
-translatedFrom: '09d4fe6fe8c9'
+translatedFrom: 'bda271080a97'
 title: Write a content (terms, about us)
 description: Write a text page for the store (terms of sale, about us, returns), place it in a folder and publish it.
 sidebar:
   order: 40
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:content/create-content
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:369
   - thelia-templates/default-twig:folder/list.html.twig:106
   - thelia-templates/default-twig:folder/list.html.twig:110
   - thelia-templates/default-twig:folder/list.html.twig:221
   - thelia-templates/default-twig:folder/list.html.twig:236
   - thelia-templates/default-twig:folder/list.html.twig:239
   - thelia-templates/default-twig:src/Controller/Folder/FolderController.php:344
-  - thelia-templates/default-twig:src/Controller/Folder/FolderController.php:363
-  - thelia-templates/default-twig:src/Form/Content/ContentType.php:39
-  - thelia-templates/default-twig:src/Form/Content/ContentType.php:68
-  - thelia-templates/default-twig:content/edit.html.twig:93
-  - thelia-templates/default-twig:content/edit.html.twig:108
-  - thelia-templates/default-twig:content/edit.html.twig:140
-  - thelia-templates/default-twig:content/edit.html.twig:214
+  - thelia-templates/default-twig:src/Controller/Folder/FolderController.php:366
+  - thelia-templates/default-twig:src/Form/Content/ContentType.php:38
+  - thelia-templates/default-twig:src/Form/Content/ContentType.php:67
+  - thelia-templates/default-twig:content/edit.html.twig:96
+  - thelia-templates/default-twig:content/edit.html.twig:111
+  - thelia-templates/default-twig:content/edit.html.twig:144
+  - thelia-templates/default-twig:content/edit.html.twig:218
   - thelia-templates/default-twig:fragments/publication-panel.html.twig:41
   - thelia-templates/default-twig:fragments/publication-panel.html.twig:47
   - thelia-templates/default-twig:src/Service/Publication/PublicationPanelBuilder.php:156
@@ -28,10 +29,10 @@ sources:
   - thelia-templates/default-twig:src/Service/Publication/PublicationGestureAction.php:104
   - thelia/thelia:core/lib/Thelia/Action/Content.php:217
   - thelia/thelia:core/lib/Thelia/Domain/CMS/Publication/ContentFolderPublicationRule.php:60
-  - thelia/thelia:core/lib/Thelia/Scheduler/TheliaSchedule.php:101
+  - thelia/thelia:core/lib/Thelia/Scheduler/TheliaSchedule.php:109
   - thelia-templates/default-twig:fragments/publication-panel.html.twig:30
   - thelia-templates/default-twig:src/Service/Publication/PublicationPanelBuilder.php:119
-  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:70
+  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:71
   - thelia-templates/flexy:content.html.twig:16
 ---
 
@@ -44,6 +45,8 @@ A content is a text page of your store: your terms and conditions, your "about u
 1. In the left menu, click **CMS**, then **Folders**.
 2. Click the title of the folder that will hold the content, for example **Information**.
 
+Without the TheliaCMS module, which is not part of a standard installation, click **Content and SEO**, then **Folders and contents**.
+
 Under the list of subfolders, the folder page shows the **Contents in this folder** block, with the number of contents already in it.
 
 ![List of a folder's contents and the add button](../../../../assets/captures/en/content/create-content/folder.png)
@@ -52,16 +55,15 @@ Under the list of subfolders, the folder page shows the **Contents in this folde
 
 1. Click **Add a new content**.
 2. In **Content title**, enter the name of the page, for example `Returns and refunds`.
-3. Leave the numeric field under the sentence as it is.
-4. Click **Create**.
+3. Click **Create**.
 
 ![Window for creating a content](../../../../assets/captures/en/content/create-content/create-modal.png)
 
-The numeric field is the number of the folder that will hold the content. It takes the folder you opened.
+The content goes into the folder you opened.
 
-The content is created as a draft. Customers cannot see a draft until you publish it. After creation, you land on the content's sheet.
+The content is created as a draft, and customers cannot see it until you publish it. After creation, you land on the content's sheet.
 
-The title entered here is saved in the store's default language. For other languages, see step 3.
+The title entered here is saved in the last language you chose for editing your records, or failing that in the language of the back office. For other languages, see step 3.
 
 ## Step 3: write the text
 
@@ -89,14 +91,14 @@ The **Default folder** field, on the right of the sheet, shows the main folder o
 
 The **Publication** panel, on the right of the sheet, shows the state of the content. A new content is a **Draft**.
 
-1. Save your texts first: the **Apply** button reloads the page, and anything you typed without saving would be lost.
+1. Save your texts first, because the **Apply** button reloads the page. If some text is not saved, a window warns you, and **Discard these changes** erases it.
 2. Under **Change the state**, choose **Publish now**.
 3. Click **Apply**.
 
 ![Publication panel of a draft content](../../../../assets/captures/en/content/create-content/publication.png)
 
 - **Schedule the publication** puts the content online at a date you choose, entered as `2026-12-24 08:00` (year, month, day, hour, minutes).
-  Going online at that date is done by an automatic task that the person who manages your server must have set up. If the date has passed with no effect, the panel shows a warning.
+  Going online at that date is done by an [automatic task](/en/settings/scheduled-tasks/) that the person who manages your server must have set up. If the date has passed with no effect, the panel shows a warning.
 - **Withdrawal date** (optional) removes the content from the store at a given date. It must come after the publication date.
 
 Two rules block going online or make it ineffective:
@@ -104,7 +106,7 @@ Two rules block going online or make it ineffective:
 - The **Detailed description** must be filled in the store's default language. Otherwise the panel shows "The detailed description is empty in the default language: the content cannot be published."
 - The content's **Default folder** must be neither a draft nor waiting for its publication date. Otherwise the page is not served. Once the content is published, the panel says so with the sentence "The default folder is not published: the page is not served until it is."
 
-A line such as **Empty detailed description in: Castellano, Italiano** lists the other active languages that have no text. It does not block publication: in those languages, the page shows without text.
+A line such as **Empty detailed description in: Castellano, Italiano** lists the other active languages that have no text. It does not block publication, and in those languages the page shows without text.
 
 ## The result
 

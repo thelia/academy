@@ -2,7 +2,7 @@
 title: Composer ses pages à la souris
 description: Créer une page de votre site, y ajouter des sections de texte et d'images, puis la publier.
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sidebar:
   order: 60
   badge:
@@ -10,30 +10,30 @@ sidebar:
     variant: note
 sources:
   - capture:content/cms-pages
-  - thelia-modules/TheliaCMS:Page/Admin/CmsPageAdminController.php:108
-  - thelia-modules/TheliaCMS:Page/Admin/CmsPageType.php:54
-  - thelia-modules/TheliaCMS:Page/Admin/PageStatus.php:24
-  - thelia-modules/TheliaCMS:Page/Admin/PageOnlineMessage.php
-  - thelia-modules/TheliaCMS:Generation/Admin/SectionChoices.php:58
-  - thelia-modules/TheliaCMS:Content/Theme/ThemeComponentSection.php:95
+  - openstudio-fr/cms-bundle:src/Page/Admin/CmsPageAdminController.php
+  - openstudio-fr/cms-bundle:src/Page/Admin/CmsPageType.php
+  - openstudio-fr/cms-bundle:src/Page/Admin/PageStatus.php
+  - openstudio-fr/cms-bundle:src/Page/Admin/PageOnlineMessage.php
+  - openstudio-fr/cms-bundle:src/Generation/Admin/SectionChoices.php
+  - openstudio-fr/cms-bundle:src/Content/Theme/ThemeComponentSection.php
   - capture:content/cms-forms
-  - thelia-modules/TheliaCMS:Generation/Admin/PageScreenTarget.php:151
-  - thelia-modules/TheliaCMS:templates/backOffice/default-twig/content/edit.html.twig:119
-  - thelia-modules/TheliaCMS:templates/backOffice/default-twig/pages/edit.html.twig:253
-  - thelia-modules/TheliaCMS:README.md:325
-  - thelia-modules/TheliaCMS:Preview/PreviewLink.php:32
-  - thelia-modules/TheliaCMS:templates/backOffice/default-twig/assets/page-address.js:12
+  - openstudio-fr/cms-bundle:src/Generation/Admin/PageScreenTarget.php
+  - openstudio-fr/cms-bundle:templates/backOffice/default-twig/content/edit.html.twig
+  - openstudio-fr/cms-bundle:templates/backOffice/default-twig/pages/edit.html.twig
+  - thelia-modules/TheliaCMS:README.md:324
+  - openstudio-fr/cms-bundle:src/Preview/PreviewLink.php
+  - openstudio-fr/cms-bundle:templates/backOffice/default-twig/assets/page-address.js
 ---
 
-Une page est un texte de votre site qui a sa propre adresse, par exemple « Notre histoire » ou « Livraison ». Vous la construisez en empilant des sections (un texte, une image, des colonnes), sans écrire de code, puis vous la publiez.
+Une page est un texte de votre site qui a sa propre adresse, par exemple « Notre histoire » ou « Livraison ». Vous la construisez sans écrire de code, en empilant des sections comme un texte, une image ou des colonnes, puis vous la publiez.
 
-**Avant de commencer :** le module **TheliaCMS** doit être installé et activé (il n'est pas livré avec une installation standard) : le menu de gauche affiche alors **CMS**, la partie du back-office qui gère les pages du site.
+**Avant de commencer :** le module **TheliaCMS** doit être installé et activé, car il n'est pas livré avec une installation standard. Le menu de gauche affiche alors **CMS**, la partie du back-office qui gère les pages du site.
 
 ## Comprendre le brouillon et la publication
 
 Une page a deux états de travail. Ce que vous écrivez reste un **brouillon** que vos visiteurs ne voient pas. Le bouton **Publier** met le brouillon en ligne. Vous pouvez ainsi modifier une page déjà en ligne sans que les visiteurs voient le travail en cours.
 
-La publication se fait langue par langue : une page peut être **Publiée** en français et **Brouillon** en anglais.
+La publication se fait langue par langue, donc une page peut être **Publiée** en français et **Brouillon** en anglais.
 
 ## Étape 1 : créer la page
 
@@ -80,10 +80,11 @@ Une section est un bloc de la page. Sur une page neuve, l'écran du contenu est 
 Les sections sont rangées par groupes :
 
 - **Texte et médias** : texte libre, titre, image, colonnes, mises en avant, vidéo, bandeau de titre ;
-- **Boutique** : rangée de produits, catégories principales, carte de catégorie ;
+- **Boutique** : rangée de produits, catégories principales, carte de catégorie, carte produit ;
 - **Avis et réassurance** : avis clients, et réassurance, c'est-à-dire de courtes lignes qui rassurent l'acheteur sur la livraison, les retours ou le paiement ;
 - **Contenu du site** : par exemple un formulaire, voir [Créer un formulaire de contact](/content/cms-forms/) ;
-- **Autres composants** : d'autres éléments du thème, dont les noms et descriptions s'affichent en anglais.
+- **Blocs du site** : les composants créés pour votre site, quand il y en a ;
+- **Autres composants** : d'autres éléments de votre thème, quand il y en a. Leurs noms et leurs descriptions peuvent s'afficher en anglais.
 
 La section est ajoutée à la fin de la page avec un texte d'exemple, à remplacer par le vôtre.
 
@@ -98,7 +99,7 @@ La section est ajoutée à la fin de la page avec un texte d'exemple, à remplac
 
 ![La fenêtre d'édition d'une section de texte libre](../../../assets/captures/fr/content/cms-pages/edit-section.png)
 
-À droite de chaque section, deux icônes la dupliquent ou la retirent. Avec plusieurs sections, des flèches (ou la poignée de déplacement) changent leur ordre dans la page. Le bouton **Aperçu du brouillon** ouvre le brouillon dans un nouvel onglet, sans le mettre en ligne ; ce lien fonctionne 72 heures et peut être partagé.
+À droite de chaque section, deux icônes la dupliquent ou la retirent. Avec plusieurs sections, des flèches ou la poignée de déplacement changent leur ordre dans la page. Le bouton **Aperçu du brouillon** ouvre le brouillon dans un nouvel onglet, sans le mettre en ligne. Ce lien fonctionne 72 heures et peut être partagé.
 
 ## Étape 5 : publier la page
 
@@ -108,7 +109,7 @@ L'étiquette à côté du titre passe de **Brouillon** à **Publiée**.
 
 ![La barre du haut de l'écran du contenu, avec le badge Publiée](../../../assets/captures/fr/content/cms-pages/published.png)
 
-Après une modification du brouillon, cliquez à nouveau sur **Publier** pour que les visiteurs voient la nouvelle version.
+Après une modification du brouillon, cliquez à nouveau sur **Publier** pour que les visiteurs voient la nouvelle version. Sur l'écran des réglages, le bouton **Enregistrer et publier** enregistre les réglages, puis met en ligne le contenu déjà enregistré.
 
 Pour retirer une page du site, ouvrez ses réglages (**Retour aux réglages**) et cliquez sur **Dépublier**.
 

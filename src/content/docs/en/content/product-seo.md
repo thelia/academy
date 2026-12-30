@@ -1,23 +1,23 @@
 ---
-translatedFrom: '5c3c15aaac67'
+translatedFrom: '9b28423e0498'
 title: Optimize the search ranking of a product
 description: Choose the address, title and description that search engines read on a product page.
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - capture:content/product-seo
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:86
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:459
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:92
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:471
   - thelia-templates/default-twig:src/Form/Product/ProductSeoType.php:45
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:326
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:346
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:493
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:337
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:357
+  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:504
   - thelia/thelia:core/lib/Thelia/Action/BaseAction.php:84
-  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:174
-  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:195
-  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:236
+  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:175
+  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:196
+  - thelia/thelia:core/lib/Thelia/Model/Tools/UrlRewritingTrait.php:237
   - thelia-modules/SEOne:Service/SeoDefaultModels/ProductSEO.php:86
   - thelia-modules/SEOne:Service/SeoDefaultModels/ProductSEO.php:103
   - thelia-modules/SEOne:templates/theme-hook/head-top.html.twig:10
@@ -27,7 +27,7 @@ sources:
   - thelia-modules/SEOne:Service/MetaTemplate/MetaTemplateService.php:106
 ---
 
-Each product has a web address, a title and a description that search engines such as Google read to understand the page. You set them in the **SEO** tab of the product sheet. SEO stands for search engine optimization: the settings that help your products show up in search results.
+Each product has a web address, a title and a description that search engines such as Google read to understand the page. You set them in the **SEO** tab of the product sheet. SEO stands for search engine optimization, meaning the settings that help your products show up in search results.
 
 **Before you start:** you need an existing product. To create one, see [Create a product](/en/catalog/create-product/).
 
@@ -51,12 +51,12 @@ The language selector **EN**, to the right of the tabs, shows the language of th
 
 What each field does:
 
-- **Rewritten URL**: the readable address of the page, without the domain name (the first part of the address, for example `www.my-store.com`). For the bench, the page opens at `…/solid-pine-bench.html`. If you change this address, the old one redirects to the new one: links already published keep working.
+- **Rewritten URL**: the readable address of the page, without the domain name `www.my-store.com` that comes before it. For the bench, the page opens at `…/solid-pine-bench.html`. If you change this address, the old one redirects to the new one, so links already published keep working. To see them or add some, see [Redirect an old address](/en/content/url-redirects/).
 - **Page title**: the title written in the page for search engines. The browser also shows it in the tab. If left empty, Thelia uses the template title if there is one, otherwise the product name.
 - **Meta description**: the page summary read by search engines. If left empty, Thelia uses the template description if there is one, otherwise the general description of the shop, which is the same for all products.
 - **Meta keywords**: this field is saved, but the shop does not write it into the page. You can leave it empty.
 
-An address already used by another page of the shop is refused: choose another one.
+An address already used by another page of the shop is refused. Choose another one.
 
 ## Step 3: save
 
@@ -66,7 +66,7 @@ Thelia takes you back to the **SEO** tab. This button saves the four fields abov
 
 ## The SEOne block under the form
 
-Under the button, the **SEOne** block appears if the SEOne module is installed and active (it is not shipped with a standard installation). It is a second form with its own **Save** button: saving one does not save the other.
+Under the button, the **SEOne** block appears if the SEOne module is installed and active. This module is not shipped with a standard installation. It is a second form with its own **Save** button, so saving one does not save the other.
 
 ![SEOne block of the SEO tab](../../../../assets/captures/en/content/product-seo/seone.png)
 
@@ -75,10 +75,12 @@ Under the button, the **SEOne** block appears if the SEOne module is installed a
 - The help text under these boxes warns you: before checking them, make sure the page does not bring in visitors, otherwise you risk losing search ranking. Leave the boxes unchecked unless you have a specific reason.
 - If templates are defined, a box at the top of the block shows the title and description the template would produce if the field were empty. To define them once for all products, see [Generate meta tags from templates](/en/content/seo-meta-templates/).
 
-The other fields of the block (canonical URL, H1 tag, structured data, mesh links) are for advanced settings that this tutorial does not cover.
+The other fields of the block, such as canonical URL, H1 tag, structured data or mesh links, are for advanced settings that this tutorial does not cover.
 
 ## The result
 
 Open the product page in your shop: the title you typed appears in the browser tab, and the page address is the one from **Rewritten URL**.
+
+The store also publishes a sitemap at `/sitemap.xml`, where search engines find the addresses of your products and your main categories. You have nothing to do to keep it up to date.
 
 To do the same for a category, see [Optimize the search ranking of a category](/en/content/category-seo/).
