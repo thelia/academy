@@ -56,7 +56,7 @@ Une promotion mise de côté ne consomme pas son utilisation. Si le code est lim
 2. Cliquez sur **Codes promo**.
 3. Cliquez sur l'en-tête de la colonne **Priorité** pour trier la liste dans l'ordre où la boutique examine les promotions.
 
-![Liste des codes promo triée par priorité, SOLDES20 en 10 puis BIENVENUE10 en 20](../../../assets/captures/fr/marketing/promotion-priority/list.png)
+![Liste des codes promo triée par priorité, SOLDES20 puis BIENVENUE10 en fin de liste](../../../assets/captures/fr/marketing/promotion-priority/list.png)
 
 Ici, SOLDES20 (priorité 10) passe avant BIENVENUE10 (priorité 20). Les codes de la démo restent à 0.
 

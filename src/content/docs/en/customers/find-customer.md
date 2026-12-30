@@ -1,5 +1,5 @@
 ---
-translatedFrom: '645be3349490'
+translatedFrom: 'cea7f3c600ad'
 title: Find a customer
 description: Search for a customer by name, email or phone, or filter the customer list by purchases, registration date or country.
 sidebar:
@@ -93,6 +93,7 @@ Filters combine, and a customer must match every one you set.
 | **Language** | The customer's language. Click one or more languages. | **English** |
 | **Customer title** | **Mr.**, **Mrs**, and so on. | **Mrs** |
 | **Customer group** | The group the customer belongs to (see [Create customer groups](/en/customers/customer-groups/)). | **Default customer group** |
+| **Sales rep** | The sales rep who looks after the customer. This filter only appears if your store has sales reps (see [Set up sales representatives](/en/customers/set-up-sales-representatives/)). | The name of a sales rep |
 
 **Phone**, dates and amounts work like the others. Enter the value, then click **Apply**. For a field with two limits (**Total spent**, **Number of orders**), you can fill in only one of them: the empty limit is not applied.
 
@@ -107,7 +108,9 @@ Each filter you set appears in the **Active filters** line, above the table. The
 1. Click a filter in this line to remove it alone.
 2. Click **Clear all** to remove every filter.
 
-To sort the table, click the title of a column that has arrows: **Reference**, **Customer**, **Group**, **Total spent** or **Registered on**. A second click reverses the order. On a laptop screen, the table is often wider than the screen. Scroll it to the right to see the last columns, such as the registration date. On a narrow screen, some columns (phone, company, last order, tags) are not shown.
+To sort the table, click the title of a column that has arrows: **Reference**, **Customer**, **Group**, **Total spent** or **Registered on**. A second click reverses the order.
+
+On a laptop screen, the table is often wider than the screen. Scroll it to the right to see the last columns, such as the registration date. On a narrow screen, some columns (phone, company, last order, tags, sales rep) are not shown.
 
 ## The result
 

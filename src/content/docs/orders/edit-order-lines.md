@@ -27,7 +27,7 @@ sources:
 
 Un client a choisi la mauvaise taille, veut un article de plus, ou vous lui avez promis une remise au téléphone. Vous pouvez corriger sa commande au lieu de l'annuler et d'en refaire une.
 
-**Avant de commencer :** une commande **Non payée** et le droit **Modification des lignes d'une commande**, à cocher dans la colonne **UPDATE** du [profil](/settings/admin-profiles/). Le super-administrateur l'a déjà.
+**Avant de commencer :** une commande **Non payée** et le droit **Modification des lignes d'une commande**, à cocher dans la colonne **Modifier** du [profil](/settings/admin-profiles/). Le super-administrateur l'a déjà.
 
 ## Jusqu'à quand une commande se modifie
 

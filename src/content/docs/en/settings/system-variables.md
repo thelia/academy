@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ee88c2062537'
+translatedFrom: 'bbe4d9f2c7ba'
 title: Edit a configuration parameter
 description: Change the value of a technical setting of the store, understand locked rows and know when to leave it alone.
 sidebar:
@@ -90,7 +90,7 @@ The name to look for in the `.env` file is derived from the parameter name: `act
 - **Purpose**: the sentence that describes the parameter. The list shows it in your back office language, but this window shows it in the language chosen with the selector above the list.
 - **Value**: the setting, optional.
 - **Hidden from the list**: if the box is ticked, the parameter disappears from the list.
-- **Prevent modification or deletion (super-admin only)**: if the box is ticked, the parameter can no longer be deleted and its value can no longer be changed in the list.
+- **Prevent deletion**: if the box is ticked, the parameter can no longer be deleted and its value can no longer be changed in the list.
 - **Summary**, **Description**, **Conclusion**: free texts, optional.
 
 Click **Cancel** to close the window without changing anything.

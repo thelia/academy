@@ -50,12 +50,12 @@ Un module désactivé n'est jamais proposé au client, car la boutique ne cherch
 
 Certains clients peuvent ne voir qu'une partie des modes de livraison, à cause de leurs [conditions commerciales](/customers/set-up-pay-on-account/).
 
-## Étape 2 : ouvrir la configuration du transport
+## Étape 2 : ouvrir les modes de livraison par zone
 
 1. Dans le menu à gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Livraison**, cliquez sur la carte **Modes de livraison par zone**.
 
-![Carte Configuration du transport dans la configuration](../../../assets/captures/fr/payment-delivery/enable-delivery/hub.png)
+![La carte Modes de livraison par zone, dans le groupe Livraison](../../../assets/captures/fr/payment-delivery/enable-delivery/hub.png)
 
 Ne la confondez pas avec la carte voisine **Zones de livraison**, qui sert à créer les zones et à choisir leurs pays.
 

@@ -53,7 +53,7 @@ Un créneau est une plage horaire d'une journée, par exemple « Matin, de 8 h �
 1. Dans le menu à gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Livraison**, cliquez sur **Dates de livraison**.
 
-![Page Configuration, carte Dates de livraison](../../../assets/captures/fr/payment-delivery/delivery-dates/menu.png)
+![La carte Dates de livraison, dans le groupe Livraison](../../../assets/captures/fr/payment-delivery/delivery-dates/menu.png)
 
 La page liste les transporteurs. La colonne **Le client choisit** indique ce que chacun propose : **Rien**, **Un jour** ou **Un créneau dans un jour**. Un transporteur qui n'accepte pas les dates affiche **Ce transporteur n'accepte pas de date de livraison** et n'a pas de bouton.
 

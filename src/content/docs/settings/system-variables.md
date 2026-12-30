@@ -89,7 +89,7 @@ Le nom à chercher dans le fichier `.env` se déduit du nom du paramètre : `act
 - **Objet** : la phrase qui décrit le paramètre. La liste l'affiche dans la langue de votre back-office, mais cette fenêtre l'affiche dans la langue choisie avec le sélecteur placé au-dessus de la liste.
 - **Valeur** : le réglage, facultatif.
 - **Masqué dans la liste** : si la case est cochée, le paramètre disparaît de la liste.
-- **Empêcher la modification ou la suppression (super-administrateur uniquement)** : si la case est cochée, le paramètre ne peut plus être supprimé et sa valeur ne se change plus dans la liste.
+- **Empêcher la suppression** : si la case est cochée, le paramètre ne peut plus être supprimé et sa valeur ne se change plus dans la liste.
 - **Résumé**, **Description**, **Conclusion** : des textes libres, facultatifs.
 
 Cliquez sur **Annuler** pour fermer la fenêtre sans rien changer.

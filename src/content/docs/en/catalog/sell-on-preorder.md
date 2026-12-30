@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'cefe01a10799'
+translatedFrom: '789344e91de4'
 title: Sell on preorder and follow your stock
 description: Choose what happens when a product runs out of stock, set a restock date, reserve the stock of carts and follow the preorders.
 sidebar:
@@ -63,7 +63,7 @@ This choice is made for each combination. A combination is a variant of the prod
 5. Click **Show the other fields**.
 6. In **At zero stock**, choose one of the options.
 
-![Stock settings of a combination: At zero stock, Restock date and Low stock threshold](../../../../assets/captures/en/catalog/sell-on-preorder/stock-fields.png)
+![Stock settings of a combination: At zero stock, preorder limit and Low stock threshold, with Restock expected on in the alert line](../../../../assets/captures/en/catalog/sell-on-preorder/stock-fields.png)
 
 The options:
 
@@ -78,8 +78,10 @@ For a product without combinations, the same fields are on the **This product, w
 
 ## Step 2: give the restock date
 
-1. In **Restock date**, choose the date you expect the stock, for example March 1, 2027.
+1. In **Restock expected on**, in the alert line under the combination, choose the date you expect the stock, for example March 1, 2027.
 2. Click **Save changes**. This button appears as soon as you change a field.
+
+The alert line shows when the stock is low. Until then, the same field is called **Restock date** and you find it with the other fields of the combination.
 
 The date is shown to the customer as soon as the sale goes below the stock. Without a date, the store only says that it is a preorder.
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '73bce6912acb'
+translatedFrom: '408dc8011cec'
 title: Limit access with an administrator profile
 description: Create a profile that opens only some parts of the back office, then assign it to a colleague.
 sidebar:
@@ -90,10 +90,10 @@ The **General** tab holds the profile's title and texts. The **Resources** tab i
 
 The full list is long, and the screenshot shows only four rows of it. The column names are:
 
-- **VIEW**: see. Without this right, the part does not appear in the person's menu.
-- **CREATE**: add an item.
-- **UPDATE**: change an existing item.
-- **DELETE**: remove an item.
+- **View**: look. Without this right, the part does not appear in the person's menu.
+- **Create**: add an item.
+- **Update**: change an existing item.
+- **Delete**: remove an item.
 
 Rows have technical names. These are the ones you need for this example:
 
@@ -103,11 +103,11 @@ Rows have technical names. These are the ones you need for this example:
 
 For the Order manager:
 
-3. On the `admin.customer` row, tick **VIEW**.
-4. On the `admin.order` row, tick **VIEW** and **UPDATE**.
+3. On the `admin.customer` row, tick **View**.
+4. On the `admin.order` row, tick **View** and **Update**.
 5. Click **Save resource access**.
 
-With **UPDATE** on `admin.order`, the person changes an order's status, references and addresses, but not its amounts. For them to also change its items, discount or shipping cost, tick **UPDATE** on `admin.order.edit`.
+With **Update** on `admin.order`, the person changes an order's status, references and addresses, but not its amounts. For them to also change its items, discount or shipping cost, tick **Update** on `admin.order.edit`.
 
 The arrow button at the right of a row flips the boxes of that row (**Toggle line**). The one in the header flips the whole grid (**Toggle all rights**).
 
@@ -125,7 +125,7 @@ A module adds a feature to the shop, such as a payment or delivery method.
 
 The list contains every installed module, even the disabled ones. The columns are the same as in step 3.
 
-These rights are first used to open and save a module's settings page. To display the page of the check payment module, **VIEW** on the `Cheque` row is enough. To save its settings, the person needs **UPDATE** on that row, and also **UPDATE** on the `admin.module` resource in the **Resources** tab.
+These rights are first used to open and save a module's settings page. To display the page of the check payment module, **View** on the `Cheque` row is enough. To save its settings, the person needs **Update** on that row, and also **Update** on the `admin.module` resource in the **Resources** tab.
 
 The same goes for the list of modules. To enable, disable or delete a module, the right on `admin.module` is not enough, because the person also needs the right on the row of that module.
 
@@ -162,7 +162,7 @@ Last, `admin.search.log` opens the reports on what customers search for. The pro
 
 ## What the person sees
 
-- The left menu offers only the parts where they have the **VIEW** right. With the example, they see **Customers** and **Orders**, not **Catalog**.
+- The left menu offers only the parts where they have the **View** right. With the example, they see **Customers** and **Orders**, not **Catalog**.
 - The **Configuration** page shows only the cards they have a right to.
 - If they open a page or try an action without the matching right, Thelia displays **Sorry, you're not allowed to perform this action.** The attempt is recorded in the log. See [View the administration log](/en/settings/admin-logs/).
 

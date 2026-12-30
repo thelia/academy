@@ -1,5 +1,5 @@
 ---
-translatedFrom: '8ecb497488da'
+translatedFrom: '8fdb544dcc2a'
 title: Know what to order and in what quantity
 description: Read the To order screen, choose the sales forecast method, create the supplier orders in one go, or order from the supplier at each sale.
 sidebar:
@@ -46,7 +46,7 @@ The home page of the administration also has a **Purchasing** block, with the nu
 
 ## Step 2: read the suggestion
 
-![To order screen: one group per supplier, with stock, expected, sales per day, lead time and quantity](../../../../assets/captures/en/purchasing/know-what-to-order/screen.png)
+![To order screen: one group per supplier, with the Stock, Ordered, sales per day, lead time and quantity columns](../../../../assets/captures/en/purchasing/know-what-to-order/screen.png)
 
 A combination appears when one of these two things is true:
 
@@ -93,7 +93,7 @@ Under the groups, the **Settings** block sets how sales are forecast.
 4. In **Default lead time (days)**, type the lead time to count when none is filled in, 7 at the start.
 5. Click **Save**.
 
-![Settings block: sales forecast, days of sales averaged and days covered after the delivery](../../../../assets/captures/en/purchasing/know-what-to-order/settings.png)
+![Settings block: sales forecast, days of sales averaged, days covered after delivery and default supplier lead time](../../../../assets/captures/en/purchasing/know-what-to-order/settings.png)
 
 **Simple** takes the average of the last days. **Seasonal** takes the sales of the same period last year, corrected by how sales have moved since. It suits a product that sells by season, such as a parasol.
 

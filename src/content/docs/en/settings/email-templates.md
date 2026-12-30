@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'fedabbf4b546'
+translatedFrom: 'f8c5b21f8a3e'
 title: Change the text of the e-mails sent to customers
 description: Change the subject and text of the store's automatic e-mails, preview them, then send yourself a test.
 sidebar:
@@ -58,7 +58,7 @@ Each automatic e-mail matches one message in the list, for example the order con
 
 ![Email templates card in the configuration](../../../../assets/captures/en/settings/email-templates/menu.png)
 
-The **Mail messages** page lists the messages. The **Purpose** column says what each one is for and who receives it. The **Name** column gives its code, which the store uses to find it.
+The **Mail messages** page lists the messages. The **Purpose** column says what each one is for and who receives it. The **Name** column gives its code, which the store uses to find it. The **Type** column shows **User** or **System**, and the messages you add are always of the **User** type.
 
 ![List of mail messages](../../../../assets/captures/en/settings/email-templates/list.png)
 

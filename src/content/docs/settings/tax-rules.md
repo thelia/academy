@@ -94,7 +94,7 @@ Cette liste affiche les noms des règles dans la langue de l'interface.
 
 Le prix saisi dans **Prix de base HT** est un prix hors taxes, et la règle choisie sert à calculer le prix TTC. La création complète d'un produit est décrite dans [Créer un produit](/catalog/create-product/).
 
-Pour changer la règle d'un produit existant, ouvrez-le, puis l'onglet **Combinaisons**. Le champ **Règle de taxe** est au-dessus du tableau et se valide avec **Enregistrer les modifications**. Un produit sans combinaison (sans tailles ni couleurs) se règle au même endroit.
+Pour changer la règle d'un produit existant, ouvrez-le, puis l'onglet **Prix et stock**. Le champ **Règle de taxe** est au-dessus du tableau et se valide avec **Enregistrer les modifications**. Un produit sans combinaison (sans tailles ni couleurs) se règle au même endroit.
 
 ## Étape 4 : créer une taxe (si besoin)
 

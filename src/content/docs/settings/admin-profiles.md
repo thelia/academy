@@ -89,10 +89,10 @@ L'onglet **Général** reprend le titre et les textes du profil. L'onglet **Ress
 
 La liste complète est longue, et la capture n'en montre que quatre lignes. Les noms des colonnes sont en anglais :
 
-- **VIEW** : voir. Sans ce droit, la partie n'apparaît pas dans le menu de la personne.
-- **CREATE** : ajouter un élément.
-- **UPDATE** : modifier un élément existant.
-- **DELETE** : supprimer un élément.
+- **Voir** : consulter. Sans ce droit, la partie n'apparaît pas dans le menu de la personne.
+- **Créer** : ajouter un élément.
+- **Modifier** : modifier un élément existant.
+- **Supprimer** : supprimer un élément.
 
 Les lignes portent des noms techniques. Voici ceux dont vous avez besoin pour cet exemple :
 
@@ -102,11 +102,11 @@ Les lignes portent des noms techniques. Voici ceux dont vous avez besoin pour ce
 
 Pour le Gestionnaire de commandes :
 
-3. Sur la ligne `admin.customer`, cochez **VIEW**.
-4. Sur la ligne `admin.order`, cochez **VIEW** et **UPDATE**.
+3. Sur la ligne `admin.customer`, cochez **Voir**.
+4. Sur la ligne `admin.order`, cochez **Voir** et **Modifier**.
 5. Cliquez sur **Enregistrer les accès aux ressources**.
 
-Avec **UPDATE** sur `admin.order`, la personne change le statut d'une commande, ses références et ses adresses, mais pas ses montants. Pour qu'elle puisse aussi modifier les articles, la remise ou les frais de port, cochez **UPDATE** sur `admin.order.edit`.
+Avec **Modifier** sur `admin.order`, la personne change le statut d'une commande, ses références et ses adresses, mais pas ses montants. Pour qu'elle puisse aussi modifier les articles, la remise ou les frais de port, cochez **Modifier** sur `admin.order.edit`.
 
 Le bouton fléché à droite d'une ligne inverse les cases de cette ligne (**Inverser la ligne**). Celui de l'en-tête inverse toute la grille (**Inverser tous les droits**).
 
@@ -124,7 +124,7 @@ Un module ajoute une fonction à la boutique, comme un moyen de paiement ou de l
 
 La liste contient tous les modules installés, même ceux qui sont désactivés. Les colonnes sont les mêmes qu'à l'étape 3.
 
-Ces droits servent d'abord à ouvrir et à enregistrer la page de réglage d'un module. Pour afficher celle du module de paiement par chèque, **VIEW** sur la ligne `Cheque` suffit. Pour enregistrer ses réglages, il faut **UPDATE** sur cette ligne, et aussi **UPDATE** sur la ressource `admin.module` de l'onglet **Ressources**.
+Ces droits servent d'abord à ouvrir et à enregistrer la page de réglage d'un module. Pour afficher celle du module de paiement par chèque, **Voir** sur la ligne `Cheque` suffit. Pour enregistrer ses réglages, il faut **Modifier** sur cette ligne, et aussi **Modifier** sur la ressource `admin.module` de l'onglet **Ressources**.
 
 Il en va de même dans la liste des modules. Pour activer, désactiver ou supprimer un module, le droit sur `admin.module` ne suffit pas, la personne doit aussi avoir le droit sur la ligne de ce module.
 
@@ -161,7 +161,7 @@ Enfin, `admin.search.log` ouvre les rapports sur les recherches des clients. Les
 
 ## Ce que voit la personne
 
-- Le menu de gauche ne propose que les parties où elle a le droit **VIEW**. Avec l'exemple, elle voit **Clients** et **Commandes**, pas **Catalogue**.
+- Le menu de gauche ne propose que les parties où elle a le droit **Voir**. Avec l'exemple, elle voit **Clients** et **Commandes**, pas **Catalogue**.
 - La page **Configuration** ne montre que les cartes auxquelles elle a droit.
 - Si elle ouvre une page ou tente un geste sans le droit correspondant, Thelia affiche **Vous n'êtes pas autorisé à effectuer cette action.** La tentative est notée dans le journal. Voir [Consulter le journal d'administration](/settings/admin-logs/).
 

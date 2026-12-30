@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'ea960a8f92b6'
+translatedFrom: '9bd5ab956b33'
 title: Choose the order and stacking of promotions
 description: Decide which promotion goes first, which ones combine and which ones never apply together, whatever order the buyer enters their codes in.
 sidebar:
@@ -57,7 +57,7 @@ A promotion set aside does not use up one of its uses. If the code is limited to
 2. Click **Coupons**.
 3. Click the header of the **Priority** column to sort the list in the order the store examines promotions.
 
-![Promo code list sorted by priority, SOLDES20 at 10 then BIENVENUE10 at 20](../../../../assets/captures/en/marketing/promotion-priority/list.png)
+![Promo code list sorted by priority, SOLDES20 then BIENVENUE10 at the end of the list](../../../../assets/captures/en/marketing/promotion-priority/list.png)
 
 Here, SOLDES20 (priority 10) comes before BIENVENUE10 (priority 20). The demo codes stay at 0.
 

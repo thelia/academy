@@ -96,13 +96,13 @@ Ces réglages sont facultatifs. Si vous n'y touchez pas, le client est créé av
 
 La boutique crée le compte avec un mot de passe aléatoire que personne ne connaît, puis ouvre la fiche du nouveau client. Elle envoie aussi au client un e-mail qui l'informe que votre équipe a créé son compte et lui rappelle l'adresse à utiliser pour se connecter. Cet e-mail ne contient pas le mot de passe.
 
-Pour que le client puisse se connecter, envoyez-lui un lien pour choisir son mot de passe, voir [Envoyer un lien de réinitialisation de mot de passe](/customers/send-password-link/).
+Pour que le client puisse se connecter, envoyez-lui un lien pour choisir son mot de passe, voir [Envoyer un lien de réinitialisation de mot de passe](/customers/send-password-link/). Comme le rappelle la fenêtre d'ajout, le client peut aussi le choisir lui-même avec le lien « mot de passe oublié » de la boutique.
 
 ## Le résultat
 
 ![La fiche du nouveau client Camille Fontaine, son titre entouré](../../../assets/captures/fr/customers/create-customer/created.png)
 
-La fiche s'ouvre sur **Modifier le client : Camille Fontaine**, suivi de sa référence (ici `CUS000000000012`, que la boutique attribue toute seule). La vue d'ensemble affiche un chiffre d'affaires de 0,00 € et aucune commande, puisque le client est tout neuf. Il est aussi dans la liste des clients, voir [Retrouver un client](/customers/find-customer/). Pour lire le reste de la fiche, voir [Lire la fiche d'un client](/customers/read-customer/).
+La fiche s'ouvre sur **Modifier le client : Camille Fontaine**, suivi de sa référence (ici `CUS000000000013`, que la boutique attribue toute seule). La vue d'ensemble affiche un chiffre d'affaires de 0,00 € et aucune commande, puisque le client est tout neuf. Il est aussi dans la liste des clients, voir [Retrouver un client](/customers/find-customer/). Pour lire le reste de la fiche, voir [Lire la fiche d'un client](/customers/read-customer/).
 
 ## Modifier un client
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: '3bf94e1c24f0'
+translatedFrom: '00ec306c3f75'
 title: Edit the highlights on your home page
 description: Choose the images, texts and buttons of the banner at the top of your shop, for computers and for phones.
 sidebar:
@@ -42,7 +42,7 @@ The home banner is the image area at the top of your shop, just under the menu. 
 1. In the left menu, click **Content and SEO**.
 2. Click **Site header highlights**.
 
-![The Tools menu with the Edit your Header entry](../../../../assets/captures/en/marketing/header-highlights/menu.png)
+![The Content and SEO menu with the Header highlights entry](../../../../assets/captures/en/marketing/header-highlights/menu.png)
 
 ## Step 2: understand the screen
 

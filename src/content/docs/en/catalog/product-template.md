@@ -1,5 +1,5 @@
 ---
-translatedFrom: '36302758ace2'
+translatedFrom: 'c19f2f7fe9f7'
 title: Create a product template
 description: Group the attributes and features of a type of product, then apply the template to a product.
 sidebar:
@@ -28,6 +28,8 @@ sources:
   - thelia-templates/default-twig:configuration/template/edit.html.twig:60
   - thelia-templates/default-twig:configuration/template/edit.html.twig:61
   - thelia-templates/default-twig:configuration/template/edit.html.twig:81
+  - thelia-templates/default-twig:catalog/_choice_filter_section.html.twig:7
+  - thelia/thelia:core/lib/Thelia/Api/Bridge/Propel/Filter/CustomFilters/FilterService.php:573
   - thelia-templates/default-twig:configuration/template/edit.html.twig:82
   - thelia-templates/default-twig:configuration/template/edit.html.twig:111
   - thelia-templates/default-twig:configuration/template/_features_table.html.twig:6
@@ -94,6 +96,8 @@ To add one:
 The drop-down list and its **Add** button appear only if at least one item is left to add. On the screenshot, everything is already added.
 
 To remove an item from the template, click the trash can on its row. The item is not deleted from the shop, it only leaves this template.
+
+Below the blocks, the **Filter positions for this template** table sets the filters offered on the pages of the categories that have this template by default, unless a category has its own setting. For each filter, you choose **Visible**, **Position** and **Display type**, then click **Save** under the table.
 
 Further down the page, the **Products using this template** table lists the products that use it. The **Default template for categories** table lists the categories whose **Default product template** field (in the category page) points to this template.
 

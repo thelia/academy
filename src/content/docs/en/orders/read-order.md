@@ -1,5 +1,5 @@
 ---
-translatedFrom: '368bd29b9f36'
+translatedFrom: '79e3e3c58e61'
 title: Read an order's details
 description: Find in an order what the customer bought, where to send it, what they paid and how the shipment is going.
 sidebar:
@@ -91,7 +91,7 @@ The columns read as follows:
 - **Unit price**: the price of one unit without taxes, then the tax, then the price with taxes;
 - **Total**: the same detail for the whole line.
 
-![Ordered products tab, right-hand columns](../../../../assets/captures/en/orders/read-order/products-end.png)
+![Table of items, with the Unit price and Total columns](../../../../assets/captures/en/orders/read-order/products-end.png)
 
 Excl. tax means without taxes and incl. tax means taxes included. The tax here is VAT, see [Set up VAT](/en/settings/tax-rules/).
 

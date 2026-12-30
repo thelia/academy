@@ -41,7 +41,7 @@ La bannière d'accueil est la zone d'images en haut de votre boutique, juste sou
 1. Dans le menu à gauche, cliquez sur **Contenus et référencement**.
 2. Cliquez sur **Bandeau d'en-tête**.
 
-![Le menu Outils avec l'entrée Modifier vos encarts d'accueil](../../../assets/captures/fr/marketing/header-highlights/menu.png)
+![Le menu Contenus et référencement avec l'entrée Bandeau d'en-tête](../../../assets/captures/fr/marketing/header-highlights/menu.png)
 
 ## Étape 2 : comprendre l'écran
 

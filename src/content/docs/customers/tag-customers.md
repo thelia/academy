@@ -77,7 +77,7 @@ Pour retirer une étiquette d'un client, cliquez sur la croix à droite de son n
 2. Cliquez sur la carte **Étiquettes clients**.
 3. Cliquez sur **Voir les clients** sur la ligne de l'étiquette.
 
-La liste des clients s'ouvre déjà filtrée. Le filtre actif s'affiche sous la zone de recherche, par exemple **Étiquettes: VIP**. Pour d'autres filtres, voir [Retrouver un client](/customers/find-customer/).
+La liste des clients s'ouvre déjà filtrée. Le filtre actif s'affiche sous la zone de recherche, par exemple **Étiquettes : VIP**. Pour d'autres filtres, voir [Retrouver un client](/customers/find-customer/).
 
 ![Liste des clients filtrée sur l'étiquette VIP](../../../assets/captures/fr/customers/tag-customers/filter.png)
 

@@ -62,7 +62,7 @@ Si le statut que vous voulez n'est pas dans la liste, passez à l'étape suivant
 Cette ligne n'apparaît que si les deux conditions suivantes sont réunies :
 
 - le statut actuel a des transitions limitées, donc des statuts que la liste du haut ne propose pas ;
-- votre profil a le droit de forcer un statut. Ce droit est la ligne `admin.order.status-force` de l'onglet **Ressources** d'un profil d'administration, colonne **UPDATE** (voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/)).
+- votre profil a le droit de forcer un statut. Ce droit est la ligne `admin.order.status-force` de l'onglet **Ressources** d'un profil d'administration, colonne **Modifier** (voir [Limiter les droits avec un profil d'administration](/settings/admin-profiles/)).
 
 Sur une commande dont le statut est libre, il n'y a rien à forcer, car tous les statuts sont déjà proposés en haut de page.
 

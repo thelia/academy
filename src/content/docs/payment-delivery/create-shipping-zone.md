@@ -39,7 +39,7 @@ Une zone de livraison est un groupe de pays, par exemple « France » ou « Euro
 1. Dans le menu de gauche, cliquez sur **Configuration**.
 2. Dans le groupe **Livraison**, cliquez sur la carte **Zones de livraison**.
 
-![La carte Zones de livraison dans la page Configuration](../../../assets/captures/fr/payment-delivery/create-shipping-zone/configuration-hub.png)
+![La carte Zones de livraison, dans le groupe Livraison](../../../assets/captures/fr/payment-delivery/create-shipping-zone/configuration-hub.png)
 
 Ne la confondez pas avec la carte **Modes de livraison par zone**, juste à côté, qui sert à rattacher les zones aux modes de livraison (voir [Activer un mode de livraison](/payment-delivery/enable-delivery/)).
 

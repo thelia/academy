@@ -3,7 +3,7 @@ title: Fixer ses tarifs de livraison par prix ou par poids
 description: Régler les frais de port du mode CustomDelivery avec des tranches de prix du panier ou de poids, zone par zone.
 sidebar:
   order: 60
-thelia: '3.4'
+thelia: '3.5.0'
 verified: 2026-12-30
 sources:
   - capture:payment-delivery/custom-delivery-rates
@@ -95,7 +95,7 @@ Quand le client choisit sa livraison, la boutique compare son panier aux tranche
 
 - Elle retient la plus petite tranche dont les limites sont **strictement** supérieures au panier. Avec une tranche « jusqu'à 50 € », un panier de 50,00 € passe dans la tranche suivante.
 - Le total du panier est celui des produits hors taxes, une fois les remises déduites. Le poids est celui des produits multiplié par les quantités.
-- Le poids d'un produit se saisit à sa création, dans **Poids (kg)** (voir [Créer un produit](/catalog/create-product/)), ou plus tard dans l'onglet **Combinaisons** de sa fiche, colonne **Stock et poids**, champ **Poids** (voir [Fixer le prix, la TVA et le stock](/catalog/set-price-stock/)). Un produit sans poids compte pour 0 kg.
+- Le poids d'un produit se saisit à sa création, dans **Poids (kg)** (voir [Créer un produit](/catalog/create-product/)), ou plus tard dans l'onglet **Prix et stock** de sa fiche, colonne **Stock et poids**, champ **Poids** (voir [Fixer le prix, la TVA et le stock](/catalog/set-price-stock/)). Un produit sans poids compte pour 0 kg.
 - Avec **Prix et poids**, la tranche doit convenir pour le prix et pour le poids.
 - Si aucune tranche ne convient, **CustomDelivery n'est pas proposé** à ce client, car il n'existe pas de tarif par défaut. Si vos tranches s'arrêtent à 5 kg, un panier de 8 kg n'a pas ce mode de livraison.
 - Une zone sans tranche n'a pas non plus ce mode.

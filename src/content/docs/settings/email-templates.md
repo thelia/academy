@@ -57,7 +57,7 @@ Chaque e-mail automatique correspond à un message de la liste, par exemple la c
 
 ![Carte Modèles d'e-mails dans la configuration](../../../assets/captures/fr/settings/email-templates/menu.png)
 
-La page **Messages e-mail** liste les messages. La colonne **Objet** dit à quoi sert chacun et à qui il part. La colonne **Nom** donne son code, que la boutique utilise pour le retrouver.
+La page **Messages e-mail** liste les messages. La colonne **Objet** dit à quoi sert chacun et à qui il part. La colonne **Nom** donne son code, que la boutique utilise pour le retrouver. La colonne **Type** affiche **Utilisateur** ou **Système**, et les messages que vous ajoutez sont toujours de type **Utilisateur**.
 
 ![Liste des messages e-mail](../../../assets/captures/fr/settings/email-templates/list.png)
 

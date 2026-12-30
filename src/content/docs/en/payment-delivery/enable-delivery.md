@@ -1,5 +1,5 @@
 ---
-translatedFrom: '9f77c89dfcda'
+translatedFrom: '003ce09253bb'
 title: Enable a delivery method and attach zones to it
 description: Enable a delivery method, then tell it which zones it delivers to, so your customers can choose it.
 sidebar:
@@ -51,12 +51,12 @@ A disabled module is never offered to the customer, because the store only looks
 
 Some customers may only see some of the delivery methods, because of their [trade terms](/en/customers/set-up-pay-on-account/).
 
-## Step 2: open the shipping configuration
+## Step 2: open the delivery modes per zone
 
 1. In the left menu, click **Configuration**.
 2. In the **Shipping** group, click the **Delivery modes per zone** card.
 
-![The Shipping configuration card on the Configuration page](../../../../assets/captures/en/payment-delivery/enable-delivery/hub.png)
+![The Delivery modes per zone card, in the Shipping group](../../../../assets/captures/en/payment-delivery/enable-delivery/hub.png)
 
 Do not confuse it with the neighboring **Shipping zones** card, which is used to create zones and choose their countries.
 

@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'cfa4be68a5a4'
+translatedFrom: '13cc39a2652b'
 title: Order from a supplier and receive the goods
 description: Prepare a purchase order, send it to the supplier by e-mail, note its confirmation, then receive the goods to bring your stock up to date.
 sidebar:
@@ -148,7 +148,7 @@ An order whose expected date has passed carries the **Late** tag. The **Late onl
 
 If customers ordered on preorder (see [Sell on preorder and follow your stock](/en/catalog/sell-on-preorder/)), the restock date they see can follow your supplier orders. In the header of the order, the **Update the restock date of the preorder articles** box is ticked by default. The restock date of the combinations of the order becomes the nearest expected arrival date among your sent orders.
 
-On a product sheet, the **Suppliers** tab shows what is on its way in **Expected from the supplier orders**.
+On a product sheet, the **Suppliers** tab shows **Ordered** next to a combination, followed by the quantity on its way. What is still only in a draft is tagged **in draft**.
 
 ## The result
 

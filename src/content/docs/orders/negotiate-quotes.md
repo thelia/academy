@@ -91,7 +91,7 @@ La validité est le nombre de jours pendant lesquels l'acheteur peut accepter un
 Cette étape se passe dans la boutique, chez l'acheteur. Elle vous montre ce que vous allez recevoir.
 
 1. Dans la boutique, l'acheteur remplit son panier et l'ouvre.
-2. Il clique sur **Demander un devis**, à côté de **Commander**.
+2. Il clique sur **Demander un devis**, sous **Continuer vers la livraison**.
 
 ![Le bouton Demander un devis dans le panier](../../../assets/captures/fr/orders/negotiate-quotes/cart.png)
 
@@ -111,7 +111,7 @@ La boutique reçoit un e-mail à chaque demande, puis à chaque réponse de l'ac
 
 1. Dans le menu de gauche, ouvrez **Commandes**, puis cliquez sur **Devis**.
 2. Repérez la ligne dont le **Statut** est **Demandé**. La colonne **Total TTC** porte alors la mention **Montant demandé**, c'est-à-dire le total du panier de l'acheteur.
-3. Pour une liste plus courte, utilisez **Référence ou client**, **Statut**, **Total TTC** ou **Valable jusqu'au**, puis cliquez sur **Filtrer**.
+3. Pour une liste plus courte, utilisez **Référence ou client**, **Statut**, **Total TTC** ou **Valable jusqu'au**, puis cliquez sur **Filtrer**. Un filtre **Société** s'ajoute quand des devis viennent d'entreprises clientes.
 
 ![La liste des devis](../../../assets/captures/fr/orders/negotiate-quotes/list.png)
 

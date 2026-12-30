@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'a297bdc34c37'
+translatedFrom: '68bcb71690cf'
 title: Customize order statuses
 description: Add an order status, set its color, choose where an order can move from and to, and attach an automatic action to it.
 sidebar:
@@ -94,12 +94,12 @@ The first six statuses (from **Not paid** to **Refunded**) are protected, becaus
 2. In **Order status name**, enter the name, for example `Ready for pickup`.
 3. In **Order status code**, enter a code in lowercase, with no accents or spaces, for example `ready_for_pickup`. Each code must differ from the existing ones.
 4. In **Equivalent to**, choose how Thelia should treat this status (see below). For "Ready for pickup", choose **Processing**.
-5. In **Color**, enter a color code, for example `#2e86de` (a blue).
+5. In **Color**, click the square and pick a shade, for example a blue.
 6. Click **Create**.
 
 ![Dialog for creating a status](../../../../assets/captures/en/orders/order-statuses/create.png)
 
-The color must have exactly six digits or letters from a to f after the hash sign, or the form refuses it. The new status goes last in the list.
+The new status goes last in the list.
 
 ### What "Equivalent to" is for
 

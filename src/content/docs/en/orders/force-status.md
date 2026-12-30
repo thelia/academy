@@ -1,5 +1,5 @@
 ---
-translatedFrom: 'cec3e0aae985'
+translatedFrom: 'd7a824a45ba0'
 title: Force a status outside the allowed transitions
 description: Change an order to a status that the transitions you set do not allow, and find the trace of that forced change.
 sidebar:
@@ -63,7 +63,7 @@ If the status you want is not in the list, go to the next step. For a normal cha
 This line appears only if both of the following conditions are met:
 
 - the current status has limited transitions, so there are statuses that the list at the top does not offer;
-- your profile is allowed to force a status. This right is the `admin.order.status-force` row in the **Resources** tab of an administrator profile, **UPDATE** column (see [Limit access with an administrator profile](/en/settings/admin-profiles/)).
+- your profile is allowed to force a status. This right is the `admin.order.status-force` row in the **Resources** tab of an administrator profile, **Update** column (see [Limit access with an administrator profile](/en/settings/admin-profiles/)).
 
 On an order whose status is free, there is nothing to force, because every status is already offered at the top of the page.
 
