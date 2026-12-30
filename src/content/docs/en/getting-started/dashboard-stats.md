@@ -1,11 +1,11 @@
 ---
-translatedFrom: 'a5465d89be81'
+translatedFrom: '4b575b4afaa2'
 title: Read the dashboard statistics
 description: Know what each figure on the home page counts, over which period and with which orders.
 sidebar:
   order: 80
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:getting-started/dashboard-stats
   - thelia-templates/default-twig:src/UiComponents/Dashboard/Dashboard.php:21
@@ -49,6 +49,17 @@ sources:
   - thelia-modules/HookAdminHome:Controller/HomeController.php:58
   - thelia-modules/HookAdminHome:templates/backOffice/default-twig/block-statistics-js.html.twig:26
   - thelia-modules/HookAdminHome:templates/backOffice/default-twig/block-statistics-js.html.twig:76
+  - thelia-templates/default-twig:src/Service/Dashboard/DashboardStatsProvider.php:113
+  - thelia-templates/default-twig:src/Service/Dashboard/DashboardStatsProvider.php:148
+  - thelia-templates/default-twig:src/Service/Dashboard/DashboardStatsProvider.php:176
+  - thelia-templates/default-twig:src/Repository/OrderRepository.php:670
+  - thelia-templates/default-twig:src/Repository/ProductRepository.php:155
+  - thelia-templates/default-twig:src/Repository/SubscriptionRepository.php:269
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:272
+  - thelia-templates/default-twig:components/Dashboard/Dashboard.html.twig:159
+  - thelia-templates/default-twig:components/Dashboard/Dashboard.html.twig:176
+  - thelia-templates/default-twig:components/Dashboard/Dashboard.html.twig:192
+  - thelia/thelia:core/lib/Thelia/Domain/Catalog/Stock/StockSettings.php:126
 ---
 
 The dashboard shows several families of figures that do not all count the same orders or cover the same period. For each figure, this page says what it counts, so you can read it without being misled. It assumes you have read [Discover the back office](/en/getting-started/back-office-tour/), which introduces the screen and the period buttons.
@@ -102,7 +113,12 @@ If your store offers subscriptions and your profile can see them, a **Monthly re
 
 - **Recent orders**: the last 8 orders placed, any status, whatever the period.
 - **Top selling products**: the 5 best-selling products during the period, ranked by quantity. The **sold** line gives the number of units. The amount below is the price of the order lines, excluding taxes, at the sale price if the product was on promotion, without deducting the order discount, shown without cents. A product sold by weight keeps its decimals, up to three. All orders count, even unpaid or canceled ones.
-- **Low stock (Default threshold ≤ 5)**: a combination is a sellable variant of a product, for example a size or a color. The list shows up to 5 combinations, across all products, whose stock has reached the threshold, lowest first, whatever the period. The default threshold is 5 units; you change it in **Configuration**, **Store info**, **Stock** block, **Low stock threshold** field. A combination that has its own threshold is judged on that one. Each line shows the product name, the combination reference and its stock. A product that is offline appears too. Bundles do not: if some can no longer be ordered, an **Unsellable bundles** line gives their number and opens their list.
+- **Low stock (Default threshold ≤ 5)**: a combination is a sellable variant of a product, for example a size or a color. The list shows at most 5 combinations until you change that number, across all products, whose stock has reached the threshold, lowest first, whatever the period. The default threshold is 5 units and you change it in **Configuration**, **Store info**, **Stock** block, **Low stock threshold** field. A combination that has its own threshold is judged on that one. The number of lines is set in the same block, **Rows of the low stock panel** field, from 0 to 100. At 0, the block disappears, unless there are unsellable bundles to report. Each line shows the product name, the combination reference and its stock. A product that is offline appears too. Bundles do not: if some can no longer be ordered, an **Unsellable bundles** line gives their number and opens their list.
+
+Two more blocks show between **Top selling products** and **Low stock**, depending on your rights:
+
+- **Searches of the last 7 days**: the 5 most searched terms on the store and the number of searches without results, whatever the chosen period. The **See the searched terms** link opens the [search report](/en/orders/read-search-report/).
+- **Purchasing**: the **Articles to order** and the **Late supplier orders**. This block only appears once a first [supplier](/en/purchasing/create-suppliers/) is recorded.
 
 ## Step 5: read the Sales statistics block
 
@@ -118,11 +134,11 @@ Further down, the **Sales statistics** block does not follow the period buttons.
 - **Orders**: paid orders created during the period.
 - **Average cart**: **Sales excluding shipping** divided by **Orders**.
 
-The amounts in this block and the **Revenue** card use the same statuses, but not the same date: order creation for the card, invoice date for the block. An order placed on October 31 and paid on November 1 therefore counts in October on the card and in November in the block.
+The amounts in this block and the **Revenue** card use the same statuses, but not the same date. The card takes the creation date of the order, while the block takes the invoice date. An order placed on October 31 and paid on November 1 therefore counts in October on the card and in November in the block.
 
 ## Step 6: read the month chart
 
-At the very bottom, the **Dashboard** card plots one month at a time, day by day. Choose the month in the field next to the calendar: the chart updates. The figures are kept for 10 minutes. The refresh button only recalculates them on the second click: the first one still shows the old figures.
+At the very bottom, the **Dashboard** card plots one month at a time, day by day. Choose the month in the field next to the calendar, and the chart updates. The figures are kept for 10 minutes. The refresh button only recalculates them on the second click, because the first one still shows the old figures.
 
 Changing the month also replaces the figures in the **This month** tab of the **Sales statistics** block with those of the chosen month.
 
@@ -132,10 +148,10 @@ Each button shows or hides its curve. When the page loads, only **Sales** is sho
 
 - **Sales**: the day's sales, calculated like **Overall sales** (paid orders, invoice date).
 - **New customers**: accounts created that day.
-- **Orders**: orders whose invoice date falls on that day, whatever their current status. An order that was never paid has no invoice date: it is not counted.
+- **Orders**: orders whose invoice date falls on that day, whatever their current status. An order that was never paid has no invoice date, so it is not counted.
 - **First orders**: orders placed that day by a customer who had never ordered before.
-- **Aborted orders**: orders with status number 5 and an invoice date that falls on that day. In a default installation, that status is **Canceled**. The curve therefore counts orders canceled after being paid, not visitors who did not order: an order canceled without ever being paid does not appear.
+- **Aborted orders**: orders with status number 5 and an invoice date that falls on that day. In a default installation, that status is **Canceled**. The curve therefore counts orders canceled after being paid, not visitors who did not order. An order canceled without ever being paid does not appear.
 
 ## The result
 
-You know which order goes into which figure: the sales amounts count only paid orders, while the **Orders** card and **Top selling products** count the others too. If two blocks disagree, first compare the period and the date they use.
+You know which order goes into which figure. The sales amounts count only paid orders, while the **Orders** card and **Top selling products** count the others too. If two blocks disagree, first compare the period and the date they use.

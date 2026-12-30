@@ -3,8 +3,8 @@ title: Rechercher dans le back-office
 description: Retrouver un produit, une combinaison, un client, une commande ou un code promo depuis la barre du haut, par référence, nom, e-mail ou code-barres.
 sidebar:
   order: 90
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:getting-started/search-back-office
   - thelia-templates/default-twig:_top_nav.html.twig:30
@@ -19,24 +19,29 @@ sources:
   - thelia-templates/default-twig:src/Repository/SearchRepository.php:40
   - thelia-templates/default-twig:src/Service/Search/SearchTerm.php:42
   - thelia-templates/default-twig:config/packages/rate_limiter.yaml:51
-  - thelia-templates/default-twig:translations/messages.fr_FR.php:563
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:563
   - thelia/thelia:CHANGELOG.md:162
   - thelia/thelia:CHANGELOG.md:163
   - thelia/thelia:CHANGELOG.md:164
   - thelia/thelia:CHANGELOG.md:166
   - thelia/thelia:CHANGELOG.md:167
   - thelia/thelia:CHANGELOG.md:168
+  - thelia-modules/TntSearch:Controller/SearchController.php:21
+  - thelia-modules/TntSearch:templates/backOffice/default-twig/TntSearch/search.html.twig
+  - thelia/thelia-skeleton:composer.json
 ---
 
-La barre de recherche du back-office cherche dans tout le catalogue, les clients, les commandes et les réglages à la fois. Elle vous évite de naviguer de menu en menu pour retrouver une fiche.
+La barre de recherche du back-office cherche à la fois dans le catalogue, les contenus, les clients, les commandes, les codes promo, les administrateurs et les modules. Elle vous évite de naviguer de menu en menu pour retrouver une fiche. Les réglages ont leur propre recherche, **Rechercher un réglage**, en haut de la page **Configuration**.
 
 Exemple : saisir `PROD001` pour ouvrir le produit de cette référence, ou le nom d'un client pour retrouver sa fiche.
 
 **Avant de commencer :** rien de particulier. Vous ne voyez que ce que votre profil a le droit de consulter.
 
+Si la page de résultats montre des tableaux intitulés **Customer**, **Orders** et **Category**, votre boutique utilise le module TntSearch. Les étapes 2 et 3 ne décrivent pas cette page, donc lisez plutôt [Avec le module TntSearch](#avec-le-module-tntsearch).
+
 ## Étape 1 : saisir un terme
 
-1. Cliquez dans le champ **Rechercher...** en haut de n'importe quel écran. Sans la souris, appuyez sur la touche **/** : le curseur y va. La touche ne fait rien si vous êtes déjà en train de saisir dans un champ.
+1. Cliquez dans le champ **Rechercher...** en haut de n'importe quel écran. Sans la souris, appuyez sur la touche **/** et le curseur y va. La touche ne fait rien si vous êtes déjà en train de saisir dans un champ.
 2. Saisissez au moins 2 caractères, par exemple `PROD001`.
 3. Validez avec la touche Entrée.
 
@@ -70,10 +75,10 @@ Une combinaison est une variante du produit, par exemple une couleur. Un produit
 ## Étape 3 : comprendre l'ordre et les limites
 
 - Dans chaque groupe, une référence ou un titre identique au terme passe en premier, puis ceux qui commencent par le terme, puis ceux qui le contiennent. Les meilleurs résultats sont donc en haut.
-- Pour un produit ou une combinaison, saisissez la référence complète : la boutique la trouve tout de suite, même avec un grand catalogue.
+- Pour un produit ou une combinaison, saisissez la référence complète. La boutique la trouve alors tout de suite, même avec un grand catalogue.
 - Un code-barres se trouve s'il est saisi en entier. Les espaces et les tirets sont acceptés : `4006381333931`, `4 006381 333931` ou `4006381-333931`. Une partie du code ne trouve rien.
 - Les symboles `%` et `_` se cherchent tels quels.
-- Les titres s'affichent dans la langue de votre interface. S'il manque dans cette langue, la boutique prend la langue par défaut, puis une autre. La recherche porte sur les titres de toutes les langues.
+- Un titre s'affiche dans la langue de votre interface. S'il manque dans cette langue, la boutique prend la langue par défaut, puis une autre. La recherche porte sur les titres de toutes les langues.
 - Un groupe affiche 25 résultats au plus. S'il y en a davantage, son titre indique par exemple **25 sur 30**. Pour les produits, les clients et les commandes, le lien **Ouvrir la liste filtrée sur ce terme** ouvre la liste complète. Pour les autres groupes, **Voir les 30 résultats** les affiche page par page.
 - Les commandes se limitent aux points de vente de l'administrateur.
 
@@ -83,7 +88,13 @@ Un groupe n'est cherché que si votre profil peut consulter la ressource corresp
 
 Au-delà de 120 recherches en une minute, la page répond **Trop de recherches à la suite. Réessayez dans une minute.**
 
-Si le module TntSearch est actif, la page de recherche de ce module remplace celle du back-office.
+## Avec le module TntSearch
+
+Une installation standard contient le module TntSearch, activé. La page de résultats est alors la sienne, et non celle des étapes 2 et 3.
+
+La page de TntSearch range les résultats en tableaux pour les clients, les commandes, les catégories, les produits, les dossiers, les contenus et les marques, avec 25 résultats au plus par tableau. Les sept tableaux s'affichent toujours, et celui qui n'a rien trouvé le dit, par exemple « No order found for "PROD001" ». Les titres sont en anglais quelle que soit la langue du back-office.
+
+TntSearch ne cherche ni les combinaisons, ni les promotions, ni les codes promo, ni les administrateurs, ni les modules.
 
 ## Le résultat
 

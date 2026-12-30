@@ -4,7 +4,7 @@ description: Recevoir par e-mail un lien pour choisir un nouveau mot de passe du
 sidebar:
   order: 74
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sources:
   - capture:getting-started/reset-admin-password
   - thelia-templates/default-twig:login.html.twig:70
@@ -31,6 +31,7 @@ sources:
   - thelia-templates/default-twig:configuration/index.html.twig:134
   - thelia-templates/email:admin_password.html.twig:24
   - thelia-templates/email:admin_password.html.twig:23
+  - thelia/thelia:core/lib/Thelia/Core/HttpFoundation/Session/Session.php:521
 ---
 
 Vous ne vous souvenez plus du mot de passe qui ouvre le back-office ? Thelia envoie un lien par e-mail à l'adresse de votre compte, et ce lien vous laisse choisir un nouveau mot de passe.
@@ -44,7 +45,7 @@ Vous ne vous souvenez plus du mot de passe qui ouvre le back-office ? Thelia env
 
 ![Lien Mot de passe oublié ? sur la page de connexion](../../../assets/captures/fr/getting-started/reset-admin-password/login.png)
 
-Si le lien **Mot de passe oublié ?** n'est pas là, la récupération est désactivée sur votre boutique : voir « Si le lien n'existe pas » plus bas.
+Si le lien **Mot de passe oublié ?** n'est pas là, la récupération est désactivée sur votre boutique. Voyez « Si le lien n'existe pas » plus bas.
 
 3. Dans **Nom d'utilisateur ou votre adresse électronique**, saisissez votre identifiant ou l'adresse e-mail de votre compte, par exemple `marie.durand@ma-boutique.fr`.
 4. Cliquez sur **Envoyer l'e-mail de récupération**.
@@ -55,7 +56,7 @@ Le message **Si un administrateur correspond à cet identifiant ou à cette adre
 
 ![Confirmation d'envoi du lien](../../../assets/captures/fr/getting-started/reset-admin-password/sent.png)
 
-Ce message s'affiche toujours, que le compte existe ou non : Thelia ne dit pas à un inconnu quels comptes existent. Le lien est envoyé à l'adresse e-mail enregistrée dans votre compte, même si vous avez saisi votre identifiant.
+Ce message s'affiche toujours, que le compte existe ou non, car Thelia ne dit pas à un inconnu quels comptes existent. Le lien est envoyé à l'adresse e-mail enregistrée dans votre compte, même si vous avez saisi votre identifiant.
 
 Vous ne recevez donc rien, sans message d'erreur, dans trois cas :
 
@@ -63,7 +64,7 @@ Vous ne recevez donc rien, sans message d'erreur, dans trois cas :
 - le compte n'a pas d'adresse e-mail, ou pas la bonne : passez par un autre administrateur (voir plus bas) ;
 - le même compte a déjà reçu 5 demandes dans l'heure : attendez avant de recommencer.
 
-Si **Trop de tentatives, veuillez réessayer plus tard.** s'affiche, trop d'essais viennent de la même connexion internet (10 essais en 10 minutes par défaut). Attendez avant de recommencer.
+Si **Trop de tentatives, veuillez réessayer plus tard.** s'affiche, trop d'essais viennent de la même connexion internet. La limite est de 10 essais en 10 minutes par défaut. Attendez avant de recommencer.
 
 ## Étape 2 : ouvrir l'e-mail
 
@@ -71,7 +72,7 @@ Si **Trop de tentatives, veuillez réessayer plus tard.** s'affiche, trop d'essa
 2. Si vous ne le voyez pas, regardez dans les courriers indésirables.
 3. Dans le message, cliquez sur le lien qui permet de créer un nouveau mot de passe. Le message répète aussi cette adresse en toutes lettres, pour la copier dans la barre d'adresse du navigateur si le clic ne marche pas.
 
-Si vous n'êtes pas à l'origine de la demande, ignorez le message : le mot de passe actuel reste en place tant que le lien n'est pas utilisé.
+Si vous n'êtes pas à l'origine de la demande, ignorez le message. Le mot de passe actuel reste en place tant que le lien n'est pas utilisé.
 
 ## Étape 3 : choisir le nouveau mot de passe
 
@@ -84,7 +85,7 @@ La page **Créer le mot de passe** s'ouvre.
 Deux règles à respecter, sinon un message d'erreur s'affiche et rien n'est enregistré :
 
 - les deux saisies doivent être identiques ;
-- le mot de passe doit avoir une longueur minimale. Elle est de 4 caractères par défaut : choisissez-en bien davantage.
+- le mot de passe doit avoir une longueur minimale. Elle est de 4 caractères par défaut, donc choisissez-en bien davantage.
 
 ## Le lien ne marche plus
 
@@ -92,14 +93,14 @@ Si vous voyez **Le jeton fourni est invalide ou a expiré.**, le lien n'est plus
 
 ![Message de lien invalide](../../../assets/captures/fr/getting-started/reset-admin-password/expired.png)
 
-Un lien ne sert qu'une fois, et seul le dernier lien demandé fonctionne : si vous avez demandé un second e-mail, utilisez celui-là. Cliquez sur **Demander un nouveau lien** pour en recevoir un autre.
+Un lien ne sert qu'une fois, et seul le dernier lien demandé fonctionne. Si vous avez demandé un second e-mail, utilisez celui-là. Cliquez sur **Demander un nouveau lien** pour en recevoir un autre.
 
 ## Si le lien n'existe pas ou si l'e-mail n'arrive pas
 
 - **Pas de lien « Mot de passe oublié ? »** : la fonction est coupée par le réglage `enable_lost_admin_password_recovery`, listé dans **Configuration**, **Paramètres de configuration**. Thelia l'active à l'installation (valeur 1). S'il a été mis à 0, les pages de récupération affichent **La fonctionnalité de récupération du mot de passe administrateur est désactivée.** Demandez à un autre administrateur ou à la personne qui gère votre boutique de le remettre à 1.
 - **Aucun e-mail reçu** : vérifiez d'abord que les e-mails de la boutique partent, avec [Vérifier l'envoi des e-mails de la boutique](/settings/mailing-test/).
-- **Un autre administrateur a accès au back-office** : s'il a le droit de gérer les administrateurs, il peut modifier votre compte et saisir un nouveau mot de passe dans le champ **Nouveau mot de passe (laisser vide pour conserver l'actuel)** (voir [Ajouter un administrateur](/settings/admin-users/)). Si votre compte est superadministrateur (il n'a pas de profil, comme le compte créé à l'installation), seul un autre superadministrateur peut le faire.
+- **Un autre administrateur a accès au back-office** : s'il a le droit de gérer les administrateurs, il peut modifier votre compte et saisir un nouveau mot de passe dans le champ **Nouveau mot de passe (laisser vide pour conserver l'actuel)** (voir [Ajouter un administrateur](/settings/admin-users/)). Si votre compte est superadministrateur, seul un autre superadministrateur peut le faire. Un superadministrateur n'a pas de profil, comme le compte créé à l'installation.
 
 ## Le résultat
 
-La page **Mot de passe mis à jour** s'affiche, avec le message **Votre mot de passe a été mis à jour avec succès.** Cliquez sur **Connexion** et entrez votre identifiant avec le nouveau mot de passe. L'ancien mot de passe ne fonctionne plus.
+La page **Mot de passe mis à jour** s'affiche, avec le message **Votre mot de passe a été mis à jour avec succès.** Cliquez sur **Connexion** et entrez votre identifiant avec le nouveau mot de passe. L'ancien mot de passe ne fonctionne plus, et les autres navigateurs connectés à votre compte sont déconnectés.

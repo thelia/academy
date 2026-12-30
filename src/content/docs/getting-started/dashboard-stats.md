@@ -3,8 +3,8 @@ title: Lire les statistiques du tableau de bord
 description: Savoir ce que compte chaque chiffre de l'accueil, sur quelle période et avec quelles commandes.
 sidebar:
   order: 80
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:getting-started/dashboard-stats
   - thelia-templates/default-twig:src/UiComponents/Dashboard/Dashboard.php:21
@@ -111,8 +111,13 @@ Si votre boutique propose des abonnements et que votre profil peut les voir, une
 ![Meilleures ventes](../../../assets/captures/fr/getting-started/dashboard-stats/top-products.png)
 
 - **Commandes récentes** : les 8 dernières commandes passées, tous statuts, quelle que soit la période.
-- **Meilleures ventes** : les 5 produits les plus vendus pendant la période, classés par quantité. La ligne **vendu(s)** donne le nombre d'unités ; le montant dessous est le prix des lignes de commande, hors taxes, au prix promo si le produit était en promotion, sans déduire la remise de la commande, affiché sans les centimes. Un produit vendu au poids garde ses décimales, jusqu'à trois. Toutes les commandes comptent, même non payées ou annulées.
-- **Stock faible (Seuil par défaut ≤ 5)** : une combinaison est une variante vendable d'un produit, par exemple une taille ou une couleur. La liste montre jusqu'à 5 combinaisons, tous produits confondus, dont le stock a atteint le seuil, les plus basses d'abord, quelle que soit la période. Le seuil par défaut est de 5 unités ; vous le changez dans **Configuration**, **Informations de la boutique**, bloc **Stock**, champ **Seuil de stock bas**. Une combinaison qui a son propre seuil est jugée sur celui-ci. Chaque ligne porte le nom du produit, la référence de la combinaison et son stock. Un produit hors ligne y figure aussi. Les packs n'y figurent pas : s'il y en a qui ne peuvent plus être commandés, une ligne **Packs invendables** donne leur nombre et ouvre leur liste.
+- **Meilleures ventes** : les 5 produits les plus vendus pendant la période, classés par quantité. La ligne **vendu(s)** donne le nombre d'unités. Le montant dessous est le prix des lignes de commande, hors taxes, au prix promo si le produit était en promotion, sans déduire la remise de la commande, affiché sans les centimes. Un produit vendu au poids garde ses décimales, jusqu'à trois. Toutes les commandes comptent, même non payées ou annulées.
+- **Stock faible (Seuil par défaut ≤ 5)** : une combinaison est une variante vendable d'un produit, par exemple une taille ou une couleur. La liste montre 5 combinaisons au plus tant que vous ne changez pas ce nombre, tous produits confondus, dont le stock a atteint le seuil, les plus basses d'abord, quelle que soit la période. Le seuil par défaut est de 5 unités et vous le changez dans **Configuration**, **Informations de la boutique**, bloc **Stock**, champ **Seuil de stock bas**. Une combinaison qui a son propre seuil est jugée sur celui-ci. Le nombre de lignes se règle dans le même bloc, champ **Lignes du bloc de stock bas**, de 0 à 100. À 0, le bloc disparaît, sauf s'il reste des packs invendables à signaler. Chaque ligne porte le nom du produit, la référence de la combinaison et son stock. Un produit hors ligne y figure aussi. Les packs n'y figurent pas : s'il y en a qui ne peuvent plus être commandés, une ligne **Packs invendables** donne leur nombre et ouvre leur liste.
+
+Deux autres blocs s'affichent entre **Meilleures ventes** et **Stock faible**, selon vos droits :
+
+- **Recherches des 7 derniers jours** : les 5 termes les plus cherchés sur la boutique et le nombre de recherches sans résultat, quelle que soit la période choisie. Le lien **Voir les termes recherchés** ouvre le [rapport des recherches](/orders/read-search-report/).
+- **Achats** : les **Articles à commander** et les **Commandes fournisseur en retard**. Ce bloc n'apparaît qu'une fois un premier [fournisseur](/purchasing/create-suppliers/) enregistré.
 
 ## Étape 5 : lire le bloc Statistiques de vente
 
@@ -128,11 +133,11 @@ Plus bas, le bloc **Statistiques de vente** ne suit pas les boutons de période.
 - **Commandes** : commandes payées créées pendant la période.
 - **Panier moyen** : **Ventes hors frais de port** divisées par **Commandes**.
 
-Les montants de ce bloc et la carte **Chiffre d'affaires** utilisent les mêmes statuts, mais pas la même date : création de la commande pour la carte, date de facture pour le bloc. Une commande passée le 31 octobre et payée le 1er novembre compte donc en octobre sur la carte et en novembre dans le bloc.
+Les montants de ce bloc et la carte **Chiffre d'affaires** utilisent les mêmes statuts, mais pas la même date. La carte prend la date de création de la commande, alors que le bloc prend la date de facture. Une commande passée le 31 octobre et payée le 1er novembre compte donc en octobre sur la carte et en novembre dans le bloc.
 
 ## Étape 6 : lire le graphique du mois
 
-Tout en bas, la carte **Tableau de bord** trace un mois à la fois, jour par jour. Choisissez le mois dans le champ à côté du calendrier : le graphique se met à jour. Les chiffres sont gardés 10 minutes. Le bouton d'actualisation ne les recalcule qu'au deuxième clic : le premier affiche encore les anciens chiffres.
+Tout en bas, la carte **Tableau de bord** trace un mois à la fois, jour par jour. Choisissez le mois dans le champ à côté du calendrier, et le graphique se met à jour. Les chiffres sont gardés 10 minutes. Le bouton d'actualisation ne les recalcule qu'au deuxième clic, car le premier affiche encore les anciens chiffres.
 
 Changer de mois remplace aussi les chiffres de l'onglet **Ce mois** du bloc **Statistiques de vente** par ceux du mois choisi.
 
@@ -142,10 +147,10 @@ Chaque bouton affiche ou masque sa courbe. Au chargement, seule **Ventes** est a
 
 - **Ventes** : le total des ventes du jour, calculé comme **Total des ventes** (commandes payées, date de facture).
 - **Nouveaux clients** : comptes créés ce jour-là.
-- **Commandes** : commandes dont la date de facture tombe ce jour-là, quel que soit leur statut actuel. Une commande jamais payée n'a pas de date de facture : elle n'est pas comptée.
+- **Commandes** : commandes dont la date de facture tombe ce jour-là, quel que soit leur statut actuel. Une commande jamais payée n'a pas de date de facture, elle n'est donc pas comptée.
 - **Premières commandes** : commandes passées ce jour-là par un client qui n'avait encore jamais commandé.
-- **Paniers abandonnés** : commandes dont le statut est le numéro 5 et dont la date de facture tombe ce jour-là. Dans une installation de base, c'est le statut **Annulée**. La courbe compte donc les commandes annulées après avoir été payées, pas les visiteurs qui n'ont pas commandé : une commande annulée sans avoir été payée n'y figure pas.
+- **Paniers abandonnés** : commandes dont le statut est le numéro 5 et dont la date de facture tombe ce jour-là. Dans une installation de base, c'est le statut **Annulée**. La courbe compte donc les commandes annulées après avoir été payées, pas les visiteurs qui n'ont pas commandé. Une commande annulée sans avoir été payée n'y figure pas.
 
 ## Le résultat
 
-Vous savez quelle commande entre dans quel chiffre : les montants de vente ne comptent que les commandes payées, alors que la carte **Commandes** et **Meilleures ventes** comptent aussi les autres. En cas d'écart entre deux blocs, comparez d'abord la période et la date utilisées.
+Vous savez quelle commande entre dans quel chiffre. Les montants de vente ne comptent que les commandes payées, alors que la carte **Commandes** et **Meilleures ventes** comptent aussi les autres. En cas d'écart entre deux blocs, comparez d'abord la période et la date utilisées.

@@ -1,11 +1,11 @@
 ---
-translatedFrom: e4fc6b264d28
+translatedFrom: '90d2e6290073'
 title: Turn on two-step verification for your account
 description: Protect your back-office login with a temporary code, on top of the password.
 sidebar:
   order: 70
-thelia: '3.4'
-verified: 2026-11-19
+thelia: '3.5.0'
+verified: 2026-12-30
 sources:
   - capture:getting-started/two-factor
   - thelia-templates/default-twig:src/Controller/Configuration/AccountTwoFactorController.php:31
@@ -13,8 +13,8 @@ sources:
   - thelia-templates/default-twig:two-factor-setup.html.twig
   - thelia-templates/default-twig:two-factor-verify.html.twig
   - thelia-templates/default-twig:two-factor-backup-codes.html.twig
-  - thelia-templates/default-twig:_top_nav.html.twig:77
-  - thelia-templates/default-twig:configuration/store/index.html.twig:157
+  - thelia-templates/default-twig:_top_nav.html.twig:82
+  - thelia-templates/default-twig:configuration/store/index.html.twig:167
   - thelia/thelia:core/lib/Thelia/Domain/Admin/TwoFactor/AdminTwoFactorManager.php:26
   - thelia/thelia:core/lib/Thelia/Domain/Admin/TwoFactor/AdminTwoFactorManager.php:91
   - thelia/thelia:core/lib/Thelia/Domain/Admin/TwoFactor/AdminTwoFactorManager.php:127
@@ -31,7 +31,7 @@ sources:
 
 Two-step verification adds a temporary code to your password when you log in to the back office. If your password leaks, someone else cannot open your account without that code.
 
-The code comes from an authenticator app: a free app on your phone that shows a 6-digit number, renewed every 30 seconds.
+The code comes from an authenticator app, that is, a free app on your phone that shows a 6-digit number, renewed every 30 seconds.
 
 **Before you start:** you need an administrator account and an authenticator app installed on your phone.
 
@@ -51,6 +51,8 @@ The **Account security** page opens. The **Two-step verification** block shows *
 
 The **Enable two-step verification** screen shows a QR code and a key.
 
+If it shows **Two-step verification cannot be enabled** instead, the store is missing an encryption key, `THELIA_ENCRYPTION_KEY`, which protects the stored secrets. Pass the message on to the person who manages the server.
+
 1. Open your authenticator app on your phone.
 2. Choose to add an account.
 3. Scan the QR code under **1. Scan this QR code with your authenticator app**.
@@ -65,12 +67,12 @@ QR code not working? Under **2. Or type this setup key in the app**, copy the ke
 2. Enter it in **Authentication code**, under **3. Enter the code the app shows**.
 3. Click **Enable**.
 
-A code that does not match is refused, with the message "This code does not match. Check the time of your device and try again." Codes depend on the time: make sure your phone's clock is set automatically.
+A code that does not match is refused, with the message "This code does not match. Check the time of your device and try again." Codes depend on the time, so make sure your phone's clock is set automatically.
 
 Once the code is accepted, the **Save your backup codes** page shows 10 codes of 10 characters. Each one signs you in once if you do not have your phone.
 
 1. Click **Copy the codes**, or write them down.
-2. Store them somewhere other than your phone: they will not be shown again.
+2. Store them somewhere other than your phone, because they will not be shown again.
 3. Click **Continue**.
 
 If you lose both your phone and your backup codes, you can no longer log in.
@@ -97,9 +99,9 @@ On **Account security**, once the protection is on, the page shows **Turned on**
 
 ## When the protection is required
 
-An administrator can require the protection for every account: in **Configuration**, **Store info**, the **Require two-step verification for every administrator** box is in the **Administrators** block. Tick it, then click **Save**.
+An administrator can require the protection for every account. In **Configuration**, **Store info**, the **Require two-step verification for every administrator** box is in the **Administrators** block. Tick it, then click **Save**.
 
-Enable the protection on your own account first: otherwise, you are sent to the setup screen on the next page.
+Enable the protection on your own account first, otherwise you are sent to the setup screen on the next page.
 
 ![The box that makes the protection required](../../../../assets/captures/en/getting-started/two-factor/required.png)
 
