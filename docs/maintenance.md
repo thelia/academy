@@ -1,6 +1,6 @@
 # Maintenance
 
-L'académie suit le logiciel. Deux moments la font bouger : une fonctionnalité qui arrive, une version qui sort.
+L'académie suit le logiciel et bouge à deux moments, quand une fonctionnalité arrive et quand une version sort.
 
 ## Deux versions en ligne
 
