@@ -1,5 +1,5 @@
 ---
-translatedFrom: '06475ad62e4b'
+translatedFrom: 'f28a5a1077f5'
 title: Negotiate a quote with a business buyer
 description: Turn quotes on, receive a buyer's request, price the quote line by line, send it, answer a counter-proposal, remind the buyer or extend a quote.
 sidebar:
@@ -199,7 +199,7 @@ On a revision that was sent, **Open** reads it as it left. **Use as the base of 
 A quote that was sent stays valid until its date, that day included. The next day, the [scheduled tasks](/en/settings/scheduled-tasks/) of the shop move it to **Expired** and the buyer can no longer accept it. They then see **Ask the shop for an extension**.
 
 1. Open the quote.
-2. To extend it, choose a later date in **Extend the validity until**, then click **Extend**. This works on a **Quoted** or **Expired** quote, and an expired quote goes back to the buyer.
+2. To extend it, choose a later date in **Extend the validity until**, then click **Extend**. This works on a **Quoted** or **Expired** quote, and an expired quote goes back to the buyer, who receives the e-mail of the quote again. Extending a quote that is still valid sends no e-mail.
 
 ![Extending the validity](../../../../assets/captures/en/orders/negotiate-quotes/extend.png)
 
@@ -213,7 +213,7 @@ You can also write a quote for a customer who did not ask for one.
 
 ![The Create a quote button on a customer sheet](../../../../assets/captures/en/orders/negotiate-quotes/customer-quote.png)
 
-A guest customer, with no account, has no quote. For a customer attached to a company, the role must give the permission to ask for quotes. The **Company administrator** and **Buyer** roles have it.
+A guest customer, with no account, has no quote, and neither has an anonymized customer. For a customer attached to a company, the role must give the permission to ask for quotes. The **Company administrator** and **Buyer** roles have it.
 
 ## The result
 

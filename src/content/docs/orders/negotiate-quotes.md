@@ -199,7 +199,7 @@ Sur une révision envoyée, **Ouvrir** la lit telle qu'elle est partie. **Repren
 Un devis envoyé reste valable jusqu'à sa date incluse. Le lendemain, les [tâches planifiées](/settings/scheduled-tasks/) de la boutique le passent à **Expiré** et l'acheteur ne peut plus l'accepter. Il voit alors **Demander une prolongation à la boutique**.
 
 1. Ouvrez le devis.
-2. Pour prolonger, choisissez une date postérieure dans **Prolonger la validité jusqu'au**, puis cliquez sur **Prolonger**. Cela marche sur un devis **Envoyé** ou **Expiré**, et un devis expiré repart chez l'acheteur.
+2. Pour prolonger, choisissez une date postérieure dans **Prolonger la validité jusqu'au**, puis cliquez sur **Prolonger**. Cela marche sur un devis **Envoyé** ou **Expiré**, et un devis expiré repart chez l'acheteur, qui reçoit de nouveau l'e-mail du devis. Prolonger un devis encore valable n'envoie pas d'e-mail.
 
 ![La prolongation de la validité](../../../assets/captures/fr/orders/negotiate-quotes/extend.png)
 
@@ -213,7 +213,7 @@ Vous pouvez aussi écrire un devis pour un client sans demande de sa part.
 
 ![Le bouton Créer un devis sur la fiche d'un client](../../../assets/captures/fr/orders/negotiate-quotes/customer-quote.png)
 
-Un client invité, sans compte, n'a pas de devis. Pour un client rattaché à une société, le rôle doit donner la permission de demander des devis. Les rôles **Administrateur de la société** et **Acheteur** l'ont.
+Un client invité, sans compte, n'a pas de devis, et un client anonymisé non plus. Pour un client rattaché à une société, le rôle doit donner la permission de demander des devis. Les rôles **Administrateur de la société** et **Acheteur** l'ont.
 
 ## Le résultat
 

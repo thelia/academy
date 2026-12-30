@@ -40,7 +40,7 @@ All credit notes are also listed in the **Credit Notes** menu, shown below **Ord
 
 A window opens.
 
-1. Choose the **Type** of the credit note, for example **Back Product**.
+1. Choose the **Type** of the credit note, for example **Returned product**.
 2. Enter the products refunded and their **Quantity**.
 3. For a commercial gesture that does not refund a product, add a **Free amount**.
 4. If the order had a discount, enter in **Discount without tax** and **Discount with tax** the share that goes with the refunded products. The module does not work it out, so the credit note would be too high without it.
