@@ -4,7 +4,7 @@ description: Le sens des mots du e-commerce et du back-office, avec un exemple d
 sidebar:
   order: 10
 thelia: '3.5.0'
-verified: 2026-12-11
+verified: 2026-12-30
 sources:
   - thelia-templates/default-twig:configuration/index.html.twig:24
   - thelia-templates/default-twig:configuration/index.html.twig:30
@@ -14,29 +14,29 @@ sources:
   - thelia-templates/default-twig:configuration/index.html.twig:41
   - thelia-templates/default-twig:configuration/index.html.twig:47
   - thelia-templates/default-twig:configuration/index.html.twig:49
-  - thelia-templates/default-twig:configuration/index.html.twig:61
-  - thelia-templates/default-twig:configuration/index.html.twig:69
-  - thelia-templates/default-twig:configuration/index.html.twig:73
-  - thelia-templates/default-twig:configuration/index.html.twig:75
-  - thelia-templates/default-twig:configuration/index.html.twig:82
-  - thelia-templates/default-twig:configuration/index.html.twig:89
-  - thelia-templates/default-twig:configuration/index.html.twig:112
-  - thelia-templates/default-twig:configuration/index.html.twig:115
-  - thelia-templates/default-twig:configuration/index.html.twig:121
-  - thelia-templates/default-twig:configuration/index.html.twig:124
-  - thelia-templates/default-twig:configuration/index.html.twig:129
-  - thelia-templates/default-twig:configuration/index.html.twig:137
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:230
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:247
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:281
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:291
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:296
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:306
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:310
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:322
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:343
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:372
-  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:409
+  - thelia-templates/default-twig:configuration/index.html.twig:62
+  - thelia-templates/default-twig:configuration/index.html.twig:70
+  - thelia-templates/default-twig:configuration/index.html.twig:74
+  - thelia-templates/default-twig:configuration/index.html.twig:76
+  - thelia-templates/default-twig:configuration/index.html.twig:85
+  - thelia-templates/default-twig:configuration/index.html.twig:92
+  - thelia-templates/default-twig:configuration/index.html.twig:116
+  - thelia-templates/default-twig:configuration/index.html.twig:119
+  - thelia-templates/default-twig:configuration/index.html.twig:125
+  - thelia-templates/default-twig:configuration/index.html.twig:128
+  - thelia-templates/default-twig:configuration/index.html.twig:133
+  - thelia-templates/default-twig:configuration/index.html.twig:141
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:241
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:258
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:292
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:302
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:307
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:345
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:349
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:361
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:382
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:423
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:460
   - thelia-templates/default-twig:configuration/advanced/index.html.twig:26
   - thelia-templates/default-twig:configuration/advanced/index.html.twig:31
   - thelia-templates/default-twig:configuration/currency/list.html.twig:55
@@ -45,29 +45,28 @@ sources:
   - thelia-templates/default-twig:configuration/hook/list.html.twig:27
   - thelia-templates/default-twig:configuration/order-status/_transitions_tab.html.twig:6
   - thelia-templates/default-twig:_top_nav.html.twig:82
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:62
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:69
-  - thelia-templates/default-twig:catalog/product/list.html.twig:286
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:163
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:312
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:67
+  - thelia-templates/default-twig:catalog/product/list.html.twig:304
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:165
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:351
   - thelia-templates/default-twig:catalog/product/_combination_more_fields.html.twig:10
   - thelia-templates/default-twig:catalog/product/_attributes_tab.html.twig:35
   - thelia-templates/default-twig:catalog/product/_attributes_tab.html.twig:66
   - thelia-templates/default-twig:customer/_carts_section.html.twig:47
   - thelia-templates/default-twig:customer/_kpi_band.html.twig:46
-  - thelia-templates/default-twig:customer/list.html.twig:96
+  - thelia-templates/default-twig:customer/list.html.twig:97
   - thelia-templates/default-twig:reports/conversion.html.twig:88
-  - thelia-templates/default-twig:order/detail.html.twig:56
-  - thelia-templates/default-twig:order/detail.html.twig:87
-  - thelia-templates/default-twig:order/detail.html.twig:132
-  - thelia-templates/default-twig:order/detail.html.twig:271
-  - thelia-templates/default-twig:order/detail.html.twig:381
-  - thelia-templates/default-twig:order/detail.html.twig:528
-  - thelia-templates/default-twig:order/detail.html.twig:546
-  - thelia-templates/default-twig:order/detail.html.twig:550
-  - thelia-templates/default-twig:order/detail.html.twig:610
+  - thelia-templates/default-twig:order/detail.html.twig:62
+  - thelia-templates/default-twig:order/detail.html.twig:93
+  - thelia-templates/default-twig:order/detail.html.twig:138
+  - thelia-templates/default-twig:order/detail.html.twig:277
+  - thelia-templates/default-twig:order/detail.html.twig:387
+  - thelia-templates/default-twig:order/detail.html.twig:534
+  - thelia-templates/default-twig:order/detail.html.twig:552
+  - thelia-templates/default-twig:order/detail.html.twig:556
+  - thelia-templates/default-twig:order/detail.html.twig:625
   - thelia-templates/default-twig:order/_shipments_tab.html.twig:146
-  - thelia-templates/default-twig:sale/edit.html.twig:312
+  - thelia-templates/default-twig:sale/edit.html.twig:318
   - thelia-templates/default-twig:coupon/_stacking.html.twig:8
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:49
   - thelia-templates/default-twig:src/Form/Product/ProductType.php:64
@@ -79,57 +78,89 @@ sources:
   - thelia-templates/default-twig:src/Form/Product/ProductSeoType.php:45
   - thelia-templates/default-twig:src/Form/Product/ProductSeoType.php:49
   - thelia-templates/default-twig:src/Form/Product/ProductSeoType.php:53
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:217
-  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:221
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:224
+  - thelia-templates/default-twig:src/Form/Configuration/ConfigStoreType.php:228
   - thelia-templates/default-twig:src/Form/Configuration/WebhookSubscriptionType.php:70
-  - thelia-templates/default-twig:src/Controller/Catalog/ProductController.php:281
-  - thelia-templates/default-twig:content/edit.html.twig:59
-  - thelia-templates/default-twig:catalog/brand/edit.html.twig:64
-  - thelia-templates/default-twig:catalog/category/edit.html.twig:77
-  - thelia-templates/default-twig:folder/edit.html.twig:68
-  - thelia-templates/default-twig:configuration/store/index.html.twig:151
+  - thelia-templates/default-twig:content/edit.html.twig:62
+  - thelia-templates/default-twig:catalog/brand/edit.html.twig:68
+  - thelia-templates/default-twig:catalog/category/edit.html.twig:81
+  - thelia-templates/default-twig:folder/edit.html.twig:71
+  - thelia-templates/default-twig:configuration/store/index.html.twig:158
   - thelia-templates/default-twig:src/Form/Currency/CurrencyType.php:67
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1787
-  - thelia-templates/pdf:delivery.html.twig:217
-  - thelia-templates/flexy:components/Layouts/ProductListing/Base.php:320
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:229
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:304
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:305
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1033
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1301
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1632
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2579
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2891
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3455
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3456
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3457
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3458
-  - thelia-templates/default-twig:configuration/store/index.html.twig:149
-  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:194
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1814
+  - thelia-templates/pdf:delivery.html.twig:225
+  - thelia-templates/flexy:components/Layouts/ProductListing/Base.php:335
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:244
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:320
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:321
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1054
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1322
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:1652
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2611
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:2928
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3492
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3493
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3494
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:3495
+  - thelia-templates/default-twig:configuration/store/index.html.twig:156
+  - thelia-templates/default-twig:translations/backoffice.fr_FR.php:209
   - thelia-templates/default-twig:configuration/consent/list.html.twig:35
-  - thelia-templates/default-twig:catalog/product/edit.html.twig:244
-  - thelia-templates/default-twig:catalog/product/_create_modal.html.twig:71
-  - thelia-templates/default-twig:catalog/product/_create_modal.html.twig:76
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:250
+  - thelia-templates/default-twig:catalog/product/_create_modal.html.twig:74
+  - thelia-templates/default-twig:catalog/product/_create_modal.html.twig:79
   - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:28
-  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:265
+  - thelia-templates/default-twig:catalog/product/_combinations_tab.html.twig:281
   - thelia/thelia:core/lib/Thelia/Domain/Report/ConversionFunnel/ConversionFunnel.php:64
-  - thelia/thelia:core/lib/Thelia/Domain/Report/ConversionFunnel/ConversionFunnelCalculator.php:97
-  - thelia/thelia:core/lib/Thelia/Domain/Report/ConversionFunnel/ConversionFunnelCalculator.php:108
+  - thelia/thelia:core/lib/Thelia/Domain/Report/ConversionFunnel/ConversionFunnelCalculator.php:101
+  - thelia/thelia:core/lib/Thelia/Domain/Report/ConversionFunnel/ConversionFunnelCalculator.php:112
   - thelia-modules/CreditNote:Readme.md
-  - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/ReturnEligibilityChecker.php:50
+  - thelia/thelia:core/lib/Thelia/Domain/OrderReturn/Service/ReturnEligibilityChecker.php:52
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:226
+  - thelia-templates/default-twig:src/Service/Navigation/NavigationBuilder.php:357
+  - thelia-templates/default-twig:catalog/product/edit.html.twig:70
 ---
 
-Le back-office est l'espace où vous gérez votre boutique : vous l'ouvrez en tapant l'adresse de votre boutique suivie de `/admin`. Cette page définit les mots qu'il emploie et que vous n'avez peut-être jamais eu à utiliser. Chaque entrée donne le sens du mot, un exemple de boutique, l'endroit où vous le lisez à l'écran et le tutoriel qui s'en sert.
+Le back-office est l'espace où vous gérez votre boutique. Vous l'ouvrez en tapant l'adresse de votre boutique suivie de `/admin`. Cette page définit les mots qu'il emploie et que vous n'avez peut-être jamais eu à utiliser. Chaque entrée donne le sens du mot, un exemple de boutique, l'endroit où vous le lisez à l'écran et le tutoriel qui s'en sert.
+
+### Abonnement
+
+Un abonnement est un produit vendu une fois, puis facturé à chaque période sans que le client repasse commande.
+
+Exemple : un panier de produits livré tous les mois.
+
+Dans le back-office : l'onglet **Plans d'abonnement** d'un produit, et **Commandes**, **Abonnements**.
+
+Voir [Vendre un produit par abonnement](/catalog/sell-by-subscription/).
 
 ### API
 
-L'API est la porte d'entrée par laquelle d'autres logiciels lisent les données de votre boutique.
+L'API est la porte d'entrée par laquelle d'autres logiciels lisent ou modifient les données de votre boutique.
 
 Exemple : votre logiciel de comptabilité interroge l'API pour récupérer les commandes du mois.
 
 Dans le back-office : le choix **Objet complet, tel que l'API d'administration le montre** de la fenêtre d'un webhook.
 
 Voir [Notifier un autre outil avec un webhook](/settings/webhooks/).
+
+### Assortiment
+
+Un assortiment réserve une partie du catalogue aux clients qui y ont droit.
+
+Exemple : des produits que seuls vos revendeurs voient.
+
+Dans le back-office : **Prix et promotions**, **Assortiments**.
+
+Voir [Créer des grilles tarifaires et des assortiments](/catalog/price-lists/).
+
+### Autorisation et capture
+
+Une autorisation est un montant que la banque du client réserve sans le débiter. La capture est le geste qui le débite. Certains moyens de paiement séparent les deux.
+
+Exemple : le montant est réservé à la commande, puis encaissé à l'expédition.
+
+Dans le back-office : la carte **Paiement** d'une commande, avec son **Journal des paiements**.
+
+Voir [Suivre les paiements d'une commande et capturer une autorisation](/orders/payment-journal/).
 
 ### Avoir
 
@@ -151,9 +182,19 @@ Dans le back-office : le bouton **Bon de livraison** en haut d'une commande.
 
 Voir [Imprimer la facture et le bon de livraison](/orders/print-documents/).
 
+### Brouillon
+
+Un brouillon est un texte ou une page que vous préparez et que les visiteurs ne voient pas encore.
+
+Exemple : votre page « Notre histoire » reste en brouillon tant que vous n'avez pas fini de l'écrire.
+
+Dans le back-office : la mention **Brouillon** d'un contenu, d'un dossier ou d'une page.
+
+Voir [Rédiger un contenu (CGV, à propos)](/content/create-content/).
+
 ### Cache
 
-Le cache est une copie de pages et de fichiers que la boutique garde de côté pour s'afficher plus vite. Quand une modification n'apparaît pas sur la boutique, l'ancienne copie est peut-être encore affichée : vider le cache la supprime.
+Le cache est une copie de pages et de fichiers que la boutique garde de côté pour s'afficher plus vite. Quand une modification n'apparaît pas sur la boutique, l'ancienne copie est peut-être encore affichée, et vider le cache la supprime.
 
 Exemple : une modification du thème faite par la personne qui s'occupe de votre site n'apparaît pas sur la boutique.
 
@@ -163,11 +204,11 @@ Voir [Vider le cache de la boutique](/settings/clear-cache/).
 
 ### Caractéristique
 
-Une caractéristique est une information fixe de la fiche d'un produit, que le client lit sans la choisir : matière, poids, pays de fabrication. À ne pas confondre avec la déclinaison, que le client choisit.
+Une caractéristique est une information fixe de la fiche d'un produit, que le client lit sans la choisir, comme la matière, le poids ou le pays de fabrication. À ne pas confondre avec la déclinaison, que le client choisit.
 
 Exemple : **Matière : hêtre** sur une chaise.
 
-Dans le back-office : **Configuration**, groupe **Catalogue**, **Caractéristiques produit**, et le bloc **Caractéristiques produit** de l'onglet **Déclinaisons & caractéristiques** d'un produit.
+Dans le back-office : **Configuration**, groupe **Catalogue**, **Caractéristiques produit**, et le bloc **Caractéristiques produit** de l'onglet **Déclinaisons et caractéristiques** d'un produit.
 
 Voir [Créer une caractéristique produit](/catalog/create-feature/).
 
@@ -187,7 +228,7 @@ La civilité est la formule d'appel d'un client, comme « M. » ou « Mme ». Vo
 
 Exemple : une civilité « Docteur » ajoutée pour vos clients médecins.
 
-Dans le back-office : la liste **Civilités**, à l'adresse de votre boutique suivie de `/admin/configuration/customer-titles`, et le champ **Titre** des formulaires de client et d'adresse.
+Dans le back-office : **Configuration**, groupe **Clients**, **Civilités**, et le champ **Titre** des formulaires de client et d'adresse.
 
 Voir [Gérer les civilités](/customers/customer-titles/).
 
@@ -203,17 +244,27 @@ Voir [Créer un code promo](/marketing/create-coupon/).
 
 ### Combinaison
 
-Une combinaison est une variante d'un produit que le client peut acheter séparément. Elle a son propre prix, son propre stock et sa propre référence. Elle naît du croisement des déclinaisons : une taille et une couleur donnent une combinaison.
+Une combinaison est une variante d'un produit que le client peut acheter séparément. Elle a son propre prix, son propre stock et sa propre référence. Elle naît du croisement des déclinaisons, par exemple d'une taille et d'une couleur.
 
 Exemple : le fauteuil en gris et le fauteuil en noir sont deux combinaisons du même produit.
 
-Dans le back-office : l'onglet **Combinaisons** de la fiche produit. Le prix et le stock s'y règlent aussi.
+Dans le back-office : l'onglet **Prix et stock** de la fiche produit, où se règlent les combinaisons, leur prix et leur stock.
 
 Voir [Créer les combinaisons d'un produit](/catalog/product-combinations/).
 
+### Commande fournisseur
+
+Une commande fournisseur est le bon de commande que vous envoyez à un fournisseur pour remplir votre stock.
+
+Exemple : quatre canapés commandés à l'atelier qui les fabrique.
+
+Dans le back-office : **Achats**, **Commandes fournisseur**.
+
+Voir [Commander à un fournisseur et réceptionner la marchandise](/purchasing/order-from-supplier/).
+
 ### Commande sans compte (invité)
 
-Une commande sans compte est passée par un client qui n'a pas créé d'espace personnel. On l'appelle un invité. Un réglage de la boutique décide si c'est permis : jamais, toujours, ou sauf pour les produits qui exigent un compte.
+Une commande sans compte est passée par un client qui n'a pas créé d'espace personnel. On l'appelle un invité. Un réglage de la boutique permet ces commandes toujours, jamais, ou seulement pour les produits qui n'exigent pas de compte.
 
 Exemple : une boutique de vente de billets accepte les invités, une boutique d'abonnements les refuse.
 
@@ -223,7 +274,7 @@ Voir [Retrouver un client](/customers/find-customer/).
 
 ### Consentement
 
-Un consentement est une case que le client coche avant de payer, par exemple pour accepter vos conditions générales de vente. Une case peut être obligatoire : le client ne peut alors pas commander sans la cocher. La boutique garde la trace de ce qui a été accepté, commande par commande.
+Un consentement est une case que le client coche avant de payer, par exemple pour accepter vos conditions générales de vente. Une case peut être obligatoire, et le client ne peut alors pas commander sans la cocher. La boutique garde la trace de ce qui a été accepté, commande par commande.
 
 Exemple : une case à cocher pour accepter les conditions générales de vente.
 
@@ -231,9 +282,19 @@ Dans le back-office : **Configuration**, groupe **Tunnel de commande**, **Consen
 
 Voir [Afficher les conditions générales au paiement](/settings/checkout-consents/).
 
+### CSV
+
+Un fichier CSV est un tableau enregistré en texte simple, qu'un tableur sait ouvrir et enregistrer. Vous vous en servez pour importer ou exporter des données en une fois.
+
+Exemple : la liste de vos stocks, une ligne par article.
+
+Dans le back-office : **Outils**, **Exporter** ou **Importer**.
+
+Voir [Mettre à jour le stock par fichier](/catalog/import-stock/).
+
 ### Cumul des promotions
 
-Le cumul règle ce qui se passe quand un client a droit à plusieurs promotions : elles s'additionnent, la promotion arrête celles qui suivent, ou elle s'applique seule.
+Le cumul règle ce qui se passe quand un client a droit à plusieurs promotions. Soit elles s'additionnent, soit la promotion arrête celles qui suivent, soit elle s'applique seule.
 
 Exemple : un code de bienvenue de 10 % qui ne s'ajoute pas aux soldes de 20 %.
 
@@ -247,9 +308,19 @@ Une déclinaison est un choix que le client fait avant d'acheter, comme la taill
 
 Exemple : la déclinaison **Taille** a pour valeurs S, M et L.
 
-Dans le back-office : **Configuration**, groupe **Catalogue**, **Déclinaisons produit**. Le mot « Attributs » apparaît encore dans quelques titres : il désigne la même chose.
+Dans le back-office : **Configuration**, groupe **Catalogue**, **Déclinaisons produit**.
 
 Voir [Créer une déclinaison](/catalog/create-attribute/).
+
+### Devis
+
+Un devis est le prix que vous proposez à un acheteur sur son panier avant qu'il commande. Il se négocie ligne à ligne.
+
+Exemple : un hôtel demande un tarif pour dix fauteuils.
+
+Dans le back-office : **Commandes**, **Devis**, une fois les devis activés.
+
+Voir [Négocier un devis avec un acheteur professionnel](/orders/negotiate-quotes/).
 
 ### Devise
 
@@ -271,6 +342,16 @@ Dans le back-office : l'icône en forme de bouclier en haut de l'écran, nommée
 
 Voir [Activer la double authentification de son compte](/getting-started/two-factor/).
 
+### Échéance
+
+Une échéance est la date à laquelle une somme est due, ou chacun des paiements d'un abonnement.
+
+Exemple : une facture à payer à 30 jours a son échéance un mois après sa date.
+
+Dans le back-office : la colonne **Échéance** des commandes à régler d'un client qui paie sur compte, et la fiche d'un abonnement.
+
+Voir [Mettre en place le paiement sur compte](/customers/set-up-pay-on-account/) et [Suivre et gérer les abonnements](/orders/follow-subscriptions/).
+
 ### En ligne et hors ligne
 
 Un produit en ligne est visible des clients sur la boutique. Un produit hors ligne reste dans le catalogue, mais il n'apparaît plus dans les listes de la boutique et vos clients ne peuvent plus ouvrir sa page. Rien n'est supprimé.
@@ -283,7 +364,7 @@ Voir [Mettre un produit en ligne ou hors ligne](/catalog/publish-product/).
 
 ### Étiquette client
 
-Une étiquette est un mot-repère collé sur la fiche d'un client pour le retrouver ensuite. Elle sert à vous repérer dans la liste.
+Une étiquette est un mot-repère collé sur la fiche d'un client pour le retrouver ensuite dans la liste.
 
 Exemple : **VIP** pour vos meilleurs acheteurs.
 
@@ -300,6 +381,16 @@ Exemple : une commande de deux meubles part en deux colis, donc en deux expédit
 Dans le back-office : l'onglet **Expéditions** d'une commande.
 
 Voir [Expédier une commande et saisir le suivi du colis](/orders/ship-order/).
+
+### Fournisseur
+
+Un fournisseur est l'entreprise chez qui vous achetez les produits que vous revendez.
+
+Exemple : l'atelier qui fabrique vos canapés.
+
+Dans le back-office : **Achats**, **Fournisseurs**, et l'onglet **Fournisseurs** d'un produit.
+
+Voir [Créer ses fournisseurs et les rattacher à ses produits](/purchasing/create-suppliers/).
 
 ### Frais de port
 
@@ -321,6 +412,16 @@ Dans le back-office : **Configuration**, groupe **Catalogue**, **Gabarits de pro
 
 Voir [Créer un gabarit de produit](/catalog/product-template/).
 
+### Grille tarifaire
+
+Une grille tarifaire donne des prix négociés à un groupe de clients ou à un client précis.
+
+Exemple : une grille « Revendeurs » où un fauteuil coûte 50 euros de moins.
+
+Dans le back-office : **Prix et promotions**, **Grilles tarifaires**.
+
+Voir [Créer des grilles tarifaires et des assortiments](/catalog/price-lists/).
+
 ### GTIN
 
 Le GTIN est le numéro imprimé sous le code-barres d'un produit. Les formats courants s'appellent EAN-13 ou UPC-A. Chaque variante d'un produit a le sien.
@@ -330,6 +431,16 @@ Exemple : `3760123456784` sur l'emballage d'un fauteuil bleu.
 Dans le back-office : le champ **GTIN** d'une combinaison. Son infobulle, le petit texte qui s'affiche quand la souris reste sur le nom du champ, liste les formats acceptés : **EAN-8, UPC-A, EAN-13 ou GTIN-14**.
 
 Voir [Saisir le code-barres d'une combinaison](/catalog/product-gtin/).
+
+### Guichet unique (OSS)
+
+Le guichet unique permet de déclarer en une fois, auprès de votre service des impôts, la TVA due dans les autres pays de l'Union européenne. OSS est son nom en anglais, *One-Stop Shop*.
+
+Exemple : une boutique française qui vend à des particuliers belges et espagnols.
+
+Dans le back-office : **Configuration**, groupe **Taxes et comptabilité**, **Guichet unique OSS**.
+
+Voir [Choisir son régime de TVA et suivre le seuil du guichet unique](/settings/vat-regime-oss/).
 
 ### Hook (point d'accroche)
 
@@ -343,13 +454,23 @@ Voir [Installer, activer ou désactiver un module](/settings/manage-modules/).
 
 ### HT et TTC
 
-HT veut dire hors taxes : le prix avant la TVA. TTC veut dire toutes taxes comprises : le prix que le client paie.
+HT veut dire hors taxes et désigne le prix avant la TVA. TTC veut dire toutes taxes comprises et désigne le prix que le client paie.
 
 Exemple : un fauteuil à 100 euros HT coûte 120 euros TTC avec une TVA à 20 %.
 
-Dans le back-office : **Prix de base HT** à la création d'un produit, **Prix HT** dans l'onglet **Combinaisons**, **Total HT** et **Total commande TTC** dans les totaux d'une commande.
+Dans le back-office : **Prix de base HT** à la création d'un produit, **Prix HT** dans l'onglet **Prix et stock**, **Total HT** et **Total commande TTC** dans les totaux d'une commande.
 
 Voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/).
+
+### Marge
+
+La marge est ce qu'il vous reste d'une vente une fois le produit payé à votre fournisseur. Elle se calcule hors taxes.
+
+Exemple : un canapé acheté 380 euros et vendu 638 euros laisse 258 euros de marge.
+
+Dans le back-office : sous le prix, dans l'onglet **Prix et stock** d'un produit, pour les profils qui ont le droit de voir les prix d'achat.
+
+Voir [Suivre sa marge et fixer ses prix de vente](/purchasing/follow-margin/).
 
 ### Marque
 
@@ -381,6 +502,16 @@ Dans le back-office : **Modules**, **Modules**.
 
 Voir [Installer, activer ou désactiver un module](/settings/manage-modules/).
 
+### Moyen de paiement
+
+Un moyen de paiement est la façon dont un client règle sa commande, par exemple par chèque ou par carte bancaire. Dans Thelia, chacun est un module.
+
+Exemple : le paiement par chèque.
+
+Dans le back-office : **Modules**, **Modules**, puis le bouton **Paiement**.
+
+Voir [Activer un moyen de paiement](/payment-delivery/enable-payment/).
+
 ### Numéro de suivi
 
 Le numéro de suivi est le code que le transporteur donne à un colis. Le client s'en sert pour savoir où se trouve sa commande.
@@ -390,6 +521,26 @@ Exemple : `6A12345678901`.
 Dans le back-office : le champ **Numéro de suivi** d'une expédition, et **Référence de suivi** dans le détail de la livraison d'une commande.
 
 Voir [Expédier une commande et saisir le suivi du colis](/orders/ship-order/).
+
+### Option payante
+
+Une option payante est un service ou un ajout vendu avec un produit, que le client choisit sur sa page. Elle vient du module Option, qui n'est pas installé avec Thelia.
+
+Exemple : graver un prénom sur une planche à découper.
+
+Dans le back-office : le menu **Options**, une fois le module activé.
+
+Voir [Proposer des options payantes sur un produit](/catalog/product-options/).
+
+### Pack
+
+Un pack vend plusieurs produits ensemble, comme un seul produit. Il se sert dans le stock de chacun d'eux.
+
+Exemple : un canapé et deux fauteuils avec 10 % de remise.
+
+Dans le back-office : la case **Pack de produits** d'une fiche produit, puis son onglet **Composition**.
+
+Voir [Créer un pack de produits](/catalog/create-bundle/).
 
 ### Panier abandonné
 
@@ -403,7 +554,7 @@ Voir [Lire la fiche d'un client](/customers/read-customer/).
 
 ### Panier moyen
 
-Le panier moyen est la dépense moyenne d'une commande : le chiffre d'affaires divisé par le nombre de commandes.
+Le panier moyen est la dépense moyenne d'une commande, soit le chiffre d'affaires divisé par le nombre de commandes.
 
 Exemple : 3 commandes de 50, 70 et 120 euros donnent un panier moyen de 80 euros.
 
@@ -421,19 +572,29 @@ Dans le back-office : la colonne **Position** de nombreuses listes, par exemple 
 
 Voir [Réorganiser ses catégories](/catalog/reorder-categories/).
 
+### Précommande
+
+Une précommande est une vente faite avant l'arrivée du stock. Le client commande et vous livrez quand la marchandise est là.
+
+Exemple : un fauteuil épuisé, attendu début mars.
+
+Dans le back-office : le choix **Vendre jusqu'à une limite (précommande)** du champ **À stock épuisé** d'une combinaison.
+
+Voir [Vendre en précommande et suivre son stock](/catalog/sell-on-preorder/).
+
 ### Prix promo
 
 Le prix promo est un prix réduit qui remplace le prix normal tant que le produit est en promotion. Le prix de départ n'est pas perdu.
 
 Exemple : un fauteuil à 950 euros passe à 899 euros pendant les soldes.
 
-Dans le back-office : la colonne **Prix promo** de la liste des produits et le champ **Prix promo HT** de l'onglet **Combinaisons**.
+Dans le back-office : la colonne **Prix promotionnel** de la liste des produits et le champ **Prix promotionnel HT** de l'onglet **Prix et stock**.
 
 Voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/).
 
 ### Produit virtuel
 
-Un produit virtuel n'a rien à expédier : le client le récupère en ligne après avoir payé.
+Un produit virtuel n'a rien à expédier, car le client le récupère en ligne après avoir payé.
 
 Exemple : un guide en PDF.
 
@@ -443,7 +604,7 @@ Voir [Vendre un produit téléchargeable](/catalog/sell-virtual-product/).
 
 ### Profil d'administration
 
-Un profil d'administration est un jeu de droits : il dit ce qu'une personne peut voir et modifier dans le back-office.
+Un profil d'administration est un jeu de droits qui dit ce qu'une personne peut voir et modifier dans le back-office.
 
 Exemple : le profil « Gestionnaire de commandes » suit les commandes sans toucher au catalogue.
 
@@ -481,9 +642,19 @@ Dans le back-office : le champ **Référence fabricant**, sur la ligne d'une com
 
 Voir [Saisir le code-barres d'une combinaison](/catalog/product-gtin/).
 
+### Remboursement
+
+Un remboursement rend au client de l'argent déjà encaissé, en totalité ou en partie.
+
+Exemple : un client retourne une lampe et vous lui rendez son prix.
+
+Dans le back-office : le bouton **Remboursement** ou **Enregistrer un remboursement** de la carte **Paiement** d'une commande.
+
+Voir [Rembourser le paiement d'une commande](/orders/refund-order-payment/).
+
 ### Retour
 
-Un retour est la demande d'un client qui renvoie un produit déjà acheté. La fonction est éteinte à l'installation : l'entrée **Retours** du menu **Commandes** n'apparaît qu'une fois qu'elle est activée.
+Un retour est la demande d'un client qui renvoie un produit déjà acheté. La fonction est éteinte à l'installation, et l'entrée **Retours** du menu **Commandes** n'apparaît qu'une fois qu'elle est activée.
 
 Exemple : des chaussures trop petites.
 
@@ -493,7 +664,7 @@ Voir [Activer les retours produits](/orders/enable-returns/).
 
 ### SEO
 
-SEO veut dire référencement : les réglages qui aident les moteurs de recherche à trouver et à présenter vos pages. Ils portent sur l'adresse, le titre et la description de la page.
+SEO veut dire référencement. Ce sont les réglages qui aident les moteurs de recherche à trouver et à présenter vos pages. Ils portent sur l'adresse, le titre et la description de la page.
 
 Exemple : une fiche de produit qui apparaît quand quelqu'un cherche « fauteuil en hêtre ».
 
@@ -501,9 +672,29 @@ Dans le back-office : l'onglet **SEO** des produits, catégories, marques, dossi
 
 Voir [Optimiser le référencement d'un produit](/content/product-seo/).
 
+### SIRET
+
+Le SIRET est le numéro à 14 chiffres qui identifie l'établissement d'une entreprise en France.
+
+Exemple : le numéro que vous demande un client professionnel pour sa facture.
+
+Dans le back-office : le champ **SIRET** d'une société.
+
+Voir [Gérer les comptes société de ses clients professionnels](/customers/manage-company-accounts/).
+
+### Société et acheteur
+
+Une société regroupe les comptes de plusieurs personnes d'une même entreprise. Chacune est un acheteur, avec son rôle, et les commandes appartiennent à la société.
+
+Exemple : trois collègues qui commandent pour la même entreprise de bureautique.
+
+Dans le back-office : **Clients**, **Sociétés**.
+
+Voir [Gérer les comptes société de ses clients professionnels](/customers/manage-company-accounts/).
+
 ### Statut de commande
 
-Le statut d'une commande dit où elle en est : à payer, payée, expédiée. Vous le changez au fil du traitement, et le client le voit dans son compte.
+Le statut d'une commande dit où elle en est, par exemple à payer, payée ou expédiée. Vous le changez au fil du traitement, et le client le voit dans son compte.
 
 Exemple : une commande passe de **Payée** à **Envoyée** quand le colis part.
 
@@ -517,9 +708,19 @@ Le stock est le nombre d'unités que vous avez à vendre. Un produit en plusieur
 
 Exemple : 20 fauteuils gris et 5 fauteuils noirs.
 
-Dans le back-office : le champ **Stock** à la création d'un produit, puis celui de chaque combinaison dans l'onglet **Combinaisons**.
+Dans le back-office : le champ **Stock** à la création d'un produit, puis celui de chaque combinaison dans l'onglet **Prix et stock**.
 
 Voir [Fixer le prix, la TVA et le stock d'un produit](/catalog/set-price-stock/).
+
+### Surstock
+
+Un article est en surstock quand vous en avez bien plus que ce que vous vendez.
+
+Exemple : 400 chemises en stock quand vous en vendez une par jour.
+
+Dans le back-office : **Statistiques**, **Stock**, onglet **Surstock**.
+
+Voir [Repérer les articles en surstock](/purchasing/spot-overstock/).
 
 ### Taux de change
 
@@ -541,6 +742,16 @@ Dans le back-office : **Statistiques**, **Conversion**, indicateur **Taux de con
 
 Voir [Lire le rapport de conversion](/orders/conversion-report/).
 
+### Thème
+
+Le thème est l'habillage de votre boutique, avec sa mise en page, ses couleurs et les textes de ses boutons. Celui que Thelia fournit s'appelle Flexy.
+
+Exemple : changer le texte du bouton **Connexion** sans toucher au reste.
+
+Dans le back-office : **Configuration**, groupe **Votre boutique**, **Traductions**, pour les textes du thème.
+
+Voir [Traduire les textes de votre thème](/settings/translate-theme/).
+
 ### Transition de statut
 
 Une transition est le passage autorisé d'un statut de commande à un autre. Depuis un statut donné, la boutique ne propose que les statuts atteignables.
@@ -550,6 +761,16 @@ Exemple : vous pouvez autoriser le passage de **Non payée** à **Payée** et re
 Dans le back-office : l'onglet des transitions d'un statut, et le message **Aucune transition n'est autorisée depuis le statut actuel.** sur une commande.
 
 Voir [Personnaliser les statuts de commande](/orders/order-statuses/).
+
+### Transporteur
+
+Le transporteur est le service qui livre le colis. Chaque mode de livraison de la boutique est un module.
+
+Exemple : une livraison à domicile dont vous fixez les tarifs.
+
+Dans le back-office : **Configuration**, groupe **Livraison**, **Modes de livraison par zone**.
+
+Voir [Activer un mode de livraison et lui associer des zones](/payment-delivery/enable-delivery/).
 
 ### Tunnel de commande
 

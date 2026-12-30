@@ -2,7 +2,7 @@
 title: L'éditeur de Thelia
 description: OpenStudio développe et maintient Thelia, et accompagne les marchands qui l'utilisent.
 thelia: '3.4'
-verified: 2026-11-19
+verified: 2026-12-30
 sources:
   - thelia/thelia:SECURITY.md:3
   - thelia/thelia:core/composer.json:5
@@ -14,8 +14,8 @@ Thelia est développé et maintenu par [OpenStudio](https://www.openstudio.fr). 
 
 ## Un logiciel libre, chez vous
 
-- Thelia est distribué sous licence libre GPL v3. Le code est public, vous pouvez le lire et le faire évoluer.
-- Le logiciel ne coûte rien : pas de licence à payer.
+- Thelia est distribué sous licence libre GPL v3. Le code est public, donc vous pouvez le lire et le faire évoluer.
+- Le logiciel ne coûte rien, car il n'y a pas de licence à payer.
 - La boutique s'installe sur le serveur de votre choix. Les données de vos clients et de vos commandes restent chez vous.
 
 ## L'IA, avec le fournisseur que vous choisissez
