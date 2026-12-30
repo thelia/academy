@@ -1,9 +1,9 @@
 ---
-translatedFrom: '8f8f552fdf93'
+translatedFrom: '42559973e947'
 title: Edit the site menus
 description: Add, order and nest the links of your store's header and footer menus.
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sidebar:
   order: 70
   badge:
@@ -28,7 +28,7 @@ sources:
 
 A menu is the list of links your visitors see at the top and bottom of your store, for example "Living room", "Contact" or "Delivery". You add them, order them and nest them under one another from the **CMS** menu of the back office.
 
-**Before you start:** the TheliaCMS module must be installed and activated (it is not shipped with a standard installation): the left menu then shows **CMS**. If you want an entry to lead to a page you created, the page must already exist: see [Build pages with the mouse](/en/content/cms-pages/).
+**Before you start:** the TheliaCMS module must be installed and activated, because it is not shipped with a standard installation. The left menu then shows **CMS**. If you want an entry to lead to a page you created, the page must already exist: see [Build pages with the mouse](/en/content/cms-pages/).
 
 ## The two menus provided
 
@@ -36,11 +36,11 @@ In the left menu, click **CMS**, then **Menus**. Two menus already exist.
 
 ![The list of menus](../../../../assets/captures/en/content/cms-menus/list.png)
 
-Each menu has a **Code**. The code is the name the store theme uses to call the menu. The theme is your store's look: its layout, its colors, its header and its footer.
+Each menu has a **Code**. The code is the name the store theme uses to call the menu. The theme is your store's look, meaning its layout, its colors, its header and its footer.
 
 - The menu with the code `main` feeds the store header. Its entries come after the main categories of the catalog.
 - The menu with the code `footer` feeds the footer links.
-- While a menu has no entries (**Entries** column), the store shows the links it showed before instead: folders and contents of the store. As soon as the first entry is saved, the menu takes their place.
+- While a menu has no entries (**Entries** column), the store shows in its place the folders and contents it showed before. As soon as the first entry is saved, the menu takes their place.
 
 You can create other menus. The store as supplied shows only two, `main` and `footer`. A menu with a different code appears only if your theme calls it by its code.
 
@@ -49,14 +49,14 @@ You can create other menus. The store as supplied shows only two, `main` and `fo
 Skip this step to edit `main` or `footer`.
 
 1. In the list of menus, click **New menu**.
-2. In **Name**, enter a name to find it again. Example: `Tips menu`. This name is shown only in the back office.
+2. In **Name**, enter a name that helps you find it again. Example: `Tips menu`. This name is shown only in the back office.
 3. In **Code**, enter the name the theme will use. Example: `tips`. Use lowercase letters, digits and hyphens, with no spaces or accents.
 4. Leave **Visible on the site** ticked. When it is unticked, nothing of the menu is shown, but its entries are kept.
 5. Click **Create this menu**.
 
 ![The form to create a menu](../../../../assets/captures/en/content/cms-menus/new.png)
 
-Once the menu is in use, do not change its code: the theme would no longer find it. You can change its name safely.
+Once the menu is in use, do not change its code, because the theme would no longer find it. You can change its name safely.
 
 ## Step 2: add an entry
 
@@ -90,7 +90,7 @@ The list on the left shows the link text, its type and the address it opens.
 
 A menu goes down three levels at most. An entry nested under another shows an arrow `↳` in front of its text.
 
-The footer of the store as supplied shows only the first-level entries of `footer`: do not nest entries under another there.
+The footer of the store as supplied shows only the first-level entries of `footer`, so do not nest entries under another there.
 
 ## Step 4: hide or remove an entry
 
@@ -101,12 +101,12 @@ A yellow banner **Some entries are hidden from your site.** appears when an entr
 
 ## Step 5: give each language its own menu
 
-By default, all languages follow the same menu: a change applies to all of them. If your store has several languages and each one needs its own links:
+By default, all languages follow the same menu, so a change applies to all of them. If your store has several languages and each one needs its own links:
 
 1. Open the menu and choose the language in the selector of the **Entries** box.
 2. Click **Give this language a menu of its own**.
 
-The language's own menu starts as a copy of the shared menu. The badge changes from **Shared menu** to **Own menu**, and what you change afterwards applies to that language only. The **Go back to the shared menu** button undoes this choice: after you confirm, the menu of that language is deleted.
+The language's own menu starts as a copy of the shared menu. The badge changes from **Shared menu** to **Own menu**, and what you change afterwards applies to that language only. The **Go back to the shared menu** button undoes this choice. After you confirm, the menu of that language is deleted.
 
 ## The result
 

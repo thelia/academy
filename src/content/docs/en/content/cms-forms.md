@@ -1,9 +1,9 @@
 ---
-translatedFrom: '9899f3e2b983'
+translatedFrom: '397c1372062e'
 title: Create a contact form
 description: Build a form (contact, call-back request), place it on a page and read the answers received.
 thelia: '3.5.0'
-verified: 2026-12-22
+verified: 2026-12-30
 sidebar:
   order: 80
   badge:
@@ -26,12 +26,12 @@ sources:
   - thelia-modules/TheliaCMS:Form/SubmissionExport.php:102
   - thelia-modules/TheliaCMS:templates/backOffice/default-twig/forms/submissions.html.twig:31
   - thelia-modules/TheliaCMS:Partial/Definition/FormPartial.php:33
-  - thelia-modules/TheliaCMS:README.md:922
+  - thelia-modules/TheliaCMS:README.md:949
 ---
 
 A form collects what your visitors write to you: a request for information, a quote, a call-back request. You build it field by field, then place it on a page of your site.
 
-**Before you start:** the TheliaCMS module must be installed and activated (it is not shipped with a standard installation): the left menu then shows **CMS**. For the form to be visible, you need a page: see [Build pages with the mouse](/en/content/cms-pages/).
+**Before you start:** the TheliaCMS module must be installed and activated, because it is not shipped with a standard installation. The left menu then shows **CMS**. For the form to be visible, you need a page: see [Build pages with the mouse](/en/content/cms-pages/).
 
 ## Step 1: create the form
 
@@ -50,11 +50,11 @@ A form collects what your visitors write to you: a request for information, a qu
 
 ![The creation form, with the name and the code filled in](../../../../assets/captures/en/content/cms-forms/new.png)
 
-The other settings (legal notice, receipt, retention period) are described in step 3. You can leave them as they are.
+The legal notice, the receipt and the retention period are described in step 3. You can leave them as they are.
 
 ## Step 2: add the fields
 
-A field is a question asked to the visitor: their name, their phone number, their message. A form with no field is not shown on the site: the screen tells you so with a yellow banner.
+A field is a question asked to the visitor: their name, their phone number, their message. A form with no field is not shown on the site, and the screen tells you so with a yellow banner.
 
 The form screen opens after creation. The fields are listed on the left, and the **Add a field** panel is on the right.
 
@@ -69,9 +69,9 @@ The form screen opens after creation. The fields are listed on the left, and the
    - **Date** and **Country**;
    - **Agreement to be contacted**: a box the visitor ticks themselves, never ticked in advance.
 2. In **Label**, write the question as the visitor reads it. Example: `Your phone number`.
-3. In **Name**, write a short name, with no spaces or accents, that identifies this answer in the form. The visitor does not see it, and the e-mails you receive and the answers table (CSV) show the label, not the name. Example: `phone`. Start with a lowercase letter, then use lowercase letters, digits or underscores (`_`).
+3. In **Name**, write a short name, with no spaces or accents, that identifies this answer in the form. The visitor does not see it, and the e-mails you receive and the answers table (CSV) show the label instead of the name. Example: `phone`. Start with a lowercase letter, then use lowercase letters, digits or underscores (`_`).
 4. Tick **This field has to be filled in** if the visitor cannot send the form without answering. The field then shows a star in the list.
-5. Optional: **Placeholder** shows a grayed text in the field (example: `555 123 4567`) and **Help text** shows a sentence under the field. Never use the placeholder in place of the label.
+5. Optional: **Placeholder** shows a grayed text in the field, for example `555 123 4567`, and **Help text** shows a sentence under the field. Never use the placeholder in place of the label.
 6. For a drop-down list or a choice among several, enter one answer per line in **Answers offered**. For several lines of text, **Height in lines** sets the size of the field.
 7. Click **Add to the form**.
 
@@ -122,6 +122,8 @@ The page keeps only a reference to the form: adding or changing a field later sh
 4. To find a message, enter the person's e-mail address in **Search by email address**.
 
 ![The list of answers, empty while the form has received nothing](../../../../assets/captures/en/content/cms-forms/answers.png)
+
+To sort answers, tick them, choose for example **Mark as handled** or **Archive** in the **With the selected answers…** list, then confirm. The **Answer summary** button gives an overview of the answers, and **Export as CSV** downloads them as a table, if your profile is allowed to.
 
 ## The result
 
