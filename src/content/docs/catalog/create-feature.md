@@ -62,7 +62,7 @@ La page s'intitule **Gestion des caractéristiques**.
 ![Liste des caractéristiques, bouton Ajouter une caractéristique](../../../assets/captures/fr/catalog/create-feature/list.png)
 
 2. Dans la fenêtre **Créer une nouvelle caractéristique**, saisissez dans **Titre** le nom de l'information, par exemple `Matière`. Ce champ est obligatoire.
-3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : qu'elle soit cochée ou non, la nouvelle caractéristique est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 6). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
+3. Cochez **Ajouter à tous les gabarits de produit** pour ajouter la nouvelle caractéristique à tous les gabarits qui existent déjà. Laissez la case décochée pour choisir ensuite les gabarits (voir l'étape 6). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
 4. Cliquez sur **Créer**.
 
 ![Fenêtre Créer une nouvelle caractéristique, titre Poids saisi](../../../assets/captures/fr/catalog/create-feature/modal.png)

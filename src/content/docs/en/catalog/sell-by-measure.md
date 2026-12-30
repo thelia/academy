@@ -1,5 +1,5 @@
 ---
-translatedFrom: '45ccf9c70e95'
+translatedFrom: '4042ee392edb'
 title: Sell by pack, with a minimum or by measure
 description: Require a minimum quantity, sell by packs of 6 or by weight, and show the unit and the price per litre or per kilo.
 sidebar:
@@ -65,7 +65,7 @@ The reference unit price lets you compare different packagings. A 75 cl bottle a
 
 1. Choose the combination's **Unit**, here litre.
 2. In **Content of one unit sold**, enter what one unit holds, here `0.75`.
-3. In **Price shown per**, enter the reference quantity, here `1`. The grayed `1` in the field is only an example, and nothing shows if the field stays empty.
+3. In **Price shown per**, enter the reference quantity, here `1`. If the field stays empty, the shop shows no price per unit of measure.
 4. Click **Save changes**.
 
 A line appears under the combination, with **Price per unit of measure** and the result including tax, calculated with the current tax and sale. Its **Edit** link opens the settings again. The line does not appear as long as one of these settings is missing.

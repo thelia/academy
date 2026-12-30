@@ -30,9 +30,9 @@ Sous le choix de la déclinaison, le bloc **Alertes sur cette déclinaison** app
 ## Étape 1 : régler les alertes de stock
 
 1. Dans le menu, cliquez sur **Clients**, puis sur **Alertes stock et prix**.
-2. Pour recevoir vous-même un e-mail quand un stock baisse, gardez cochées **Activer les alertes sur le stock des produits** et **Notifier les clients lorsque le produit est à nouveau disponible**. Elles le sont à l'installation. Malgré son libellé, la seconde case commande votre e-mail, pas celui des clients.
+2. Pour recevoir vous-même un e-mail quand un stock baisse, gardez cochées **Activer les alertes sur le stock des produits** et **Prévenir les administrateurs par e-mail quand le stock d'un produit atteint le seuil**. Elles le sont à l'installation.
 3. Dans **Seuil de stock pour déclencher l'envoie d'email**, saisissez la quantité, par exemple `3`.
-4. Dans **Adresse email**, saisissez les destinataires, séparés par des virgules sans espace. Il en faut au moins un, même si l'écran indique que le champ est facultatif.
+4. Dans **Adresse email**, saisissez les destinataires, séparés par des virgules. Il en faut au moins un, même si l'écran indique que le champ est facultatif.
 5. Cliquez sur **Enregistrer**.
 
 ![Réglages des alertes de stock](../../../assets/captures/fr/catalog/stock-alerts/settings.png)

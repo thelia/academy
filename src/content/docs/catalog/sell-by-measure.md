@@ -64,7 +64,7 @@ Le prix à l'unité de référence permet de comparer des conditionnements diff�
 
 1. Choisissez l'**Unité** de la combinaison, ici litre.
 2. Dans **Contenance d'une unité vendue**, saisissez ce que contient une unité, ici `0,75`.
-3. Dans **Prix affiché pour**, saisissez la quantité de référence, ici `1`. Le `1` grisé du champ n'est qu'un exemple, et rien ne s'affiche si le champ reste vide.
+3. Dans **Prix affiché pour**, saisissez la quantité de référence, ici `1`. Si le champ reste vide, la boutique n'affiche pas de prix à l'unité de mesure.
 4. Cliquez sur **Enregistrer les modifications**.
 
 Une ligne apparaît sous la combinaison, avec **Prix à l'unité de mesure** et le résultat TTC, calculé avec la taxe et la promotion en cours. Son lien **Modifier** rouvre les réglages. La ligne n'apparaît pas tant qu'il manque un de ces réglages.

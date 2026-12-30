@@ -61,7 +61,7 @@ La page s'intitule **Gestion des déclinaisons**.
 ![Liste des déclinaisons, bouton Ajouter une déclinaison](../../../assets/captures/fr/catalog/create-attribute/list.png)
 
 2. Dans la fenêtre **Créer une nouvelle déclinaison**, saisissez dans **Titre** le nom du choix, par exemple `Taille`. Ce champ est obligatoire.
-3. La case **Ajouter à tous les gabarits de produit** n'a pas d'effet pour le moment : qu'elle soit cochée ou non, la nouvelle déclinaison est ajoutée à tous les gabarits qui existent déjà. Pour la garder dans certains gabarits seulement, retirez-la ensuite des autres (voir l'étape 5). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
+3. Cochez **Ajouter à tous les gabarits de produit** pour ajouter la nouvelle déclinaison à tous les gabarits qui existent déjà. Laissez la case décochée pour choisir ensuite les gabarits (voir l'étape 5). Un gabarit est la liste des déclinaisons et des caractéristiques qu'un type de produit utilise, voir [Créer un gabarit de produit](/catalog/product-template/).
 4. Cliquez sur **Créer**.
 
 ![Fenêtre Créer une nouvelle déclinaison, titre Taille saisi](../../../assets/captures/fr/catalog/create-attribute/modal.png)
