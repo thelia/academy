@@ -1,0 +1,20 @@
+# Screens of src/content/docs/catalog/stock-alerts.md, replayed by "npm run capture".
+page: catalog/stock-alerts
+login: admin
+prepare: [stock-alerts-a-leela]
+shots:
+  - name: settings
+    url: /admin/module/StockAlert
+    waitFor: '#stockalert-save'
+    clip: '.card:has(#stockalert-save)'
+  - name: price-drop
+    url: /admin/module/StockAlert
+    waitFor: '#stockalert-price-drop-save'
+    clip: '[data-testid="stockalert-price-drop-card"]'
+  - name: storefront
+    url:
+      fr: /leela-1.html
+      en: /leela.html
+    login: none
+    waitFor: '.ProductAlerts'
+    clip: '.ProductAlerts'

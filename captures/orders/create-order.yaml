@@ -1,0 +1,51 @@
+# Screens of src/content/docs/orders/create-order.md, replayed by "npm run capture".
+# The window is filled but never submitted: nothing is saved.
+page: orders/create-order
+# Tall window, so that the creation window is shot whole.
+viewport: { width: 1440, height: 2000 }
+login: admin
+shots:
+  - name: customer
+    url: /admin/orders
+    waitFor: '#btn-create-order'
+    actions:
+      - click: '#btn-create-order'
+      - waitFor: '#modal-order-creation.show .modal-body form'
+      - fill: { selector: '#modal-order-creation .aoc-autocomplete input[type="text"]', value: 'Benali' }
+      - click: '#modal-order-creation .aoc-autocomplete-menu li'
+      - waitFor: '#modal-order-creation select[name="admin-order-creation-create[invoice_address_id]"]:has(option)'
+      - select: { selector: '#modal-order-creation select[name="admin-order-creation-create[payment_module_id]"]', value: '12' }
+    clip: '#modal-order-creation .modal-content'
+  - name: products
+    url: /admin/orders
+    waitFor: '#btn-create-order'
+    actions:
+      - click: '#btn-create-order'
+      - waitFor: '#modal-order-creation.show .modal-body form'
+      - fill: { selector: '#modal-order-creation .aoc-autocomplete input[type="text"]', value: 'Benali' }
+      - click: '#modal-order-creation .aoc-autocomplete-menu li'
+      - waitFor: '#modal-order-creation select[name="admin-order-creation-create[invoice_address_id]"]:has(option)'
+      - click: '#modal-order-creation .js-action-add'
+      - waitFor: '#modal-order-creation .js-table-product-line tbody .aoc-autocomplete input[type="text"]'
+      - fill: { selector: '#modal-order-creation .js-table-product-line tbody .aoc-autocomplete input[type="text"]', value: 'PROD002' }
+      - click: '#modal-order-creation .js-table-product-line tbody .aoc-autocomplete-menu li'
+      - waitFor: '#modal-order-creation .js-product-price-with-tax:not([value="0"])'
+      - waitFor: '#modal-order-creation .js-select-product-sale-element:has(option)'
+    clip: '#modal-order-creation .card:has(.js-table-product-line)'
+  - name: totals
+    url: /admin/orders
+    waitFor: '#btn-create-order'
+    actions:
+      - click: '#btn-create-order'
+      - waitFor: '#modal-order-creation.show .modal-body form'
+      - fill: { selector: '#modal-order-creation .aoc-autocomplete input[type="text"]', value: 'Benali' }
+      - click: '#modal-order-creation .aoc-autocomplete-menu li'
+      - waitFor: '#modal-order-creation select[name="admin-order-creation-create[invoice_address_id]"]:has(option)'
+      - click: '#modal-order-creation .js-action-add'
+      - waitFor: '#modal-order-creation .js-table-product-line tbody .aoc-autocomplete input[type="text"]'
+      - fill: { selector: '#modal-order-creation .js-table-product-line tbody .aoc-autocomplete input[type="text"]', value: 'PROD002' }
+      - click: '#modal-order-creation .js-table-product-line tbody .aoc-autocomplete-menu li'
+      - waitFor: '#modal-order-creation .js-product-price-with-tax:not([value="0"])'
+      - waitFor: '#modal-order-creation .js-select-product-sale-element:has(option)'
+      - select: { selector: '#modal-order-creation select[name="admin-order-creation-create[payment_module_id]"]', value: '12' }
+    clip: '#modal-order-creation .modal-content'

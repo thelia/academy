@@ -1,0 +1,11 @@
+# The demo product "Nibbler" (PROD029) gets a new address: the old one then redirects to it. No other manifest shows it.
+done:
+  url: '/admin/products/update?product_id=29&edit_language_id=1&current_tab=seo'
+  waitFor: '[data-testid="product-seo-form"]'
+  selector: '#thelia_product_seo_url[value="nibbler-tabouret.html"]'
+steps:
+  - url: '/admin/products/update?product_id=29&edit_language_id=1&current_tab=seo'
+    actions:
+      - fill: { selector: '#thelia_product_seo_url', value: 'nibbler-tabouret.html' }
+      - click: '[data-testid="product-seo-submit"]'
+      - waitFor: '#thelia_product_seo_url[value="nibbler-tabouret.html"]'

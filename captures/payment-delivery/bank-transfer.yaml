@@ -1,0 +1,54 @@
+# Screens of src/content/docs/payment-delivery/bank-transfer.md, replayed by "npm run capture".
+page: payment-delivery/bank-transfer
+prepare: [pay-local-pickup, pay-wire-transfer, store-address-france, store-guest-checkout-on]
+shots:
+  - name: module-gear
+    url: /admin/modules
+    login: admin
+    waitFor: '[data-testid="modules-list"]'
+    actions:
+      - click: 'label[for="modules-type-payment"]'
+      - waitFor: '[data-testid="module-row-WireTransfer"]'
+    highlight: '[data-testid="module-row-WireTransfer"] .bo-module-row__actions'
+    clip: '[data-testid="modules-list"]'
+  - name: config
+    url: /admin/module/WireTransfer
+    login: admin
+    waitFor: '#wiretransfer_iban'
+    clip: '[data-testid="module-configure-page"]'
+  - name: confirmation
+    url: { fr: '/stacy-1.html?lang=fr_FR', en: '/stacy-1.html?lang=en_US' }
+    actions:
+      - click: 'button.button--large[type="submit"]'
+      - waitFor: '.AddToCartToast:not(.hidden)'
+      - goto: { fr: '/checkout/identify', en: '/checkout/identify' }
+      - waitFor: '#flexybundle_form_guest_checkout_firstname'
+      - fill: { selector: '#flexybundle_form_guest_checkout_firstname', value: 'Léa' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_lastname', value: 'Martin' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_email', value: 'lea.martin@example.com' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_address1', value: '12 rue des Lilas' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_zipcode', value: '63000' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_city', value: 'Clermont-Ferrand' }
+      - fill: { selector: '#flexybundle_form_guest_checkout_cellphone', value: '0600000000' }
+      - click: 'label:has(#flexybundle_form_guest_checkout_accept_privacy_policy)'
+      - click: 'button:has-text("Continuer sans compte"), button:has-text("Continue without an account")'
+      - waitForUrl: 'checkout/delivery'
+      - click: '.DeliveryMode.StoreDelivery label'
+      - waitFor: 'a[href$="/checkout/payment"]'
+      - goto: { fr: '/checkout/payment', en: '/checkout/payment' }
+      - click: '.PaymentCard:has-text("virement") label, .PaymentCard:has-text("transfer") label'
+      - waitFor: '.PaymentCard.selected'
+      - click: 'label:has(#consent-terms_and_conditions)'
+      - click: '[data-order-once-target="button"]'
+      - waitForUrl: 'checkout/confirm'
+    clip: 'main'
+  - name: order-paid
+    url: /admin/orders
+    login: admin
+    actions:
+      - click: '[data-testid="bo-order-ref-link"]'
+      - waitFor: '[data-testid="order-status-select"]'
+      - select: { selector: '[data-testid="order-status-select"]', value: '2' }
+    waitFor: '[data-testid="order-status-form"]'
+    highlight: '[data-testid="order-status-form"]'
+    clip: '[data-testid="order-detail-page"] > div:first-child'

@@ -1,0 +1,19 @@
+# Screens of src/content/docs/settings/scheduled-tasks.md, replayed by "npm run capture".
+page: settings/scheduled-tasks
+login: admin
+prepare: [scheduled-tasks-a-draft]
+shots:
+  - name: publication
+    url:
+      fr: '/admin/content/update/{{draft_content_id}}?edit_language_id=1'
+      en: '/admin/content/update/{{draft_content_id}}?edit_language_id=2'
+    waitFor: '[data-testid="content-publication"]'
+    actions:
+      - click: '[data-testid="content-publication-action-schedule"]'
+      - fill: { selector: '[data-testid="content-publication-publish-at"]', value: '2030-01-15 08:00' }
+    clip: '[data-testid="content-publication"]'
+    highlight: '[data-testid="content-publication-submit"]'
+  - name: reports-card
+    url: '/admin/scheduled-reports'
+    waitFor: '[data-testid="scheduled-reports-scheduling"]'
+    clip: '[data-testid="scheduled-reports-scheduling"]'

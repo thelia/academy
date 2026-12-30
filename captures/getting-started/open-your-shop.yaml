@@ -1,0 +1,8 @@
+# Screens of src/content/docs/getting-started/open-your-shop.md, replayed by "npm run capture".
+page: getting-started/open-your-shop
+login: admin
+shots:
+  - name: contents
+    url: /admin/folders
+    waitFor: 'h1'
+    clip: 'main'

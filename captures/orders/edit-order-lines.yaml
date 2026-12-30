@@ -1,0 +1,36 @@
+# Screens of src/content/docs/orders/edit-order-lines.md, replayed by "npm run capture".
+# Demo order 6 (ORD000000000006) is not paid; nothing is saved.
+page: orders/edit-order-lines
+login: admin
+shots:
+  - name: edit-button
+    url: /admin/order/update/6
+    waitFor: '[data-testid="order-edit-btn"]'
+    clip: '#tab-cart'
+    highlight: '[data-testid="order-edit-btn"]'
+  - name: edit-form
+    url: /admin/order/update/6
+    actions:
+      - waitFor: '[data-testid="order-edit-btn"]'
+      - click: '[data-testid="order-edit-btn"]'
+      - waitFor: '[data-testid="order-edit-form"] [data-testid^="order-edit-quantity-"]'
+    clip: '[data-testid="order-edit-form"] [data-testid^="order-edit-line-"] >> nth=0 >> xpath=ancestor::table'
+  - name: add-product
+    url: /admin/order/update/6
+    actions:
+      - waitFor: '[data-testid="order-edit-btn"]'
+      - click: '[data-testid="order-edit-btn"]'
+      - fill: { selector: '[data-testid="order-edit-search"]', value: 'PROD002' }
+      - waitFor: '[data-testid="order-edit-results"] li'
+    clip: '[data-testid="order-edit-form"] .card-body'
+    highlight: '[data-testid="order-edit-results"]'
+  - name: totals
+    url: /admin/order/update/6
+    actions:
+      - waitFor: '[data-testid="order-edit-btn"]'
+      - click: '[data-testid="order-edit-btn"]'
+      - fill: { selector: '[data-testid="order-edit-discount"]', value: '10' }
+      - click: '[data-testid="order-edit-totals"] th >> nth=0'
+      - waitFor: '[data-testid="order-edit-submit"]:not([disabled])'
+    clip: '[data-testid="order-edit-totals"]'
+    highlight: '[data-testid="order-edit-after-total"]'
