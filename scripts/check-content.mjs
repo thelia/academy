@@ -104,7 +104,7 @@ function checkTree({ docs, version, release }) {
 			if (!data.verified) errors.push(`${where}: missing "verified" (date of the last check)`);
 			if (!Array.isArray(data.sources) || data.sources.length === 0)
 				errors.push(`${where}: missing "sources" (code or capture behind each statement)`);
-			if (options.release && data.thelia && String(data.thelia) !== String(options.release))
+			if (options.release && data.thelia && minor(data.thelia).join('.') !== minor(options.release).join('.'))
 				warnings.push(`${where}: checked against ${data.thelia}, re-check for ${options.release}`);
 		}
 
