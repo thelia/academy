@@ -4,7 +4,7 @@ title: Add images to a product
 description: Upload photos to a product page, choose their order and fill in their alternative text.
 sidebar:
   order: 40
-thelia: '3.3'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:catalog/add-product-images

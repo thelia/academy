@@ -3,7 +3,7 @@ title: Faire avancer une commande (changer son statut)
 description: Changer le statut d'une commande, par exemple de Payée à Envoyée, et savoir ce que ce changement déclenche.
 sidebar:
   order: 30
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:orders/process-order

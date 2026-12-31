@@ -3,7 +3,7 @@ title: Ajouter des images à un produit
 description: Téléverser des photos sur une fiche produit, choisir leur ordre et renseigner leur texte alternatif.
 sidebar:
   order: 40
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:catalog/add-product-images

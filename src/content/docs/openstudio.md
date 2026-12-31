@@ -1,7 +1,7 @@
 ---
 title: L'éditeur de Thelia
 description: OpenStudio développe et maintient Thelia, et accompagne les marchands qui l'utilisent.
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - thelia/thelia:SECURITY.md:3
