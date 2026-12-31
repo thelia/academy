@@ -7,12 +7,12 @@
 //
 // docs/maintenance.md, "Une version sort", explains how to move from one release to the next.
 export const published = {
-	version: '3.4',
-	dir: 'src/versions/3.4',
+	version: '3.5',
+	dir: 'src/versions/3.5',
 };
 
 export const next = {
-	version: '3.5',
+	version: '3.6',
 	path: 'next',
 };
 
