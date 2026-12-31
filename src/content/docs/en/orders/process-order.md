@@ -4,7 +4,7 @@ title: Move an order forward (change its status)
 description: Change an order's status, for example from Paid to Sent, and know what that change triggers.
 sidebar:
   order: 30
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:orders/process-order

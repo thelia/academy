@@ -4,7 +4,7 @@ title: Put a product online or offline
 description: Hide a product from your customers without deleting it, or make it visible again.
 sidebar:
   order: 50
-thelia: '3.3'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:catalog/publish-product

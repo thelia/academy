@@ -7,7 +7,7 @@ sidebar:
   badge:
     text: Module
     variant: note
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:catalog/import-catalog

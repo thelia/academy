@@ -4,7 +4,7 @@ title: Install, enable or disable a module
 description: Read the list of modules, enable or disable one, open its configuration and install a module from an archive.
 sidebar:
   order: 130
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:settings/manage-modules

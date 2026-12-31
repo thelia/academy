@@ -3,7 +3,7 @@ title: Installer, activer ou désactiver un module
 description: Lire la liste des modules, en activer ou en désactiver un, ouvrir sa configuration et installer un module depuis une archive.
 sidebar:
   order: 130
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:settings/manage-modules

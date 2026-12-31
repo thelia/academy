@@ -3,7 +3,7 @@ title: Mettre un produit en ligne ou hors ligne
 description: Cacher un produit à vos clients sans le supprimer, ou le rendre visible à nouveau.
 sidebar:
   order: 50
-thelia: '3.4'
+thelia: '3.5'
 verified: 2026-12-30
 sources:
   - capture:catalog/publish-product
